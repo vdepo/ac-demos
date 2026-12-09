@@ -3,265 +3,511 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Мебельная фабрика «Троя» — Мебель на заказ в Тамбове</title>
+  <title>Мебельная фабрика «Троя» — Кухни и мебель на заказ в Тамбове</title>
+  <meta name="description" content="Мебельная фабрика «Троя» в Тамбове: кухни, шкафы-купе, гардеробные и гостиные на заказ. 20+ лет опыта, 6 бесплатных опций под ключ." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="blueprint-shell">
-    <header class="site-header">
-      <a href="#" class="brand" aria-label="Мебельная фабрика Троя">
+  <!-- Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Мебельная фабрика Троя">
         <span class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <rect x="3" y="3" width="18" height="18" stroke="currentColor" stroke-width="1.6"/>
-            <path d="M6 8H18M12 8V18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-            <rect x="7" y="13" width="3" height="3" fill="#B45309"/>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <path d="M3 10h18M12 10v10" />
+            <circle cx="8.5" cy="14.5" r="1" fill="currentColor" />
+            <circle cx="15.5" cy="14.5" r="1" fill="currentColor" />
           </svg>
         </span>
         <span class="brand-text">
-          <span class="brand-name">ТРОЯ</span>
-          <span class="brand-sub">МЕБЕЛЬНАЯ ФАБРИКА · ТАМБОВ</span>
+          <span class="brand-name">Троя</span>
+          <span class="brand-sub">Мебельная фабрика · Тамбов</span>
         </span>
       </a>
 
-      <div class="header-specs">
-        <span class="spec-item"><span class="spec-dot" aria-hidden="true"></span>ТАМБОВ · СОБСТВЕННОЕ ПРОИЗВОДСТВО</span>
-        <a href="https://wa.me/79581918267" target="_blank" rel="noopener noreferrer" class="spec-link">WHATSAPP</a>
-        <a href="https://vk.ru/mebeltroya" target="_blank" rel="noopener noreferrer" class="spec-link">VK / MEBELTROYA</a>
-      </div>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#quiz" class="nav-link">Калькулятор</a>
+        <a href="#portfolio" class="nav-link">Портфолио</a>
+        <a href="#options" class="nav-link">6 опций 0 ₽</a>
+        <a href="#process" class="nav-link">Этапы</a>
+        <a href="#faq" class="nav-link">Вопросы</a>
+      </nav>
 
       <div class="header-actions">
-        <a href="tel:+74752563105" class="phone-link">+7 4752 56-31-05</a>
-        <button type="button" class="btn btn-primary btn-sm" data-open-modal="Замер и консультация">
-          Вызвать замерщика
+        <a href="tel:+74752563105" class="header-phone">+7 4752 56-31-05</a>
+        <button type="button" class="btn btn-primary btn-sm" data-open-modal="Расчёт проекта">
+          Рассчитать проект
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-drawer">
+          <span></span>
+          <span></span>
+          <span></span>
         </button>
       </div>
-    </header>
+    </div>
 
-    <main class="hero-grid">
-      <section class="hero-main">
-        <div class="hero-top-bar">
-          <span class="mono-tag">SPEC // 01 — МЕБЕЛЬ НА ЗАКАЗ</span>
-          <span class="mono-tag muted">20+ ЛЕТ ОПЫТА · Г. ТАМБОВ</span>
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <div class="container mobile-drawer-inner">
+        <nav class="mobile-nav" aria-label="Мобильное меню">
+          <a href="#quiz" class="mobile-nav-link">Калькулятор стоимости</a>
+          <a href="#portfolio" class="mobile-nav-link">Реализованные проекты</a>
+          <a href="#options" class="mobile-nav-link">6 бесплатных опций</a>
+          <a href="#process" class="mobile-nav-link">5 шагов работы</a>
+          <a href="#faq" class="mobile-nav-link">Частые вопросы</a>
+        </nav>
+        <div class="mobile-drawer-contacts">
+          <a href="tel:+74752563105" class="mobile-phone">+7 4752 56-31-05</a>
+          <div class="mobile-socials">
+            <a href="https://wa.me/79581918267" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">WhatsApp</a>
+            <a href="https://vk.ru/mebeltroya" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">ВКонтакте</a>
+          </div>
         </div>
+      </div>
+    </div>
+  </header>
 
-        <div class="hero-copy">
+  <main>
+    <!-- Editorial Hero -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow-pill">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Собственное производство в Тамбове · 20+ лет опыта</span>
+          </div>
+
           <h1 class="hero-title">
-            Мебель на заказ<br />
-            <span class="title-accent">точно под ваш интерьер</span>
+            Мебель и кухни на заказ, <em>созданные под ваш интерьер</em>
           </h1>
+
           <p class="hero-subtitle">
-            Проектируем и изготавливаем кухни, шкафы-купе, спальни, гостиные и детские по индивидуальным размерам — от точного замера до подъёма на этаж.
+            Проектируем и изготавливаем кухни, шкафы-купе, гардеробные, гостиные и детские по индивидуальным размерам — от точного лазерного замера и 3D-проекта до подъёма на этаж.
           </p>
 
-          <div class="hero-cta-row">
-            <button type="button" class="btn btn-primary" id="hero-cta-btn">
-              <span>Получить бесплатный 3D-проект</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                <path d="M5 12h14M12 5l7 7-7 7"/>
+          <div class="hero-ctas">
+            <a href="#quiz" class="btn btn-primary btn-lg">
+              <span>Рассчитать стоимость</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
-            </button>
-            <a href="https://wa.me/79581918267" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-              <span>WhatsApp</span>
             </a>
-            <a href="https://vk.ru/mebeltroya" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-              <span>ВКонтакте</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="metrics-strip" aria-label="Преимущества производства">
-          <div class="metric-cell">
-            <span class="metric-value">20+ лет</span>
-            <span class="metric-label">опыта производства</span>
-          </div>
-          <div class="metric-cell">
-            <span class="metric-value">6 опций</span>
-            <span class="metric-label">бесплатно под ключ</span>
-          </div>
-          <div class="metric-cell">
-            <span class="metric-value">от 10 дн.</span>
-            <span class="metric-label">срок изготовления</span>
-          </div>
-          <div class="metric-cell">
-            <span class="metric-value">0 ₽</span>
-            <span class="metric-label">замер и 3D-проект</span>
-          </div>
-        </div>
-
-        <figure class="hero-figure">
-          <div class="figure-frame">
-            <img src="assets/hero.jpg" alt="Интерьер кухни на заказ от мебельной фабрики Троя" class="figure-img" />
-          </div>
-          <figcaption class="figure-caption">
-            <span class="mono-tag">FIG. 01 — ПРОИЗВОДСТВО В ТАМБОВЕ</span>
-            <span class="caption-note">Массив, МДФ, пластик, шпон, витражи и скинали · 6 опций 0 ₽</span>
-          </figcaption>
-        </figure>
-      </section>
-
-      <aside class="configurator" id="categoryWidget" aria-label="Интерактивный подбор мебели">
-        <div class="config-header">
-          <div>
-            <span class="mono-tag">CONFIG // 02 — КАТЕГОРИИ</span>
-            <h2 class="config-title">Подбор мебели по размерам</h2>
-          </div>
-          <span class="status-badge" id="category-timeline">от 14 дней</span>
-        </div>
-
-        <div class="config-body">
-          <div class="control-block">
-            <span class="control-label">01. Выберите категорию</span>
-            <div class="option-grid category-tabs" role="tablist" aria-label="Категории мебели">
-              <button type="button" class="option-btn tab-btn is-active" role="tab" aria-selected="true" data-category="kitchens">
-                <span class="opt-name">Кухни</span>
-                <span class="opt-sub">от 14 дней</span>
-              </button>
-              <button type="button" class="option-btn tab-btn" role="tab" aria-selected="false" data-category="wardrobes">
-                <span class="opt-name">Шкафы-купе</span>
-                <span class="opt-sub">от 10 дней</span>
-              </button>
-              <button type="button" class="option-btn tab-btn" role="tab" aria-selected="false" data-category="living">
-                <span class="opt-name">Спальни и гостиные</span>
-                <span class="opt-sub">от 12 дней</span>
-              </button>
-              <button type="button" class="option-btn tab-btn" role="tab" aria-selected="false" data-category="kids">
-                <span class="opt-name">Детские</span>
-                <span class="opt-sub">от 10 дней</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="spec-sheet">
-            <div class="spec-sheet-head">
-              <span class="mono-tag">02. СПЕЦИФИКАЦИЯ КАТЕГОРИИ</span>
-              <span class="mono-tag accent">6 ОПЦИЙ 0 ₽</span>
-            </div>
-            <h3 class="category-heading" id="category-heading">Кухни на заказ</h3>
-            <p class="category-desc" id="category-desc">
-              Эргономичная планировка под любую геометрию помещения, встроенная техника и износостойкие фасады.
-            </p>
-            <div class="material-chips" id="category-materials"></div>
-
-            <div class="options-subhead">
-              <span class="control-label">03. Бесплатно в комплекте (0 ₽)</span>
-            </div>
-            <ul class="free-options-grid" id="free-options-list"></ul>
-          </div>
-
-          <button type="button" class="btn btn-primary btn-full" id="widget-cta-btn">
-            Заказать 3D-проект: Кухни
-          </button>
-        </div>
-      </aside>
-    </main>
-
-    <section class="projects-section" aria-labelledby="works-title">
-      <div class="section-head">
-        <div>
-          <span class="mono-tag">PROJECTS // 03 — ПОРТФОЛИО ФАБРИКИ</span>
-          <h2 class="section-title" id="works-title">Реализованные проекты</h2>
-        </div>
-        <p class="section-desc">Реальные изделия и проектные решения нашего цеха в Тамбове — выберите проект для расчёта.</p>
-      </div>
-
-      <div class="projects-grid">
-        <article class="project-card">
-          <div class="project-photo-wrap">
-            <img src="assets/work-1.jpg" alt="Кухня с матовыми фасадами и шпоном дуба на заказ" class="project-photo" loading="lazy" />
-          </div>
-          <div class="project-body">
-            <div class="project-meta-row">
-              <span class="mono-tag">01 · МДФ ЭМАЛЬ</span>
-              <span class="mono-tag accent">КУХНИ</span>
-            </div>
-            <h3 class="project-title">Кухня с матовыми фасадами</h3>
-            <p class="project-text">МДФ эмаль, встроенная техника, доводчики, точная геометрия под стены помещения.</p>
-            <button type="button" class="btn btn-outline btn-sm" data-open-modal="Кухни на заказ">
-              Рассчитать похожий проект
+            <button type="button" class="btn btn-outline btn-lg" data-open-modal="Вызов замерщика">
+              Вызвать замерщика
             </button>
           </div>
-        </article>
 
-        <article class="project-card">
-          <div class="project-photo-wrap">
-            <img src="assets/work-2.jpg" alt="Встроенный шкаф-купе с зеркалами и подсветкой" class="project-photo" loading="lazy" />
-          </div>
-          <div class="project-body">
-            <div class="project-meta-row">
-              <span class="mono-tag">02 · EGGER + ЗЕРКАЛО</span>
-              <span class="mono-tag accent">ШКАФЫ-КУПЕ</span>
+          <div class="hero-metrics" aria-label="Ключевые преимущества">
+            <div class="hero-metric">
+              <strong>20+ лет</strong>
+              <span>опыта фабрики</span>
             </div>
-            <h3 class="project-title">Встроенный шкаф-купе в нишу</h3>
-            <p class="project-text">Алюминиевый профиль, ЛДСП Egger, зеркальные вставки и индивидуальное наполнение.</p>
-            <button type="button" class="btn btn-outline btn-sm" data-open-modal="Шкафы-купе">
-              Рассчитать похожий проект
-            </button>
+            <div class="hero-metric">
+              <strong>6 опций · 0 ₽</strong>
+              <span>замер, 3D, доставка</span>
+            </div>
+            <div class="hero-metric">
+              <strong>от 10 дней</strong>
+              <span>срок изготовления</span>
+            </div>
           </div>
-        </article>
+        </div>
 
-        <article class="project-card">
-          <div class="project-photo-wrap">
-            <img src="assets/work-3.jpg" alt="Система хранения для гостиной из шпона и матового МДФ" class="project-photo" loading="lazy" />
-          </div>
-          <div class="project-body">
-            <div class="project-meta-row">
-              <span class="mono-tag">03 · ШПОН + МДФ</span>
-              <span class="mono-tag accent">СПАЛЬНИ И ГОСТИНЫЕ</span>
+        <div class="hero-media">
+          <div class="hero-photo-card">
+            <img src="assets/hero.jpg" alt="Интерьер кухни на заказ от мебельной фабрики Троя в Тамбове" class="hero-photo" />
+            <div class="hero-floating-badge">
+              <span class="badge-label">Бесплатно к каждому заказу</span>
+              <strong>Замер + 3D-проект + доставка</strong>
             </div>
-            <h3 class="project-title">Система хранения для гостиной</h3>
-            <p class="project-text">Шпон и МДФ, скрытая фурнитура, встроенные полки и 3D-проект под размеры комнаты.</p>
-            <button type="button" class="btn btn-outline btn-sm" data-open-modal="Спальни и гостиные">
-              Рассчитать похожий проект
-            </button>
           </div>
-        </article>
+        </div>
       </div>
     </section>
 
-    <footer class="site-footer">
-      <div class="footer-info">
-        <span>МЕБЕЛЬНАЯ ФАБРИКА «ТРОЯ»</span>
-        <span class="footer-sep">/</span>
-        <span>Г. ТАМБОВ</span>
-        <span class="footer-sep">/</span>
-        <span>20+ ЛЕТ ОПЫТА · 6 БЕСПЛАТНЫХ ОПЦИЙ</span>
+    <!-- Interactive 4-Step Cost Quiz -->
+    <section class="quiz-section" id="quiz" aria-labelledby="quiz-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Онлайн-калькулятор</span>
+          <h2 class="section-title" id="quiz-heading">Рассчитайте ориентировочную стоимость за 1 минуту</h2>
+          <p class="section-subtitle">Выберите категорию, размеры и материал фасадов — покажем вилку цены, срок и закрепим подарок.</p>
+        </div>
+
+        <div class="quiz-card">
+          <div class="quiz-top">
+            <div class="quiz-steps-meta">
+              <span class="quiz-step-label" id="quiz-step-label">Шаг 1 из 4</span>
+              <span class="quiz-step-title" id="quiz-step-name">Категория мебели</span>
+            </div>
+            <div class="quiz-progress-track" aria-hidden="true">
+              <div class="quiz-progress-fill" id="quiz-progress-fill" style="width: 25%"></div>
+            </div>
+          </div>
+
+          <div class="quiz-body" id="quiz-body">
+            <!-- Rendered dynamically by app.js -->
+          </div>
+
+          <div class="quiz-footer" id="quiz-footer">
+            <button type="button" class="btn btn-outline" id="quiz-prev-btn" hidden>Назад</button>
+            <div class="quiz-estimate-pill" id="quiz-estimate-pill">
+              <span>Ориентир:</span>
+              <strong id="quiz-live-price">от 85 000 ₽</strong>
+            </div>
+            <button type="button" class="btn btn-primary" id="quiz-next-btn">Далее</button>
+          </div>
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="https://wa.me/79581918267" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a href="https://vk.ru/mebeltroya" target="_blank" rel="noopener noreferrer">vk.ru/mebeltroya</a>
-        <a href="tel:+74752563105">+7 4752 56-31-05</a>
+    </section>
+
+    <!-- Filterable Portfolio Gallery -->
+    <section class="portfolio-section" id="portfolio" aria-labelledby="portfolio-heading">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-kicker">Портфолио фабрики</span>
+            <h2 class="section-title" id="portfolio-heading">Реализованные проекты в Тамбове</h2>
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="Фильтр проектов по категории">
+            <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-filter="all">Все работы</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="kitchens">Кухни</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="wardrobes">Шкафы-купе</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="living">Гостиные</button>
+          </div>
+        </div>
+
+        <div class="portfolio-grid" id="portfolio-grid">
+          <!-- Rendered / managed with app.js -->
+          <article class="portfolio-card" data-category="kitchens" data-project-id="0">
+            <div class="portfolio-img-wrap">
+              <img src="assets/work-1.jpg" alt="Кухня с матовыми фасадами МДФ эмаль на заказ" class="portfolio-img" loading="lazy" />
+              <span class="portfolio-tag">Кухни</span>
+            </div>
+            <div class="portfolio-body">
+              <h3 class="portfolio-title">Кухня с матовыми фасадами</h3>
+              <p class="portfolio-desc">Точная геометрия под стены, встроенная техника, плавные доводчики и влагостойкая столешница.</p>
+              <dl class="portfolio-specs">
+                <div>
+                  <dt>Срок</dt>
+                  <dd>16 дней</dd>
+                </div>
+                <div>
+                  <dt>Материал</dt>
+                  <dd>МДФ эмаль</dd>
+                </div>
+                <div>
+                  <dt>Ориентир</dt>
+                  <dd>от 115 000 ₽</dd>
+                </div>
+              </dl>
+              <div class="portfolio-actions">
+                <button type="button" class="btn btn-outline btn-sm" data-preview-project="0">Смотреть детали</button>
+                <button type="button" class="btn btn-primary btn-sm" data-open-modal="Кухня с матовыми фасадами">Хочу похожую</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="portfolio-card" data-category="wardrobes" data-project-id="1">
+            <div class="portfolio-img-wrap">
+              <img src="assets/work-2.jpg" alt="Встроенный шкаф-купе в нишу с зеркалами" class="portfolio-img" loading="lazy" />
+              <span class="portfolio-tag">Шкафы-купе</span>
+            </div>
+            <div class="portfolio-body">
+              <h3 class="portfolio-title">Встроенный шкаф-купе в нишу</h3>
+              <p class="portfolio-desc">Алюминиевый профиль, ЛДСП Egger, зеркальные вставки и индивидуальное наполнение под гардероб.</p>
+              <dl class="portfolio-specs">
+                <div>
+                  <dt>Срок</dt>
+                  <dd>12 дней</dd>
+                </div>
+                <div>
+                  <dt>Материал</dt>
+                  <dd>Egger + зеркало</dd>
+                </div>
+                <div>
+                  <dt>Ориентир</dt>
+                  <dd>от 68 000 ₽</dd>
+                </div>
+              </dl>
+              <div class="portfolio-actions">
+                <button type="button" class="btn btn-outline btn-sm" data-preview-project="1">Смотреть детали</button>
+                <button type="button" class="btn btn-primary btn-sm" data-open-modal="Встроенный шкаф-купе">Хочу похожий</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="portfolio-card" data-category="living" data-project-id="2">
+            <div class="portfolio-img-wrap">
+              <img src="assets/work-3.jpg" alt="Система хранения для гостиной из шпона и МДФ" class="portfolio-img" loading="lazy" />
+              <span class="portfolio-tag">Гостиные</span>
+            </div>
+            <div class="portfolio-body">
+              <h3 class="portfolio-title">Система хранения для гостиной</h3>
+              <p class="portfolio-desc">Шпон и матовый МДФ, скрытая фурнитура без ручек, встроенные полки и 3D-проект под комнату.</p>
+              <dl class="portfolio-specs">
+                <div>
+                  <dt>Срок</dt>
+                  <dd>14 дней</dd>
+                </div>
+                <div>
+                  <dt>Материал</dt>
+                  <dd>Шпон + МДФ</dd>
+                </div>
+                <div>
+                  <dt>Ориентир</dt>
+                  <dd>от 82 000 ₽</dd>
+                </div>
+              </dl>
+              <div class="portfolio-actions">
+                <button type="button" class="btn btn-outline btn-sm" data-preview-project="2">Смотреть детали</button>
+                <button type="button" class="btn btn-primary btn-sm" data-open-modal="Система для гостиной">Хочу похожую</button>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
-    </footer>
+    </section>
+
+    <!-- 6 Free Factory Options -->
+    <section class="options-section" id="options" aria-labelledby="options-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Сервис без скрытых доплат</span>
+          <h2 class="section-title" id="options-heading">6 бесплатных опций фабрики «Троя»</h2>
+          <p class="section-subtitle">Вы платите только за саму мебель — весь комплекс подготовки, визуализации и логистики по Тамбову уже включён.</p>
+        </div>
+
+        <div class="options-bento">
+          <article class="option-card">
+            <div class="option-card-top">
+              <span class="option-num">01</span>
+              <span class="option-price-pill">0 ₽</span>
+            </div>
+            <h3>Консультация дизайнера</h3>
+            <p>Подберём планировку, материалы (массив, МДФ, пластик, шпон, витражи, скинали) и фурнитуру под ваш бюджет.</p>
+          </article>
+
+          <article class="option-card">
+            <div class="option-card-top">
+              <span class="option-num">02</span>
+              <span class="option-price-pill">0 ₽</span>
+            </div>
+            <h3>Лазерный замер помещения</h3>
+            <p>Специалист приедет в удобное время с образцами материалов, снимет точные размеры и учтёт все коммуникации.</p>
+          </article>
+
+          <article class="option-card">
+            <div class="option-card-top">
+              <span class="option-num">03</span>
+              <span class="option-price-pill">0 ₽</span>
+            </div>
+            <h3>Детальный расчёт сметы</h3>
+            <p>Прозрачная спецификация по каждому модулю и фурнитуре — стоимость фиксируется в договоре и не меняется.</p>
+          </article>
+
+          <article class="option-card">
+            <div class="option-card-top">
+              <span class="option-num">04</span>
+              <span class="option-price-pill">0 ₽</span>
+            </div>
+            <h3>3D-визуализация проекта</h3>
+            <p>Вы заранее увидите, как будущая кухня или шкаф впишутся в ваш интерьер, и сможете внести любые правки.</p>
+          </article>
+
+          <article class="option-card">
+            <div class="option-card-top">
+              <span class="option-num">05</span>
+              <span class="option-price-pill">0 ₽</span>
+            </div>
+            <h3>Доставка по Тамбову</h3>
+            <p>Бережно привезём готовую мебель собственным транспортом в согласованный день и удобный интервал.</p>
+          </article>
+
+          <article class="option-card">
+            <div class="option-card-top">
+              <span class="option-num">06</span>
+              <span class="option-price-pill">0 ₽</span>
+            </div>
+            <h3>Подъём на этаж</h3>
+            <p>Аккуратно занесём все элементы конструкции в квартиру или дом — без доплат за этажность.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Steps Process -->
+    <section class="process-section" id="process" aria-labelledby="process-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Прозрачный процесс</span>
+          <h2 class="section-title" id="process-heading">5 шагов от замера до установки по договору</h2>
+        </div>
+
+        <ol class="process-grid">
+          <li class="process-step">
+            <span class="step-badge">Шаг 1</span>
+            <h3>Заявка и консультация</h3>
+            <p>Обсуждаем задачу по телефону, в WhatsApp или ВКонтакте и согласуем удобное время визита.</p>
+          </li>
+          <li class="process-step">
+            <span class="step-badge">Шаг 2</span>
+            <h3>Бесплатный замер и 3D</h3>
+            <p>Снимаем точные размеры, привозим образцы фасадов и готовим 3D-проект будущего изделия.</p>
+          </li>
+          <li class="process-step">
+            <span class="step-badge">Шаг 3</span>
+            <h3>Договор и смета</h3>
+            <p>Фиксируем итоговую стоимость, комплектацию и точные сроки изготовления в официальном договоре.</p>
+          </li>
+          <li class="process-step">
+            <span class="step-badge">Шаг 4</span>
+            <h3>Производство в Тамбове</h3>
+            <p>Изготавливаем мебель на собственном оборудовании фабрики «Троя» за 10–18 дней с контролем качества.</p>
+          </li>
+          <li class="process-step">
+            <span class="step-badge">Шаг 5</span>
+            <h3>Доставка, подъём и монтаж</h3>
+            <p>Бесплатно доставляем, поднимаем на этаж и собираем мебель точно по уровню с гарантией.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section class="faq-section" id="faq" aria-labelledby="faq-heading">
+      <div class="container faq-layout">
+        <div class="faq-intro">
+          <span class="section-kicker">Частые вопросы</span>
+          <h2 class="section-title" id="faq-heading">Ответы на важные вопросы перед заказом</h2>
+          <p class="section-subtitle">Если не нашли нужный ответ — напишите нам в WhatsApp или позвоните, дизайнер подскажет за 2 минуты.</p>
+          <div class="faq-contact-box">
+            <a href="https://wa.me/79581918267" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Написать в WhatsApp</a>
+            <a href="https://vk.ru/mebeltroya" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Группа ВКонтакте</a>
+          </div>
+        </div>
+
+        <div class="faq-list" id="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span>Сколько времени занимает изготовление мебели?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel">
+              <p>Шкафы-купе и детские изготавливаем от 10 дней, гостиные и спальни — от 12 дней, кухни на заказ — от 14 рабочих дней в зависимости от выбранных фасадов и сложности проекта.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Замер и 3D-проект действительно бесплатные?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>Да, выезд специалиста на замер по Тамбову, консультация дизайнера, расчёт сметы, 3D-визуализация, доставка и подъём на этаж — 6 бесплатных опций фабрики «Троя» (0 ₽).</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Какие материалы и фасады вы используете?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>Работаем с массивом дерева, МДФ в эмали и плёнке, износостойким пластиком HPL, натуральным шпоном, ЛДСП Egger, а также изготавливаем витражи и стеклянные скинали.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Фиксируется ли цена в договоре?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>Да. После утверждения 3D-проекта и комплектации мы фиксируем точную сумму и сроки в договоре — никаких скрытых доплат в процессе производства или доставки.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Можно ли заказать мебель для нестандартной ниши или комнаты?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" hidden>
+              <p>Да, это наш основной профиль уже более 20 лет: мы проектируем мебель с точностью до миллиметра под скошенные углы, ниши, газовые котлы и выступы стен.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-col">
+        <span class="footer-logo">Мебельная фабрика «Троя»</span>
+        <p>г. Тамбов · Собственное производство кухонь, шкафов-купе, гардеробных, гостиных и детских с 20+ летним опытом.</p>
+        <p class="demo-note">Демо-концепт обновлённого сайта для мебельной фабрики «Троя» · AC+ Team</p>
+      </div>
+
+      <div class="footer-contacts-col">
+        <a href="tel:+74752563105" class="footer-phone">+7 4752 56-31-05</a>
+        <div class="footer-links">
+          <a href="https://wa.me/79581918267" target="_blank" rel="noopener noreferrer">WhatsApp: +7 958 191-82-67</a>
+          <a href="https://vk.ru/mebeltroya" target="_blank" rel="noopener noreferrer">ВКонтакте: vk.ru/mebeltroya</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile Bottom Bar (<= 768px) -->
+  <div class="mobile-sticky-bar" aria-label="Быстрая связь">
+    <a href="https://wa.me/79581918267" target="_blank" rel="noopener noreferrer" class="sticky-action sticky-wa">
+      <span>WhatsApp</span>
+    </a>
+    <a href="tel:+74752563105" class="sticky-action sticky-call">
+      <span>Позвонить</span>
+    </a>
+    <a href="#quiz" class="sticky-action sticky-calc">
+      <span>Расчёт</span>
+    </a>
   </div>
 
-  <!-- Application Modal -->
+  <!-- Lead Request Modal -->
   <div class="modal-backdrop" id="request-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
     <div class="modal-card">
       <button type="button" class="modal-close" id="modal-close-btn" aria-label="Закрыть окно">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M18 6 6 18M6 6l12 12"/>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6 6 18M6 6l12 12" />
         </svg>
       </button>
 
       <div id="modal-form-view">
-        <span class="mono-tag">ЗАЯВКА // БЕСПЛАТНО · БЕЗ ОБЯЗАТЕЛЬСТВ</span>
-        <h2 id="modal-title" class="modal-title">Получить 3D-проект и расчёт</h2>
+        <span class="modal-kicker">Бесплатно · Без обязательств</span>
+        <h2 id="modal-title" class="modal-title">Вызов замерщика и 3D-проект</h2>
         <p class="modal-subtitle">
-          Оставьте контакты — дизайнер фабрики «Троя» свяжется с вами, согласует удобное время замера и подготовит 3D-визуализацию.
+          Оставьте контакты — дизайнер фабрики «Троя» свяжется с вами, согласует удобное время замера в Тамбове и подготовит 3D-визуализацию.
         </p>
 
         <form id="lead-form" class="modal-form" novalidate>
           <div class="form-field">
-            <label for="lead-category">Категория мебели</label>
+            <label for="lead-category">Направление / проект</label>
             <select id="lead-category" name="category">
+              <option value="Расчёт проекта">Расчёт проекта</option>
+              <option value="Вызов замерщика">Вызов замерщика</option>
               <option value="Кухни на заказ">Кухни на заказ</option>
               <option value="Шкафы-купе">Шкафы-купе</option>
-              <option value="Спальни и гостиные">Спальни и гостиные</option>
-              <option value="Детские">Детские</option>
-              <option value="Замер и консультация">Замер и консультация</option>
+              <option value="Гардеробные">Гардеробные</option>
+              <option value="Гостиные и спальни">Гостиные и спальни</option>
+              <option value="Кухня с матовыми фасадами">Кухня с матовыми фасадами</option>
+              <option value="Встроенный шкаф-купе">Встроенный шкаф-купе</option>
+              <option value="Система для гостиной">Система для гостиной</option>
             </select>
           </div>
 
@@ -276,32 +522,58 @@
           </div>
 
           <div class="form-field">
-            <label for="lead-comment">Пожелания или размеры (необязательно)</label>
-            <textarea id="lead-comment" name="comment" rows="2" placeholder="Например: угловая кухня 3,2 м, фасады МДФ"></textarea>
+            <label for="lead-comment">Размеры или пожелания (необязательно)</label>
+            <textarea id="lead-comment" name="comment" rows="2" placeholder="Например: угловая кухня 3,2 м, фасады МДФ эмаль"></textarea>
           </div>
 
           <p class="form-error" id="form-error" role="alert" hidden></p>
 
-          <button type="submit" class="btn btn-primary btn-full">Отправить заявку на 3D-проект</button>
+          <button type="submit" class="btn btn-primary btn-full">Отправить заявку</button>
         </form>
       </div>
 
       <div id="modal-success-view" class="modal-success" hidden>
         <div class="success-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-            <path d="m5 13 4 4L19 7"/>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="m5 13 4 4L19 7" />
           </svg>
         </div>
         <h2 class="modal-title">Заявка принята!</h2>
         <p class="modal-subtitle" id="success-summary">
           Мы получили ваш запрос и скоро свяжемся для уточнения деталей 3D-проекта.
         </p>
-        <div class="modal-calc-summary">
-          <span class="mono-tag muted">КОНТАКТЫ ФАБРИКИ</span>
+        <div class="modal-contacts-box">
           <strong>+7 4752 56-31-05</strong>
-          <span class="summary-sub">Тамбов · wa.me/79581918267 · vk.ru/mebeltroya</span>
+          <span>Тамбов · wa.me/79581918267 · vk.ru/mebeltroya</span>
         </div>
         <button type="button" class="btn btn-outline btn-full" id="success-close-btn">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Portfolio Preview Modal -->
+  <div class="modal-backdrop" id="portfolio-modal" role="dialog" aria-modal="true" aria-labelledby="pm-title" hidden>
+    <div class="modal-card modal-card-wide">
+      <button type="button" class="modal-close" id="pm-close-btn" aria-label="Закрыть просмотр">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <div class="pm-layout">
+        <div class="pm-image-wrap">
+          <img src="" alt="" id="pm-image" />
+        </div>
+        <div class="pm-info">
+          <span class="modal-kicker" id="pm-category">Категория</span>
+          <h2 class="modal-title" id="pm-title">Название проекта</h2>
+          <p class="modal-subtitle" id="pm-desc"></p>
+          <dl class="pm-specs" id="pm-specs"></dl>
+          <div class="pm-included">
+            <span>Включено бесплатно (0 ₽):</span>
+            <p>Консультация, лазерный замер, смета, 3D-проект, доставка по Тамбову и подъём на этаж.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-full" id="pm-cta-btn">Рассчитать похожий проект</button>
+        </div>
       </div>
     </div>
   </div>

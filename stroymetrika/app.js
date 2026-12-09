@@ -1,54 +1,85 @@
 (() => {
-  const TIERS = {
+  const HOUSING_TYPES = {
+    new: {
+      label: 'Новостройка',
+      rateMultiplier: 1.0,
+      extraDays: 0,
+    },
+    secondary: {
+      label: 'Вторичка',
+      rateMultiplier: 1.14,
+      extraDays: 6,
+    },
+  };
+
+  const FORMATS = {
     cosmetic: {
-      name: 'Косметический',
+      label: 'Косметический',
       minRate: 5500,
       maxRate: 7000,
       baseDays: 14,
       daysPerSqm: 0.25,
-      note: 'Быстрое обновление отделки: шпаклёвка, покраска или обои, укладка ламината и замена розеток.',
+      note: 'Обновление отделки: шпаклёвка, покраска или обои, напольное покрытие, замена розеток и светильников.',
     },
-    standard: {
-      name: 'Стандарт',
+    capital: {
+      label: 'Капитальный',
       minRate: 9500,
-      maxRate: 11000,
+      maxRate: 11500,
       baseDays: 22,
-      daysPerSqm: 0.37,
-      note: 'Капитальный ремонт под ключ: выравнивание стен, электрика, сантехника, плитка и чистовая отделка.',
+      daysPerSqm: 0.38,
+      note: 'Полный ремонт под ключ: выравнивание стен, разводка электрики и сантехники, плитка и чистовая отделка.',
     },
-    business: {
-      name: 'Бизнес',
+    designer: {
+      label: 'Дизайнерский',
       minRate: 13500,
-      maxRate: 16000,
+      maxRate: 16500,
       baseDays: 30,
-      daysPerSqm: 0.45,
-      note: 'Сложные инженерные узлы, теневые профили, скрытые двери, многоуровневое освещение и керамогранит.',
+      daysPerSqm: 0.48,
+      note: 'Сложные инженерные узлы, теневые профили, скрытые двери, многоуровневый свет и авторский контроль.',
     },
-    design: {
-      name: 'С дизайн-проектом',
-      minRate: 15500,
-      maxRate: 18500,
-      baseDays: 36,
-      daysPerSqm: 0.5,
-      note: 'Полный дизайн-проект с 3D-визуализацией, авторским надзором, комплектацией и клинингом при сдаче.',
+  };
+
+  const DESIGN_PROJECT = {
+    no: {
+      label: 'Без дизайн-проекта',
+      rateAdd: 0,
+      extraDays: 0,
+    },
+    yes: {
+      label: 'С 3D-проектом',
+      rateAdd: 1800,
+      extraDays: 10,
     },
   };
 
   const state = {
+    housing: 'new',
     area: 54,
-    tierKey: 'standard',
+    format: 'capital',
+    design: 'no',
   };
 
   const areaRange = document.getElementById('area-range');
   const areaDisplay = document.getElementById('area-display');
-  const presetButtons = document.querySelectorAll('.preset-btn');
-  const tierButtons = document.querySelectorAll('.tier-btn');
+  const housingButtons = document.querySelectorAll('[data-housing]');
+  const presetButtons = document.querySelectorAll('[data-area]');
+  const formatButtons = document.querySelectorAll('[data-format]');
+  const designButtons = document.querySelectorAll('[data-design]');
+
   const calcBudget = document.getElementById('calc-budget');
   const calcTimeline = document.getElementById('calc-timeline');
-  const calcMeta = document.getElementById('calc-meta');
+  const calcNote = document.getElementById('calc-note');
   const calcCtaBtn = document.getElementById('calc-cta-btn');
-  const heroCtaBtn = document.getElementById('hero-cta-btn');
-  const headerCtaBtn = document.getElementById('header-cta-btn');
+
+  const filterTabs = document.querySelectorAll('[data-filter]');
+  const caseCards = document.querySelectorAll('.case-card');
+  const presetCaseButtons = document.querySelectorAll('[data-preset-area]');
+
+  const burgerBtn = document.getElementById('burger-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+  const faqTriggers = document.querySelectorAll('.faq-trigger');
 
   const modalBackdrop = document.getElementById('estimate-modal');
   const modalCloseBtn = document.getElementById('modal-close-btn');
@@ -57,75 +88,99 @@
   const modalSuccessView = document.getElementById('modal-success-view');
   const modalEstimateSummary = document.getElementById('modal-estimate-summary');
   const estimateForm = document.getElementById('estimate-form');
-  const leadObjectSelect = document.getElementById('lead-object');
   const leadNameInput = document.getElementById('lead-name');
   const leadPhoneInput = document.getElementById('lead-phone');
   const formError = document.getElementById('form-error');
   const successSummary = document.getElementById('success-summary');
 
-  function isValidPhone(phone) {
-    return phone.replace(/\D/g, '').length >= 10;
-  }
-
   function roundToThousand(num) {
     return Math.round(num / 1000) * 1000;
-  }
-
-  function formatRub(num) {
-    return `${roundToThousand(num).toLocaleString('ru-RU')} ₽`;
   }
 
   function formatNumber(num) {
     return num.toLocaleString('ru-RU');
   }
 
+  function isValidPhone(phone) {
+    return phone.replace(/\D/g, '').length >= 10;
+  }
+
   function getEstimate() {
-    const tier = TIERS[state.tierKey];
-    const minBudget = roundToThousand(state.area * tier.minRate);
-    const maxBudget = roundToThousand(state.area * tier.maxRate);
-    const days = Math.round(tier.baseDays + state.area * tier.daysPerSqm);
+    const housing = HOUSING_TYPES[state.housing];
+    const format = FORMATS[state.format];
+    const design = DESIGN_PROJECT[state.design];
+
+    const minRate = format.minRate * housing.rateMultiplier + design.rateAdd;
+    const maxRate = format.maxRate * housing.rateMultiplier + design.rateAdd;
+
+    const minBudget = roundToThousand(state.area * minRate);
+    const maxBudget = roundToThousand(state.area * maxRate);
+    const days = Math.round(
+      format.baseDays + state.area * format.daysPerSqm + housing.extraDays + design.extraDays
+    );
 
     return {
-      tierName: tier.name,
+      housingLabel: housing.label,
+      formatLabel: format.label,
+      designLabel: design.label,
       budgetText: `${formatNumber(minBudget)} – ${formatNumber(maxBudget)} ₽`,
       timelineText: `от ${days} дней`,
-      note: tier.note,
-      maxBudgetFormatted: formatRub(maxBudget),
+      note: format.note,
     };
   }
 
   function renderCalculator() {
     const est = getEstimate();
+
     areaDisplay.textContent = String(state.area);
     areaRange.value = String(state.area);
+
+    housingButtons.forEach((btn) => {
+      const active = btn.dataset.housing === state.housing;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-checked', String(active));
+    });
 
     presetButtons.forEach((btn) => {
       btn.classList.toggle('is-active', Number(btn.dataset.area) === state.area);
     });
 
-    tierButtons.forEach((btn) => {
-      const isMatch = btn.dataset.tier === state.tierKey;
-      btn.classList.toggle('is-active', isMatch);
-      btn.setAttribute('aria-checked', String(isMatch));
+    formatButtons.forEach((btn) => {
+      const active = btn.dataset.format === state.format;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-checked', String(active));
+    });
+
+    designButtons.forEach((btn) => {
+      const active = btn.dataset.design === state.design;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-checked', String(active));
     });
 
     calcBudget.textContent = est.budgetText;
     calcTimeline.textContent = est.timelineText;
-    calcMeta.textContent = `${est.note} Поэтапная оплата без предоплаты, экономия 10–30% на материалах.`;
-    calcCtaBtn.textContent = `Вызвать сметчика бесплатно (${state.area} м²)`;
+    calcNote.textContent = `${est.housingLabel} · ${est.note} Предоплата 0 ₽.`;
+    calcCtaBtn.textContent = `Получить детальную смету (${state.area} м²)`;
+  }
+
+  function setMobileMenuOpen(isOpen) {
+    burgerBtn.setAttribute('aria-expanded', String(isOpen));
+    mobileMenu.hidden = !isOpen;
   }
 
   function openModal() {
     const est = getEstimate();
-    modalEstimateSummary.textContent = `${state.area} м² · ${est.tierName} · ${est.budgetText}`;
+    const designText = state.design === 'yes' ? ' · 3D-проект' : '';
+    modalEstimateSummary.textContent = `${est.housingLabel} · ${state.area} м² · ${est.formatLabel}${designText} · ${est.budgetText}`;
     modalFormView.hidden = false;
     modalSuccessView.hidden = true;
     formError.hidden = true;
     formError.textContent = '';
 
+    setMobileMenuOpen(false);
     modalBackdrop.hidden = false;
     document.body.style.overflow = 'hidden';
-    setTimeout(() => leadNameInput.focus(), 50);
+    setTimeout(() => leadNameInput.focus(), 40);
   }
 
   function closeModal() {
@@ -133,9 +188,17 @@
     document.body.style.overflow = '';
   }
 
+  // Calculator listeners
   areaRange.addEventListener('input', (event) => {
     state.area = Number(event.target.value);
     renderCalculator();
+  });
+
+  housingButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.housing = btn.dataset.housing;
+      renderCalculator();
+    });
   });
 
   presetButtons.forEach((btn) => {
@@ -145,30 +208,81 @@
     });
   });
 
-  tierButtons.forEach((btn) => {
+  formatButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      state.tierKey = btn.dataset.tier;
+      state.format = btn.dataset.format;
       renderCalculator();
     });
   });
 
-  [calcCtaBtn, heroCtaBtn, headerCtaBtn].forEach((btn) => {
-    btn.addEventListener('click', openModal);
+  designButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.design = btn.dataset.design;
+      renderCalculator();
+    });
   });
 
-  document.querySelectorAll('[data-calc-area]').forEach((trigger) => {
-    trigger.addEventListener('click', () => {
-      const nextArea = Number(trigger.dataset.calcArea);
-      const nextTier = trigger.dataset.calcTier;
-      if (Number.isFinite(nextArea) && nextArea >= 15 && nextArea <= 220) {
-        state.area = nextArea;
-      }
-      if (nextTier && TIERS[nextTier]) {
-        state.tierKey = nextTier;
-      }
+  // Portfolio filter tabs
+  filterTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const filter = tab.dataset.filter;
+      filterTabs.forEach((item) => {
+        const active = item === tab;
+        item.classList.toggle('is-active', active);
+        item.setAttribute('aria-selected', String(active));
+      });
+
+      caseCards.forEach((card) => {
+        const categories = (card.dataset.category || '').split(' ');
+        const visible = filter === 'all' || categories.includes(filter);
+        card.hidden = !visible;
+      });
+    });
+  });
+
+  // Portfolio preset triggers
+  presetCaseButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const nextHousing = btn.dataset.presetHousing;
+      const nextArea = Number(btn.dataset.presetArea);
+      const nextFormat = btn.dataset.presetFormat;
+      const nextDesign = btn.dataset.presetDesign;
+
+      if (HOUSING_TYPES[nextHousing]) state.housing = nextHousing;
+      if (Number.isFinite(nextArea) && nextArea >= 15 && nextArea <= 220) state.area = nextArea;
+      if (FORMATS[nextFormat]) state.format = nextFormat;
+      if (DESIGN_PROJECT[nextDesign]) state.design = nextDesign;
+
       renderCalculator();
       openModal();
     });
+  });
+
+  // Mobile menu
+  burgerBtn.addEventListener('click', () => {
+    const currentlyOpen = burgerBtn.getAttribute('aria-expanded') === 'true';
+    setMobileMenuOpen(!currentlyOpen);
+  });
+
+  mobileNavLinks.forEach((link) => {
+    link.addEventListener('click', () => setMobileMenuOpen(false));
+  });
+
+  // FAQ accordion
+  faqTriggers.forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const expanded = trigger.getAttribute('aria-expanded') === 'true';
+      const panel = trigger.nextElementSibling;
+      trigger.setAttribute('aria-expanded', String(!expanded));
+      if (panel) {
+        panel.hidden = expanded;
+      }
+    });
+  });
+
+  // Modal triggers
+  document.querySelectorAll('[data-open-modal]').forEach((trigger) => {
+    trigger.addEventListener('click', openModal);
   });
 
   modalCloseBtn.addEventListener('click', closeModal);
@@ -183,8 +297,13 @@
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !modalBackdrop.hidden) {
-      closeModal();
+    if (event.key === 'Escape') {
+      if (!modalBackdrop.hidden) {
+        closeModal();
+      }
+      if (burgerBtn.getAttribute('aria-expanded') === 'true') {
+        setMobileMenuOpen(false);
+      }
     }
   });
 
@@ -209,7 +328,7 @@
 
     formError.hidden = true;
     const est = getEstimate();
-    successSummary.textContent = `${nameVal}, заявка на выезд сметчика (${leadObjectSelect.value}, ${state.area} м², уровень «${est.tierName}») принята. Позвоним на ${phoneVal} для согласования времени.`;
+    successSummary.textContent = `${nameVal}, заявка на выезд сметчика (${est.housingLabel}, ${state.area} м², ${est.formatLabel}) принята. Перезвоним на ${phoneVal}.`;
 
     modalFormView.hidden = true;
     modalSuccessView.hidden = false;

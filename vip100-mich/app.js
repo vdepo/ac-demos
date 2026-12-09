@@ -1,246 +1,388 @@
 (() => {
   const state = {
-    activeTab: 'service',
-    work: 'Плановое ТО и замена масла',
-    quality: 'Оригинал + лучший аналог',
+    activeTab: 'parts',
+    selectedNode: 'ТО и фильтры',
+    selectedService: 'Плановое ТО и замена масла',
   };
 
-  const heroWidget = document.getElementById('hero-widget');
-  const tabButtons = document.querySelectorAll('.tab-btn[data-tab]');
-  const serviceForm = document.getElementById('service-form');
-  const partsForm = document.getElementById('parts-form');
-  const successBox = document.getElementById('widget-success');
-  const resetBtn = document.getElementById('reset-widget-btn');
+  // Header & Mobile Menu
+  const menuToggle = document.getElementById('mobile-menu-toggle');
+  const mobileDrawer = document.getElementById('mobile-drawer');
 
-  const serviceError = document.getElementById('service-error');
-  const partsError = document.getElementById('parts-error');
-
-  const serviceCar = document.getElementById('service-car');
-  const servicePhone = document.getElementById('service-phone');
-  const partsQuery = document.getElementById('parts-query');
-  const partsPhone = document.getElementById('parts-phone');
-  const previewWork = document.getElementById('preview-work');
-
-  const workButtons = document.querySelectorAll('.option-btn[data-work]');
-  const qualityButtons = document.querySelectorAll('.node-btn[data-quality]');
-  const vinCalcButtons = document.querySelectorAll('[data-vin-calc]');
-
-  const successTitle = document.getElementById('success-title');
-  const successDesc = document.getElementById('success-desc');
-  const sumLabel1 = document.getElementById('sum-label-1');
-  const sumLabel2 = document.getElementById('sum-label-2');
-  const sumVal1 = document.getElementById('sum-val-1');
-  const sumVal2 = document.getElementById('sum-val-2');
-  const sumVal3 = document.getElementById('sum-val-3');
-
-  const modal = document.getElementById('request-modal');
-  const modalFormView = document.getElementById('modal-form-view');
-  const modalSuccessView = document.getElementById('modal-success-view');
-  const modalForm = document.getElementById('modal-request-form');
-  const modalError = document.getElementById('modal-error');
-  const modalInfo = document.getElementById('modal-info');
-  const modalPhone = document.getElementById('modal-phone');
-
-  function isValidPhone(value) {
-    const digits = value.replace(/\D/g, '');
-    return digits.length >= 10;
+  function setDrawerOpen(open) {
+    if (!menuToggle || !mobileDrawer) return;
+    mobileDrawer.hidden = !open;
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
+
+  if (menuToggle && mobileDrawer) {
+    menuToggle.addEventListener('click', () => {
+      setDrawerOpen(mobileDrawer.hidden);
+    });
+
+    mobileDrawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setDrawerOpen(false));
+    });
+  }
+
+  // Dual-Flow Tabs
+  const tabButtons = document.querySelectorAll('.seg-btn[data-tab]');
+  const partsForm = document.getElementById('panel-parts');
+  const serviceForm = document.getElementById('panel-service');
+  const flowSuccess = document.getElementById('flow-success');
+  const resetFlowBtn = document.getElementById('reset-flow-btn');
+
+  const partsError = document.getElementById('parts-error');
+  const serviceError = document.getElementById('service-error');
 
   function switchTab(tabName) {
     state.activeTab = tabName;
-    if (successBox) successBox.hidden = true;
-    if (serviceError) serviceError.hidden = true;
+    if (flowSuccess) flowSuccess.hidden = true;
     if (partsError) partsError.hidden = true;
+    if (serviceError) serviceError.hidden = true;
 
     tabButtons.forEach((btn) => {
-      const active = btn.dataset.tab === tabName;
-      btn.classList.toggle('active', active);
-      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      const isActive = btn.dataset.tab === tabName;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
     });
 
-    if (serviceForm) serviceForm.hidden = tabName !== 'service';
     if (partsForm) partsForm.hidden = tabName !== 'parts';
+    if (serviceForm) serviceForm.hidden = tabName !== 'service';
   }
 
   tabButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      switchTab(btn.dataset.tab || 'service');
+      switchTab(btn.dataset.tab || 'parts');
     });
   });
 
-  vinCalcButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const topic = btn.dataset.vinCalc || '';
-      switchTab('parts');
-      if (partsQuery && topic) {
-        partsQuery.placeholder = `VIN или авто — ${topic}`;
-      }
-      if (heroWidget) {
-        heroWidget.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-      setTimeout(() => {
-        if (partsQuery) partsQuery.focus();
-      }, 300);
-    });
-  });
+  // VIN Input Live Validation & Counter
+  const vinInput = document.getElementById('vin-input');
+  const vinShell = document.getElementById('vin-shell');
+  const vinCounter = document.getElementById('vin-counter');
+  const vinStatusMsg = document.getElementById('vin-status-msg');
+  const vinSampleBtn = document.getElementById('vin-sample-btn');
 
-  workButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      workButtons.forEach((item) => item.classList.remove('active'));
-      btn.classList.add('active');
-      state.work = btn.dataset.work || '';
-      if (previewWork) previewWork.textContent = state.work;
-    });
-  });
+  const VIN_ALLOWED_REGEX = /^[A-HJ-NPR-Z0-9]+$/;
+  const VIN_FULL_REGEX = /^[A-HJ-NPR-Z0-9]{17}$/;
+  const VIN_FORBIDDEN_REGEX = /[IOQ]/;
 
-  qualityButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      qualityButtons.forEach((item) => item.classList.remove('active'));
-      btn.classList.add('active');
-      state.quality = btn.dataset.quality || '';
-    });
-  });
+  function evaluateVin(rawValue) {
+    const cleaned = rawValue.toUpperCase().replace(/\s+/g, '');
+    if (vinInput && vinInput.value !== cleaned) {
+      vinInput.value = cleaned;
+    }
 
-  if (serviceForm) {
-    serviceForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-      serviceError.hidden = true;
+    const len = cleaned.length;
+    if (vinCounter) vinCounter.textContent = `${len} / 17`;
 
-      const car = serviceCar.value.trim();
-      const phone = servicePhone.value.trim();
+    if (!vinShell || !vinStatusMsg) return false;
 
-      if (car.length < 2) {
-        serviceError.textContent = 'Укажите марку и модель автомобиля.';
-        serviceError.hidden = false;
-        serviceCar.focus();
-        return;
-      }
+    vinShell.classList.remove('is-valid', 'is-invalid');
+    vinStatusMsg.classList.remove('is-valid', 'is-invalid');
 
-      if (!isValidPhone(phone)) {
-        serviceError.textContent = 'Введите корректный номер телефона (минимум 10 цифр).';
-        serviceError.hidden = false;
-        servicePhone.focus();
-        return;
-      }
+    if (len === 0) {
+      vinStatusMsg.textContent = 'Введите 17 символов латиницей и цифрами';
+      return false;
+    }
 
-      successTitle.textContent = 'Запись на сервис принята';
-      successDesc.textContent =
-        'Мастер-приёмщик VIP 100 свяжется с вами, подтвердит время и при необходимости подберёт запчасти.';
-      sumLabel1.textContent = 'Вид работ';
-      sumVal1.textContent = state.work;
-      sumLabel2.textContent = 'Автомобиль';
-      sumVal2.textContent = car;
-      sumVal3.textContent = phone;
+    if (VIN_FORBIDDEN_REGEX.test(cleaned)) {
+      vinShell.classList.add('is-invalid');
+      vinStatusMsg.classList.add('is-invalid');
+      vinStatusMsg.textContent = 'Буквы I, O, Q не используются в VIN-коде';
+      return false;
+    }
 
-      serviceForm.hidden = true;
-      successBox.hidden = false;
+    if (!VIN_ALLOWED_REGEX.test(cleaned)) {
+      vinShell.classList.add('is-invalid');
+      vinStatusMsg.classList.add('is-invalid');
+      vinStatusMsg.textContent = 'Используйте только латинские буквы и цифры';
+      return false;
+    }
+
+    if (len < 17) {
+      vinStatusMsg.textContent = `Осталось ввести ещё ${17 - len} симв.`;
+      return false;
+    }
+
+    if (VIN_FULL_REGEX.test(cleaned)) {
+      vinShell.classList.add('is-valid');
+      vinStatusMsg.classList.add('is-valid');
+      vinStatusMsg.textContent = 'Формат VIN корректен (17/17)';
+      return true;
+    }
+
+    return false;
+  }
+
+  if (vinInput) {
+    vinInput.addEventListener('input', () => {
+      evaluateVin(vinInput.value);
     });
   }
+
+  if (vinSampleBtn && vinInput) {
+    vinSampleBtn.addEventListener('click', () => {
+      vinInput.value = 'XW8ZZZ61ZJG012345';
+      evaluateVin(vinInput.value);
+      vinInput.focus();
+    });
+  }
+
+  // "Где найти VIN?" Popover
+  const vinHelpToggle = document.getElementById('vin-help-toggle');
+  const vinHelpPopover = document.getElementById('vin-help-popover');
+  const vinHelpClose = document.getElementById('vin-help-close');
+
+  function setVinHelp(open) {
+    if (!vinHelpToggle || !vinHelpPopover) return;
+    vinHelpPopover.hidden = !open;
+    vinHelpToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  if (vinHelpToggle && vinHelpPopover) {
+    vinHelpToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setVinHelp(vinHelpPopover.hidden);
+    });
+
+    if (vinHelpClose) {
+      vinHelpClose.addEventListener('click', () => setVinHelp(false));
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!vinHelpPopover.hidden && !vinHelpPopover.contains(e.target) && e.target !== vinHelpToggle) {
+        setVinHelp(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!vinHelpPopover.hidden) setVinHelp(false);
+        if (mobileDrawer && !mobileDrawer.hidden) setDrawerOpen(false);
+      }
+    });
+  }
+
+  // Quick Node Chips (Tab 1)
+  const nodeChips = document.querySelectorAll('.node-chip[data-node]');
+  function selectNode(nodeName) {
+    state.selectedNode = nodeName;
+    nodeChips.forEach((chip) => {
+      chip.classList.toggle('active', chip.dataset.node === nodeName);
+    });
+  }
+
+  nodeChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      selectNode(chip.dataset.node || 'ТО и фильтры');
+    });
+  });
+
+  // Service Type Options (Tab 2)
+  const serviceOpts = document.querySelectorAll('.service-opt[data-service]');
+  function selectServiceType(serviceName) {
+    state.selectedService = serviceName;
+    serviceOpts.forEach((opt) => {
+      opt.classList.toggle('active', opt.dataset.service === serviceName);
+    });
+  }
+
+  serviceOpts.forEach((opt) => {
+    opt.addEventListener('click', () => {
+      selectServiceType(opt.dataset.service || 'Плановое ТО и замена масла');
+    });
+  });
+
+  // Validation & Confirmation Helpers
+  function isValidPhone(value) {
+    return value.replace(/\D/g, '').length >= 10;
+  }
+
+  const successTag = document.getElementById('success-tag');
+  const successTitle = document.getElementById('success-title');
+  const successDesc = document.getElementById('success-desc');
+  const successSummary = document.getElementById('success-summary');
+
+  function showConfirmation({ tag, title, desc, rows }) {
+    if (!flowSuccess || !successSummary) return;
+    if (successTag) successTag.textContent = tag;
+    if (successTitle) successTitle.textContent = title;
+    if (successDesc) successDesc.textContent = desc;
+
+    successSummary.innerHTML = '';
+    rows.forEach(({ label, value, mono }) => {
+      const row = document.createElement('div');
+      row.className = 'summary-row';
+      const dt = document.createElement('dt');
+      dt.textContent = label;
+      const dd = document.createElement('dd');
+      dd.textContent = value;
+      if (mono) dd.classList.add('mono-val');
+      row.append(dt, dd);
+      successSummary.appendChild(row);
+    });
+
+    if (partsForm) partsForm.hidden = true;
+    if (serviceForm) serviceForm.hidden = true;
+    flowSuccess.hidden = false;
+  }
+
+  // Submit Tab 1: VIN Parts Lookup
+  const partsNote = document.getElementById('parts-note');
+  const installCheckbox = document.getElementById('install-checkbox');
+  const partsPhone = document.getElementById('parts-phone');
 
   if (partsForm) {
-    partsForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-      partsError.hidden = true;
+    partsForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (partsError) partsError.hidden = true;
 
-      const query = partsQuery.value.trim();
-      const phone = partsPhone.value.trim();
-
-      if (query.length < 3) {
-        partsError.textContent = 'Введите VIN-номер, артикул или название детали.';
-        partsError.hidden = false;
-        partsQuery.focus();
+      const vinValid = vinInput ? evaluateVin(vinInput.value) : false;
+      if (!vinValid) {
+        if (partsError) {
+          partsError.textContent = 'Введите корректный 17-значный VIN-номер (без букв I, O, Q).';
+          partsError.hidden = false;
+        }
+        if (vinInput) vinInput.focus();
         return;
       }
 
-      if (!isValidPhone(phone)) {
-        partsError.textContent = 'Введите корректный номер телефона для ответа.';
-        partsError.hidden = false;
-        partsPhone.focus();
+      const phoneVal = partsPhone ? partsPhone.value.trim() : '';
+      if (!isValidPhone(phoneVal)) {
+        if (partsError) {
+          partsError.textContent = 'Укажите корректный номер телефона (минимум 10 цифр).';
+          partsError.hidden = false;
+        }
+        if (partsPhone) partsPhone.focus();
         return;
       }
 
-      successTitle.textContent = 'Запрос на подбор отправлен';
-      successDesc.textContent =
-        'Специалист по запчастям проверит наличие и отправит варианты по цене и срокам.';
-      sumLabel1.textContent = 'Запрос (VIN / деталь)';
-      sumVal1.textContent = query;
-      sumLabel2.textContent = 'Категория';
-      sumVal2.textContent = state.quality;
-      sumVal3.textContent = phone;
+      const noteVal = partsNote ? partsNote.value.trim() : '';
+      const nodeDisplay = noteVal ? `${state.selectedNode} (${noteVal})` : state.selectedNode;
+      const withInstall = installCheckbox && installCheckbox.checked ? 'Да, установка в боксе VIP 100' : 'Только подбор запчастей';
 
-      partsForm.hidden = true;
-      successBox.hidden = false;
+      showConfirmation({
+        tag: 'ПОДБОР ПО VIN · VIP 100',
+        title: 'Заявка на подбор принята',
+        desc: 'Проверим оригинал и лучшие аналоги по VIN, пришлём цену и сроки доставки в Мичуринск.',
+        rows: [
+          { label: 'VIN-код', value: vinInput.value, mono: true },
+          { label: 'Узел / деталь', value: nodeDisplay },
+          { label: 'Установка', value: withInstall },
+          { label: 'Контакт', value: phoneVal, mono: true },
+        ],
+      });
     });
   }
 
-  if (resetBtn) {
-    resetBtn.addEventListener('click', () => {
-      serviceForm.reset();
-      partsForm.reset();
+  // Submit Tab 2: Service Booking
+  const serviceCar = document.getElementById('service-car');
+  const serviceTime = document.getElementById('service-time');
+  const servicePhone = document.getElementById('service-phone');
+
+  if (serviceForm) {
+    serviceForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (serviceError) serviceError.hidden = true;
+
+      const carVal = serviceCar ? serviceCar.value.trim() : '';
+      if (carVal.length < 2) {
+        if (serviceError) {
+          serviceError.textContent = 'Укажите марку и модель автомобиля.';
+          serviceError.hidden = false;
+        }
+        if (serviceCar) serviceCar.focus();
+        return;
+      }
+
+      const phoneVal = servicePhone ? servicePhone.value.trim() : '';
+      if (!isValidPhone(phoneVal)) {
+        if (serviceError) {
+          serviceError.textContent = 'Введите корректный номер телефона (минимум 10 цифр).';
+          serviceError.hidden = false;
+        }
+        if (servicePhone) servicePhone.focus();
+        return;
+      }
+
+      const timeVal = serviceTime ? serviceTime.value : 'Ближайшее свободное окно';
+
+      showConfirmation({
+        tag: 'ЗАПИСЬ В СЕРВИС · VIP 100',
+        title: 'Запись в автосервис принята',
+        desc: 'Мастер-приёмщик в Мичуринске свяжется с вами для подтверждения точного времени бокса.',
+        rows: [
+          { label: 'Вид работ', value: state.selectedService },
+          { label: 'Автомобиль', value: carVal },
+          { label: 'Желаемое время', value: timeVal },
+          { label: 'Телефон', value: phoneVal, mono: true },
+        ],
+      });
+    });
+  }
+
+  // Reset Flow
+  if (resetFlowBtn) {
+    resetFlowBtn.addEventListener('click', () => {
+      if (partsForm) partsForm.reset();
+      if (serviceForm) serviceForm.reset();
+      if (vinInput) evaluateVin('');
+      if (installCheckbox) installCheckbox.checked = true;
       switchTab(state.activeTab);
     });
   }
 
-  function openModal() {
-    if (!modal) return;
-    modalFormView.hidden = false;
-    modalSuccessView.hidden = true;
-    modalError.hidden = true;
-    modal.hidden = false;
-    document.body.style.overflow = 'hidden';
-    setTimeout(() => {
-      if (modalInfo) modalInfo.focus();
-    }, 50);
-  }
+  // Jump buttons from Showcase / Categories to Dual-Flow Hero
+  const heroWidget = document.getElementById('hero-widget');
+  document.querySelectorAll('[data-jump-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetTab = btn.dataset.jumpTab || 'parts';
+      const targetNode = btn.dataset.jumpNode;
+      const targetWork = btn.dataset.jumpWork;
 
-  function closeModal() {
-    if (!modal) return;
-    modal.hidden = true;
-    document.body.style.overflow = '';
-  }
-
-  document.querySelectorAll('[data-open-modal]').forEach((trigger) => {
-    trigger.addEventListener('click', openModal);
-  });
-
-  document.querySelectorAll('[data-close-modal]').forEach((trigger) => {
-    trigger.addEventListener('click', closeModal);
-  });
-
-  if (modal) {
-    modal.addEventListener('click', (event) => {
-      if (event.target === modal) closeModal();
-    });
-  }
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && modal && !modal.hidden) {
-      closeModal();
-    }
-  });
-
-  if (modalForm) {
-    modalForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-      modalError.hidden = true;
-
-      if (modalInfo.value.trim().length < 2) {
-        modalError.textContent = 'Укажите авто / VIN или нужную работу.';
-        modalError.hidden = false;
-        modalInfo.focus();
-        return;
+      switchTab(targetTab);
+      if (targetTab === 'parts' && targetNode) {
+        selectNode(targetNode);
+      }
+      if (targetTab === 'service' && targetWork) {
+        selectServiceType(targetWork);
       }
 
-      if (!isValidPhone(modalPhone.value.trim())) {
-        modalError.textContent = 'Введите корректный номер телефона.';
-        modalError.hidden = false;
-        modalPhone.focus();
-        return;
+      if (heroWidget) {
+        heroWidget.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
 
-      modalForm.reset();
-      modalFormView.hidden = true;
-      modalSuccessView.hidden = false;
+      setTimeout(() => {
+        if (targetTab === 'parts' && vinInput) vinInput.focus();
+        if (targetTab === 'service' && serviceCar) serviceCar.focus();
+      }, 320);
     });
-  }
+  });
+
+  // FAQ Accordion
+  const faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach((item) => {
+    const btn = item.querySelector('.faq-question');
+    const answer = item.querySelector('.faq-answer');
+    if (!btn || !answer) return;
+
+    btn.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      faqItems.forEach((other) => {
+        other.classList.remove('open');
+        const otherBtn = other.querySelector('.faq-question');
+        const otherAns = other.querySelector('.faq-answer');
+        if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+        if (otherAns) otherAns.hidden = true;
+      });
+
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+        answer.hidden = false;
+      }
+    });
+  });
 })();

@@ -1,10 +1,60 @@
 (() => {
+  const SERVICE_CATALOG = {
+    'Плановое ТО': {
+      price: 'от 1 500 ₽',
+      duration: '45–60 мин',
+      includes: 'Замена масла, масляного и воздушного фильтров + осмотр ходовой и уровней жидкостей.',
+    },
+    'Компьютерная диагностика': {
+      price: 'от 1 000 ₽',
+      duration: '30–40 мин',
+      includes: 'Сканирование ЭБУ, чтение и расшифровка ошибок, проверка датчиков и автоэлектрики.',
+    },
+    'Ремонт ходовой и тормозов': {
+      price: 'от 1 200 ₽',
+      duration: '60–90 мин',
+      includes: 'Осмотр подвески на подъёмнике, замена колодок, дисков, амортизаторов и шаровых.',
+    },
+    'Шиномонтаж': {
+      price: 'от 1 600 ₽',
+      duration: '30–45 мин',
+      includes: 'Сезонная переобувка, балансировка, проверка давления и аккуратный ремонт проколов.',
+    },
+  };
+
   const state = {
     service: 'Плановое ТО',
     day: 'Сегодня',
     time: '13:00',
   };
 
+  // Header mobile drawer
+  const menuToggle = document.getElementById('mobile-menu-toggle');
+  const mobileDrawer = document.getElementById('mobile-drawer');
+
+  if (menuToggle && mobileDrawer) {
+    menuToggle.addEventListener('click', () => {
+      const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', String(!isExpanded));
+      mobileDrawer.hidden = isExpanded;
+    });
+
+    mobileDrawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        menuToggle.setAttribute('aria-expanded', 'false');
+        mobileDrawer.hidden = true;
+      });
+    });
+  }
+
+  // Hero Quick Service Calculator
+  const calcTabs = document.querySelectorAll('.calc-tab[data-calc-service]');
+  const calcPrice = document.getElementById('calc-price');
+  const calcDuration = document.getElementById('calc-duration');
+  const calcIncludes = document.getElementById('calc-includes');
+  const calcBookBtn = document.getElementById('calc-book-btn');
+
+  // Booking Widget elements
   const form = document.getElementById('quick-booking-form');
   const bookingWidget = document.getElementById('booking-widget');
   const successBox = document.getElementById('booking-success');
@@ -26,6 +76,7 @@
   const timeButtons = document.querySelectorAll('.slot-btn[data-time]');
   const bookServiceButtons = document.querySelectorAll('[data-book-service]');
 
+  // Modal elements
   const modal = document.getElementById('callback-modal');
   const modalFormView = document.getElementById('modal-form-view');
   const modalSuccessView = document.getElementById('modal-success-view');
@@ -39,18 +90,64 @@
     return digits.length >= 10;
   }
 
+  function updateCalculatorUI(serviceName) {
+    const meta = SERVICE_CATALOG[serviceName];
+    if (!meta) return;
+
+    calcTabs.forEach((tab) => {
+      tab.classList.toggle('active', tab.dataset.calcService === serviceName);
+    });
+
+    if (calcPrice) calcPrice.textContent = meta.price;
+    if (calcDuration) calcDuration.textContent = meta.duration;
+    if (calcIncludes) calcIncludes.textContent = meta.includes;
+  }
+
   function updatePreview() {
     if (previewService) previewService.textContent = state.service;
     if (previewDatetime) previewDatetime.textContent = `${state.day}, ${state.time}`;
   }
 
   function selectService(serviceName) {
-    serviceButtons.forEach((btn) => {
-      const isMatch = btn.dataset.service === serviceName;
-      btn.classList.toggle('active', isMatch);
-    });
     state.service = serviceName;
+    serviceButtons.forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.service === serviceName);
+    });
+    updateCalculatorUI(serviceName);
     updatePreview();
+  }
+
+  function scrollToBooking(focusInput = true) {
+    if (successBox && form) {
+      successBox.hidden = true;
+      form.hidden = false;
+    }
+    if (errorEl) {
+      errorEl.hidden = true;
+    }
+    if (bookingWidget) {
+      bookingWidget.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    if (focusInput && carInput) {
+      setTimeout(() => {
+        carInput.focus();
+      }, 350);
+    }
+  }
+
+  calcTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.calcService;
+      if (target) {
+        selectService(target);
+      }
+    });
+  });
+
+  if (calcBookBtn) {
+    calcBookBtn.addEventListener('click', () => {
+      scrollToBooking(true);
+    });
   }
 
   serviceButtons.forEach((btn) => {
@@ -85,19 +182,7 @@
       if (targetService) {
         selectService(targetService);
       }
-      if (successBox && form) {
-        successBox.hidden = true;
-        form.hidden = false;
-      }
-      if (errorEl) {
-        errorEl.hidden = true;
-      }
-      if (bookingWidget) {
-        bookingWidget.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-      setTimeout(() => {
-        if (carInput) carInput.focus();
-      }, 300);
+      scrollToBooking(true);
     });
   });
 
@@ -142,6 +227,20 @@
     });
   }
 
+  // FAQ Accordion
+  const faqQuestions = document.querySelectorAll('.faq-question');
+  faqQuestions.forEach((question) => {
+    question.addEventListener('click', () => {
+      const isOpen = question.getAttribute('aria-expanded') === 'true';
+      const answer = question.nextElementSibling;
+      question.setAttribute('aria-expanded', String(!isOpen));
+      if (answer) {
+        answer.hidden = isOpen;
+      }
+    });
+  });
+
+  // Callback Modal
   function openModal() {
     if (!modal) return;
     modalFormView.hidden = false;
@@ -205,5 +304,5 @@
     });
   }
 
-  updatePreview();
+  selectService(state.service);
 })();
