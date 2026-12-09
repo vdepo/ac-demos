@@ -4,233 +4,234 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Стоматология «Дентекс» — г. Уварово</title>
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem('denteks-theme');
-        document.documentElement.dataset.theme = (saved === 'dark' || saved === 'light') ? saved : 'light';
-      } catch (e) {
-        document.documentElement.dataset.theme = 'light';
-      }
-    })();
-  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="ambient-orb orb-1"></div>
-    <div class="ambient-orb orb-2"></div>
-    <div class="ambient-orb orb-3"></div>
-  </div>
-
-  <div class="header-wrap">
+  <div class="blueprint-shell">
     <header class="site-header">
       <a href="#" class="brand" aria-label="Стоматология Дентекс">
         <span class="brand-mark" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <path d="M7.5 4.2C5.4 4.2 4 5.9 4 8.2C4 11.4 5.8 14.1 6.7 17.6C7.1 19.2 7.8 20.2 8.8 20.2C9.8 20.2 10.3 18.6 10.9 16.5C11.2 15.4 11.6 14.9 12 14.9C12.4 14.9 12.8 15.4 13.1 16.5C13.7 18.6 14.2 20.2 15.2 20.2C16.2 20.2 16.9 19.2 17.3 17.6C18.2 14.1 20 11.4 20 8.2C20 5.9 18.6 4.2 16.5 4.2C14.9 4.2 13.7 5 12 5C10.3 5 9.1 4.2 7.5 4.2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M9.5 8.5C10.1 7.9 10.9 7.6 12 7.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M7.5 4.2C5.4 4.2 4 5.9 4 8.2C4 11.4 5.8 14.1 6.7 17.6C7.1 19.2 7.8 20.2 8.8 20.2C9.8 20.2 10.3 18.6 10.9 16.5C11.2 15.4 11.6 14.9 12 14.9C12.4 14.9 12.8 15.4 13.1 16.5C13.7 18.6 14.2 20.2 15.2 20.2C16.2 20.2 16.9 19.2 17.3 17.6C18.2 14.1 20 11.4 20 8.2C20 5.9 18.6 4.2 16.5 4.2C14.9 4.2 13.7 5 12 5C10.3 5 9.1 4.2 7.5 4.2Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9.5 8.5C10.1 7.9 10.9 7.6 12 7.6" stroke="#0284C7" stroke-width="1.6" stroke-linecap="round"/>
           </svg>
         </span>
         <span class="brand-text">
-          <span class="brand-name">Дентекс</span>
-          <span class="brand-sub">Стоматология · г. Уварово</span>
+          <span class="brand-name">ДЕНТЕКС</span>
+          <span class="brand-sub">СТОМАТОЛОГИЯ · Г. УВАРОВО</span>
         </span>
       </a>
 
-      <div class="header-meta">
-        <div class="meta-pill">
-          <span class="meta-dot" aria-hidden="true"></span>
-          <span>Пн–Пт 9:00–18:30 · Сб 9:00–16:00</span>
-        </div>
-        <a href="https://vk.ru/uvarovo.dentex" target="_blank" rel="noopener noreferrer" class="vk-link">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.587-1.496c.598-.188 1.366 1.26 2.18 1.817.616.422 1.084.33 1.084.33l2.178-.03s1.14-.07.599-.967c-.044-.073-.314-.661-1.618-1.869-1.365-1.265-1.182-1.06.462-3.248.999-1.331 1.399-2.144 1.274-2.492-.12-.333-.855-.245-.855-.245l-2.45.015s-.182-.025-.316.055c-.131.078-.216.262-.216.262s-.387 1.028-.904 1.903c-1.09 1.849-1.527 1.947-1.705 1.832-.415-.268-.311-1.076-.311-1.65 0-1.793.272-2.54-.53-2.734-.266-.064-.462-.106-1.143-.113-.873-.009-1.611.003-2.029.208-.278.136-.492.44-.362.457.161.021.527.098.721.362.25.341.241 1.106.241 1.106s.144 2.104-.336 2.365c-.33.179-.782-.186-1.752-1.859-.497-.857-.873-1.805-.873-1.805s-.072-.177-.202-.272c-.157-.115-.376-.152-.376-.152l-2.33.015s-.35.01-.478.162c-.114.135-.009.413-.009.413s1.825 4.268 3.892 6.419c1.894 1.972 4.047 1.843 4.047 1.843h.974z"/>
-          </svg>
-          <span>vk.ru/uvarovo.dentex</span>
-        </a>
+      <div class="header-specs">
+        <span class="spec-item"><span class="spec-dot" aria-hidden="true"></span>ПН–ПТ 9:00–18:30 · СБ 9:00–16:00</span>
+        <a href="https://vk.ru/uvarovo.dentex" target="_blank" rel="noopener noreferrer" class="spec-link">VK / UVAROVO.DENTEX</a>
       </div>
 
       <div class="header-actions">
         <a href="tel:+79806757595" class="phone-link">+7 980 675-75-95</a>
-        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Сменить тему">
-          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"/>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-          </svg>
-          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-          </svg>
-        </button>
         <button type="button" class="btn btn-primary btn-sm" id="headerBookBtn">Записаться</button>
       </div>
     </header>
-  </div>
 
-  <div class="page-shell">
-    <main class="hero-section">
-      <div class="hero-content">
-        <div class="location-badge">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-            <circle cx="12" cy="10" r="3"/>
-          </svg>
-          <span>Тамбовская обл., г. Уварово, 2 мкр, д. 8, кв. 51</span>
+    <main class="hero-grid">
+      <section class="hero-main">
+        <div class="hero-top-bar">
+          <span class="mono-tag">SPEC // 01 — СТОМАТОЛОГИЯ</span>
+          <span class="mono-tag muted">УВАРОВО · 2 МКР, Д. 8, КВ. 51</span>
         </div>
 
-        <h1 class="hero-title">
-          Бережная стоматология
-          <span class="title-accent">для всей семьи</span>
-        </h1>
+        <div class="hero-copy">
+          <h1 class="hero-title">
+            Бережная стоматология<br />
+            <span class="title-accent">для всей семьи</span>
+          </h1>
+          <p class="hero-subtitle">
+            Опытные врачи с большим стажем, лечение сложного кариеса без боли, съёмное и несъёмное протезирование, металлокерамика и профессиональная гигиена по умеренным ценам.
+          </p>
 
-        <p class="hero-subtitle">
-          Опытные врачи с большим стажем, лечение сложного кариеса без боли, съёмное и несъёмное протезирование, металлокерамика и профессиональная гигиена по умеренным ценам.
-        </p>
-
-        <div class="hero-cta-row">
-          <button type="button" class="btn btn-primary" id="heroBookBtn">
-            <span>Записаться на приём</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14"/>
-              <path d="m12 5 7 7-7 7"/>
-            </svg>
-          </button>
-          <a href="tel:+79806757595" class="btn btn-glass">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-            </svg>
-            <span>+7 980 675-75-95</span>
-          </a>
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-primary" id="heroBookBtn">
+              <span>Записаться на приём</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </button>
+            <a href="tel:+79806757595" class="btn btn-outline">
+              <span>+7 980 675-75-95</span>
+            </a>
+            <a href="https://vk.ru/uvarovo.dentex" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              <span>ВКонтакте</span>
+            </a>
+          </div>
         </div>
 
-        <div class="hero-showcase">
-          <img src="assets/hero.jpg" alt="Кабинет стоматологии Дентекс в Уварово" class="showcase-img" />
-          <div class="showcase-glass-card">
-            <span class="status-dot" aria-hidden="true"></span>
-            <div>
-              <strong>Открыто сегодня · Пн–Пт 9:00–18:30</strong>
-              <span>Сб 9:00–16:00 · Уварово, 2 мкр, д. 8</span>
+        <div class="metrics-strip" aria-label="Режим работы и условия">
+          <div class="metric-cell">
+            <span class="metric-value">Пн–Пт</span>
+            <span class="metric-label">9:00–18:30</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-value">Сб</span>
+            <span class="metric-label">9:00–16:00 · Вс выходной</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-value">0 ₽</span>
+            <span class="metric-label">без предоплаты</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-value">4</span>
+            <span class="metric-label">профильных направления</span>
+          </div>
+        </div>
+
+        <figure class="hero-figure">
+          <div class="figure-frame">
+            <img src="assets/hero.jpg" alt="Кабинет стоматологии Дентекс в Уварово" class="figure-img" />
+          </div>
+          <figcaption class="figure-caption">
+            <span class="mono-tag">FIG. 01 — КЛИНИКА В УВАРОВО</span>
+            <span class="caption-note">Тамбовская обл., г. Уварово, 2 мкр, д. 8, кв. 51</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <aside class="configurator" id="bookingWidget" aria-label="Быстрая онлайн-запись">
+        <div class="config-header">
+          <div>
+            <span class="mono-tag">BOOKING // 02 — ОНЛАЙН-ЗАПИСЬ</span>
+            <h2 class="config-title">Выберите удобный слот</h2>
+          </div>
+          <span class="status-badge">БЕЗ ПРЕДОПЛАТЫ</span>
+        </div>
+
+        <div class="config-body">
+          <div class="control-block">
+            <span class="control-label">01. Направление приёма</span>
+            <div class="option-grid" id="serviceChips" role="radiogroup" aria-label="Выбор услуги">
+              <button type="button" class="option-btn active" data-service="Лечение зубов (кариес)" data-note="Осмотр, диагностика и бережное лечение">
+                <span class="opt-name">Лечение кариеса</span>
+                <span class="opt-sub">Терапия без боли</span>
+              </button>
+              <button type="button" class="option-btn" data-service="Протезирование и металлокерамика" data-note="Подбор съёмных и несъёмных конструкций">
+                <span class="opt-name">Протезирование</span>
+                <span class="opt-sub">Съёмное и несъёмное</span>
+              </button>
+              <button type="button" class="option-btn" data-service="Металлокерамика" data-note="Эстетичные и прочные коронки">
+                <span class="opt-name">Металлокерамика</span>
+                <span class="opt-sub">Точная посадка коронок</span>
+              </button>
+              <button type="button" class="option-btn" data-service="Профессиональная гигиена и отбеливание" data-note="Удаление налёта, камня и осветление эмали">
+                <span class="opt-name">Гигиена и отбеливание</span>
+                <span class="opt-sub">Ультразвук и полировка</span>
+              </button>
+            </div>
+            <p class="control-hint" id="serviceHint">Осмотр, диагностика и бережное лечение</p>
+          </div>
+
+          <div class="control-block">
+            <span class="control-label">02. Удобный день</span>
+            <div class="day-grid" id="dayChips" role="radiogroup" aria-label="Выбор дня">
+              <button type="button" class="day-chip active" data-day="Пн–Вт (ближайший)" data-saturday="false">
+                <span class="day-main">Ближайший</span>
+                <span class="day-sub">Пн–Пт</span>
+              </button>
+              <button type="button" class="day-chip" data-day="Среда–Пятница" data-saturday="false">
+                <span class="day-main">Середина недели</span>
+                <span class="day-sub">9:00–18:30</span>
+              </button>
+              <button type="button" class="day-chip" data-day="Суббота" data-saturday="true">
+                <span class="day-main">Суббота</span>
+                <span class="day-sub">9:00–16:00</span>
+              </button>
             </div>
           </div>
-        </div>
-      </div>
 
-      <aside class="booking-widget glass-card" aria-label="Быстрая онлайн-запись">
-        <div class="widget-header">
-          <div>
-            <span class="widget-eyebrow">Онлайн-запись</span>
-            <h2 class="widget-title">Выберите удобный слот</h2>
+          <div class="control-block">
+            <span class="control-label">03. Время приёма</span>
+            <div class="time-grid" id="timeChips" role="radiogroup" aria-label="Выбор времени">
+              <button type="button" class="time-chip" data-time="09:30">09:30</button>
+              <button type="button" class="time-chip active" data-time="11:30">11:30</button>
+              <button type="button" class="time-chip" data-time="14:00">14:00</button>
+              <button type="button" class="time-chip" data-time="15:30">15:30</button>
+              <button type="button" class="time-chip" data-time="17:30" data-weekday-only="true">17:30</button>
+            </div>
           </div>
-          <span class="widget-status">Без предоплаты</span>
-        </div>
 
-        <div class="widget-group">
-          <span class="widget-label">1. Направление приёма</span>
-          <div class="chip-grid" id="serviceChips" role="radiogroup" aria-label="Выбор услуги">
-            <button type="button" class="chip active" data-service="Лечение зубов (кариес)" data-note="Осмотр, диагностика и бережное лечение">Лечение кариеса</button>
-            <button type="button" class="chip" data-service="Протезирование и металлокерамика" data-note="Подбор съёмных и несъёмных конструкций">Протезирование</button>
-            <button type="button" class="chip" data-service="Металлокерамика" data-note="Эстетичные и прочные коронки">Металлокерамика</button>
-            <button type="button" class="chip" data-service="Профессиональная гигиена и отбеливание" data-note="Удаление налёта, камня и осветление эмали">Гигиена и отбеливание</button>
+          <div class="spec-sheet">
+            <div class="spec-sheet-head">
+              <span class="mono-tag">ВЫБРАННЫЙ СЛОТ</span>
+              <span class="mono-tag accent">ЗАПИСЬ 0 ₽</span>
+            </div>
+            <strong class="summary-val" id="widgetSummaryText">Лечение зубов (кариес) · Пн–Вт (ближайший), 11:30</strong>
+            <p class="spec-note">Администратор перезвонит для подтверждения времени. Слот 17:30 доступен в будние дни.</p>
           </div>
-          <p class="service-hint" id="serviceHint">Осмотр, диагностика и бережное лечение</p>
+
+          <button type="button" class="btn btn-primary btn-full" id="widgetBookBtn">
+            Записаться на приём
+          </button>
         </div>
-
-        <div class="widget-group">
-          <span class="widget-label">2. Удобный день</span>
-          <div class="day-row" id="dayChips" role="radiogroup" aria-label="Выбор дня">
-            <button type="button" class="day-chip active" data-day="Пн–Вт (ближайший)" data-saturday="false">
-              <span class="day-main">Ближайший</span>
-              <span class="day-sub">Пн–Пт</span>
-            </button>
-            <button type="button" class="day-chip" data-day="Среда–Пятница" data-saturday="false">
-              <span class="day-main">Середина недели</span>
-              <span class="day-sub">9:00–18:30</span>
-            </button>
-            <button type="button" class="day-chip" data-day="Суббота" data-saturday="true">
-              <span class="day-main">Суббота</span>
-              <span class="day-sub">9:00–16:00</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="widget-group">
-          <span class="widget-label">3. Время приёма</span>
-          <div class="time-row" id="timeChips" role="radiogroup" aria-label="Выбор времени">
-            <button type="button" class="time-chip" data-time="09:30">09:30</button>
-            <button type="button" class="time-chip active" data-time="11:30">11:30</button>
-            <button type="button" class="time-chip" data-time="14:00">14:00</button>
-            <button type="button" class="time-chip" data-time="15:30">15:30</button>
-            <button type="button" class="time-chip" data-time="17:30" data-weekday-only="true">17:30</button>
-          </div>
-        </div>
-
-        <div class="widget-summary">
-          <div class="summary-row">
-            <span class="summary-key">Выбрано:</span>
-            <span class="summary-val" id="widgetSummaryText">Лечение зубов (кариес) · Пн–Вт (ближайший), 11:30</span>
-          </div>
-        </div>
-
-        <button type="button" class="btn btn-primary btn-full" id="widgetBookBtn">
-          Записаться на приём
-        </button>
-
-        <p class="widget-footnote">
-          Администратор перезвонит для подтверждения времени. Слот 17:30 доступен в будние дни.
-        </p>
       </aside>
     </main>
 
-    <section class="services-section" aria-labelledby="servicesHeading">
+    <section class="projects-section" aria-labelledby="servicesHeading">
       <div class="section-head">
         <div>
-          <span class="section-eyebrow">Услуги клиники</span>
+          <span class="mono-tag">SERVICES // 03 — УСЛУГИ КЛИНИКИ</span>
           <h2 class="section-title" id="servicesHeading">Основные направления и услуги</h2>
         </div>
         <p class="section-desc">Современное оборудование, спокойная атмосфера и честный план лечения до начала процедур.</p>
       </div>
 
-      <div class="services-grid">
-        <article class="service-card glass-card">
-          <div class="service-photo-wrap">
-            <img src="assets/treatment.jpg" alt="Лечение кариеса в клинике Дентекс" class="service-photo" loading="lazy" />
-            <span class="service-tag">Терапия</span>
+      <div class="projects-grid">
+        <article class="project-card">
+          <div class="project-photo-wrap">
+            <img src="assets/treatment.jpg" alt="Лечение кариеса без боли в стоматологии Дентекс" class="project-photo" loading="lazy" />
           </div>
-          <div class="service-body">
-            <h3 class="service-title">Лечение кариеса без боли</h3>
-            <p class="service-text">Бережная диагностика и лечение даже сложного кариеса с максимальным сохранением здоровых тканей зуба.</p>
-            <button type="button" class="btn btn-glass btn-sm service-book-btn" data-service-select="Лечение зубов (кариес)">
+          <div class="project-body">
+            <div class="project-meta-row">
+              <span class="mono-tag">01 · ТЕРАПИЯ</span>
+              <span class="mono-tag accent">БЕЗ БОЛИ</span>
+            </div>
+            <h3 class="project-title">Лечение кариеса без боли</h3>
+            <p class="project-text">Бережная диагностика и лечение даже сложного кариеса с максимальным сохранением здоровых тканей зуба.</p>
+            <button type="button" class="btn btn-outline btn-sm service-book-btn" data-service-select="Лечение зубов (кариес)">
               Записаться на лечение
             </button>
           </div>
         </article>
 
-        <article class="service-card glass-card">
-          <div class="service-photo-wrap">
-            <img src="assets/prosthetics.jpg" alt="Протезирование и металлокерамика" class="service-photo" loading="lazy" />
-            <span class="service-tag">Ортопедия</span>
+        <article class="project-card">
+          <div class="project-photo-wrap">
+            <img src="assets/prosthetics.jpg" alt="Протезирование и керамические коронки в стоматологии Дентекс" class="project-photo" loading="lazy" />
           </div>
-          <div class="service-body">
-            <h3 class="service-title">Протезирование и коронки</h3>
-            <p class="service-text">Съёмное и несъёмное протезирование, эстетичная металлокерамика с точной посадкой и комфортом при жевании.</p>
-            <button type="button" class="btn btn-glass btn-sm service-book-btn" data-service-select="Протезирование и металлокерамика">
+          <div class="project-body">
+            <div class="project-meta-row">
+              <span class="mono-tag">02 · ОРТОПЕДИЯ</span>
+              <span class="mono-tag accent">МЕТАЛЛОКЕРАМИКА</span>
+            </div>
+            <h3 class="project-title">Протезирование и коронки</h3>
+            <p class="project-text">Съёмное и несъёмное протезирование, эстетичная металлокерамика с точной посадкой и комфортом при жевании.</p>
+            <button type="button" class="btn btn-outline btn-sm service-book-btn" data-service-select="Протезирование и металлокерамика">
               Записаться на протезирование
             </button>
           </div>
         </article>
 
-        <article class="service-card glass-card">
-          <div class="service-photo-wrap">
-            <img src="assets/hygiene.jpg" alt="Профессиональная гигиена и отбеливание" class="service-photo" loading="lazy" />
-            <span class="service-tag">Профилактика</span>
+        <article class="project-card">
+          <div class="project-photo-wrap">
+            <img src="assets/hygiene.jpg" alt="Ультразвуковая гигиена и отбеливание в стоматологии Дентекс" class="project-photo" loading="lazy" />
           </div>
-          <div class="service-body">
-            <h3 class="service-title">Гигиена и отбеливание</h3>
-            <p class="service-text">Ультразвуковое снятие зубного камня, полировка эмали и деликатное возвращение естественной белизны улыбки.</p>
-            <button type="button" class="btn btn-glass btn-sm service-book-btn" data-service-select="Профессиональная гигиена и отбеливание">
+          <div class="project-body">
+            <div class="project-meta-row">
+              <span class="mono-tag">03 · ПРОФИЛАКТИКА</span>
+              <span class="mono-tag accent">УЛЬТРАЗВУК</span>
+            </div>
+            <h3 class="project-title">Гигиена и отбеливание</h3>
+            <p class="project-text">Ультразвуковое снятие зубного камня, полировка эмали и деликатное возвращение естественной белизны улыбки.</p>
+            <button type="button" class="btn btn-outline btn-sm service-book-btn" data-service-select="Профессиональная гигиена и отбеливание">
               Записаться на гигиену
             </button>
           </div>
@@ -240,12 +241,14 @@
 
     <footer class="site-footer">
       <div class="footer-info">
-        <span>Стоматология «Дентекс» · 2 мкр, д. 8, кв. 51, г. Уварово</span>
-        <span class="footer-sep" aria-hidden="true">·</span>
-        <span>Пн–Пт 9:00–18:30, Сб 9:00–16:00, Вс — выходной</span>
+        <span>СТОМАТОЛОГИЯ «ДЕНТЕКС»</span>
+        <span class="footer-sep">/</span>
+        <span>Г. УВАРОВО, 2 МКР, Д. 8, КВ. 51</span>
+        <span class="footer-sep">/</span>
+        <span>ПН–ПТ 9:00–18:30, СБ 9:00–16:00, ВС — ВЫХОДНОЙ</span>
       </div>
       <div class="footer-links">
-        <a href="https://vk.ru/uvarovo.dentex" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+        <a href="https://vk.ru/uvarovo.dentex" target="_blank" rel="noopener noreferrer">vk.ru/uvarovo.dentex</a>
         <a href="tel:+79806757595">+7 980 675-75-95</a>
       </div>
     </footer>
@@ -255,18 +258,18 @@
   <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
     <div class="modal-card">
       <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Закрыть окно">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M18 6 6 18M6 6l12 12"/>
         </svg>
       </button>
 
       <div id="modalFormView">
-        <span class="modal-eyebrow">Стоматология «Дентекс» · Уварово</span>
+        <span class="mono-tag">ЗАПИСЬ // СТОМАТОЛОГИЯ «ДЕНТЕКС»</span>
         <h2 class="modal-title" id="modalTitle">Запись на приём</h2>
         <p class="modal-subtitle">Оставьте контакты — мы подтвердим выбранное время по телефону.</p>
 
-        <div class="modal-selected-box" id="modalSelectedBox">
-          <span class="selected-label">Детали записи</span>
+        <div class="modal-calc-summary">
+          <span class="mono-tag muted">ДЕТАЛИ ЗАПИСИ</span>
           <strong id="modalSelectedDetails">Лечение зубов (кариес) · Пн–Вт (ближайший), 11:30</strong>
         </div>
 
@@ -286,7 +289,7 @@
 
       <div id="modalSuccessView" class="modal-success" hidden>
         <div class="success-icon" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
             <path d="m5 13 4 4L19 7"/>
           </svg>
         </div>
@@ -294,12 +297,12 @@
         <p class="modal-subtitle" id="successMessageText">
           Администратор клиники «Дентекс» свяжется с вами в ближайшее время для подтверждения визита.
         </p>
-        <div class="modal-selected-box">
-          <span class="selected-label">Адрес клиники</span>
+        <div class="modal-calc-summary">
+          <span class="mono-tag muted">АДРЕС КЛИНИКИ</span>
           <strong>г. Уварово, 2 мкр, д. 8, кв. 51</strong>
-          <span class="selected-sub">Тел.: +7 980 675-75-95</span>
+          <span class="summary-sub">Тел.: +7 980 675-75-95 · vk.ru/uvarovo.dentex</span>
         </div>
-        <button type="button" class="btn btn-glass btn-full" id="successCloseBtn">Готово</button>
+        <button type="button" class="btn btn-outline btn-full" id="successCloseBtn">Готово</button>
       </div>
     </div>
   </div>

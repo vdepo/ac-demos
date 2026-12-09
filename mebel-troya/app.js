@@ -1,6 +1,4 @@
 (() => {
-  const THEME_STORAGE_KEY = 'troya-theme';
-
   const CATEGORIES = {
     kitchens: {
       label: 'Кухни',
@@ -64,9 +62,10 @@
     },
   };
 
-  let activeCategoryKey = 'kitchens';
+  const state = {
+    activeCategoryKey: 'kitchens',
+  };
 
-  const themeToggleBtn = document.getElementById('theme-toggle');
   const tabButtons = document.querySelectorAll('.tab-btn');
   const categoryHeading = document.getElementById('category-heading');
   const categoryDesc = document.getElementById('category-desc');
@@ -78,6 +77,7 @@
 
   const modalBackdrop = document.getElementById('request-modal');
   const modalCloseBtn = document.getElementById('modal-close-btn');
+  const successCloseBtn = document.getElementById('success-close-btn');
   const modalFormView = document.getElementById('modal-form-view');
   const modalSuccessView = document.getElementById('modal-success-view');
   const leadForm = document.getElementById('lead-form');
@@ -87,26 +87,14 @@
   const formError = document.getElementById('form-error');
   const successSummary = document.getElementById('success-summary');
 
-  function setTheme(theme) {
-    document.documentElement.dataset.theme = theme;
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, theme);
-    } catch (e) {
-      // Ignore storage errors in private mode
-    }
-  }
-
-  if (themeToggleBtn) {
-    themeToggleBtn.addEventListener('click', () => {
-      const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
-      setTheme(current === 'dark' ? 'light' : 'dark');
-    });
+  function isValidPhone(phone) {
+    return phone.replace(/\D/g, '').length >= 10;
   }
 
   function renderCategory(key) {
     const data = CATEGORIES[key];
     if (!data) return;
-    activeCategoryKey = key;
+    state.activeCategoryKey = key;
 
     tabButtons.forEach((btn) => {
       const isMatch = btn.dataset.category === key;
@@ -145,22 +133,39 @@
     formError.hidden = true;
     formError.textContent = '';
 
-    const targetCategory = presetCategory || CATEGORIES[activeCategoryKey].heading;
-    const hasOption = Array.from(leadCategorySelect.options).some(
+    const activeData = CATEGORIES[state.activeCategoryKey];
+    const targetCategory = presetCategory || (activeData ? activeData.label : 'Кухни на заказ');
+    const fallbackHeading = activeData ? activeData.heading : '';
+
+    const hasExact = Array.from(leadCategorySelect.options).some(
       (opt) => opt.value === targetCategory
     );
-    if (hasOption) {
+    const hasFallback = Array.from(leadCategorySelect.options).some(
+      (opt) => opt.value === fallbackHeading
+    );
+
+    if (hasExact) {
       leadCategorySelect.value = targetCategory;
+    } else if (!presetCategory && hasFallback) {
+      leadCategorySelect.value = fallbackHeading;
+    } else if (!presetCategory && state.activeCategoryKey === 'wardrobes') {
+      leadCategorySelect.value = 'Шкафы-купе';
+    } else if (!presetCategory && state.activeCategoryKey === 'living') {
+      leadCategorySelect.value = 'Спальни и гостиные';
+    } else if (!presetCategory && state.activeCategoryKey === 'kids') {
+      leadCategorySelect.value = 'Детские';
+    } else if (!presetCategory && state.activeCategoryKey === 'kitchens') {
+      leadCategorySelect.value = 'Кухни на заказ';
     }
 
-    modalBackdrop.classList.add('is-open');
-    modalBackdrop.setAttribute('aria-hidden', 'false');
-    setTimeout(() => leadNameInput.focus(), 80);
+    modalBackdrop.hidden = false;
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => leadNameInput.focus(), 50);
   }
 
   function closeModal() {
-    modalBackdrop.classList.remove('is-open');
-    modalBackdrop.setAttribute('aria-hidden', 'true');
+    modalBackdrop.hidden = true;
+    document.body.style.overflow = '';
   }
 
   tabButtons.forEach((btn) => {
@@ -179,6 +184,10 @@
   });
 
   modalCloseBtn.addEventListener('click', closeModal);
+  if (successCloseBtn) {
+    successCloseBtn.addEventListener('click', closeModal);
+  }
+
   modalBackdrop.addEventListener('click', (event) => {
     if (event.target === modalBackdrop) {
       closeModal();
@@ -186,7 +195,7 @@
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && modalBackdrop.classList.contains('is-open')) {
+    if (event.key === 'Escape' && !modalBackdrop.hidden) {
       closeModal();
     }
   });
@@ -194,7 +203,7 @@
   leadForm.addEventListener('submit', (event) => {
     event.preventDefault();
     const nameVal = leadNameInput.value.trim();
-    const phoneDigits = leadPhoneInput.value.replace(/\D/g, '');
+    const phoneVal = leadPhoneInput.value.trim();
 
     if (nameVal.length < 2) {
       formError.textContent = 'Пожалуйста, укажите ваше имя.';
@@ -203,7 +212,7 @@
       return;
     }
 
-    if (phoneDigits.length < 10) {
+    if (!isValidPhone(phoneVal)) {
       formError.textContent = 'Введите корректный номер телефона (минимум 10 цифр).';
       formError.hidden = false;
       leadPhoneInput.focus();
@@ -212,12 +221,12 @@
 
     formError.hidden = true;
     const chosenCat = leadCategorySelect.value;
-    successSummary.textContent = `${nameVal}, заявка на «${chosenCat}» передана дизайнеру фабрики «Троя». Мы перезвоним на ${leadPhoneInput.value.trim()} в ближайшее время.`;
+    successSummary.textContent = `${nameVal}, заявка на «${chosenCat}» передана дизайнеру фабрики «Троя». Мы перезвоним на ${phoneVal} в ближайшее время.`;
 
     modalFormView.hidden = true;
     modalSuccessView.hidden = false;
     leadForm.reset();
   });
 
-  renderCategory(activeCategoryKey);
+  renderCategory(state.activeCategoryKey);
 })();

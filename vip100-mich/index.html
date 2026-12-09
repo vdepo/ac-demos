@@ -6,456 +6,454 @@
   <title>VIP 100 — Автосервис и подбор автозапчастей | Мичуринск</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  />
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem('vip100-theme');
-        document.documentElement.dataset.theme = saved || 'dark';
-      } catch (e) {
-        document.documentElement.dataset.theme = 'dark';
-      }
-    })();
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="ambient-orb ambient-orb-1"></div>
-    <div class="ambient-orb ambient-orb-2"></div>
-  </div>
-
-  <div class="header-wrap">
+  <div class="blueprint-shell">
     <header class="site-header">
       <a href="#top" class="brand" aria-label="VIP 100 Автосервис и запчасти">
-        <span class="brand-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <path d="M12 2.8L20 7.4V16.6L12 21.2L4 16.6V7.4L12 2.8Z" stroke="var(--accent)" stroke-width="1.8" />
-            <circle cx="12" cy="12" r="3.4" stroke="currentColor" stroke-width="1.8" />
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3L19.8 7.5V16.5L12 21L4.2 16.5V7.5L12 3Z" stroke="currentColor" stroke-width="1.6" />
+            <circle cx="12" cy="12" r="3.2" stroke="#E85D04" stroke-width="1.8" />
           </svg>
         </span>
         <span class="brand-text">
           <span class="brand-name">VIP 100</span>
-          <span class="brand-city">Сервис + Запчасти · Мичуринск</span>
+          <span class="brand-sub">СЕРВИС + ЗАПЧАСТИ · МИЧУРИНСК</span>
         </span>
       </a>
 
-      <nav class="header-nav" aria-label="Навигация">
-        <a href="#hero-widget">Запись и VIN</a>
-        <a href="#one-window">Одно окно</a>
-      </nav>
+      <div class="header-specs">
+        <span class="spec-item"><span class="spec-dot" aria-hidden="true"></span>МИЧУРИНСК · ОДНО ОКНО</span>
+        <a href="https://t.me/+79051226957" target="_blank" rel="noopener noreferrer" class="spec-link">TG / +79051226957</a>
+        <a href="https://vk.ru/autovip100" target="_blank" rel="noopener noreferrer" class="spec-link">VK / AUTOVIP100</a>
+      </div>
 
       <div class="header-actions">
-        <div class="mode-pill">
-          <span class="status-dot"></span>
-          <span>Формат «Одно окно»</span>
-        </div>
-        <a href="tel:+79051226957" class="header-phone">+7 905 122-69-57</a>
-        <button
-          class="theme-toggle"
-          id="themeToggle"
-          type="button"
-          aria-label="Переключить тему"
-          title="Переключить тему"
-        >
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-          </svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-          </svg>
-        </button>
-        <button type="button" class="btn btn-outline btn-sm" data-open-modal="request">
-          Оставить заявку
-        </button>
+        <a href="tel:+79051226957" class="phone-link">+7 905 122-69-57</a>
+        <button type="button" class="btn btn-primary btn-sm" data-open-modal="request">Оставить заявку</button>
       </div>
     </header>
-  </div>
 
-  <main id="top" class="page-main">
-    <section class="hero-section">
-      <div class="container hero-grid">
-        <!-- Left Column: USP & Metrics -->
-        <div class="hero-content">
-          <div class="eyebrow">
-            <span class="eyebrow-dot"></span>
-            <span>г. Мичуринск · Ремонт и автозапчасти под ключ</span>
-          </div>
+    <main id="top" class="hero-grid">
+      <!-- Left: Architectural Statement + Channels + Metrics + Clean Photo -->
+      <section class="hero-main">
+        <div class="hero-top-bar">
+          <span class="mono-tag">SPEC // 01 — СЕРВИС + ЗАПЧАСТИ</span>
+          <span class="mono-tag muted">Г. МИЧУРИНСК · ПОД КЛЮЧ</span>
+        </div>
 
+        <div class="hero-copy">
           <h1 class="hero-title">
-            Автосервис и&nbsp;<span class="text-accent">подбор запчастей</span> в&nbsp;одном окне
+            Автосервис и подбор<br />
+            <span class="title-accent">запчастей в одном окне</span>
           </h1>
-
           <p class="hero-subtitle">
-            Не нужно искать детали по магазинам и переплачивать. Подберём оригиналы или проверенные
-            аналоги по VIN-номеру, привезём к визиту и выполним ремонт под ключ с гарантией.
+            Не нужно искать детали по магазинам и переплачивать. Подберём оригиналы или проверенные аналоги по VIN-номеру, привезём к визиту и выполним ремонт под ключ с единой гарантией.
           </p>
 
           <div class="hero-cta-row">
             <a href="#hero-widget" class="btn btn-primary">
               <span>Записаться или подобрать деталь</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
             </a>
-            <button type="button" class="btn btn-glass" data-open-modal="request">
+            <button type="button" class="btn btn-outline" data-open-modal="request">
               Расчёт сметы по VIN
             </button>
           </div>
 
-          <div class="metrics-grid">
-            <article class="metric-card glass-card">
-              <div class="metric-value">1 окно</div>
-              <div class="metric-label">Заказ деталей и установка в одном боксе</div>
-            </article>
-            <article class="metric-card glass-card">
-              <div class="metric-value">VIN-подбор</div>
-              <div class="metric-label">Оригиналы и надёжные аналоги без ошибок</div>
-            </article>
-            <article class="metric-card glass-card">
-              <div class="metric-value">Гарантия</div>
-              <div class="metric-label">На выполненные работы и установленные узлы</div>
-            </article>
-          </div>
-
-          <div class="contacts-bar">
-            <span class="contacts-label">Связь напрямую:</span>
-            <div class="contacts-links">
-              <a href="https://t.me/+79051226957" target="_blank" rel="noopener noreferrer" class="social-chip">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M21.5 4.5L2.5 11.8L9.2 14.3L18.2 7.8L11.4 15.1L17.9 19.8L21.5 4.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
-                </svg>
-                <span>Telegram</span>
-              </a>
-              <a href="https://vk.ru/autovip100" target="_blank" rel="noopener noreferrer" class="social-chip">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8" />
-                  <path d="M7.5 9.5C8.2 13 10.1 15.2 12.2 15.2V9.5M12.2 12.5C13.6 12.5 15 11 15.8 9.5M12.2 12.5C13.9 12.5 15.2 13.9 16.2 15.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-                <span>ВКонтакте</span>
-              </a>
-              <a href="tel:+79051226957" class="social-chip">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M6.6 10.8C8.1 13.7 10.3 15.9 13.2 17.4L15.4 15.2C15.7 14.9 16.1 14.8 16.5 14.9C17.6 15.3 18.8 15.5 20 15.5C20.6 15.5 21 15.9 21 16.5V20C21 20.6 20.6 21 20 21C10.6 21 3 13.4 3 4C3 3.4 3.4 3 4 3H7.5C8.1 3 8.5 3.4 8.5 4C8.5 5.2 8.7 6.4 9.1 7.5C9.2 7.9 9.1 8.3 8.8 8.6L6.6 10.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
-                </svg>
-                <span>+7 905 122-69-57</span>
-              </a>
-            </div>
+          <div class="channel-strip" aria-label="Связь напрямую">
+            <span class="mono-tag muted">СВЯЗЬ:</span>
+            <a href="https://t.me/+79051226957" target="_blank" rel="noopener noreferrer" class="channel-link">Telegram</a>
+            <a href="https://vk.ru/autovip100" target="_blank" rel="noopener noreferrer" class="channel-link">ВКонтакте</a>
+            <a href="tel:+79051226957" class="channel-link channel-phone">+7 905 122-69-57</a>
           </div>
         </div>
 
-        <!-- Right Column: Photo Showcase + 2-Tab Interactive Hero Card -->
-        <aside class="hero-visual-col" aria-label="Витрина автосервиса и виджет записи">
-          <div class="showcase-frame">
+        <div class="metrics-strip" aria-label="Преимущества формата Одно окно">
+          <div class="metric-cell">
+            <span class="metric-value">1 окно</span>
+            <span class="metric-label">детали + установка в одном боксе</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-value">VIN</span>
+            <span class="metric-label">точный подбор OEM и аналогов</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-value">4 узла</span>
+            <span class="metric-label">ТО, электрика, ходовая, ДВС/КПП</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-value">100%</span>
+            <span class="metric-label">единая гарантия</span>
+          </div>
+        </div>
+
+        <figure class="hero-figure">
+          <div class="figure-frame">
             <img
               src="assets/hero.jpg"
               alt="Автосервис VIP 100 в Мичуринске — бокс обслуживания и ремонта"
-              class="showcase-photo"
+              class="figure-img"
               loading="eager"
               decoding="async"
             />
-            <div class="showcase-scrim" aria-hidden="true"></div>
-            <div class="floating-glass-card">
-              <div class="floating-status">
-                <span class="status-dot"></span>
-                <span class="floating-title">Сервис + запчасти в одном окне</span>
-              </div>
-              <p class="floating-sub">Подбор по VIN, доставка в бокс и установка с единой гарантией</p>
-            </div>
           </div>
+          <figcaption class="figure-caption">
+            <span class="mono-tag">FIG. 01 — СЕРВИСНЫЙ БОКС VIP 100</span>
+            <span class="caption-note">Подбор по VIN, доставка в бокс и установка с единой гарантией</span>
+          </figcaption>
+        </figure>
+      </section>
 
-          <div id="hero-widget" class="widget-card glass-card">
-            <div class="tab-switcher" role="tablist" aria-label="Режим заявки">
-              <button
-                type="button"
-                role="tab"
-                id="tab-service"
-                class="tab-btn is-active"
-                aria-selected="true"
-                data-tab="service"
-              >
-                Запись на сервис
-              </button>
-              <button
-                type="button"
-                role="tab"
-                id="tab-parts"
-                class="tab-btn"
-                aria-selected="false"
-                data-tab="parts"
-              >
-                Подбор запчастей по VIN
-              </button>
+      <!-- Right: 2-Tab One Window Configurator -->
+      <aside class="configurator" id="hero-widget" aria-label="Виджет записи в сервис и подбора запчастей">
+        <div class="config-header">
+          <div>
+            <span class="mono-tag">ONE WINDOW // 02 — ОНЛАЙН-ЗАЯВКА</span>
+            <h2 class="config-title">Запись и подбор по VIN</h2>
+          </div>
+          <span class="status-badge">ОДНО ОКНО</span>
+        </div>
+
+        <div class="tab-switcher" role="tablist" aria-label="Режим заявки">
+          <button
+            type="button"
+            role="tab"
+            id="tab-service"
+            class="tab-btn active"
+            aria-selected="true"
+            data-tab="service"
+          >
+            Запись на сервис
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-parts"
+            class="tab-btn"
+            aria-selected="false"
+            data-tab="parts"
+          >
+            Подбор запчастей по VIN
+          </button>
+        </div>
+
+        <div class="config-body">
+          <!-- Tab 1: Service Booking -->
+          <form id="service-form" class="config-form" novalidate>
+            <div class="control-block">
+              <span class="control-label">01. Вид работ</span>
+              <div class="option-grid" role="radiogroup" aria-label="Вид работ">
+                <button type="button" class="option-btn active" data-work="Плановое ТО и замена масла">
+                  <span class="opt-name">Плановое ТО</span>
+                  <span class="opt-price">масло и фильтры</span>
+                </button>
+                <button type="button" class="option-btn" data-work="Диагностика и электрика">
+                  <span class="opt-name">Диагностика</span>
+                  <span class="opt-price">сканер и датчики</span>
+                </button>
+                <button type="button" class="option-btn" data-work="Ходовая и тормозная система">
+                  <span class="opt-name">Ходовая и тормоза</span>
+                  <span class="opt-price">подвеска и диски</span>
+                </button>
+                <button type="button" class="option-btn" data-work="Ремонт двигателя / КПП">
+                  <span class="opt-name">Двигатель и КПП</span>
+                  <span class="opt-price">ГРМ и сцепление</span>
+                </button>
+              </div>
             </div>
 
-            <!-- Tab 1: Service Booking -->
-            <form id="service-form" class="widget-form" novalidate>
-              <div class="field-group">
-                <label class="field-label">Вид работ</label>
-                <div class="work-chips" role="radiogroup" aria-label="Вид работ">
-                  <button type="button" class="chip is-active" data-work="Плановое ТО и замена масла">
-                    Плановое ТО
-                  </button>
-                  <button type="button" class="chip" data-work="Диагностика и электрика">
-                    Диагностика
-                  </button>
-                  <button type="button" class="chip" data-work="Ходовая и тормозная система">
-                    Ходовая и тормоза
-                  </button>
-                  <button type="button" class="chip" data-work="Ремонт двигателя / КПП">
-                    Двигатель и КПП
-                  </button>
-                </div>
-              </div>
-
-              <div class="field-group">
-                <label for="service-car" class="field-label">Марка и модель авто</label>
+            <div class="control-block">
+              <div class="form-field">
+                <label for="service-car">02. Марка и модель авто</label>
                 <input
                   id="service-car"
                   type="text"
-                  class="text-input"
                   placeholder="Например: Volkswagen Polo, 2018"
                   required
                 />
               </div>
 
-              <div class="field-group">
-                <label for="service-phone" class="field-label">Телефон для подтверждения</label>
+              <div class="form-field">
+                <label for="service-phone">03. Телефон для подтверждения</label>
                 <input
                   id="service-phone"
                   type="tel"
-                  class="text-input"
                   placeholder="+7 (905) 000-00-00"
                   required
                 />
               </div>
+            </div>
 
-              <p id="service-error" class="form-error" role="alert" hidden></p>
+            <div class="spec-sheet">
+              <div class="spec-sheet-head">
+                <span class="mono-tag">ФОРМАТ РАБОТЫ</span>
+                <span class="mono-tag accent">ЗАПЧАСТИ В НАЛИЧИИ / ПОД ЗАКАЗ</span>
+              </div>
+              <div class="spec-rows">
+                <div class="spec-row">
+                  <span>Выбранный узел</span>
+                  <span class="mono-val" id="preview-work">Плановое ТО и замена масла</span>
+                </div>
+                <div class="spec-row">
+                  <span>Доставка в бокс</span>
+                  <span class="mono-val">к вашему визиту</span>
+                </div>
+              </div>
+            </div>
 
-              <button type="submit" class="btn btn-primary btn-full">
-                Записаться в сервис VIP 100
-              </button>
+            <p id="service-error" class="form-error" role="alert" hidden></p>
 
-              <p class="widget-footnote">
-                При необходимости сразу рассчитаем стоимость с нашими запчастями
-              </p>
-            </form>
+            <button type="submit" class="btn btn-primary btn-full">
+              Записаться в сервис VIP 100
+            </button>
 
-            <!-- Tab 2: Parts Lookup -->
-            <form id="parts-form" class="widget-form" novalidate hidden>
-              <div class="field-group">
-                <label for="parts-query" class="field-label">VIN-номер, артикул или название детали</label>
+            <p class="control-hint">
+              При необходимости сразу рассчитаем стоимость с нашими запчастями.
+            </p>
+          </form>
+
+          <!-- Tab 2: Parts Lookup -->
+          <form id="parts-form" class="config-form" novalidate hidden>
+            <div class="control-block">
+              <div class="form-field">
+                <label for="parts-query">01. VIN-номер, артикул или название детали</label>
                 <input
                   id="parts-query"
                   type="text"
-                  class="text-input"
                   placeholder="Например: XW8ZZZ61ZJG012345 или передние колодки"
                   required
                 />
               </div>
+            </div>
 
-              <div class="field-group">
-                <label class="field-label">Предпочтение по деталям</label>
-                <div class="quality-chips" role="radiogroup" aria-label="Предпочтение по деталям">
-                  <button type="button" class="chip is-active" data-quality="Оригинал + лучший аналог">
-                    Сравнить оригинал и аналог
-                  </button>
-                  <button type="button" class="chip" data-quality="Только оригинал (OEM)">
-                    Только оригинал
-                  </button>
-                </div>
+            <div class="control-block">
+              <span class="control-label">02. Предпочтение по деталям</span>
+              <div class="node-list" role="radiogroup" aria-label="Предпочтение по деталям">
+                <button type="button" class="node-btn active" data-quality="Оригинал + лучший аналог">
+                  <span class="node-name">Сравнить оригинал и аналог</span>
+                  <span class="node-extra">OEM + АНАЛОГ</span>
+                </button>
+                <button type="button" class="node-btn" data-quality="Только оригинал (OEM)">
+                  <span class="node-name">Только оригинал (OEM)</span>
+                  <span class="node-extra">ЗАВОД</span>
+                </button>
               </div>
+            </div>
 
-              <div class="field-group">
-                <label for="parts-phone" class="field-label">Телефон или Telegram для ответа</label>
+            <div class="control-block">
+              <div class="form-field">
+                <label for="parts-phone">03. Телефон или Telegram для ответа</label>
                 <input
                   id="parts-phone"
                   type="tel"
-                  class="text-input"
                   placeholder="+7 (905) 000-00-00"
                   required
                 />
               </div>
+            </div>
 
-              <p id="parts-error" class="form-error" role="alert" hidden></p>
+            <p id="parts-error" class="form-error" role="alert" hidden></p>
 
-              <button type="submit" class="btn btn-primary btn-full">
-                Подобрать запчасти по VIN
-              </button>
+            <button type="submit" class="btn btn-primary btn-full">
+              Подобрать запчасти по VIN
+            </button>
 
-              <p class="widget-footnote">
-                Отправим варианты по цене и срокам доставки, можно сразу записаться на замену
-              </p>
-            </form>
+            <p class="control-hint">
+              Отправим варианты по цене и срокам доставки, можно сразу записаться на замену.
+            </p>
+          </form>
 
-            <!-- Confirmation State -->
-            <div id="widget-success" class="booking-success" hidden>
-              <div class="success-icon" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-                  <path d="M5 13L9 17L19 7" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
+          <!-- Confirmation State -->
+          <div id="widget-success" class="inline-success" hidden>
+            <div class="success-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                <path d="m5 13 4 4L19 7" />
+              </svg>
+            </div>
+            <span class="mono-tag accent">VIP 100 // ЗАЯВКА ПРИНЯТА</span>
+            <h3 id="success-title" class="success-title">Заявка отправлена</h3>
+            <p id="success-desc" class="success-desc">
+              Менеджер VIP 100 получил данные и скоро свяжется с вами.
+            </p>
+
+            <div class="spec-sheet">
+              <div class="spec-sheet-head">
+                <span class="mono-tag">ДАННЫЕ ЗАЯВКИ</span>
+                <span class="mono-tag muted">МИЧУРИНСК</span>
               </div>
-              <h3 id="success-title" class="success-title">Заявка отправлена</h3>
-              <p id="success-desc" class="success-desc">
-                Менеджер VIP 100 получил данные и скоро свяжется с вами.
-              </p>
-              <dl class="summary-list">
-                <div class="summary-item">
+              <dl class="spec-rows summary-dl">
+                <div class="spec-row">
                   <dt id="sum-label-1">Направление</dt>
-                  <dd id="sum-val-1">—</dd>
+                  <dd class="mono-val" id="sum-val-1">—</dd>
                 </div>
-                <div class="summary-item">
+                <div class="spec-row">
                   <dt id="sum-label-2">Детали</dt>
-                  <dd id="sum-val-2">—</dd>
+                  <dd class="mono-val" id="sum-val-2">—</dd>
                 </div>
-                <div class="summary-item">
+                <div class="spec-row">
                   <dt>Контакт</dt>
-                  <dd id="sum-val-3">—</dd>
+                  <dd class="mono-val" id="sum-val-3">—</dd>
                 </div>
               </dl>
-              <button type="button" id="reset-widget-btn" class="btn btn-glass btn-full">
-                Отправить ещё одну заявку
-              </button>
             </div>
-          </div>
-        </aside>
-      </div>
-    </section>
 
-    <!-- Compact "Why One Window" Section -->
-    <section id="one-window" class="advantage-section">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="section-eyebrow">Сервис + Склад деталей</span>
-            <h2 class="section-title">Почему одно окно выгоднее</h2>
+            <button type="button" id="reset-widget-btn" class="btn btn-outline btn-full">
+              Отправить ещё одну заявку
+            </button>
           </div>
-          <p class="section-lead">
-            Не тратьте время на поиск артикулов — подберём совместимые детали и сразу установим их в нашем боксе.
-          </p>
         </div>
+      </aside>
+    </main>
 
-        <div class="advantage-layout">
-          <!-- Visual Parts Showcase Card -->
-          <article class="parts-feature glass-card">
-            <div class="parts-media">
-              <img
-                src="assets/parts.jpg"
-                alt="Подбор оригинальных автозапчастей и аналогов по VIN в VIP 100"
-                loading="lazy"
-                decoding="async"
-              />
-              <span class="parts-badge">OEM + проверенные аналоги</span>
+    <!-- "Why One Window" Section -->
+    <section id="one-window" class="projects-section" aria-labelledby="oneWindowHeading">
+      <div class="section-head">
+        <div>
+          <span class="mono-tag">ONE WINDOW // 03 — СЕРВИС + СКЛАД ДЕТАЛЕЙ</span>
+          <h2 class="section-title" id="oneWindowHeading">Почему одно окно выгоднее</h2>
+        </div>
+        <p class="section-desc">
+          Не тратьте время на поиск артикулов — подберём совместимые детали и сразу установим их в нашем боксе.
+        </p>
+      </div>
+
+      <div class="advantage-grid">
+        <!-- Left Featured Module -->
+        <article class="featured-module">
+          <div class="project-photo-wrap">
+            <img
+              src="assets/parts.jpg"
+              alt="Подбор оригинальных автозапчастей и аналогов по VIN в VIP 100"
+              class="project-photo"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div class="featured-body">
+            <div class="project-meta-row">
+              <span class="mono-tag accent">OEM + ПРОФ. АНАЛОГИ</span>
+              <span class="mono-tag">ПРОВЕРКА ПО VIN</span>
             </div>
-            <div class="parts-body">
-              <h3>Точный подбор оригиналов и аналогов по VIN</h3>
-              <p>
-                Сравниваем несколько поставщиков по цене и сроку доставки, исключаем ошибки совместимости
-                и даём единую гарантию на деталь и установку.
-              </p>
-              <ul class="parts-checklist">
-                <li>Смета «деталь + работа» до начала ремонта</li>
-                <li>Доставка к вашему времени записи в бокс</li>
-              </ul>
-              <button type="button" class="btn btn-primary btn-sm" data-vin-calc="Подбор оригинала и аналога по VIN">
-                Подобрать запчасти по VIN
-              </button>
+            <h3 class="project-title">Точный подбор оригиналов и аналогов по VIN</h3>
+            <p class="project-text">
+              Сравниваем несколько поставщиков по цене и сроку доставки, исключаем ошибки совместимости и даём единую гарантию на деталь и установку.
+            </p>
+            <ul class="spec-checklist">
+              <li>Смета «деталь + работа» до начала ремонта</li>
+              <li>Доставка к вашему времени записи в бокс</li>
+            </ul>
+            <button type="button" class="btn btn-primary btn-sm" data-vin-calc="Подбор оригинала и аналога по VIN">
+              Подобрать запчасти по VIN
+            </button>
+          </div>
+        </article>
+
+        <!-- Right 2x2 Hairline Grid of 4 Direction Modules -->
+        <div class="directions-grid">
+          <article class="direction-cell">
+            <div class="project-meta-row">
+              <span class="mono-tag">01 / РЕГЛАМЕНТ</span>
+              <span class="mono-tag accent">ТО</span>
             </div>
+            <h3 class="project-title">Плановое ТО и масла</h3>
+            <p class="project-text">Масла, фильтры, свечи и ремни — сразу в наличии или под заказ к визиту.</p>
+            <button type="button" class="btn btn-outline btn-sm" data-vin-calc="Комплект для планового ТО">
+              Расчёт по VIN
+            </button>
           </article>
 
-          <!-- Service Direction Cards -->
-          <div class="directions-grid">
-            <article class="direction-card glass-card">
-              <span class="direction-kicker">Регламент</span>
-              <h3>Плановое ТО и масла</h3>
-              <p>Масла, фильтры, свечи и ремни — сразу в наличии или под заказ к визиту.</p>
-              <button type="button" class="btn btn-glass btn-sm" data-vin-calc="Комплект для планового ТО">
-                Расчёт по VIN
-              </button>
-            </article>
+          <article class="direction-cell">
+            <div class="project-meta-row">
+              <span class="mono-tag">02 / ЭЛЕКТРИКА</span>
+              <span class="mono-tag accent">ЭБУ</span>
+            </div>
+            <h3 class="project-title">Диагностика и датчики</h3>
+            <p class="project-text">Поиск неисправности, подбор нужного датчика или блока без переплаты за лишнее.</p>
+            <button type="button" class="btn btn-outline btn-sm" data-vin-calc="Датчики и электрика по VIN">
+              Расчёт по VIN
+            </button>
+          </article>
 
-            <article class="direction-card glass-card">
-              <span class="direction-kicker">Электрика</span>
-              <h3>Диагностика и датчики</h3>
-              <p>Поиск неисправности, подбор нужного датчика или блока без переплаты за лишнее.</p>
-              <button type="button" class="btn btn-glass btn-sm" data-vin-calc="Датчики и электрика по VIN">
-                Расчёт по VIN
-              </button>
-            </article>
+          <article class="direction-cell">
+            <div class="project-meta-row">
+              <span class="mono-tag">03 / БЕЗОПАСНОСТЬ</span>
+              <span class="mono-tag accent">ПОДВЕСКА</span>
+            </div>
+            <h3 class="project-title">Ходовая и тормоза</h3>
+            <p class="project-text">Колодки, диски, рычаги, амортизаторы — привезём и сразу заменим на подъёмнике.</p>
+            <button type="button" class="btn btn-outline btn-sm" data-vin-calc="Детали ходовой и тормозов">
+              Расчёт по VIN
+            </button>
+          </article>
 
-            <article class="direction-card glass-card">
-              <span class="direction-kicker">Безопасность</span>
-              <h3>Ходовая и тормоза</h3>
-              <p>Колодки, диски, рычаги, амортизаторы — привезём и сразу заменим на подъёмнике.</p>
-              <button type="button" class="btn btn-glass btn-sm" data-vin-calc="Детали ходовой и тормозов">
-                Расчёт по VIN
-              </button>
-            </article>
-
-            <article class="direction-card glass-card">
-              <span class="direction-kicker">Сложный ремонт</span>
-              <h3>Двигатель и КПП</h3>
-              <p>Комплекты ГРМ, сцепление, прокладки и сальники — точный подбор под модификацию.</p>
-              <button type="button" class="btn btn-glass btn-sm" data-vin-calc="Комплект ГРМ / сцепление по VIN">
-                Расчёт по VIN
-              </button>
-            </article>
-          </div>
+          <article class="direction-cell">
+            <div class="project-meta-row">
+              <span class="mono-tag">04 / СЛОЖНЫЙ РЕМОНТ</span>
+              <span class="mono-tag accent">ДВС / КПП</span>
+            </div>
+            <h3 class="project-title">Двигатель и КПП</h3>
+            <p class="project-text">Комплекты ГРМ, сцепление, прокладки и сальники — точный подбор под модификацию.</p>
+            <button type="button" class="btn btn-outline btn-sm" data-vin-calc="Комплект ГРМ / сцепление по VIN">
+              Расчёт по VIN
+            </button>
+          </article>
         </div>
       </div>
     </section>
-  </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <strong>VIP 100</strong> · Автосервис и запчасти · г. Мичуринск
+    <footer class="site-footer">
+      <div class="footer-info">
+        <span>VIP 100</span>
+        <span class="footer-sep">/</span>
+        <span>АВТОСЕРВИС И ЗАПЧАСТИ</span>
+        <span class="footer-sep">/</span>
+        <span>Г. МИЧУРИНСК</span>
       </div>
       <div class="footer-links">
         <a href="tel:+79051226957">+7 905 122-69-57</a>
         <a href="https://t.me/+79051226957" target="_blank" rel="noopener noreferrer">Telegram</a>
         <a href="https://vk.ru/autovip100" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
       </div>
-    </div>
-  </footer>
+    </footer>
+  </div>
 
-  <!-- Modal -->
+  <!-- Callback / VIN Modal -->
   <div id="request-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
-    <div class="modal-card glass-card">
+    <div class="modal-card">
       <button type="button" class="modal-close" data-close-modal aria-label="Закрыть окно">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-          <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6 6 18M6 6l12 12" />
         </svg>
       </button>
 
       <div id="modal-form-view">
-        <span class="accent-badge">VIP 100 · Мичуринск</span>
+        <span class="mono-tag">ЗАЯВКА // VIP 100 · МИЧУРИНСК</span>
         <h2 id="modal-title" class="modal-title">Расчёт ремонта и запчастей</h2>
         <p class="modal-subtitle">
           Оставьте VIN или марку авто — подберём детали и назовём точную стоимость работы под ключ.
         </p>
 
-        <form id="modal-request-form" class="widget-form" novalidate>
-          <div class="field-group">
-            <label for="modal-info" class="field-label">Авто / VIN и какие работы нужны</label>
+        <form id="modal-request-form" class="modal-form" novalidate>
+          <div class="form-field">
+            <label for="modal-info">Авто / VIN и какие работы нужны</label>
             <input
               id="modal-info"
               type="text"
-              class="text-input"
               placeholder="Например: Skoda Octavia, замена цепи ГРМ"
               required
             />
           </div>
-          <div class="field-group">
-            <label for="modal-phone" class="field-label">Номер телефона</label>
+          <div class="form-field">
+            <label for="modal-phone">Номер телефона</label>
             <input
               id="modal-phone"
               type="tel"
-              class="text-input"
               placeholder="+7 (905) 122-69-57"
               required
             />
@@ -465,17 +463,22 @@
         </form>
       </div>
 
-      <div id="modal-success-view" class="booking-success" hidden>
+      <div id="modal-success-view" class="modal-success" hidden>
         <div class="success-icon" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-            <path d="M5 13L9 17L19 7" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="m5 13 4 4L19 7" />
           </svg>
         </div>
-        <h3 class="success-title">Запрос принят в работу</h3>
-        <p class="success-desc">
+        <h2 class="modal-title">Запрос принят в работу</h2>
+        <p class="modal-subtitle">
           Специалист VIP 100 уже проверяет наличие запчастей и свободные окна в боксе.
         </p>
-        <button type="button" class="btn btn-glass btn-full" data-close-modal>
+        <div class="modal-calc-summary">
+          <span class="mono-tag muted">КОНТАКТЫ VIP 100</span>
+          <strong>+7 905 122-69-57</strong>
+          <span class="summary-sub">г. Мичуринск · t.me/+79051226957 · vk.ru/autovip100</span>
+        </div>
+        <button type="button" class="btn btn-outline btn-full" data-close-modal>
           Вернуться на сайт
         </button>
       </div>

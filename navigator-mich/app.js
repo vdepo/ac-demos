@@ -1,81 +1,89 @@
 (() => {
-  const THEME_STORAGE_KEY = "navigator-theme";
-  const themeToggle = document.getElementById("themeToggle");
-
-  function applyTheme(theme, persist = false) {
-    document.documentElement.dataset.theme = theme;
-    if (persist) {
-      try {
-        localStorage.setItem(THEME_STORAGE_KEY, theme);
-      } catch (e) {}
-    }
-    if (themeToggle) {
-      themeToggle.setAttribute(
-        "aria-label",
-        theme === "light" ? "Включить тёмную тему" : "Включить светлую тему"
-      );
-    }
-  }
-
-  applyTheme(document.documentElement.dataset.theme || "dark", false);
-
-  if (themeToggle) {
-    themeToggle.addEventListener("click", () => {
-      const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
-      applyTheme(next, true);
-    });
-  }
-
   const state = {
-    service: "Плановое ТО",
-    day: "Сегодня",
-    time: "13:00",
+    service: 'Плановое ТО',
+    day: 'Сегодня',
+    time: '13:00',
   };
 
-  const form = document.getElementById("quick-booking-form");
-  const bookingWidget = document.getElementById("booking-widget");
-  const successBox = document.getElementById("booking-success");
-  const errorEl = document.getElementById("widget-error");
-  const resetBtn = document.getElementById("reset-widget-btn");
+  const form = document.getElementById('quick-booking-form');
+  const bookingWidget = document.getElementById('booking-widget');
+  const successBox = document.getElementById('booking-success');
+  const errorEl = document.getElementById('widget-error');
+  const resetBtn = document.getElementById('reset-widget-btn');
 
-  const summaryService = document.getElementById("summary-service");
-  const summaryDatetime = document.getElementById("summary-datetime");
-  const summaryCar = document.getElementById("summary-car");
-  const summaryPhone = document.getElementById("summary-phone");
+  const previewService = document.getElementById('preview-service');
+  const previewDatetime = document.getElementById('preview-datetime');
+  const summaryService = document.getElementById('summary-service');
+  const summaryDatetime = document.getElementById('summary-datetime');
+  const summaryCar = document.getElementById('summary-car');
+  const summaryPhone = document.getElementById('summary-phone');
 
-  const carInput = document.getElementById("car-input");
-  const phoneInput = document.getElementById("phone-input");
+  const carInput = document.getElementById('car-input');
+  const phoneInput = document.getElementById('phone-input');
 
-  function selectServiceChip(serviceName) {
-    const chips = document.querySelectorAll(".chip[data-service]");
-    chips.forEach((item) => {
-      const match = item.getAttribute("data-service") === serviceName;
-      item.classList.toggle("is-active", match);
+  const serviceButtons = document.querySelectorAll('.option-btn[data-service]');
+  const dayButtons = document.querySelectorAll('.day-btn[data-day]');
+  const timeButtons = document.querySelectorAll('.slot-btn[data-time]');
+  const bookServiceButtons = document.querySelectorAll('[data-book-service]');
+
+  const modal = document.getElementById('callback-modal');
+  const modalFormView = document.getElementById('modal-form-view');
+  const modalSuccessView = document.getElementById('modal-success-view');
+  const modalForm = document.getElementById('modal-callback-form');
+  const modalError = document.getElementById('modal-error');
+  const modalCar = document.getElementById('modal-car');
+  const modalPhone = document.getElementById('modal-phone');
+
+  function isValidPhone(value) {
+    const digits = value.replace(/\D/g, '');
+    return digits.length >= 10;
+  }
+
+  function updatePreview() {
+    if (previewService) previewService.textContent = state.service;
+    if (previewDatetime) previewDatetime.textContent = `${state.day}, ${state.time}`;
+  }
+
+  function selectService(serviceName) {
+    serviceButtons.forEach((btn) => {
+      const isMatch = btn.dataset.service === serviceName;
+      btn.classList.toggle('active', isMatch);
     });
     state.service = serviceName;
+    updatePreview();
   }
 
-  function bindGroup(selector, key, attr) {
-    const buttons = document.querySelectorAll(selector);
-    buttons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        buttons.forEach((item) => item.classList.remove("is-active"));
-        btn.classList.add("is-active");
-        state[key] = btn.getAttribute(attr) || "";
-      });
+  serviceButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (btn.dataset.service) {
+        selectService(btn.dataset.service);
+      }
     });
-  }
+  });
 
-  bindGroup(".chip[data-service]", "service", "data-service");
-  bindGroup(".day-btn[data-day]", "day", "data-day");
-  bindGroup(".slot-btn[data-time]", "time", "data-time");
+  dayButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      dayButtons.forEach((item) => item.classList.remove('active'));
+      btn.classList.add('active');
+      state.day = btn.dataset.day || 'Сегодня';
+      updatePreview();
+    });
+  });
 
-  // Quick-book buttons from the Services section
-  document.querySelectorAll("[data-book-service]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const targetService = btn.getAttribute("data-book-service");
+  timeButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      timeButtons.forEach((item) => item.classList.remove('active'));
+      btn.classList.add('active');
+      state.time = btn.dataset.time || '13:00';
+      updatePreview();
+    });
+  });
+
+  bookServiceButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetService = btn.dataset.bookService;
       if (targetService) {
-        selectServiceChip(targetService);
+        selectService(targetService);
       }
       if (successBox && form) {
         successBox.hidden = true;
@@ -84,18 +92,17 @@
       if (errorEl) {
         errorEl.hidden = true;
       }
-      bookingWidget?.scrollIntoView({ behavior: "smooth", block: "center" });
-      setTimeout(() => carInput?.focus(), 350);
+      if (bookingWidget) {
+        bookingWidget.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      setTimeout(() => {
+        if (carInput) carInput.focus();
+      }, 300);
     });
   });
 
-  function isValidPhone(value) {
-    const digits = value.replace(/\D/g, "");
-    return digits.length >= 10;
-  }
-
   if (form) {
-    form.addEventListener("submit", (event) => {
+    form.addEventListener('submit', (event) => {
       event.preventDefault();
       errorEl.hidden = true;
 
@@ -103,14 +110,14 @@
       const phone = phoneInput.value.trim();
 
       if (car.length < 2) {
-        errorEl.textContent = "Укажите марку и модель автомобиля.";
+        errorEl.textContent = 'Укажите марку и модель автомобиля.';
         errorEl.hidden = false;
         carInput.focus();
         return;
       }
 
       if (!isValidPhone(phone)) {
-        errorEl.textContent = "Введите корректный номер телефона (минимум 10 цифр).";
+        errorEl.textContent = 'Введите корректный номер телефона (минимум 10 цифр).';
         errorEl.hidden = false;
         phoneInput.focus();
         return;
@@ -127,7 +134,7 @@
   }
 
   if (resetBtn) {
-    resetBtn.addEventListener("click", () => {
+    resetBtn.addEventListener('click', () => {
       successBox.hidden = true;
       form.hidden = false;
       form.reset();
@@ -135,65 +142,58 @@
     });
   }
 
-  // Modal logic
-  const modal = document.getElementById("callback-modal");
-  const modalFormView = document.getElementById("modal-form-view");
-  const modalSuccessView = document.getElementById("modal-success-view");
-  const modalForm = document.getElementById("modal-callback-form");
-  const modalError = document.getElementById("modal-error");
-  const modalCar = document.getElementById("modal-car");
-  const modalPhone = document.getElementById("modal-phone");
-
   function openModal() {
     if (!modal) return;
-    modal.hidden = false;
     modalFormView.hidden = false;
     modalSuccessView.hidden = true;
     modalError.hidden = true;
-    document.body.style.overflow = "hidden";
-    setTimeout(() => modalCar?.focus(), 40);
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => {
+      if (modalCar) modalCar.focus();
+    }, 50);
   }
 
   function closeModal() {
     if (!modal) return;
     modal.hidden = true;
-    document.body.style.overflow = "";
+    document.body.style.overflow = '';
   }
 
-  document.querySelectorAll("[data-open-modal]").forEach((trigger) => {
-    trigger.addEventListener("click", openModal);
+  document.querySelectorAll('[data-open-modal]').forEach((trigger) => {
+    trigger.addEventListener('click', openModal);
   });
 
-  document.querySelectorAll("[data-close-modal]").forEach((trigger) => {
-    trigger.addEventListener("click", closeModal);
+  document.querySelectorAll('[data-close-modal]').forEach((trigger) => {
+    trigger.addEventListener('click', closeModal);
   });
 
   if (modal) {
-    modal.addEventListener("click", (event) => {
+    modal.addEventListener('click', (event) => {
       if (event.target === modal) closeModal();
     });
   }
 
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && modal && !modal.hidden) {
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && modal && !modal.hidden) {
       closeModal();
     }
   });
 
   if (modalForm) {
-    modalForm.addEventListener("submit", (event) => {
+    modalForm.addEventListener('submit', (event) => {
       event.preventDefault();
       modalError.hidden = true;
 
       if (modalCar.value.trim().length < 2) {
-        modalError.textContent = "Укажите марку авто или кратко опишите вопрос.";
+        modalError.textContent = 'Укажите марку авто или кратко опишите вопрос.';
         modalError.hidden = false;
         modalCar.focus();
         return;
       }
 
       if (!isValidPhone(modalPhone.value.trim())) {
-        modalError.textContent = "Введите корректный номер телефона.";
+        modalError.textContent = 'Введите корректный номер телефона.';
         modalError.hidden = false;
         modalPhone.focus();
         return;
@@ -204,4 +204,6 @@
       modalSuccessView.hidden = false;
     });
   }
+
+  updatePreview();
 })();

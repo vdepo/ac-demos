@@ -1,20 +1,4 @@
 (() => {
-  const THEME_KEY = 'denteks-theme';
-  const themeToggle = document.getElementById('themeToggle');
-
-  if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-      const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
-      const next = current === 'dark' ? 'light' : 'dark';
-      document.documentElement.dataset.theme = next;
-      try {
-        localStorage.setItem(THEME_KEY, next);
-      } catch (e) {
-        // Ignore storage errors in restricted environments
-      }
-    });
-  }
-
   const state = {
     service: 'Лечение зубов (кариес)',
     day: 'Пн–Вт (ближайший)',
@@ -22,7 +6,7 @@
     time: '11:30',
   };
 
-  const serviceChips = document.querySelectorAll('#serviceChips .chip');
+  const serviceChips = document.querySelectorAll('#serviceChips .option-btn');
   const serviceHint = document.getElementById('serviceHint');
   const dayChips = document.querySelectorAll('#dayChips .day-chip');
   const timeChips = document.querySelectorAll('#timeChips .time-chip');
@@ -48,6 +32,10 @@
     document.getElementById('modalCloseBtn'),
     document.getElementById('successCloseBtn'),
   ];
+
+  function isValidPhone(phone) {
+    return phone.replace(/\D/g, '').length >= 10;
+  }
 
   function updateSummary() {
     const text = `${state.service} · ${state.day}, ${state.time}`;
@@ -159,15 +147,15 @@
   bookingForm.addEventListener('submit', (event) => {
     event.preventDefault();
     const nameVal = patientName.value.trim();
-    const phoneDigits = patientPhone.value.replace(/\D/g, '');
+    const phoneVal = patientPhone.value.trim();
 
-    if (nameVal.length < 2 || phoneDigits.length < 10) {
+    if (nameVal.length < 2 || !isValidPhone(phoneVal)) {
       formError.hidden = false;
       return;
     }
 
     formError.hidden = true;
-    successMessageText.textContent = `${nameVal}, заявка на «${state.service}» (${state.day}, ${state.time}) принята. Администратор перезвонит на ${patientPhone.value.trim()} для подтверждения.`;
+    successMessageText.textContent = `${nameVal}, заявка на «${state.service}» (${state.day}, ${state.time}) принята. Администратор перезвонит на ${phoneVal} для подтверждения.`;
     modalFormView.hidden = true;
     modalSuccessView.hidden = false;
     bookingForm.reset();
