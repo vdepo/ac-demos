@@ -1,33 +1,27 @@
 (() => {
-  const THEME_KEY = 'kolorit-theme';
-  const themeToggle = document.getElementById('themeToggle');
-
-  if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-      const current = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
-      const next = current === 'dark' ? 'light' : 'dark';
-      document.documentElement.dataset.theme = next;
-      try {
-        localStorage.setItem(THEME_KEY, next);
-      } catch (e) {
-        // Ignore storage errors in restricted environments
-      }
-    });
-  }
-
   const state = {
     area: 18,
     type: 'Матовый ПВХ',
     rate: 450,
+    node: 'Базовый профиль',
+    nodeExtra: 0,
     city: 'Тамбов',
   };
 
   const areaRange = document.getElementById('areaRange');
   const areaInput = document.getElementById('areaInput');
-  const canvasChips = document.querySelectorAll('#canvasChips .canvas-chip');
+  const canvasChips = document.querySelectorAll('#canvasChips .option-btn');
+  const nodeChips = document.querySelectorAll('#nodeChips .node-btn');
   const canvasHint = document.getElementById('canvasHint');
+
   const resultMeta = document.getElementById('resultMeta');
+  const specCanvasLabel = document.getElementById('specCanvasLabel');
+  const specCanvasCost = document.getElementById('specCanvasCost');
+  const specNodeLabel = document.getElementById('specNodeLabel');
+  const specNodeCost = document.getElementById('specNodeCost');
   const resultPrice = document.getElementById('resultPrice');
+
+  const calcWidget = document.getElementById('calcWidget');
   const projectCalcBtns = document.querySelectorAll('.project-calc-btn');
 
   const modal = document.getElementById('measureModal');
@@ -61,12 +55,28 @@
     return Math.min(120, Math.max(4, Math.round(num)));
   }
 
+  function getTotals() {
+    const canvasCost = state.area * state.rate;
+    const nodeCost = state.area * state.nodeExtra;
+    return {
+      canvasCost,
+      nodeCost,
+      total: canvasCost + nodeCost,
+    };
+  }
+
   function updateCalculation() {
-    const total = state.area * state.rate;
-    const priceStr = formatRub(total);
+    const { canvasCost, nodeCost, total } = getTotals();
+    const totalStr = formatRub(total);
+
     resultMeta.textContent = `${state.area} м² · ${state.type}`;
-    resultPrice.textContent = priceStr;
-    modalCalcDetails.textContent = `${state.area} м² · ${state.type} · ~${priceStr}`;
+    specCanvasLabel.textContent = state.type;
+    specCanvasCost.textContent = formatRub(canvasCost);
+    specNodeLabel.textContent = state.node;
+    specNodeCost.textContent = formatRub(nodeCost);
+    resultPrice.textContent = totalStr;
+
+    modalCalcDetails.textContent = `${state.area} м² · ${state.type} · ${state.node} · ~${totalStr}`;
   }
 
   function selectCanvasType(canvasType) {
@@ -82,10 +92,27 @@
     updateCalculation();
   }
 
-  areaRange.addEventListener('input', () => {
-    state.area = clampArea(areaRange.value);
-    areaInput.value = state.area;
+  function selectNodeType(nodeType) {
+    nodeChips.forEach((chip) => {
+      const isMatch = chip.dataset.node === nodeType;
+      chip.classList.toggle('active', isMatch);
+      if (isMatch) {
+        state.node = chip.dataset.node;
+        state.nodeExtra = Number(chip.dataset.extra) || 0;
+      }
+    });
     updateCalculation();
+  }
+
+  function setArea(newArea) {
+    state.area = clampArea(newArea);
+    areaInput.value = state.area;
+    areaRange.value = state.area;
+    updateCalculation();
+  }
+
+  areaRange.addEventListener('input', () => {
+    setArea(areaRange.value);
   });
 
   areaInput.addEventListener('input', () => {
@@ -97,10 +124,7 @@
   });
 
   areaInput.addEventListener('blur', () => {
-    state.area = clampArea(areaInput.value);
-    areaInput.value = state.area;
-    areaRange.value = state.area;
-    updateCalculation();
+    setArea(areaInput.value);
   });
 
   canvasChips.forEach((chip) => {
@@ -109,13 +133,25 @@
     });
   });
 
+  nodeChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      selectNodeType(chip.dataset.node);
+    });
+  });
+
   projectCalcBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const targetType = btn.dataset.canvasSelect;
-      if (targetType) {
-        selectCanvasType(targetType);
+      const targetNode = btn.dataset.nodeSelect;
+      const targetArea = btn.dataset.areaSelect;
+
+      if (targetArea) setArea(targetArea);
+      if (targetType) selectCanvasType(targetType);
+      if (targetNode) selectNodeType(targetNode);
+
+      if (calcWidget) {
+        calcWidget.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
-      openModal();
     });
   });
 
@@ -171,8 +207,9 @@
     }
 
     formError.hidden = true;
-    const totalStr = formatRub(state.area * state.rate);
-    successMessageText.textContent = `${nameVal}, заявка на бесплатный замер в г. ${state.city} (${state.area} м², ${state.type}, ориентир ${totalStr}) принята. Перезвоним на ${clientPhone.value.trim()}.`;
+    const { total } = getTotals();
+    const totalStr = formatRub(total);
+    successMessageText.textContent = `${nameVal}, заявка на бесплатный замер в г. ${state.city} (${state.area} м², ${state.type}, ${state.node}, ориентир ${totalStr}) принята. Перезвоним на ${clientPhone.value.trim()}.`;
     modalFormView.hidden = true;
     modalSuccessView.hidden = false;
     measureForm.reset();
