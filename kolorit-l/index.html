@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Колорит Л — Натяжные потолки от производителя | Тамбов и Мичуринск</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('kolorit-theme');
+        document.documentElement.dataset.theme = (saved === 'dark' || saved === 'light') ? saved : 'dark';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
+  <div class="header-wrap">
+    <header class="site-header">
+      <a href="#" class="brand" aria-label="Колорит Л">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M3 7.5L12 3L21 7.5L12 12L3 7.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M3 12.5L12 17L21 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M3 16.5L12 21L21 16.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Колорит Л</span>
+          <span class="brand-sub">Производство потолков с 2006 года</span>
+        </span>
+      </a>
+
+      <div class="header-meta">
+        <span class="city-pill">Тамбов · Мичуринск</span>
+        <a href="https://vk.ru/klkolorit" target="_blank" rel="noopener noreferrer" class="vk-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.587-1.496c.598-.188 1.366 1.26 2.18 1.817.616.422 1.084.33 1.084.33l2.178-.03s1.14-.07.599-.967c-.044-.073-.314-.661-1.618-1.869-1.365-1.265-1.182-1.06.462-3.248.999-1.331 1.399-2.144 1.274-2.492-.12-.333-.855-.245-.855-.245l-2.45.015s-.182-.025-.316.055c-.131.078-.216.262-.216.262s-.387 1.028-.904 1.903c-1.09 1.849-1.527 1.947-1.705 1.832-.415-.268-.311-1.076-.311-1.65 0-1.793.272-2.54-.53-2.734-.266-.064-.462-.106-1.143-.113-.873-.009-1.611.003-2.029.208-.278.136-.492.44-.362.457.161.021.527.098.721.362.25.341.241 1.106.241 1.106s.144 2.104-.336 2.365c-.33.179-.782-.186-1.752-1.859-.497-.857-.873-1.805-.873-1.805s-.072-.177-.202-.272c-.157-.115-.376-.152-.376-.152l-2.33.015s-.35.01-.478.162c-.114.135-.009.413-.009.413s1.825 4.268 3.892 6.419c1.894 1.972 4.047 1.843 4.047 1.843h.974z"/>
+          </svg>
+          <span>vk.ru/klkolorit</span>
+        </a>
+      </div>
+
+      <div class="header-actions">
+        <a href="tel:+74752445618" class="phone-link">+7 4752 44-56-18</a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Переключить тему" title="Сменить тему">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+        <button type="button" class="btn btn-primary btn-sm" id="headerMeasureBtn">Замер 0 ₽</button>
+      </div>
+    </header>
+  </div>
+
+  <div class="page-shell">
+    <main class="hero-section">
+      <div class="hero-content">
+        <div class="eyebrow-badge">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>Тамбов и Мичуринск · Монтаж композитными баллонами</span>
+        </div>
+
+        <h1 class="hero-title">
+          Натяжные потолки
+          <span class="title-gold">от производителя</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Полотна ПВХ (матовые, глянцевые, сатиновые, двухуровневые) и тканевые коллекции из Франции, Германии и собственного цеха. Официальная гарантия по договору и бесплатный выезд замерщика.
+        </p>
+
+        <div class="hero-cta-row">
+          <button type="button" class="btn btn-primary" id="heroMeasureBtn">
+            <span>Вызвать замерщика бесплатно</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/>
+              <path d="m12 5 7 7-7 7"/>
+            </svg>
+          </button>
+          <a href="tel:+74752445618" class="btn btn-glass">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <span>+7 4752 44-56-18</span>
+          </a>
+        </div>
+
+        <div class="hero-showcase">
+          <img src="assets/work-7.jpg" alt="Установленный натяжной потолок от Колорит Л" class="showcase-img" />
+          <div class="showcase-glass-card">
+            <span class="amber-dot" aria-hidden="true"></span>
+            <div>
+              <strong>Собственное производство с 2006 г. · 8 станков + УФ-печать</strong>
+              <span>Без посредников · Честная смета и точный раскрой в цеху</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="calc-widget glass-card" aria-label="Калькулятор стоимости натяжного потолка">
+        <div class="widget-header">
+          <div>
+            <span class="widget-eyebrow">Мини-калькулятор</span>
+            <h2 class="widget-title">Расчёт стоимости</h2>
+          </div>
+          <span class="widget-badge">Замер 0 ₽</span>
+        </div>
+
+        <div class="calc-group">
+          <div class="area-head">
+            <label for="areaInput" class="calc-label">Площадь помещения</label>
+            <div class="area-input-wrap">
+              <input type="number" id="areaInput" min="4" max="120" value="18" aria-label="Площадь в квадратных метрах" />
+              <span>м²</span>
+            </div>
+          </div>
+          <input type="range" id="areaRange" min="4" max="120" value="18" class="range-slider" aria-label="Ползунок площади" />
+          <div class="range-scale" aria-hidden="true">
+            <span>4 м²</span>
+            <span>30 м²</span>
+            <span>60 м²</span>
+            <span>120 м²</span>
+          </div>
+        </div>
+
+        <div class="calc-group">
+          <span class="calc-label">Тип полотна</span>
+          <div class="canvas-grid" id="canvasChips" role="radiogroup" aria-label="Выбор типа полотна">
+            <button type="button" class="canvas-chip active" data-type="Матовый ПВХ" data-rate="450" data-desc="Классическая ровная фактура без бликов">
+              <span class="canvas-name">Матовый ПВХ</span>
+              <span class="canvas-rate">от 450 ₽/м²</span>
+            </button>
+            <button type="button" class="canvas-chip" data-type="Глянцевый ПВХ" data-rate="490" data-desc="Зеркальный эффект, визуально расширяет комнату">
+              <span class="canvas-name">Глянцевый</span>
+              <span class="canvas-rate">от 490 ₽/м²</span>
+            </button>
+            <button type="button" class="canvas-chip" data-type="Сатиновый ПВХ" data-rate="520" data-desc="Деликатный перламутровый отблеск">
+              <span class="canvas-name">Сатин</span>
+              <span class="canvas-rate">от 520 ₽/м²</span>
+            </button>
+            <button type="button" class="canvas-chip" data-type="Тканевый потолок" data-rate="1150" data-desc="Премиальные полотна Франция / Германия">
+              <span class="canvas-name">Тканевый</span>
+              <span class="canvas-rate">от 1 150 ₽/м²</span>
+            </button>
+          </div>
+          <p class="canvas-hint" id="canvasHint">Классическая ровная фактура без бликов</p>
+        </div>
+
+        <div class="calc-result-box">
+          <div class="result-top">
+            <span class="result-label">Ориентировочная стоимость</span>
+            <span class="result-meta" id="resultMeta">18 м² · Матовый ПВХ</span>
+          </div>
+          <div class="result-price" id="resultPrice">8 100 ₽</div>
+          <p class="result-note">Точную смету с учётом углов, светильников и уровня потолка зафиксируем на бесплатном замере.</p>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-full" id="widgetMeasureBtn">
+          Вызвать замерщика бесплатно
+        </button>
+      </aside>
+    </main>
+
+    <section class="projects-section" aria-labelledby="projectsHeading">
+      <div class="section-head">
+        <div>
+          <span class="section-eyebrow">Портфолио монтажа</span>
+          <h2 class="section-title" id="projectsHeading">Реальные объекты в Тамбове и Мичуринске</h2>
+        </div>
+        <p class="section-desc">Живые фото с наших объектов. Выберите понравившийся вариант — сразу подставим его в расчёт.</p>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card glass-card">
+          <div class="project-photo-wrap">
+            <img src="assets/work-15.jpg" alt="Матовый потолок с контурной подсветкой" class="project-photo" loading="lazy" />
+            <span class="project-tag">Матовый ПВХ</span>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">Гостиная с мягкой подсветкой</h3>
+            <p class="project-text">Идеально ровная матовая поверхность без бликов со скрытой диодной линией по периметру.</p>
+            <button type="button" class="btn btn-glass btn-sm project-calc-btn" data-canvas-select="Матовый ПВХ">
+              Хочу такой же расчёт
+            </button>
+          </div>
+        </article>
+
+        <article class="project-card glass-card">
+          <div class="project-photo-wrap">
+            <img src="assets/work-21.jpg" alt="Сатиновый двухуровневый потолок" class="project-photo" loading="lazy" />
+            <span class="project-tag">Сатиновый ПВХ</span>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">Спальня в два уровня</h3>
+            <p class="project-text">Сатиновое полотно с деликатным перламутровым свечением и плавным переходом подсветки.</p>
+            <button type="button" class="btn btn-glass btn-sm project-calc-btn" data-canvas-select="Сатиновый ПВХ">
+              Хочу такой же расчёт
+            </button>
+          </div>
+        </article>
+
+        <article class="project-card glass-card">
+          <div class="project-photo-wrap">
+            <img src="assets/work-23.jpg" alt="Глянцевый натяжной потолок с трековым светом" class="project-photo" loading="lazy" />
+            <span class="project-tag">Глянцевый ПВХ</span>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">Глянец и трековое освещение</h3>
+            <p class="project-text">Зеркальный глянец визуально добавляет высоту помещению, подчёркивая геометрию света.</p>
+            <button type="button" class="btn btn-glass btn-sm project-calc-btn" data-canvas-select="Глянцевый ПВХ">
+              Хочу такой же расчёт
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-info">
+        <span>«Колорит Л» · Тамбов и Мичуринск</span>
+        <span aria-hidden="true">·</span>
+        <span>Собственное производство с 2006 года</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://vk.ru/klkolorit" target="_blank" rel="noopener noreferrer">vk.ru/klkolorit</a>
+        <a href="tel:+74752445618">+7 4752 44-56-18</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Measure Modal -->
+  <div class="modal-backdrop" id="measureModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Закрыть окно">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div id="modalFormView">
+        <span class="modal-eyebrow">«Колорит Л» · Бесплатный замер</span>
+        <h2 class="modal-title" id="modalTitle">Вызов замерщика</h2>
+        <p class="modal-subtitle">Привезём образцы полотен ПВХ и ткани, сделаем точный расчёт на месте.</p>
+
+        <div class="modal-calc-summary">
+          <span class="summary-tag">Ваш расчёт из калькулятора</span>
+          <strong id="modalCalcDetails">18 м² · Матовый ПВХ · ~8 100 ₽</strong>
+        </div>
+
+        <form id="measureForm" class="modal-form" novalidate>
+          <div class="form-field">
+            <label for="cityToggle">Город</label>
+            <div class="city-toggle" id="cityToggle" role="radiogroup" aria-label="Выбор города">
+              <button type="button" class="city-btn active" data-city="Тамбов">Тамбов</button>
+              <button type="button" class="city-btn" data-city="Мичуринск">Мичуринск</button>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="clientName">Ваше имя</label>
+            <input type="text" id="clientName" name="name" placeholder="Например, Сергей" required autocomplete="name" />
+          </div>
+
+          <div class="form-field">
+            <label for="clientPhone">Телефон</label>
+            <input type="tel" id="clientPhone" name="phone" placeholder="+7 (___) ___-__-__" required autocomplete="tel" />
+          </div>
+
+          <p class="form-error" id="formError" role="alert" hidden>Пожалуйста, укажите имя и корректный номер телефона.</p>
+
+          <button type="submit" class="btn btn-primary btn-full">Отправить заявку на замер</button>
+        </form>
+      </div>
+
+      <div id="modalSuccessView" class="modal-success" hidden>
+        <div class="success-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m5 13 4 4L19 7"/>
+          </svg>
+        </div>
+        <h2 class="modal-title">Заявка отправлена</h2>
+        <p class="modal-subtitle" id="successMessageText">
+          Специалист «Колорит Л» свяжется с вами в ближайшее время и согласует удобное время замера.
+        </p>
+        <div class="modal-calc-summary">
+          <span class="summary-tag">Контакты производства</span>
+          <strong>+7 4752 44-56-18</strong>
+          <span class="summary-sub">Тамбов / Мичуринск · vk.ru/klkolorit</span>
+        </div>
+        <button type="button" class="btn btn-glass btn-full" id="successCloseBtn">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

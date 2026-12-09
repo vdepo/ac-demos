@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Стройметрика — Ремонт под ключ и дизайн интерьера в Тамбове</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('stroymetrika-theme');
+        document.documentElement.dataset.theme = saved || 'dark';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--1"></div>
+    <div class="ambient-orb ambient-orb--2"></div>
+  </div>
+
+  <div class="header-wrap">
+    <header class="site-header">
+      <a href="#" class="brand" aria-label="Стройметрика">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 28V10L18 4L30 10V28" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+            <path d="M12 28V17H24V28" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" opacity="0.7" />
+            <path d="M4 28H32" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <circle cx="18" cy="11" r="2" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">СТРОЙМЕТРИКА</span>
+          <span class="brand-sub">Ремонт и дизайн интерьера · Тамбов</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <a href="tel:88002018394" class="header-phone">8 800 201-83-94</a>
+        <div class="header-socials">
+          <a
+            href="https://wa.me/79029354545"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="icon-pill"
+            aria-label="Написать в WhatsApp"
+            title="WhatsApp"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            </svg>
+          </a>
+          <a
+            href="https://vk.ru/stroymetrikaru"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="icon-pill"
+            aria-label="Группа ВКонтакте"
+            title="ВКонтакте"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 7c.5 5.5 3.5 9.5 8.5 10v-4.2c1.8.2 3.2 1.6 4.1 4.2H20c-.8-3-2.7-4.8-4.5-5.6 1.6-1 3.2-2.6 4-4.4h-3.8c-.7 1.7-2 3.4-3.7 4V7H8.5v6.2C6.8 12.2 5.9 9.7 5.6 7H3z" />
+            </svg>
+          </a>
+        </div>
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Переключить тему"
+          title="Переключить тему"
+        >
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+        <button type="button" class="btn btn--outline btn--sm" id="header-cta-btn">
+          Вызвать сметчика
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <!-- Left Column: Architectural Photo Showcase + USP & CTAs -->
+        <div class="hero-showcase-col" aria-labelledby="hero-title">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Квартиры, дома и офисы под ключ · Тамбов
+          </div>
+
+          <h1 id="hero-title" class="hero-title">
+            Ремонт с <span class="text-accent">фиксированной сметой</span> и гарантией по договору
+          </h1>
+
+          <p class="hero-subtitle">
+            Берём на себя полный цикл: от дизайн-проекта с 3D-визуализацией и закупки материалов со скидкой до финального клининга при сдаче объекта.
+          </p>
+
+          <!-- Architectural Photo Showcase with Floating Glass Badges -->
+          <div class="hero-photo-frame">
+            <img
+              src="assets/work-1.jpg"
+              alt="Готовый дизайнерский ремонт квартиры от компании Стройметрика"
+              class="hero-photo"
+            />
+            <div class="hero-photo-scrim" aria-hidden="true"></div>
+
+            <div class="float-glass float-glass--top">
+              <span class="float-glass-dot" aria-hidden="true"></span>
+              <div>
+                <strong class="float-glass-title">Без предоплаты · Поэтапно</strong>
+                <span class="float-glass-sub">Оплата только после приёмки этапа работ</span>
+              </div>
+            </div>
+
+            <div class="float-glass float-glass--bottom">
+              <strong class="float-glass-title">Экономия 10–30% на материалах</strong>
+              <span class="float-glass-sub">Официальный договор, гарантия и клининг 0 ₽ при сдаче</span>
+            </div>
+          </div>
+
+          <div class="hero-cta-group">
+            <button type="button" class="btn btn--primary btn--lg" id="hero-cta-btn">
+              <span>Вызвать сметчика бесплатно</span>
+              <svg class="btn-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 10h12M11 5l5 5-5 5" />
+              </svg>
+            </button>
+            <a
+              href="https://wa.me/79029354545"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--secondary btn--lg"
+            >
+              Смета в WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Compact Estimate Calculator -->
+        <aside class="calc-card" aria-label="Калькулятор сметы ремонта">
+          <div class="calc-header">
+            <div>
+              <span class="calc-kicker">Экспресс-расчёт</span>
+              <h2 class="calc-title">Калькулятор сметы и сроков</h2>
+            </div>
+            <span class="calc-badge">Точность ±10%</span>
+          </div>
+
+          <!-- Area Control -->
+          <div class="calc-block">
+            <div class="area-top">
+              <label for="area-range" class="calc-label">Площадь объекта</label>
+              <div class="area-value-pill">
+                <span id="area-display">54</span> м²
+              </div>
+            </div>
+            <input
+              type="range"
+              id="area-range"
+              class="area-slider"
+              min="15"
+              max="220"
+              step="1"
+              value="54"
+            />
+            <div class="area-presets" aria-label="Быстрый выбор площади">
+              <button type="button" class="preset-btn" data-area="35">35 м²</button>
+              <button type="button" class="preset-btn is-active" data-area="54">54 м²</button>
+              <button type="button" class="preset-btn" data-area="80">80 м²</button>
+              <button type="button" class="preset-btn" data-area="120">120 м²</button>
+            </div>
+          </div>
+
+          <!-- Tier Selector -->
+          <div class="calc-block">
+            <span class="calc-label">Уровень ремонта</span>
+            <div class="tier-grid" role="radiogroup" aria-label="Уровень ремонта">
+              <button type="button" class="tier-btn" data-tier="cosmetic" aria-checked="false">
+                <span class="tier-name">Косметический</span>
+                <span class="tier-sub">обновление отделки</span>
+              </button>
+              <button type="button" class="tier-btn is-active" data-tier="standard" aria-checked="true">
+                <span class="tier-name">Стандарт</span>
+                <span class="tier-sub">капитальный под ключ</span>
+              </button>
+              <button type="button" class="tier-btn" data-tier="business" aria-checked="false">
+                <span class="tier-name">Бизнес</span>
+                <span class="tier-sub">сложные узлы и свет</span>
+              </button>
+              <button type="button" class="tier-btn" data-tier="design" aria-checked="false">
+                <span class="tier-name">С дизайн-проектом</span>
+                <span class="tier-sub">3D + авторский надзор</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Instant Result -->
+          <div class="result-panel">
+            <div class="result-row">
+              <div class="result-metric">
+                <span class="result-label">Ориентировочный бюджет</span>
+                <strong class="result-budget" id="calc-budget">513 000 – 594 000 ₽</strong>
+              </div>
+              <div class="result-metric result-metric--right">
+                <span class="result-label">Срок работ</span>
+                <strong class="result-timeline" id="calc-timeline">от 42 дней</strong>
+              </div>
+            </div>
+            <div class="result-meta" id="calc-meta">
+              Включено: фиксированная смета, поэтапная оплата без предоплаты, экономия 10–30% на материалах и клининг при сдаче.
+            </div>
+          </div>
+
+          <button type="button" class="btn btn--primary btn--full" id="calc-cta-btn">
+            Вызвать сметчика бесплатно (54 м²)
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Compact Works Section -->
+    <section class="works-section" aria-labelledby="works-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Портфолио объектов</span>
+            <h2 id="works-title" class="section-title">Примеры готовых объектов в Тамбове</h2>
+          </div>
+          <p class="section-note">Нажмите «Рассчитать», чтобы подставить параметры объекта в смету</p>
+        </div>
+
+        <div class="works-grid">
+          <article class="work-card">
+            <div class="work-media">
+              <img src="assets/work-2.jpg" alt="Ремонт двухкомнатной квартиры 58 м² в Тамбове" loading="lazy" />
+              <span class="work-badge">58 м² · Стандарт</span>
+            </div>
+            <div class="work-body">
+              <h3 class="work-title">Евродвушка в новостройке</h3>
+              <p class="work-desc">Выравнивание стен, разводка электрики и сантехники, керамогранит и покраска.</p>
+              <button
+                type="button"
+                class="btn btn--secondary btn--full"
+                data-calc-area="58"
+                data-calc-tier="standard"
+              >
+                Рассчитать похожий ремонт
+              </button>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-media">
+              <img src="assets/work-3.jpg" alt="Дизайнерская гостиная 76 м² с теневым профилем" loading="lazy" />
+              <span class="work-badge">76 м² · Бизнес</span>
+            </div>
+            <div class="work-body">
+              <h3 class="work-title">Квартира с теневым профилем</h3>
+              <p class="work-desc">Скрытые двери, трековое освещение, широкоформатный керамогранит и тёплый пол.</p>
+              <button
+                type="button"
+                class="btn btn--secondary btn--full"
+                data-calc-area="76"
+                data-calc-tier="business"
+              >
+                Рассчитать похожий ремонт
+              </button>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-media">
+              <img src="assets/work-4.jpg" alt="Кухня-гостиная 92 м² с дизайн-проектом" loading="lazy" />
+              <span class="work-badge">92 м² · С дизайн-проектом</span>
+            </div>
+            <div class="work-body">
+              <h3 class="work-title">Трёхкомнатная под ключ</h3>
+              <p class="work-desc">Полный 3D-проект, авторский надзор, инженерная доска, декоративная штукатурка.</p>
+              <button
+                type="button"
+                class="btn btn--secondary btn--full"
+                data-calc-area="92"
+                data-calc-tier="design"
+              >
+                Рассчитать похожий ремонт
+              </button>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <div class="work-media">
+              <img src="assets/work-5.jpg" alt="Студия 38 м² — чистовая отделка" loading="lazy" />
+              <span class="work-badge">38 м² · Косметический</span>
+            </div>
+            <div class="work-body">
+              <h3 class="work-title">Студия под сдачу за 24 дня</h3>
+              <p class="work-desc">Шпаклёвка, износостойкий кварцвинил, натяжные потолки, чистовая сантехника.</p>
+              <button
+                type="button"
+                class="btn btn--secondary btn--full"
+                data-calc-area="38"
+                data-calc-tier="cosmetic"
+              >
+                Рассчитать похожий ремонт
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile sticky contact strip -->
+  <div class="mobile-contacts container">
+    <a href="tel:88002018394" class="mobile-contact-link">8 800 201-83-94</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://vk.ru/stroymetrikaru" target="_blank" rel="noopener noreferrer" class="mobile-contact-link">vk.ru/stroymetrikaru</a>
+  </div>
+
+  <!-- Application Modal -->
+  <div class="modal-backdrop" id="estimate-modal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="Закрыть окно">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div id="modal-form-view">
+        <span class="modal-kicker">Бесплатный выезд инженера-сметчика</span>
+        <h2 id="modal-title" class="modal-title">Заявка на точный расчёт сметы</h2>
+        <div class="modal-estimate-chip" id="modal-estimate-summary">
+          54 м² · Стандарт · 513 000 – 594 000 ₽
+        </div>
+
+        <form id="estimate-form" class="lead-form" novalidate>
+          <div class="form-group">
+            <label for="lead-object" class="form-label">Тип объекта</label>
+            <select id="lead-object" name="objectType" class="form-input">
+              <option value="Квартира (новостройка)">Квартира (новостройка)</option>
+              <option value="Квартира (вторичное жильё)">Квартира (вторичное жильё)</option>
+              <option value="Частный дом / коттедж">Частный дом / коттедж</option>
+              <option value="Офис / коммерция">Офис / коммерция</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="lead-name" class="form-label">Ваше имя</label>
+            <input
+              type="text"
+              id="lead-name"
+              name="name"
+              class="form-input"
+              placeholder="Например, Дмитрий"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="lead-phone" class="form-label">Телефон или WhatsApp</label>
+            <input
+              type="tel"
+              id="lead-phone"
+              name="phone"
+              class="form-input"
+              placeholder="+7 (___) ___-__-__"
+              required
+            />
+          </div>
+
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+
+          <button type="submit" class="btn btn--primary btn--full btn--lg">
+            Вызвать сметчика бесплатно
+          </button>
+
+          <p class="form-legal">
+            Выезд, замер и составление детальной сметы бесплатны и ни к чему не обязывают.
+          </p>
+        </form>
+      </div>
+
+      <div id="modal-success-view" class="modal-success" hidden>
+        <div class="success-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6L9 17l-5-5" />
+          </svg>
+        </div>
+        <h2 class="modal-title">Заявка подтверждена!</h2>
+        <p class="modal-subtitle" id="success-summary">
+          Инженер-сметчик «Стройметрики» свяжется с вами в ближайшее время.
+        </p>
+        <div class="success-contacts">
+          <a href="tel:88002018394" class="btn btn--secondary btn--full">Позвонить: 8 800 201-83-94</a>
+          <a href="https://wa.me/79029354545" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--full">
+            Написать в WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

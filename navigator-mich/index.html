@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Автосервис «Навигатор» — Мичуринск | Онлайн-запись YCLIENTS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('navigator-theme');
+        document.documentElement.dataset.theme = saved || 'dark';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb ambient-orb-1"></div>
+    <div class="ambient-orb ambient-orb-2"></div>
+  </div>
+
+  <div class="header-wrap">
+    <header class="site-header">
+      <a href="#top" class="brand" aria-label="Автосервис Навигатор">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.6" opacity="0.45" />
+            <path d="M12 4.5L15.4 13.8L12 11.9L8.6 13.8L12 4.5Z" fill="var(--accent)" />
+            <circle cx="12" cy="16.5" r="1.4" fill="currentColor" opacity="0.7" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Навигатор</span>
+          <span class="brand-city">Автосервис · Мичуринск</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="Навигация">
+        <a href="#booking-widget">Онлайн-запись</a>
+        <a href="#services">Направления</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="yclients-pill" title="Прямая синхронизация с расписанием">
+          <span class="status-dot"></span>
+          <span>YCLIENTS Online</span>
+        </div>
+        <a href="tel:+79158838985" class="header-phone">+7 915 883-89-85</a>
+        <button
+          class="theme-toggle"
+          id="themeToggle"
+          type="button"
+          aria-label="Переключить тему"
+          title="Переключить тему"
+        >
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+        <button type="button" class="btn btn-outline btn-sm" data-open-modal="callback">
+          Записаться
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <main id="top" class="page-main">
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <!-- Left Column: USP & Metrics -->
+        <div class="hero-content">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span>г. Мичуринск · Прямая запись без звонков</span>
+          </div>
+
+          <h1 class="hero-title">
+            Обслуживание авто с&nbsp;<span class="text-accent">онлайн-записью</span> в&nbsp;2&nbsp;клика
+          </h1>
+
+          <p class="hero-subtitle">
+            Плановое ТО, компьютерная диагностика, ремонт ходовой и тормозной системы, шиномонтаж.
+            Ваша заявка попадает напрямую в график мастеров через YCLIENTS — без ожидания на линии.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#booking-widget" class="btn btn-primary">
+              <span>Выбрать время в YCLIENTS</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <button type="button" class="btn btn-glass" data-open-modal="callback">
+              Консультация мастера
+            </button>
+          </div>
+
+          <div class="metrics-grid">
+            <article class="metric-card glass-card">
+              <div class="metric-value">0 мин</div>
+              <div class="metric-label">Ожидания на телефоне — слот фиксируется сразу</div>
+            </article>
+            <article class="metric-card glass-card">
+              <div class="metric-value">4 профиля</div>
+              <div class="metric-label">ТО, диагностика, ходовая и тормоза, шиномонтаж</div>
+            </article>
+            <article class="metric-card glass-card">
+              <div class="metric-value">100%</div>
+              <div class="metric-label">Согласование сметы и объёма работ до старта</div>
+            </article>
+          </div>
+
+          <div class="contacts-bar">
+            <span class="contacts-label">Мессенджеры и соцсети:</span>
+            <div class="contacts-links">
+              <a href="https://t.me/navigator_mich" target="_blank" rel="noopener noreferrer" class="social-chip">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M21.5 4.5L2.5 11.8L9.2 14.3L18.2 7.8L11.4 15.1L17.9 19.8L21.5 4.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                </svg>
+                <span>Telegram</span>
+              </a>
+              <a href="https://wa.me/79092313125" target="_blank" rel="noopener noreferrer" class="social-chip">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 21C16.97 21 21 16.97 21 12C21 7.03 16.97 3 12 3C7.03 3 3 7.03 3 12C3 13.77 3.51 15.42 4.39 16.82L3.2 20.8L7.32 19.65C8.69 20.51 10.29 21 12 21Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                </svg>
+                <span>WhatsApp</span>
+              </a>
+              <a href="https://vk.ru/68navigator" target="_blank" rel="noopener noreferrer" class="social-chip">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8" />
+                  <path d="M7.5 9.5C8.2 13 10.1 15.2 12.2 15.2V9.5M12.2 12.5C13.6 12.5 15 11 15.8 9.5M12.2 12.5C13.9 12.5 15.2 13.9 16.2 15.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>ВКонтакте</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Photo Showcase + Quick YCLIENTS Booking Widget -->
+        <aside class="hero-visual-col" aria-label="Витрина автосервиса и виджет записи">
+          <div class="showcase-frame">
+            <img
+              src="assets/hero.jpg"
+              alt="Чистый ремонтный бокс автосервиса Навигатор в Мичуринске"
+              class="showcase-photo"
+              loading="eager"
+              decoding="async"
+            />
+            <div class="showcase-scrim" aria-hidden="true"></div>
+            <div class="floating-glass-card">
+              <div class="floating-status">
+                <span class="status-dot"></span>
+                <span class="floating-title">YCLIENTS Online · 0 мин ожидания на линии</span>
+              </div>
+              <p class="floating-sub">Свободные окна на сегодня · Посты ТО и диагностики</p>
+            </div>
+          </div>
+
+          <div id="booking-widget" class="widget-card glass-card">
+            <div class="widget-header">
+              <div>
+                <h2 class="widget-title">Быстрая онлайн-запись</h2>
+                <p class="widget-subtitle">Синхронизация с расписанием бокса</p>
+              </div>
+              <span class="yclients-badge">YCLIENTS</span>
+            </div>
+
+            <form id="quick-booking-form" class="widget-form" novalidate>
+              <div class="field-group">
+                <label class="field-label">1. Выберите услугу</label>
+                <div class="service-chips" role="radiogroup" aria-label="Услуга">
+                  <button type="button" class="chip is-active" data-service="Плановое ТО">
+                    Плановое ТО
+                  </button>
+                  <button type="button" class="chip" data-service="Компьютерная диагностика">
+                    Комп. диагностика
+                  </button>
+                  <button type="button" class="chip" data-service="Ремонт ходовой и тормозов">
+                    Ходовая и тормоза
+                  </button>
+                  <button type="button" class="chip" data-service="Шиномонтаж">
+                    Шиномонтаж
+                  </button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label class="field-label">2. Удобное время</label>
+                  <div class="day-toggle" role="radiogroup" aria-label="День записи">
+                    <button type="button" class="day-btn is-active" data-day="Сегодня">Сегодня</button>
+                    <button type="button" class="day-btn" data-day="Завтра">Завтра</button>
+                  </div>
+                </div>
+                <div class="time-slots" role="radiogroup" aria-label="Время записи">
+                  <button type="button" class="slot-btn" data-time="10:30">10:30</button>
+                  <button type="button" class="slot-btn is-active" data-time="13:00">13:00</button>
+                  <button type="button" class="slot-btn" data-time="15:30">15:30</button>
+                  <button type="button" class="slot-btn" data-time="18:00">18:00</button>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="car-input" class="field-label">3. Марка и модель авто</label>
+                  <input
+                    id="car-input"
+                    name="car"
+                    type="text"
+                    class="text-input"
+                    placeholder="Например: Kia Rio, 2020"
+                    required
+                  />
+                </div>
+                <div class="field-group">
+                  <label for="phone-input" class="field-label">4. Телефон для СМС</label>
+                  <input
+                    id="phone-input"
+                    name="phone"
+                    type="tel"
+                    class="text-input"
+                    placeholder="+7 (915) 000-00-00"
+                    required
+                  />
+                </div>
+              </div>
+
+              <p id="widget-error" class="form-error" role="alert" hidden></p>
+
+              <button type="submit" class="btn btn-primary btn-full">
+                Записаться через YCLIENTS / Оставить заявку
+              </button>
+
+              <p class="widget-footnote">
+                Без предоплаты · При необходимости мастер уточнит детали в WhatsApp или Telegram
+              </p>
+            </form>
+
+            <!-- Confirmation State -->
+            <div id="booking-success" class="booking-success" hidden>
+              <div class="success-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                  <path d="M5 13L9 17L19 7" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <h3 class="success-title">Слот предварительно забронирован</h3>
+              <p class="success-desc">
+                Данные переданы в расписание автосервиса «Навигатор». В течение 5 минут придёт подтверждение.
+              </p>
+              <dl class="summary-list">
+                <div class="summary-item">
+                  <dt>Услуга</dt>
+                  <dd id="summary-service">—</dd>
+                </div>
+                <div class="summary-item">
+                  <dt>Время</dt>
+                  <dd id="summary-datetime">—</dd>
+                </div>
+                <div class="summary-item">
+                  <dt>Автомобиль</dt>
+                  <dd id="summary-car">—</dd>
+                </div>
+                <div class="summary-item">
+                  <dt>Телефон</dt>
+                  <dd id="summary-phone">—</dd>
+                </div>
+              </dl>
+              <button type="button" id="reset-widget-btn" class="btn btn-glass btn-full">
+                Оформить ещё одну запись
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Compact Services Section -->
+    <section id="services" class="services-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">4 профильных направления</span>
+            <h2 class="section-title">Ключевые направления сервиса</h2>
+          </div>
+          <p class="section-lead">
+            Выберите нужный профиль — слот подставится в форму онлайн-записи автоматически.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card glass-card">
+            <div class="service-media">
+              <img src="assets/hero.jpg" alt="Плановое техническое обслуживание автомобиля" loading="lazy" decoding="async" />
+              <span class="service-tag">Регламент</span>
+            </div>
+            <div class="service-body">
+              <h3>Плановое ТО</h3>
+              <p>Замена моторного масла, фильтров, свечей, ремней и технических жидкостей строго по пробегу.</p>
+              <button type="button" class="btn btn-glass btn-sm btn-card" data-book-service="Плановое ТО">
+                Записаться на ТО
+              </button>
+            </div>
+          </article>
+
+          <article class="service-card glass-card">
+            <div class="service-media">
+              <img src="assets/diagnostics.jpg" alt="Компьютерная диагностика электронных систем авто" loading="lazy" decoding="async" />
+              <span class="service-tag">Точность</span>
+            </div>
+            <div class="service-body">
+              <h3>Компьютерная диагностика</h3>
+              <p>Дилерское сканирование ЭБУ, чтение и расшифровка ошибок, проверка датчиков и автоэлектрики.</p>
+              <button type="button" class="btn btn-glass btn-sm btn-card" data-book-service="Компьютерная диагностика">
+                Записаться на диагностику
+              </button>
+            </div>
+          </article>
+
+          <article class="service-card glass-card">
+            <div class="service-media">
+              <img src="assets/hero.jpg" alt="Ремонт ходовой и тормозной системы" loading="lazy" decoding="async" />
+              <span class="service-tag">Безопасность</span>
+            </div>
+            <div class="service-body">
+              <h3>Ходовая и тормоза</h3>
+              <p>Устранение стуков подвески, замена колодок, дисков, амортизаторов, шаровых и рулевых тяг.</p>
+              <button type="button" class="btn btn-glass btn-sm btn-card" data-book-service="Ремонт ходовой и тормозов">
+                Проверить ходовую
+              </button>
+            </div>
+          </article>
+
+          <article class="service-card glass-card">
+            <div class="service-media">
+              <img src="assets/diagnostics.jpg" alt="Шиномонтаж и балансировка колёс" loading="lazy" decoding="async" />
+              <span class="service-tag">Без очереди</span>
+            </div>
+            <div class="service-body">
+              <h3>Шиномонтаж</h3>
+              <p>Сезонная смена резины, точная балансировка, проверка давления и аккуратный ремонт проколов.</p>
+              <button type="button" class="btn btn-glass btn-sm btn-card" data-book-service="Шиномонтаж">
+                Выбрать слот шиномонтажа
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Автосервис «Навигатор»</strong> · г. Мичуринск
+      </div>
+      <div class="footer-links">
+        <a href="tel:+79158838985">+7 915 883-89-85</a>
+        <a href="https://t.me/navigator_mich" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="https://wa.me/79092313125" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="https://vk.ru/68navigator" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div id="callback-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card glass-card">
+      <button type="button" class="modal-close" data-close-modal aria-label="Закрыть окно">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <div id="modal-form-view">
+        <span class="yclients-badge">Навигатор · Мичуринск</span>
+        <h2 id="modal-title" class="modal-title">Заявка на сервис или звонок</h2>
+        <p class="modal-subtitle">
+          Оставьте контакты — мастер перезвонит, сориентирует по стоимости и запишет на удобное время.
+        </p>
+
+        <form id="modal-callback-form" class="widget-form" novalidate>
+          <div class="field-group">
+            <label for="modal-car" class="field-label">Марка авто и задача</label>
+            <input
+              id="modal-car"
+              type="text"
+              class="text-input"
+              placeholder="Например: Hyundai Solaris, стук в передней подвеске"
+              required
+            />
+          </div>
+          <div class="field-group">
+            <label for="modal-phone" class="field-label">Номер телефона</label>
+            <input
+              id="modal-phone"
+              type="tel"
+              class="text-input"
+              placeholder="+7 (915) 883-89-85"
+              required
+            />
+          </div>
+          <p id="modal-error" class="form-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary btn-full">Отправить заявку</button>
+        </form>
+      </div>
+
+      <div id="modal-success-view" class="booking-success" hidden>
+        <div class="success-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <path d="M5 13L9 17L19 7" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <h3 class="success-title">Заявка принята</h3>
+        <p class="success-desc">
+          Мы уже передали обращение мастеру-приёмщику. Ожидайте звонка или сообщения в мессенджере.
+        </p>
+        <button type="button" class="btn btn-glass btn-full" data-close-modal>
+          Вернуться на сайт
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
