@@ -1080,9 +1080,13 @@ select {
 /* Responsive */
 @media (max-width: 1024px) {
   .main-nav,
-  .header-actions .btn-primary,
-  .header-phone {
+  .header-actions .btn-primary {
     display: none;
+  }
+
+  .header-phone {
+    font-size: 13px;
+    white-space: nowrap;
   }
 
   .burger-btn {

@@ -1221,7 +1221,10 @@ a.contact-row__value:hover {
   }
 
   .header-phone {
-    display: none;
+    display: inline-flex;
+    font-size: 12px;
+    padding: 6px 10px;
+    white-space: nowrap;
   }
 
   .hero {

@@ -840,9 +840,13 @@ a.contact-value:hover {
 
 /* Responsive (tablets & 390px mobile) */
 @media (max-width: 980px) {
-  .main-nav,
-  .header-phone {
+  .main-nav {
     display: none;
+  }
+
+  .header-phone {
+    font-size: 13px;
+    white-space: nowrap;
   }
 
   .burger-btn {
