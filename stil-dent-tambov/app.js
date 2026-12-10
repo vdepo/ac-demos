@@ -1,126 +1,264 @@
-const SERVICES = {
-  ortho: [
-    { title: 'Металлокерамическая коронка', price: 'от 17 000 ₽', desc: 'Надёжное восстановление жевательных зубов с точной посадкой по слепку.' },
-    { title: 'Коронка из диоксида циркония', price: 'от 35 000 ₽', desc: 'Высокая прочность и естественная прозрачность без металлического каркаса.' },
-    { title: 'Коронка E-max', price: 'от 45 000 ₽', desc: 'Цельнокерамическая эстетика для зоны улыбки — неотличима от живой эмали.' },
-    { title: 'Керамические виниры', price: 'от 45 000 ₽', desc: 'Коррекция формы, цвета и сколов с минимальной обработкой эмали.' },
-    { title: 'Коронка из циркония на имплантат', price: 'от 45 000 ₽', desc: 'Индивидуальный абатмент и плотное прилегание для долгой службы импланта.' },
-    { title: 'Съёмный протез', price: 'от 35 000 ₽', desc: 'Комфортная фиксация и быстрая адаптация при частичной или полной потере зубов.' }
-  ],
-  therapy: [
-    { title: 'Лечение кариеса и пульпита', price: 'после осмотра', desc: 'Бережное удаление поражённых тканей и эстетичная реставрация в цвет зуба.' },
-    { title: 'Лечение каналов под микроскопом', price: 'после осмотра', desc: 'Многократное увеличение для спасения сложных зубов и перелечивания каналов.' },
-    { title: 'Профессиональная гигиена полости рта', price: 'после осмотра', desc: 'Удаление налёта и зубного камня, полировка и укрепление эмали.' },
-    { title: 'Отбеливание зубов', price: 'после осмотра', desc: 'Деликатное осветление эмали под контролем врача-стоматолога.' },
-    { title: 'КТ-диагностика и ОПТГ', price: 'в клинике', desc: '3D-снимок прямо на приёме без поездок в сторонние центры.' },
-    { title: 'Лечение во сне (седация)', price: 'по плану', desc: 'Комфортное лечение без боли и тревоги для пациентов со страхом стоматолога.' }
-  ],
-  implant: [
-    { title: 'Имплантация зубов', price: 'по плану КТ', desc: 'Подбор системы имплантации по данным 3D-томографии с прогнозируемым результатом.' },
-    { title: 'Атравматичное удаление зубов', price: 'после осмотра', desc: 'Аккуратное удаление, включая сложные зубы мудрости, с быстрым заживлением.' },
-    { title: 'Костная пластика и синус-лифтинг', price: 'по плану КТ', desc: 'Подготовка костной ткани для надёжной установки имплантов.' }
-  ],
-  kids: [
-    { title: 'Детская стоматология', price: 'после осмотра', desc: 'Мягкая адаптация, лечение молочных и постоянных зубов без слёз и стресса.' },
-    { title: 'Исправление прикуса и брекеты', price: 'по плану', desc: 'Ортодонтическое лечение для взрослых и подростков с прозрачным графиком визитов.' },
-    { title: 'Профилактический осмотр', price: 'по записи', desc: 'Регулярный контроль эмали и прикуса каждые 6 месяцев.' }
-  ]
-};
+document.addEventListener("DOMContentLoaded", () => {
+  const state = {
+    step: 1,
+    direction: "Лечение под микроскопом",
+    doctor: "Любой свободный специалист",
+    day: "Сегодня",
+    time: "09:00–13:00",
+  };
 
-// Theme toggle
-const themeBtn = document.getElementById('themeToggle');
-const root = document.documentElement;
-const savedTheme = localStorage.getItem('stildent-theme');
-if (savedTheme) root.setAttribute('data-theme', savedTheme);
+  // Elements
+  const burgerBtn = document.getElementById("burgerBtn");
+  const mobileNav = document.getElementById("mobileNav");
+  const bookingForm = document.getElementById("bookingForm");
+  const bookingSuccess = document.getElementById("bookingSuccess");
+  const resetBookingBtn = document.getElementById("resetBookingBtn");
+  const phoneInput = document.getElementById("patientPhone");
+  const phoneError = document.getElementById("phoneError");
 
-themeBtn?.addEventListener('click', () => {
-  const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-  root.setAttribute('data-theme', next);
-  localStorage.setItem('stildent-theme', next);
-});
+  const stepNavButtons = Array.from(document.querySelectorAll("[data-step-nav]"));
+  const stepPanels = Array.from(document.querySelectorAll("[data-step-panel]"));
+  const directionCards = Array.from(document.querySelectorAll("[data-direction]"));
+  const doctorCards = Array.from(document.querySelectorAll("[data-doctor]"));
+  const dayChips = Array.from(document.querySelectorAll("[data-day]"));
+  const timeChips = Array.from(document.querySelectorAll("[data-time]"));
+  const goStepButtons = Array.from(document.querySelectorAll("[data-go-step]"));
 
-// Mobile burger
-const burgerBtn = document.getElementById('burgerBtn');
-const mobileDrawer = document.getElementById('mobileDrawer');
-burgerBtn?.addEventListener('click', () => {
-  const isOpen = !mobileDrawer.hidden;
-  mobileDrawer.hidden = isOpen;
-  burgerBtn.setAttribute('aria-expanded', String(!isOpen));
-});
-mobileDrawer?.querySelectorAll('a').forEach((link) => {
-  link.addEventListener('click', () => {
-    mobileDrawer.hidden = true;
-    burgerBtn.setAttribute('aria-expanded', 'false');
-  });
-});
+  const summaryDirection = document.getElementById("summaryDirection");
+  const summaryDoctor = document.getElementById("summaryDoctor");
+  const doneDirection = document.getElementById("doneDirection");
+  const doneDoctor = document.getElementById("doneDoctor");
+  const doneSlot = document.getElementById("doneSlot");
+  const donePhone = document.getElementById("donePhone");
+  const waDuplicateLink = document.getElementById("waDuplicateLink");
+  const tgDuplicateLink = document.getElementById("tgDuplicateLink");
 
-// Service tabs
-const tabs = document.querySelectorAll('.tab');
-const priceGrid = document.getElementById('priceGrid');
+  const priceTabs = Array.from(document.querySelectorAll("[data-price-tab]"));
+  const pricePanels = Array.from(document.querySelectorAll("[data-price-panel]"));
+  const doctorBookButtons = Array.from(document.querySelectorAll(".doctor-book-btn"));
 
-function renderServices(cat) {
-  const items = SERVICES[cat] || SERVICES.ortho;
-  priceGrid.innerHTML = items.map((item) => `
-    <article class="price-card">
-      <div class="price-card-top">
-        <h3>${item.title}</h3>
-        <span class="price-val">${item.price}</span>
-      </div>
-      <p>${item.desc}</p>
-    </article>
-  `).join('');
-}
-
-tabs.forEach((tab) => {
-  tab.addEventListener('click', () => {
-    tabs.forEach((t) => {
-      t.classList.remove('active');
-      t.setAttribute('aria-selected', 'false');
-    });
-    tab.classList.add('active');
-    tab.setAttribute('aria-selected', 'true');
-    renderServices(tab.dataset.tab);
-  });
-});
-
-// Calculator
-const calcService = document.getElementById('calcService');
-const calcQty = document.getElementById('calcQty');
-const calcQtyVal = document.getElementById('calcQtyVal');
-const optCt = document.getElementById('optCt');
-const optSleep = document.getElementById('optSleep');
-const calcTotal = document.getElementById('calcTotal');
-const waCalcLink = document.getElementById('waCalcLink');
-
-function updateCalc() {
-  const opt = calcService.options[calcService.selectedIndex];
-  const base = Number(opt.dataset.price || 0);
-  const qty = Number(calcQty.value || 1);
-  calcQtyVal.textContent = String(qty);
-
-  let totalText = 'По плану на консультации';
-  if (base > 0) {
-    const sum = base * qty;
-    totalText = `от ${sum.toLocaleString('ru-RU')} ₽`;
+  // Mobile menu
+  function setMenuOpen(open) {
+    if (!burgerBtn || !mobileNav) return;
+    burgerBtn.setAttribute("aria-expanded", String(open));
+    mobileNav.hidden = !open;
   }
-  calcTotal.textContent = totalText;
 
-  const extras = [];
-  if (optCt.checked) extras.push('КТ-диагностика');
-  if (optSleep.checked) extras.push('лечение во сне');
-  const msg = `Здравствуйте! Интересует ${opt.dataset.label} (${qty} ед., ориентир: ${totalText})${extras.length ? ', доп.: ' + extras.join(', ') : ''}. Хочу записаться в Стиль Дент.`;
-  waCalcLink.href = `https://wa.me/79204770077?text=${encodeURIComponent(msg)}`;
-}
+  if (burgerBtn && mobileNav) {
+    burgerBtn.addEventListener("click", () => {
+      const isOpen = burgerBtn.getAttribute("aria-expanded") === "true";
+      setMenuOpen(!isOpen);
+    });
 
-[calcService, calcQty, optCt, optSleep].forEach((el) => el?.addEventListener('input', updateCalc));
-updateCalc();
+    mobileNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setMenuOpen(false));
+    });
+  }
 
-// Booking form (demo)
-const bookingForm = document.getElementById('bookingForm');
-const formStatus = document.getElementById('formStatus');
-bookingForm?.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const name = document.getElementById('clientName').value.trim();
-  formStatus.textContent = `${name || 'Спасибо'}, заявка принята! В рабочей версии сайта она мгновенно улетит администратору в Telegram.`;
-  bookingForm.reset();
+  // Booking wizard
+  function syncSummary() {
+    if (summaryDirection) summaryDirection.textContent = state.direction;
+    if (summaryDoctor) summaryDoctor.textContent = state.doctor;
+  }
+
+  function highlightSelection(elements, attrName, value) {
+    elements.forEach((el) => {
+      const match = el.getAttribute(attrName) === value;
+      el.classList.toggle("is-selected", match);
+    });
+  }
+
+  function goToStep(targetStep) {
+    state.step = targetStep;
+
+    stepNavButtons.forEach((btn) => {
+      const num = Number(btn.getAttribute("data-step-nav"));
+      btn.classList.toggle("is-active", num === targetStep);
+      btn.classList.toggle("is-done", num < targetStep);
+      btn.setAttribute("aria-selected", String(num === targetStep));
+    });
+
+    stepPanels.forEach((panel) => {
+      const num = Number(panel.getAttribute("data-step-panel"));
+      const active = num === targetStep;
+      panel.hidden = !active;
+      panel.classList.toggle("is-active", active);
+    });
+
+    syncSummary();
+  }
+
+  directionCards.forEach((card) => {
+    card.addEventListener("click", () => {
+      state.direction = card.getAttribute("data-direction") || state.direction;
+      highlightSelection(directionCards, "data-direction", state.direction);
+      goToStep(2);
+    });
+  });
+
+  doctorCards.forEach((card) => {
+    card.addEventListener("click", () => {
+      state.doctor = card.getAttribute("data-doctor") || state.doctor;
+      highlightSelection(doctorCards, "data-doctor", state.doctor);
+      goToStep(3);
+    });
+  });
+
+  stepNavButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const num = Number(btn.getAttribute("data-step-nav"));
+      if (bookingSuccess && !bookingSuccess.hidden) return;
+      goToStep(num);
+    });
+  });
+
+  goStepButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const num = Number(btn.getAttribute("data-go-step"));
+      goToStep(num);
+    });
+  });
+
+  dayChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      state.day = chip.getAttribute("data-day") || state.day;
+      highlightSelection(dayChips, "data-day", state.day);
+    });
+  });
+
+  timeChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      state.time = chip.getAttribute("data-time") || state.time;
+      highlightSelection(timeChips, "data-time", state.time);
+    });
+  });
+
+  // Phone input formatting & validation
+  function extractDigits(value) {
+    return value.replace(/\D/g, "");
+  }
+
+  function formatPhoneDisplay(raw) {
+    const digits = extractDigits(raw);
+    if (!digits) return "";
+    let d = digits;
+    if (d.startsWith("8") || d.startsWith("7")) {
+      d = d.slice(1);
+    }
+    d = d.slice(0, 10);
+    let out = "+7";
+    if (d.length > 0) out += " (" + d.slice(0, 3);
+    if (d.length >= 3) out += ")";
+    if (d.length > 3) out += " " + d.slice(3, 6);
+    if (d.length > 6) out += "-" + d.slice(6, 8);
+    if (d.length > 8) out += "-" + d.slice(8, 10);
+    return out;
+  }
+
+  function isPhoneValid(raw) {
+    const digits = extractDigits(raw);
+    return digits.length === 10 || (digits.length === 11 && (digits.startsWith("7") || digits.startsWith("8")));
+  }
+
+  if (phoneInput) {
+    phoneInput.addEventListener("input", () => {
+      phoneInput.value = formatPhoneDisplay(phoneInput.value);
+      if (phoneInput.classList.contains("is-invalid") && isPhoneValid(phoneInput.value)) {
+        phoneInput.classList.remove("is-invalid");
+        if (phoneError) phoneError.hidden = true;
+      }
+    });
+  }
+
+  if (bookingForm) {
+    bookingForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const rawPhone = phoneInput ? phoneInput.value.trim() : "";
+      if (!isPhoneValid(rawPhone)) {
+        if (phoneInput) {
+          phoneInput.classList.add("is-invalid");
+          phoneInput.focus();
+        }
+        if (phoneError) phoneError.hidden = false;
+        return;
+      }
+
+      if (phoneInput) phoneInput.classList.remove("is-invalid");
+      if (phoneError) phoneError.hidden = true;
+
+      const slotText = `${state.day}, ${state.time}`;
+      if (doneDirection) doneDirection.textContent = state.direction;
+      if (doneDoctor) doneDoctor.textContent = state.doctor;
+      if (doneSlot) doneSlot.textContent = slotText;
+      if (donePhone) donePhone.textContent = rawPhone;
+
+      const msg = `Здравствуйте! Запись в Стиль Дент (Тамбов): ${state.direction}, врач — ${state.doctor}, время — ${slotText}, тел. ${rawPhone}`;
+      if (waDuplicateLink) {
+        waDuplicateLink.href = `https://wa.me/79385420430?text=${encodeURIComponent(msg)}`;
+      }
+      if (tgDuplicateLink) {
+        tgDuplicateLink.href = "https://t.me/+79385420430";
+      }
+
+      bookingForm.hidden = true;
+      document.querySelector(".booking-steps")?.setAttribute("hidden", "true");
+      if (bookingSuccess) bookingSuccess.hidden = false;
+    });
+  }
+
+  if (resetBookingBtn) {
+    resetBookingBtn.addEventListener("click", () => {
+      if (bookingSuccess) bookingSuccess.hidden = true;
+      document.querySelector(".booking-steps")?.removeAttribute("hidden");
+      if (bookingForm) bookingForm.hidden = false;
+      if (phoneInput) phoneInput.value = "";
+      goToStep(1);
+    });
+  }
+
+  // Price tabs
+  priceTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const target = tab.getAttribute("data-price-tab");
+      priceTabs.forEach((item) => {
+        const active = item === tab;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-selected", String(active));
+      });
+      pricePanels.forEach((panel) => {
+        const active = panel.getAttribute("data-price-panel") === target;
+        panel.hidden = !active;
+        panel.classList.toggle("is-active", active);
+      });
+    });
+  });
+
+  // Doctor card CTA -> prefill booking widget
+  doctorBookButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const doctor = btn.getAttribute("data-book-doctor");
+      const direction = btn.getAttribute("data-book-direction");
+      if (direction) {
+        state.direction = direction;
+        highlightSelection(directionCards, "data-direction", state.direction);
+      }
+      if (doctor) {
+        state.doctor = doctor;
+        highlightSelection(doctorCards, "data-doctor", state.doctor);
+      }
+      if (bookingSuccess && !bookingSuccess.hidden) {
+        bookingSuccess.hidden = true;
+        document.querySelector(".booking-steps")?.removeAttribute("hidden");
+        if (bookingForm) bookingForm.hidden = false;
+      }
+      goToStep(3);
+      document.getElementById("bookingWidget")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => phoneInput?.focus({ preventScroll: true }), 350);
+    });
+  });
+
+  // Initial highlights
+  highlightSelection(directionCards, "data-direction", state.direction);
+  highlightSelection(doctorCards, "data-doctor", state.doctor);
+  syncSummary();
 });

@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Century21 «Адрес» — Недвижимость в Тамбове</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <meta name="description" content="Живой каталог квартир и домов с фильтрами, ипотечный калькулятор и запись на просмотр. Рейтинг 5.0.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vdepo.github.io/ac-demos/century21-adres/">
+  <meta property="og:title" content="Century21 Адрес — недвижимость в Тамбове | Концепт AC+ Team">
+  <meta property="og:description" content="Живой каталог квартир и домов с фильтрами, ипотечный калькулятор и запись на просмотр. Рейтинг 5.0.">
+  <meta property="og:image" content="https://vdepo.github.io/ac-demos/century21-adres/assets/hero.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23B89B5E%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2226%22%20font-weight%3D%22700%22%20fill%3D%22%23ffffff%22%3EC2%3C/text%3E%3C/svg%3E">
+</head>
+<body data-archetype="split-sidebar-catalog">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Century21 Адрес — на главную">
+        <span class="brand-mark" aria-hidden="true">C21</span>
+        <span class="brand-text">
+          <span class="brand-name">Century21 «Адрес»</span>
+          <span class="brand-sub">Тамбов · рейтинг 5.0</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#catalog">Каталог</a>
+        <a href="#mortgage">Ипотека</a>
+        <a href="#process">Этапы сделки</a>
+        <a href="#booking">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+79304700460" class="header-phone">+7 (930) 470-04-60</a>
+        <a href="#booking" class="btn btn-sm btn-primary">Подобрать объект</a>
+        <button
+          type="button"
+          class="burger-btn"
+          id="burgerBtn"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <nav class="mobile-nav" aria-label="Мобильная навигация">
+        <a href="#catalog">Каталог объектов</a>
+        <a href="#mortgage">Ипотечный калькулятор</a>
+        <a href="#process">Как проходит сделка</a>
+        <a href="#booking">Записаться на просмотр</a>
+      </nav>
+      <div class="mobile-contacts">
+        <a href="tel:+79304700460" class="mobile-phone">+7 (930) 470-04-60</a>
+        <a href="tel:88001006862" class="mobile-phone">8 (800) 100-68-62</a>
+        <div class="mobile-messengers">
+          <a href="https://wa.me/79304700460" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">WhatsApp</a>
+          <a href="https://t.me/+79304700460" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Telegram</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. Компактный редакционный Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">Агентство недвижимости · Тамбов · Пн–Сб 09:00–19:00</div>
+          <h1>Недвижимость в Тамбове без скрытых комиссий — проверенные объекты Century21 Адрес</h1>
+          <p class="hero-lead">
+            Квартиры, частные дома и коммерческие помещения в Центральном, Северном и прибрежных районах Тамбова. Каждая сделка проходит трёхступенчатую проверку по ЕГРН и истории переходов права.
+          </p>
+
+          <div class="hero-metrics" aria-label="Ключевые показатели агентства">
+            <div class="metric-item">
+              <span class="metric-value">5.0</span>
+              <span class="metric-label">рейтинг клиентов</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value">238</span>
+              <span class="metric-label">подтверждённых отзывов</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value">48 ч</span>
+              <span class="metric-label">подбор по параметрам</span>
+            </div>
+          </div>
+
+          <div class="hero-cta">
+            <a href="#catalog" class="btn btn-primary">Смотреть каталог</a>
+            <a href="#mortgage" class="btn btn-outline">Рассчитать ипотеку</a>
+          </div>
+        </div>
+
+        <figure class="hero-media">
+          <img
+            src="assets/hero.jpg"
+            alt="Интерьер современной квартиры в Тамбове от агентства Century21 Адрес"
+            width="1200"
+            height="800"
+          >
+          <figcaption class="hero-caption">
+            <span class="caption-tag">Центр · Советская / Набережная</span>
+            <span>Полное сопровождение от показа до получения выписки из Росреестра</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. Каталог объектов с боковой панелью фильтров -->
+    <section class="catalog-section" id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Актуальная база Тамбова</span>
+            <h2>Каталог проверенных объектов</h2>
+          </div>
+          <div class="catalog-counter" id="catalogCounter" aria-live="polite">
+            Найдено объектов: <strong>6</strong>
+          </div>
+        </div>
+
+        <div class="catalog-layout">
+          <aside class="filter-sidebar" aria-label="Фильтры каталога">
+            <div class="filter-panel">
+              <div class="filter-panel-head">
+                <h3>Подбор по параметрам</h3>
+                <button type="button" class="reset-btn" id="resetFiltersBtn">Сбросить</button>
+              </div>
+
+              <div class="filter-group" data-filter-group="type">
+                <span class="filter-label">Тип недвижимости</span>
+                <div class="chip-group" role="group" aria-label="Тип недвижимости">
+                  <button type="button" class="chip is-active" data-filter="type" data-value="all">Все</button>
+                  <button type="button" class="chip" data-filter="type" data-value="apartment">Квартиры</button>
+                  <button type="button" class="chip" data-filter="type" data-value="house">Дома</button>
+                  <button type="button" class="chip" data-filter="type" data-value="commercial">Коммерция</button>
+                </div>
+              </div>
+
+              <div class="filter-group" data-filter-group="rooms">
+                <span class="filter-label">Количество комнат</span>
+                <div class="chip-group" role="group" aria-label="Количество комнат">
+                  <button type="button" class="chip is-active" data-filter="rooms" data-value="all">Любые</button>
+                  <button type="button" class="chip" data-filter="rooms" data-value="1">1</button>
+                  <button type="button" class="chip" data-filter="rooms" data-value="2">2</button>
+                  <button type="button" class="chip" data-filter="rooms" data-value="3+">3+</button>
+                </div>
+              </div>
+
+              <div class="filter-group" data-filter-group="district">
+                <span class="filter-label">Район Тамбова</span>
+                <div class="chip-group" role="group" aria-label="Район Тамбова">
+                  <button type="button" class="chip is-active" data-filter="district" data-value="all">Все</button>
+                  <button type="button" class="chip" data-filter="district" data-value="Центр">Центр</button>
+                  <button type="button" class="chip" data-filter="district" data-value="Север">Север</button>
+                  <button type="button" class="chip" data-filter="district" data-value="Динамо">Динамо</button>
+                </div>
+              </div>
+
+              <div class="sidebar-note">
+                <p>Не нашли нужный этаж или планировку? Оставьте заявку — пришлём закрытую подборку из 5–7 вариантов за 48 часов.</p>
+                <a href="#booking" class="sidebar-link">Заказать индивидуальный подбор →</a>
+              </div>
+            </div>
+          </aside>
+
+          <div class="catalog-main">
+            <div class="catalog-grid" id="catalogGrid">
+              <!-- Карточка 1 -->
+              <article
+                class="property-card"
+                data-type="apartment"
+                data-rooms="2"
+                data-district="Центр"
+                data-price="6450000"
+                data-title="2-комн. квартира · ул. Советская, 118А"
+              >
+                <div class="card-top">
+                  <span class="badge badge-district">Центр</span>
+                  <span class="badge badge-type">Квартира · 2 комн.</span>
+                </div>
+                <h3 class="property-title">2-комн. квартира с видом на сквер</h3>
+                <p class="property-address">г. Тамбов, ул. Советская, 118А</p>
+                <dl class="property-specs">
+                  <div>
+                    <dt>Площадь</dt>
+                    <dd>64,2 м²</dd>
+                  </div>
+                  <div>
+                    <dt>Этаж</dt>
+                    <dd>6 / 10</dd>
+                  </div>
+                  <div>
+                    <dt>Статус</dt>
+                    <dd>1 собственник</dd>
+                  </div>
+                </dl>
+                <div class="card-footer">
+                  <div class="price-box">
+                    <span class="price-main">6 450 000 ₽</span>
+                    <span class="price-sub">100 467 ₽ / м²</span>
+                  </div>
+                  <div class="card-actions">
+                    <button type="button" class="btn btn-primary btn-sm js-book-btn">Записаться на просмотр</button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Карточка 2 -->
+              <article
+                class="property-card"
+                data-type="apartment"
+                data-rooms="1"
+                data-district="Север"
+                data-price="4290000"
+                data-title="1-комн. квартира · ул. Агапкина, 19"
+              >
+                <div class="card-top">
+                  <span class="badge badge-district">Север</span>
+                  <span class="badge badge-type">Квартира · 1 комн.</span>
+                </div>
+                <h3 class="property-title">1-комн. квартира в новом кирпичном доме</h3>
+                <p class="property-address">г. Тамбов, ул. Агапкина, 19</p>
+                <dl class="property-specs">
+                  <div>
+                    <dt>Площадь</dt>
+                    <dd>41,8 м²</dd>
+                  </div>
+                  <div>
+                    <dt>Этаж</dt>
+                    <dd>4 / 9</dd>
+                  </div>
+                  <div>
+                    <dt>Отделка</dt>
+                    <dd>Под ключ</dd>
+                  </div>
+                </dl>
+                <div class="card-footer">
+                  <div class="price-box">
+                    <span class="price-main">4 290 000 ₽</span>
+                    <span class="price-sub">102 631 ₽ / м²</span>
+                  </div>
+                  <div class="card-actions">
+                    <button type="button" class="btn btn-primary btn-sm js-book-btn">Записаться на просмотр</button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Карточка 3 -->
+              <article
+                class="property-card"
+                data-type="apartment"
+                data-rooms="3+"
+                data-district="Динамо"
+                data-price="8900000"
+                data-title="3-комн. квартира · ул. Набережная, 88"
+              >
+                <div class="card-top">
+                  <span class="badge badge-district">Динамо</span>
+                  <span class="badge badge-type">Квартира · 3 комн.</span>
+                </div>
+                <h3 class="property-title">3-комн. квартира у парка и набережной</h3>
+                <p class="property-address">г. Тамбов, ул. Набережная, 88</p>
+                <dl class="property-specs">
+                  <div>
+                    <dt>Площадь</dt>
+                    <dd>92,5 м²</dd>
+                  </div>
+                  <div>
+                    <dt>Этаж</dt>
+                    <dd>3 / 7</dd>
+                  </div>
+                  <div>
+                    <dt>Окна</dt>
+                    <dd>На канал Цны</dd>
+                  </div>
+                </dl>
+                <div class="card-footer">
+                  <div class="price-box">
+                    <span class="price-main">8 900 000 ₽</span>
+                    <span class="price-sub">96 216 ₽ / м²</span>
+                  </div>
+                  <div class="card-actions">
+                    <button type="button" class="btn btn-primary btn-sm js-book-btn">Записаться на просмотр</button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Карточка 4 -->
+              <article
+                class="property-card"
+                data-type="house"
+                data-rooms="3+"
+                data-district="Север"
+                data-price="11200000"
+                data-title="Коттедж 156 м² · мкр. Радужный, ул. Цветочная, 14"
+              >
+                <div class="card-top">
+                  <span class="badge badge-district">Север</span>
+                  <span class="badge badge-type">Дом · 4 комн.</span>
+                </div>
+                <h3 class="property-title">Кирпичный дом с участком 8 соток</h3>
+                <p class="property-address">г. Тамбов, мкр. Радужный, ул. Цветочная, 14</p>
+                <dl class="property-specs">
+                  <div>
+                    <dt>Площадь</dt>
+                    <dd>156 м²</dd>
+                  </div>
+                  <div>
+                    <dt>Этажность</dt>
+                    <dd>2 этажа</dd>
+                  </div>
+                  <div>
+                    <dt>Коммуникации</dt>
+                    <dd>Газ, септик</dd>
+                  </div>
+                </dl>
+                <div class="card-footer">
+                  <div class="price-box">
+                    <span class="price-main">11 200 000 ₽</span>
+                    <span class="price-sub">71 795 ₽ / м²</span>
+                  </div>
+                  <div class="card-actions">
+                    <button type="button" class="btn btn-primary btn-sm js-book-btn">Записаться на просмотр</button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Карточка 5 -->
+              <article
+                class="property-card"
+                data-type="house"
+                data-rooms="3+"
+                data-district="Динамо"
+                data-price="9750000"
+                data-title="Дом 124 м² · р-н Динамо, ул. Тельмана, 42"
+              >
+                <div class="card-top">
+                  <span class="badge badge-district">Динамо</span>
+                  <span class="badge badge-type">Дом · 3 комн.</span>
+                </div>
+                <h3 class="property-title">Тёплый дом у леса в черте города</h3>
+                <p class="property-address">г. Тамбов, р-н Динамо, ул. Тельмана, 42</p>
+                <dl class="property-specs">
+                  <div>
+                    <dt>Площадь</dt>
+                    <dd>124 м²</dd>
+                  </div>
+                  <div>
+                    <dt>Этажность</dt>
+                    <dd>1 этаж</dd>
+                  </div>
+                  <div>
+                    <dt>Участок</dt>
+                    <dd>6,5 соток ИЖС</dd>
+                  </div>
+                </dl>
+                <div class="card-footer">
+                  <div class="price-box">
+                    <span class="price-main">9 750 000 ₽</span>
+                    <span class="price-sub">78 629 ₽ / м²</span>
+                  </div>
+                  <div class="card-actions">
+                    <button type="button" class="btn btn-primary btn-sm js-book-btn">Записаться на просмотр</button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Карточка 6 -->
+              <article
+                class="property-card"
+                data-type="commercial"
+                data-rooms="all"
+                data-district="Центр"
+                data-price="13800000"
+                data-title="Коммерческое помещение 110 м² · ул. Коммунальная, 25"
+              >
+                <div class="card-top">
+                  <span class="badge badge-district">Центр</span>
+                  <span class="badge badge-type">Коммерция</span>
+                </div>
+                <h3 class="property-title">Помещение свободного назначения на первой линии</h3>
+                <p class="property-address">г. Тамбов, ул. Коммунальная, 25</p>
+                <dl class="property-specs">
+                  <div>
+                    <dt>Площадь</dt>
+                    <dd>110 м²</dd>
+                  </div>
+                  <div>
+                    <dt>Этаж</dt>
+                    <dd>1 / 5 (вход)</dd>
+                  </div>
+                  <div>
+                    <dt>Мощность</dt>
+                    <dd>25 кВт</dd>
+                  </div>
+                </dl>
+                <div class="card-footer">
+                  <div class="price-box">
+                    <span class="price-main">13 800 000 ₽</span>
+                    <span class="price-sub">125 455 ₽ / м²</span>
+                  </div>
+                  <div class="card-actions">
+                    <button type="button" class="btn btn-primary btn-sm js-book-btn">Записаться на просмотр</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="empty-state" id="emptyState" hidden>
+              <h3>По выбранным параметрам объектов нет</h3>
+              <p>Попробуйте снять один из фильтров или закажите индивидуальный подбор по вашей цене и району Тамбова.</p>
+              <button type="button" class="btn btn-outline btn-sm" id="emptyResetBtn">Показать все 6 объектов</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Ипотечный калькулятор -->
+    <section class="mortgage-section" id="mortgage">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Финансовый расчёт</span>
+            <h2>Ипотечный калькулятор</h2>
+          </div>
+          <p class="section-subtitle">
+            Оцените ежемесячный платёж и итоговую переплату до подачи заявки в банк. Поможем оформить семейную, IT или базовую программу.
+          </p>
+        </div>
+
+        <div class="mortgage-grid">
+          <div class="mortgage-controls">
+            <div class="calc-field">
+              <div class="calc-field-head">
+                <label for="calcPriceInput">Стоимость объекта, ₽</label>
+                <input type="number" id="calcPriceInput" min="1500000" max="30000000" step="50000" value="6450000">
+              </div>
+              <input type="range" id="calcPriceRange" min="1500000" max="30000000" step="50000" value="6450000" aria-label="Ползунок стоимости объекта">
+              <div class="range-limits"><span>1,5 млн ₽</span><span>30 млн ₽</span></div>
+            </div>
+
+            <div class="calc-field">
+              <div class="calc-field-head">
+                <label for="calcDownInput">Первый взнос, %</label>
+                <input type="number" id="calcDownInput" min="10" max="80" step="1" value="20">
+              </div>
+              <input type="range" id="calcDownRange" min="10" max="80" step="1" value="20" aria-label="Ползунок первого взноса">
+              <div class="range-limits"><span>10%</span><span id="calcDownRub">1 290 000 ₽</span><span>80%</span></div>
+            </div>
+
+            <div class="calc-field-row">
+              <div class="calc-field">
+                <div class="calc-field-head">
+                  <label for="calcTermInput">Срок, лет</label>
+                  <input type="number" id="calcTermInput" min="1" max="30" step="1" value="20">
+                </div>
+                <input type="range" id="calcTermRange" min="1" max="30" step="1" value="20" aria-label="Ползунок срока ипотеки">
+                <div class="range-limits"><span>1 год</span><span>30 лет</span></div>
+              </div>
+
+              <div class="calc-field">
+                <div class="calc-field-head">
+                  <label for="calcRateInput">Ставка, %</label>
+                  <input type="number" id="calcRateInput" min="2" max="30" step="0.1" value="18.5">
+                </div>
+                <input type="range" id="calcRateRange" min="2" max="30" step="0.1" value="18.5" aria-label="Ползунок процентной ставки">
+                <div class="range-limits"><span>2%</span><span>30%</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mortgage-summary">
+            <div class="summary-label">Ежемесячный платёж</div>
+            <div class="summary-payment" id="monthlyPayment">82 048 ₽/мес</div>
+
+            <dl class="summary-details">
+              <div>
+                <dt>Сумма кредита</dt>
+                <dd id="loanAmount">5 160 000 ₽</dd>
+              </div>
+              <div>
+                <dt>Первый взнос</dt>
+                <dd id="downPaymentAmount">1 290 000 ₽</dd>
+              </div>
+              <div>
+                <dt>Переплата за весь срок</dt>
+                <dd id="totalOverpayment">14 531 520 ₽</dd>
+              </div>
+              <div>
+                <dt>Общая выплата банку</dt>
+                <dd id="totalPayout">19 691 520 ₽</dd>
+              </div>
+            </dl>
+
+            <a href="#booking" class="btn btn-primary btn-block" id="applyMortgageBtn">Подобрать банк и ставку</a>
+            <p class="summary-disclaimer">Расчёт предварительный. Точный график зависит от программы банка и подтверждения дохода.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Как мы проводим сделку -->
+    <section class="process-section" id="process">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Прозрачный регламент</span>
+            <h2>Как мы проводим сделку с юрпроверкой</h2>
+          </div>
+          <p class="section-subtitle">Фиксируем условия на берегу — никаких скрытых доплат после подписания договора.</p>
+        </div>
+
+        <ol class="process-grid">
+          <li class="process-step">
+            <span class="step-num">01</span>
+            <h3>Проверка собственника и ЕГРН</h3>
+            <p>Запрашиваем расширенную выписку ЕГРН, проверяем обременения, аресты, долги по капремонту, маткапитал и историю переходов прав.</p>
+          </li>
+          <li class="process-step">
+            <span class="step-num">02</span>
+            <h3>Фиксация цены и аванс</h3>
+            <p>Согласуем с продавцом итоговую стоимость, сроки освобождения объекта и подписываем безопасный договор аванса с юристом.</p>
+          </li>
+          <li class="process-step">
+            <span class="step-num">03</span>
+            <h3>Ипотека и безопасный расчёт</h3>
+            <p>Собираем пакет документов для банка, организуем оценку и расчёт через аккредитив или сервис безопасных расчётов.</p>
+          </li>
+          <li class="process-step">
+            <span class="step-num">04</span>
+            <h3>Росреестр и передача ключей</h3>
+            <p>Сопровождаем подписание ДКП в МФЦ или электронно, контролируем переход права собственности и подписание акта приёма-передачи.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5. Форма заявки и контакты -->
+    <section class="booking-section" id="booking">
+      <div class="container booking-grid">
+        <div class="booking-info">
+          <span class="section-kicker">Консультация и показы в Тамбове</span>
+          <h2>Запишитесь на просмотр или подбор объекта</h2>
+          <p class="booking-desc">
+            Отвечаем в течение 15 минут в рабочее время (Пн–Сб 09:00–19:00). Согласуем удобное время просмотра и заранее подготовим пакет документов по объекту.
+          </p>
+
+          <figure class="booking-preview">
+            <img
+              src="assets/hero.jpg"
+              alt="Офис и объекты Century21 Адрес в Тамбове"
+              width="1200"
+              height="800"
+            >
+          </figure>
+
+          <div class="contact-cards">
+            <div class="contact-row">
+              <span class="contact-label">Телефоны офиса</span>
+              <div class="contact-links">
+                <a href="tel:+79304700460">+7 (930) 470-04-60</a>
+                <a href="tel:88001006862">8 (800) 100-68-62</a>
+              </div>
+            </div>
+            <div class="contact-row">
+              <span class="contact-label">Мессенджеры</span>
+              <div class="contact-links">
+                <a href="https://wa.me/79304700460" target="_blank" rel="noopener noreferrer" class="messenger-pill">WhatsApp</a>
+                <a href="https://t.me/+79304700460" target="_blank" rel="noopener noreferrer" class="messenger-pill">Telegram</a>
+              </div>
+            </div>
+            <div class="contact-row">
+              <span class="contact-label">График работы</span>
+              <span>Пн–Сб 09:00–19:00</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="booking-form" id="bookingForm" novalidate>
+          <h3>Заявка на просмотр / подбор</h3>
+
+          <div class="form-field">
+            <label for="selectedObjectInput">Интересующий объект или запрос</label>
+            <input
+              type="text"
+              id="selectedObjectInput"
+              name="object"
+              placeholder="Например: 2-комн. квартира в Центре или свой запрос"
+            >
+          </div>
+
+          <div class="form-field">
+            <label for="clientNameInput">Ваше имя</label>
+            <input
+              type="text"
+              id="clientNameInput"
+              name="name"
+              placeholder="Иван"
+              required
+            >
+          </div>
+
+          <div class="form-field">
+            <label for="clientPhoneInput">Телефон для связи</label>
+            <input
+              type="tel"
+              id="clientPhoneInput"
+              name="phone"
+              placeholder="+7 (930) 000-00-00"
+              required
+            >
+          </div>
+
+          <div class="form-field">
+            <label for="clientChannelSelect">Где удобнее получить подборку?</label>
+            <select id="clientChannelSelect" name="channel">
+              <option value="phone">Звонок специалиста</option>
+              <option value="whatsapp">WhatsApp</option>
+              <option value="telegram">Telegram</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Отправить заявку</button>
+          <p class="form-note">Комиссия фиксируется до начала работы и оплачивается по факту сделки.</p>
+          <div class="form-status" id="formStatus" role="status" aria-live="polite" hidden></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-title">Century21 «Адрес»</span>
+        <p>Агентство недвижимости в Тамбове · Рейтинг 5.0 (238 отзывов) · Пн–Сб 09:00–19:00</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="tel:+79304700460">+7 (930) 470-04-60</a>
+        <a href="tel:88001006862">8 (800) 100-68-62</a>
+        <a href="https://wa.me/79304700460" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="https://t.me/+79304700460" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
