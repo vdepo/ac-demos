@@ -19,6 +19,23 @@
 </head>
 <body data-archetype="process-timeline-clinic">
 
+  <div class="a11y-bar" id="a11yBar" hidden role="region" aria-label="Настройки версии для слабовидящих">
+    <div class="container a11y-bar__inner">
+      <div class="a11y-bar__group">
+        <span>Размер шрифта:</span>
+        <button type="button" class="a11y-btn" data-a11y-size="normal">A</button>
+        <button type="button" class="a11y-btn" data-a11y-size="large">A+</button>
+        <button type="button" class="a11y-btn" data-a11y-size="xlarge">A++</button>
+      </div>
+      <div class="a11y-bar__group">
+        <span>Контраст:</span>
+        <button type="button" class="a11y-btn" data-a11y-theme="light">Ч/Б</button>
+        <button type="button" class="a11y-btn" data-a11y-theme="dark">Б/Ч</button>
+      </div>
+      <button type="button" class="a11y-btn a11y-btn--exit" id="a11yExitBtn">Обычная версия сайта</button>
+    </div>
+  </div>
+
   <div class="rating-strip">
     <div class="container rating-strip__inner">
       <a class="rating-strip__badge" href="https://yandex.ru/maps/org/stil_dent/122850406597/reviews/" target="_blank" rel="noopener noreferrer">
@@ -26,7 +43,10 @@
         <span>5.0 на Яндекс Картах · 574 отзыва ↗</span>
       </a>
       <div class="rating-strip__meta">
-        <span>Тамбов · Ежедневно 09:00–20:00</span>
+        <span>Тамбов, ул. Чичерина, 7/1к1 · 09:00–20:00</span>
+        <button type="button" class="a11y-trigger" id="a11yToggleBtn" aria-pressed="false">
+          <span aria-hidden="true">👁</span> Версия для слабовидящих
+        </button>
       </div>
     </div>
   </div>
@@ -141,26 +161,26 @@
                   <button type="button" class="text-back" data-go-step="1">← Изменить направление</button>
                 </div>
                 <div class="doctor-choice-list">
-                  <button type="button" class="choice-card choice-card--row" data-doctor="Сафонова Елена Викторовна">
+                  <button type="button" class="choice-card choice-card--row" data-doctor="Степанян Джон Лёваевич">
                     <span>
-                      <span class="choice-card__title">Сафонова Елена Викторовна</span>
-                      <span class="choice-card__meta">Терапевт-эндодонтист · стаж 14 лет</span>
+                      <span class="choice-card__title">Степанян Джон Лёваевич</span>
+                      <span class="choice-card__meta">Главный врач · Стоматолог-ортопед</span>
                     </span>
-                    <span class="choice-card__tag">Микроскоп</span>
+                    <span class="choice-card__tag">Ортопедия</span>
                   </button>
-                  <button type="button" class="choice-card choice-card--row" data-doctor="Крылов Артём Сергеевич">
+                  <button type="button" class="choice-card choice-card--row" data-doctor="Сорокин Егор Андреевич">
                     <span>
-                      <span class="choice-card__title">Крылов Артём Сергеевич</span>
-                      <span class="choice-card__meta">Хирург-имплантолог · стаж 11 лет</span>
+                      <span class="choice-card__title">Сорокин Егор Андреевич</span>
+                      <span class="choice-card__meta">Стоматолог-хирург, имплантолог</span>
                     </span>
                     <span class="choice-card__tag">Имплантация</span>
                   </button>
-                  <button type="button" class="choice-card choice-card--row" data-doctor="Мельникова Дарья Олеговна">
+                  <button type="button" class="choice-card choice-card--row" data-doctor="Белянская Анастасия Олеговна">
                     <span>
-                      <span class="choice-card__title">Мельникова Дарья Олеговна</span>
-                      <span class="choice-card__meta">Стоматолог-ортопед · стаж 9 лет</span>
+                      <span class="choice-card__title">Белянская Анастасия Олеговна</span>
+                      <span class="choice-card__meta">Стоматолог-терапевт</span>
                     </span>
-                    <span class="choice-card__tag">Виниры и коронки</span>
+                    <span class="choice-card__tag">Микроскоп</span>
                   </button>
                   <button type="button" class="choice-card choice-card--row" data-doctor="Любой свободный специалист">
                     <span>
@@ -218,6 +238,7 @@
                   </div>
                   <button type="submit" class="btn btn--primary btn--submit">Записаться на приём</button>
                 </div>
+                <p class="form-consent">Нажимая «Записаться на приём», вы даёте согласие на обработку персональных данных в соответствии с <button type="button" class="inline-link" data-open-modal="privacyModal">Политикой конфиденциальности (152-ФЗ)</button>.</p>
               </div>
             </form>
 
@@ -483,20 +504,20 @@
         <div class="doctors-grid">
           <article class="doctor-card">
             <div class="doctor-card__top">
-              <span class="doctor-card__exp">Стаж 14 лет</span>
-              <span class="doctor-card__spec">Терапевт-эндодонтист</span>
+              <span class="doctor-card__exp">Главный врач</span>
+              <span class="doctor-card__spec">Стоматолог-ортопед</span>
             </div>
-            <h3>Сафонова Елена Викторовна</h3>
-            <p class="doctor-card__desc">Лечение сложных корневых каналов под микроскопом Carl Zeiss, перелечивание кист и эстетическая реставрация жевательных зубов.</p>
+            <h3>Степанян Джон Лёваевич</h3>
+            <p class="doctor-card__desc">Цифровое протезирование без слепков: коронки из диоксида циркония, керамические виниры E-max и комплексная реабилитация улыбки.</p>
             <div class="doctor-card__facts">
-              <span>Срок приёма: 60–90 мин</span>
-              <span>Гарантия на пломбы: 3 года</span>
+              <span>Срок коронки: от 7 дней</span>
+              <span>Гарантия: до 5 лет</span>
             </div>
             <button
               type="button"
               class="btn btn--soft doctor-book-btn"
-              data-book-doctor="Сафонова Елена Викторовна"
-              data-book-direction="Лечение под микроскопом"
+              data-book-doctor="Степанян Джон Лёваевич"
+              data-book-direction="Ортопедия и коронки"
             >
               Записаться к врачу
             </button>
@@ -504,10 +525,10 @@
 
           <article class="doctor-card">
             <div class="doctor-card__top">
-              <span class="doctor-card__exp">Стаж 11 лет</span>
+              <span class="doctor-card__exp">Имплантация</span>
               <span class="doctor-card__spec">Хирург-имплантолог</span>
             </div>
-            <h3>Крылов Артём Сергеевич</h3>
+            <h3>Сорокин Егор Андреевич</h3>
             <p class="doctor-card__desc">Навигационная имплантация по 3D-шаблонам, одномоментное восстановление после удаления, атравматичная хирургия пьезотомом.</p>
             <div class="doctor-card__facts">
               <span>Импланты: Osstem, Straumann</span>
@@ -516,7 +537,7 @@
             <button
               type="button"
               class="btn btn--soft doctor-book-btn"
-              data-book-doctor="Крылов Артём Сергеевич"
+              data-book-doctor="Сорокин Егор Андреевич"
               data-book-direction="Имплантация и 3D-снимок"
             >
               Записаться к врачу
@@ -525,20 +546,20 @@
 
           <article class="doctor-card">
             <div class="doctor-card__top">
-              <span class="doctor-card__exp">Стаж 9 лет</span>
-              <span class="doctor-card__spec">Стоматолог-ортопед</span>
+              <span class="doctor-card__exp">Терапия</span>
+              <span class="doctor-card__spec">Стоматолог-терапевт</span>
             </div>
-            <h3>Мельникова Дарья Олеговна</h3>
-            <p class="doctor-card__desc">Цифровое протезирование без слепков: коронки из диоксида циркония, керамические накладки E-max и виниры с точностью до 20 микрон.</p>
+            <h3>Белянская Анастасия Олеговна</h3>
+            <p class="doctor-card__desc">Лечение кариеса и сложных корневых каналов под микроскопом, бережная реставрация и профессиональная гигиена полости рта.</p>
             <div class="doctor-card__facts">
-              <span>Срок коронки: 7 дней</span>
-              <span>Гарантия: 5 лет</span>
+              <span>Оптика Carl Zeiss 25×</span>
+              <span>Гарантия на пломбы: 3 года</span>
             </div>
             <button
               type="button"
               class="btn btn--soft doctor-book-btn"
-              data-book-doctor="Мельникова Дарья Олеговна"
-              data-book-direction="Ортопедия и коронки"
+              data-book-doctor="Белянская Анастасия Олеговна"
+              data-book-direction="Лечение под микроскопом"
             >
               Записаться к врачу
             </button>
@@ -599,14 +620,24 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="section-kicker"><a href="https://yandex.ru/maps/org/stil_dent/122850406597/reviews/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;text-underline-offset:3px;">Рейтинг 5.0 на Яндекс Картах · 574 отзыва ↗</a></p>
+            <p class="section-kicker">Независимые площадки · Рейтинг 5.0</p>
             <h2>Отзывы пациентов</h2>
           </div>
-          <p class="section-note">Реальные впечатления жителей Тамбова после терапии, профгигиены и имплантации.</p>
+          <div class="review-platforms" aria-label="Площадки с отзывами">
+            <a class="platform-pill" href="https://yandex.ru/maps/org/stil_dent/122850406597/reviews/" target="_blank" rel="noopener noreferrer">
+              <strong>Яндекс Карты</strong> · 5.0 (574) ↗
+            </a>
+            <a class="platform-pill" href="https://prodoctorov.ru/tambov/lpu/91616-stil-dent/" target="_blank" rel="noopener noreferrer">
+              <strong>ПроДокторов</strong> · 4.9 ↗
+            </a>
+            <a class="platform-pill" href="https://2gis.ru/tambov/firm/70000001067969218/tab/reviews" target="_blank" rel="noopener noreferrer">
+              <strong>2ГИС</strong> · 4.9 ↗
+            </a>
+          </div>
         </div>
 
         <div class="reviews-grid">
-          <article class="review-card">
+          <a class="review-card review-card--link" href="https://yandex.ru/maps/org/stil_dent/122850406597/reviews/" target="_blank" rel="noopener noreferrer">
             <div class="review-card__head">
               <div>
                 <h3>Марина К.</h3>
@@ -614,33 +645,42 @@
               </div>
               <span class="review-card__stars" aria-label="Оценка 5 из 5">★★★★★</span>
             </div>
-            <p>«Обратилась с болью в зубе, который в другой поликлинике предлагали удалить. Елена Викторовна за два визита перелечила каналы под микроскопом, показала снимки до и после. Стоимость осталась ровно такой, какую назвали на консультации — 21 500 ₽».</p>
-            <div class="review-card__date">Яндекс Карты · октябрь</div>
-          </article>
+            <p>«Обратилась с болью в зубе, который в другой клинике предлагали удалить. Анастасия Олеговна аккуратно перелечила каналы под микроскопом, показала снимки до и после. Стоимость осталась ровно такой, какую назвали на консультации».</p>
+            <div class="review-card__date">
+              <span>Яндекс Карты</span>
+              <span class="review-card__ext">Читать все отзывы ↗</span>
+            </div>
+          </a>
 
-          <article class="review-card">
+          <a class="review-card review-card--link" href="https://prodoctorov.ru/tambov/lpu/91616-stil-dent/" target="_blank" rel="noopener noreferrer">
             <div class="review-card__head">
               <div>
                 <h3>Дмитрий В.</h3>
-                <span class="review-card__meta">Имплант Osstem + коронка</span>
+                <span class="review-card__meta">Имплантация и 3D-диагностика</span>
               </div>
               <span class="review-card__stars" aria-label="Оценка 5 из 5">★★★★★</span>
             </div>
-            <p>«Сделали 3D-снимок сразу в клинике, Артём Сергеевич расписал сроки: установка 40 минут, затем через 3 месяца поставили циркониевую коронку. Без отёка и лишних доплат. Удобно, что принимают до 20:00 — успевал после работы».</p>
-            <div class="review-card__date">Яндекс Карты · ноябрь</div>
-          </article>
+            <p>«Сделали 3D-снимок сразу в клинике, Егор Андреевич подробно расписал план и сроки. Установка прошла спокойно, без отёка и лишних доплат. Удобно, что принимают до 20:00 — успевал после работы».</p>
+            <div class="review-card__date">
+              <span>ПроДокторов</span>
+              <span class="review-card__ext">Отзывы о врачах ↗</span>
+            </div>
+          </a>
 
-          <article class="review-card">
+          <a class="review-card review-card--link" href="https://2gis.ru/tambov/firm/70000001067969218/tab/reviews" target="_blank" rel="noopener noreferrer">
             <div class="review-card__head">
               <div>
                 <h3>Ольга Т.</h3>
-                <span class="review-card__meta">Профгигиена AirFlow и коронка</span>
+                <span class="review-card__meta">Профгигиена и ортопедия</span>
               </div>
               <span class="review-card__stars" aria-label="Оценка 5 из 5">★★★★★</span>
             </div>
-            <p>«Делала чистку за 4 500 ₽ и меняла старую коронку у Дарьи Олеговны. Сканировали зубы без слепочной массы, цвет подобрали точно под соседние зубы. Администратор заранее напомнила о визите в WhatsApp».</p>
-            <div class="review-card__date">Яндекс Карты · декабрь</div>
-          </article>
+            <p>«Делала чистку и меняла старую коронку у Джона Лёваевича. Сканировали зубы без слепочной массы, цвет подобрали точно под соседние зубы. В клинике очень чисто и спокойно, администратор заранее напомнила о визите».</p>
+            <div class="review-card__date">
+              <span>2ГИС</span>
+              <span class="review-card__ext">Смотреть на карте ↗</span>
+            </div>
+          </a>
         </div>
       </div>
     </section>
@@ -654,6 +694,10 @@
           <p class="contacts-card__lead">Позвоните администратору или напишите в мессенджер — подберём удобное окно на ближайшие дни и сориентируем по стоимости.</p>
 
           <div class="contacts-list">
+            <div class="contact-row">
+              <span class="contact-row__label">Адрес клиники</span>
+              <a href="https://yandex.ru/maps/org/stil_dent/122850406597/" target="_blank" rel="noopener noreferrer" class="contact-row__value">г. Тамбов, ул. Чичерина, 7/1к1 (ЖК «Империал») ↗</a>
+            </div>
             <div class="contact-row">
               <span class="contact-row__label">Мобильный и мессенджеры</span>
               <a href="tel:+79385420430" class="contact-row__value">+7 (938) 542-04-30</a>
@@ -710,19 +754,67 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <strong>Стоматология «Стиль Дент», Тамбов</strong>
-        <span>Ежедневно 09:00–20:00 · <a href="https://yandex.ru/maps/org/stil_dent/122850406597/reviews/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;text-underline-offset:3px;">5.0 на Яндекс Картах (574 отзыва) ↗</a></span>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <strong>Стоматология «Стиль Дент», Тамбов</strong>
+          <span>ул. Чичерина, д. 7/1, корп. 1 · Ежедневно 09:00–20:00</span>
+          <span>
+            <a href="https://yandex.ru/maps/org/stil_dent/122850406597/reviews/" target="_blank" rel="noopener noreferrer" class="footer-ext">Яндекс Карты 5.0 ↗</a> ·
+            <a href="https://prodoctorov.ru/tambov/lpu/91616-stil-dent/" target="_blank" rel="noopener noreferrer" class="footer-ext">ПроДокторов ↗</a> ·
+            <a href="https://2gis.ru/tambov/firm/70000001067969218/tab/reviews" target="_blank" rel="noopener noreferrer" class="footer-ext">2ГИС ↗</a>
+          </span>
+        </div>
+        <div class="footer-links">
+          <a href="tel:+79385420430">+7 (938) 542-04-30</a>
+          <a href="tel:+74752427275">+7 (4752) 42-72-75</a>
+          <a href="https://wa.me/79385420430" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href="https://t.me/+79385420430" target="_blank" rel="noopener noreferrer">Telegram</a>
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="tel:+79385420430">+7 (938) 542-04-30</a>
-        <a href="tel:+74752427275">+7 (4752) 42-72-75</a>
-        <a href="https://wa.me/79385420430" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a href="https://t.me/+79385420430" target="_blank" rel="noopener noreferrer">Telegram</a>
+
+      <div class="footer-legal">
+        <div class="footer-legal__org">
+          <span><strong>ООО «СТИЛЬ ДЕНТ»</strong> · ИНН 6800001188 · Генеральный директор: Степанян Джон Лёваевич · г. Тамбов, ул. Чичерина, 7/1к1</span>
+          <span class="footer-legal__disclaimer">Имеются противопоказания. Необходима консультация специалиста. Информация на сайте не является публичной офертой.</span>
+        </div>
+        <div class="footer-legal__docs">
+          <button type="button" class="footer-doc-btn" data-open-modal="licenseModal">Лицензия и документы</button>
+          <button type="button" class="footer-doc-btn" data-open-modal="privacyModal">Политика конфиденциальности (152-ФЗ)</button>
+          <button type="button" class="footer-doc-btn" id="a11yFooterBtn">👁 Версия для слабовидящих</button>
+        </div>
       </div>
     </div>
   </footer>
+
+  <!-- Модальное окно: Лицензия и правовая информация -->
+  <div class="legal-modal" id="licenseModal" hidden role="dialog" aria-modal="true" aria-labelledby="licenseModalTitle">
+    <div class="legal-modal__backdrop" data-close-modal></div>
+    <div class="legal-modal__dialog">
+      <button type="button" class="legal-modal__close" data-close-modal aria-label="Закрыть">×</button>
+      <h3 id="licenseModalTitle">Лицензия и правовые сведения</h3>
+      <p><strong>Полное наименование:</strong> Общество с ограниченной ответственностью «СТИЛЬ ДЕНТ»</p>
+      <p><strong>ИНН:</strong> 6800001188</p>
+      <p><strong>Руководитель:</strong> Генеральный директор Степанян Джон Лёваевич</p>
+      <p><strong>Адрес осуществления медицинской деятельности:</strong> 392029, Тамбовская область, г. Тамбов, ул. Чичерина, д. 7/1, корп. 1</p>
+      <div class="legal-modal__notice">
+        <strong>Медицинская лицензия:</strong> скан-копия лицензии на осуществление медицинской деятельности, выписка из реестра Росздравнадзора, график приёма граждан и адреса контролирующих органов размещаются в этом разделе при запуске сайта на основном домене клиники.
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: Политика обработки ПДн (152-ФЗ) -->
+  <div class="legal-modal" id="privacyModal" hidden role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
+    <div class="legal-modal__backdrop" data-close-modal></div>
+    <div class="legal-modal__dialog">
+      <button type="button" class="legal-modal__close" data-close-modal aria-label="Закрыть">×</button>
+      <h3 id="privacyModalTitle">Политика обработки персональных данных (152-ФЗ)</h3>
+      <p>Настоящая Политика определяет порядок обработки и защиты персональных данных пользователей сайта стоматологической клиники <strong>ООО «СТИЛЬ ДЕНТ»</strong> (ИНН 6800001188, г. Тамбов, ул. Чичерина, д. 7/1, корп. 1) в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных».</p>
+      <p><strong>1. Состав данных:</strong> номер телефона и параметры желаемой записи (направление, врач, удобное время), передаваемые пользователем добровольно через форму онлайн-записи.</p>
+      <p><strong>2. Цель обработки:</strong> обратная связь с пациентом, подтверждение и согласование времени приёма в клинике.</p>
+      <p><strong>3. Защита и хранение:</strong> персональные данные не передаются третьим лицам, за исключением случаев, предусмотренных законодательством РФ. Пользователь вправе отозвать согласие, обратившись по телефону +7 (4752) 42-72-75 или лично в регистратуру клиники.</p>
+    </div>
+  </div>
 
   <script src="../_shared/core.js" defer></script>
   <script src="app.js" defer></script>

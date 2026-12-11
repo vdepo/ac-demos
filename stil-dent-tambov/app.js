@@ -261,4 +261,98 @@ document.addEventListener("DOMContentLoaded", () => {
   highlightSelection(directionCards, "data-direction", state.direction);
   highlightSelection(doctorCards, "data-doctor", state.doctor);
   syncSummary();
+
+  // Legal modals (License & 152-FZ)
+  const openModalButtons = Array.from(document.querySelectorAll("[data-open-modal]"));
+  const legalModals = Array.from(document.querySelectorAll(".legal-modal"));
+
+  function closeAllModals() {
+    legalModals.forEach((m) => {
+      m.hidden = true;
+    });
+  }
+
+  openModalButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.getAttribute("data-open-modal");
+      const modal = id ? document.getElementById(id) : null;
+      if (modal) {
+        closeAllModals();
+        modal.hidden = false;
+      }
+    });
+  });
+
+  legalModals.forEach((modal) => {
+    modal.querySelectorAll("[data-close-modal]").forEach((el) => {
+      el.addEventListener("click", closeAllModals);
+    });
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeAllModals();
+  });
+
+  // Accessibility mode (ГОСТ Р 52872-2019)
+  const a11yBar = document.getElementById("a11yBar");
+  const a11yToggleBtn = document.getElementById("a11yToggleBtn");
+  const a11yFooterBtn = document.getElementById("a11yFooterBtn");
+  const a11yExitBtn = document.getElementById("a11yExitBtn");
+  const a11ySizeBtns = Array.from(document.querySelectorAll("[data-a11y-size]"));
+  const a11yThemeBtns = Array.from(document.querySelectorAll("[data-a11y-theme]"));
+
+  const a11yState = {
+    enabled: false,
+    size: "large",
+    theme: "light",
+  };
+
+  function applyA11y() {
+    document.body.classList.toggle("a11y-mode", a11yState.enabled);
+    document.body.classList.remove("a11y-size-normal", "a11y-size-large", "a11y-size-xlarge", "a11y-theme-light", "a11y-theme-dark");
+    if (a11yState.enabled) {
+      document.body.classList.add(`a11y-size-${a11yState.size}`, `a11y-theme-${a11yState.theme}`);
+    }
+    if (a11yBar) a11yBar.hidden = !a11yState.enabled;
+    if (a11yToggleBtn) a11yToggleBtn.setAttribute("aria-pressed", String(a11yState.enabled));
+
+    a11ySizeBtns.forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-a11y-size") === a11yState.size));
+    a11yThemeBtns.forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-a11y-theme") === a11yState.theme));
+
+    try {
+      localStorage.setItem("stildent_a11y", JSON.stringify(a11yState));
+    } catch (_) {}
+  }
+
+  function toggleA11y(forceEnable) {
+    a11yState.enabled = typeof forceEnable === "boolean" ? forceEnable : !a11yState.enabled;
+    applyA11y();
+    if (a11yState.enabled) window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  a11yToggleBtn?.addEventListener("click", () => toggleA11y());
+  a11yFooterBtn?.addEventListener("click", () => toggleA11y(true));
+  a11yExitBtn?.addEventListener("click", () => toggleA11y(false));
+
+  a11ySizeBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      a11yState.size = btn.getAttribute("data-a11y-size") || "large";
+      applyA11y();
+    });
+  });
+
+  a11yThemeBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      a11yState.theme = btn.getAttribute("data-a11y-theme") || "light";
+      applyA11y();
+    });
+  });
+
+  try {
+    const saved = JSON.parse(localStorage.getItem("stildent_a11y") || "null");
+    if (saved && saved.enabled) {
+      Object.assign(a11yState, saved);
+      applyA11y();
+    }
+  } catch (_) {}
 });
