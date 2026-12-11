@@ -233,11 +233,19 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Doctor card CTA -> prefill booking widget
+  // Doctor card CTA -> prefill booking widget (or redirect to index.html)
   doctorBookButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       const doctor = btn.getAttribute("data-book-doctor");
       const direction = btn.getAttribute("data-book-direction");
+      const widget = document.getElementById("bookingWidget");
+      if (!widget) {
+        const params = new URLSearchParams();
+        if (doctor) params.set("doctor", doctor);
+        if (direction) params.set("direction", direction);
+        window.location.href = `index.html?${params.toString()}#booking`;
+        return;
+      }
       if (direction) {
         state.direction = direction;
         highlightSelection(directionCards, "data-direction", state.direction);
@@ -252,15 +260,26 @@ document.addEventListener("DOMContentLoaded", () => {
         if (bookingForm) bookingForm.hidden = false;
       }
       goToStep(3);
-      document.getElementById("bookingWidget")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      widget.scrollIntoView({ behavior: "smooth", block: "center" });
       setTimeout(() => phoneInput?.focus({ preventScroll: true }), 350);
     });
   });
 
-  // Initial highlights
-  highlightSelection(directionCards, "data-direction", state.direction);
-  highlightSelection(doctorCards, "data-doctor", state.doctor);
-  syncSummary();
+  // Read URL params on index.html (?doctor=...&direction=...)
+  const urlParams = new URLSearchParams(window.location.search);
+  const paramDoctor = urlParams.get("doctor");
+  const paramDirection = urlParams.get("direction");
+  if ((paramDoctor || paramDirection) && document.getElementById("bookingWidget")) {
+    if (paramDirection) state.direction = paramDirection;
+    if (paramDoctor) state.doctor = paramDoctor;
+    highlightSelection(directionCards, "data-direction", state.direction);
+    highlightSelection(doctorCards, "data-doctor", state.doctor);
+    goToStep(3);
+  } else {
+    highlightSelection(directionCards, "data-direction", state.direction);
+    highlightSelection(doctorCards, "data-doctor", state.doctor);
+    syncSummary();
+  }
 
   // Legal modals (License & 152-FZ)
   const openModalButtons = Array.from(document.querySelectorAll("[data-open-modal]"));

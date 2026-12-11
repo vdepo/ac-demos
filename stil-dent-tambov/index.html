@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Стоматология «Стиль Дент» — Тамбов | Лечение под микроскопом и имплантация</title>
+  <title>Стоматология «Стиль Дент» в Тамбове — лечение под микроскопом с гарантией до 5 лет</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -53,7 +53,7 @@
 
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Стиль Дент — на главную">
+      <a href="index.html" class="brand" aria-label="Стиль Дент — на главную">
         <span class="brand__mark" aria-hidden="true">СД</span>
         <span class="brand__text">
           <span class="brand__name">Стиль Дент</span>
@@ -62,12 +62,13 @@
       </a>
 
       <nav class="desktop-nav" aria-label="Основная навигация">
-        <a href="#booking">Запись</a>
-        <a href="#prices">Прайс-лист</a>
-        <a href="#doctors">Врачи</a>
-        <a href="#equipment">Оборудование</a>
-        <a href="#reviews">Отзывы</a>
-        <a href="#contacts">Контакты</a>
+        <a href="index.html" class="is-active" aria-current="page">Главная</a>
+        <a href="prices.html">Прайс-лист</a>
+        <a href="doctors.html">Врачи</a>
+        <a href="equipment.html">Оборудование</a>
+        <a href="reviews.html">Отзывы</a>
+        <a href="contacts.html">Контакты</a>
+        <a href="information.html">Информация</a>
       </nav>
 
       <div class="header-actions">
@@ -83,12 +84,13 @@
     <div class="mobile-nav" id="mobileNav" hidden>
       <div class="container mobile-nav__inner">
         <nav class="mobile-nav__links" aria-label="Мобильное меню">
-          <a href="#booking">Онлайн-запись</a>
-          <a href="#prices">Прозрачный прайс-лист</a>
-          <a href="#doctors">Врачи клиники</a>
-          <a href="#equipment">Оборудование и безопасность</a>
-          <a href="#reviews">Отзывы пациентов</a>
-          <a href="#contacts">Контакты</a>
+          <a href="index.html" class="is-active" aria-current="page">Онлайн-запись и о клинике</a>
+          <a href="prices.html">Прозрачный прайс-лист</a>
+          <a href="doctors.html">Врачи клиники</a>
+          <a href="equipment.html">Оборудование и безопасность</a>
+          <a href="reviews.html">Отзывы пациентов</a>
+          <a href="contacts.html">Контакты</a>
+          <a href="information.html">Правовая информация</a>
         </nav>
         <div class="mobile-nav__contacts">
           <a href="tel:+79385420430" class="mobile-nav__tel">+7 (938) 542-04-30</a>
@@ -103,7 +105,6 @@
   </header>
 
   <main>
-    <!-- 1) Hero + 3-шаговая запись + вертикальный триптих -->
     <section class="hero" id="booking">
       <div class="container hero-grid">
         <div class="hero-left">
@@ -293,7 +294,6 @@
       </div>
     </section>
 
-    <!-- Акцентная полоса стандартов клиники -->
     <section class="luxury-ribbon" aria-label="Ключевые стандарты клиники">
       <div class="container luxury-ribbon__grid">
         <div class="ribbon-item">
@@ -315,442 +315,56 @@
       </div>
     </section>
 
-    <!-- 2) Прозрачный прайс-лист с переключением вкладок -->
-    <section class="section section--surface" id="prices">
+    <section class="section section--surface" id="sections">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="section-kicker">Фиксированная смета до начала лечения</p>
-            <h2>Прозрачный прайс-лист</h2>
+            <span class="eyebrow">Разделы клиники</span>
+            <h2>Всё о клинике «Стиль Дент»</h2>
           </div>
-          <p class="section-note">Все цены указаны в рублях «под ключ» с учётом анестезии, коффердама и расходных материалов.</p>
+          <p class="section-lead">Выберите нужный раздел: актуальные цены, состав врачей, оборудование, отзывы пациентов или правовые документы.</p>
         </div>
-
-        <div class="price-tabs" role="tablist" aria-label="Категории прайс-листа">
-          <button type="button" class="price-tab is-active" role="tab" aria-selected="true" data-price-tab="therapy">Терапия</button>
-          <button type="button" class="price-tab" role="tab" aria-selected="false" data-price-tab="implants">Имплантация</button>
-          <button type="button" class="price-tab" role="tab" aria-selected="false" data-price-tab="hygiene">Гигиена</button>
-          <button type="button" class="price-tab" role="tab" aria-selected="false" data-price-tab="ortho">Ортопедия</button>
-        </div>
-
-        <div class="price-panels">
-          <div class="price-panel is-active" role="tabpanel" data-price-panel="therapy">
-            <div class="price-list">
-              <div class="price-item">
-                <div>
-                  <h3>Консультация терапевта + прицельный снимок</h3>
-                  <p>Осмотр с фотопротоколом и составление письменного плана лечения (30 минут).</p>
-                </div>
-                <div class="price-item__cost">1 200 ₽</div>
-              </div>
-              <div class="price-item">
-                <div>
-                  <h3>Лечение кариеса с композитной реставрацией</h3>
-                  <p>Изоляция коффердамом, наногибридный пломбировочный материал, гарантия 3 года.</p>
-                </div>
-                <div class="price-item__cost">5 400 ₽</div>
-              </div>
-              <div class="price-item">
-                <div>
-                  <h3>Первичное лечение 1 канала под микроскопом</h3>
-                  <p>Механическая и ультразвуковая обработка, 3D-обтурация горячей гуттаперчей.</p>
-                </div>
-                <div class="price-item__cost">9 800 ₽</div>
-              </div>
-              <div class="price-item">
-                <div>
-                  <h3>Перелечивание 3-канального зуба под микроскопом</h3>
-                  <p>Распломбировка, извлечение фрагментов инструментов, восстановление под коронку.</p>
-                </div>
-                <div class="price-item__cost">21 500 ₽</div>
-              </div>
-              <div class="price-item">
-                <div>
-                  <h3>Эстетическая реставрация переднего зуба</h3>
-                  <p>Послойное моделирование эмали в один визит, гарантия 3 года.</p>
-                </div>
-                <div class="price-item__cost">8 900 ₽</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="price-panel" role="tabpanel" data-price-panel="implants" hidden>
-            <div class="price-list">
-              <div class="price-item">
-                <div>
-                  <h3>3D-диагностика КЛКТ обеих челюстей + план имплантации</h3>
-                  <p>Оценка объёма костной ткани, замер плотности, подбор модели импланта.</p>
-                </div>
-                <div class="price-item__cost">2 900 ₽</div>
-              </div>
-              <div class="price-item">
-                <div>
-                  <h3>Установка импланта Osstem (Южная Корея)</h3>
-                  <p>Имплант, операция, швы и контрольные осмотры. Приживаемость 99,1%, гарантия 5 лет на работу.</p>
-                </div>
-                <div class="price-item__cost">28 500 ₽</div>
-              </div>
-              <div class="price-item">
-                <div>
-                  <h3>Установка импланта Straumann (Швейцария)</h3>
-                  <p>Сплав Roxolid SLActive с ускоренной остеоинтеграцией от 3–4 недель.</p>
-                </div>
-                <div class="price-item__cost">49 000 ₽</div>
-              </div>
-              <div class="price-item">
-                <div>
-                  <h3>Закрытый синус-лифтинг (наращивание кости)</h3>
-                  <p>Проводится одномоментно с установкой импланта за один хирургический этап.</p>
-                </div>
-                <div class="price-item__cost">16 000 ₽</div>
-              </div>
-              <div class="price-item">
-                <div>
-                  <h3>Удаление зуба мудрости любой сложности</h3>
-                  <p>Атравматичное разделение корней пьезотомом без перегрева кости.</p>
-                </div>
-                <div class="price-item__cost">6 500 ₽</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="price-panel" role="tabpanel" data-price-panel="hygiene" hidden>
-            <div class="price-list">
-              <div class="price-item">
-                <div>
-                  <h3>Комплексная профгигиена (5 этапов)</h3>
-                  <p>Ультразвук, швейцарский порошок AirFlow Plus, полировка, фторирование, 50 минут.</p>
-                </div>
-                <div class="price-item__cost">4 500 ₽</div>
-              </div>
-              <div class="price-item">
-                <div>
-                  <h3>Гигиена при брекет-системах и имплантах</h3>
-                  <p>Щадящая чистка эритритолом вокруг замочков и абатментов без царапин на титане.</p>
-                </div>
-                <div class="price-item__cost">5 200 ₽</div>
-              </div>
-              <div class="price-item">
-                <div>
-                  <h3>Реминерализующая терапия эмали</h3>
-                  <p>Снятие гиперестезии препаратами гидроксиапатита после профессиональной чистки.</p>
-                </div>
-                <div class="price-item__cost">1 900 ₽</div>
-              </div>
-              <div class="price-item">
-                <div>
-                  <h3>Клиническое отбеливание Philips Zoom 4</h3>
-                  <p>Осветление до 6–8 тонов за 1 визит с гелем для защиты чувствительности.</p>
-                </div>
-                <div class="price-item__cost">26 000 ₽</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="price-panel" role="tabpanel" data-price-panel="ortho" hidden>
-            <div class="price-list">
-              <div class="price-item">
-                <div>
-                  <h3>Цифровое 3D-сканирование челюстей вместо слепков</h3>
-                  <p>Точность прилегания ортопедической конструкции до 20 микрон за 4 минуты.</p>
-                </div>
-                <div class="price-item__cost">2 500 ₽</div>
-              </div>
-              <div class="price-item">
-                <div>
-                  <h3>Безметалловая коронка из диоксида циркония</h3>
-                  <p>Соблюдение анатомии прикуса, срок изготовления 7 рабочих дней, гарантия 5 лет.</p>
-                </div>
-                <div class="price-item__cost">24 000 ₽</div>
-              </div>
-              <div class="price-item">
-                <div>
-                  <h3>Керамический винир E-max</h3>
-                  <p>Толщина от 0,3 мм с минимальной обработкой эмали и подбором тона при дневном свете.</p>
-                </div>
-                <div class="price-item__cost">31 000 ₽</div>
-              </div>
-              <div class="price-item">
-                <div>
-                  <h3>Циркониевая коронка на имплант с винтовой фиксацией</h3>
-                  <p>Включает оригинальный титановый абатмент и обслуживание у врача.</p>
-                </div>
-                <div class="price-item__cost">29 500 ₽</div>
-              </div>
-              <div class="price-item">
-                <div>
-                  <h3>Временная композитная коронка в день приёма</h3>
-                  <p>Защита обточенного зуба и эстетика улыбки на время работы зуботехнической лаборатории.</p>
-                </div>
-                <div class="price-item__cost">3 500 ₽</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3) Врачи клиники -->
-    <section class="section" id="doctors">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker">Команда с узкой специализацией</p>
-            <h2>Врачи клиники</h2>
-          </div>
-          <p class="section-note">Выберите специалиста — его имя сразу подставится в виджет записи на первом экране.</p>
-        </div>
-
-        <div class="doctors-grid">
-          <article class="doctor-card">
-            <div class="doctor-card__top">
-              <span class="doctor-card__exp">Главный врач</span>
-              <span class="doctor-card__spec">Стоматолог-ортопед</span>
-            </div>
-            <h3>Степанян Джон Лёваевич</h3>
-            <p class="doctor-card__desc">Цифровое протезирование без слепков: коронки из диоксида циркония, керамические виниры E-max и комплексная реабилитация улыбки.</p>
-            <div class="doctor-card__facts">
-              <span>Срок коронки: от 7 дней</span>
-              <span>Гарантия: до 5 лет</span>
-            </div>
-            <button
-              type="button"
-              class="btn btn--soft doctor-book-btn"
-              data-book-doctor="Степанян Джон Лёваевич"
-              data-book-direction="Ортопедия и коронки"
-            >
-              Записаться к врачу
-            </button>
-          </article>
-
-          <article class="doctor-card">
-            <div class="doctor-card__top">
-              <span class="doctor-card__exp">Имплантация</span>
-              <span class="doctor-card__spec">Хирург-имплантолог</span>
-            </div>
-            <h3>Сорокин Егор Андреевич</h3>
-            <p class="doctor-card__desc">Навигационная имплантация по 3D-шаблонам, одномоментное восстановление после удаления, атравматичная хирургия пьезотомом.</p>
-            <div class="doctor-card__facts">
-              <span>Импланты: Osstem, Straumann</span>
-              <span>Гарантия на работу: 5 лет</span>
-            </div>
-            <button
-              type="button"
-              class="btn btn--soft doctor-book-btn"
-              data-book-doctor="Сорокин Егор Андреевич"
-              data-book-direction="Имплантация и 3D-снимок"
-            >
-              Записаться к врачу
-            </button>
-          </article>
-
-          <article class="doctor-card">
-            <div class="doctor-card__top">
-              <span class="doctor-card__exp">Терапия</span>
-              <span class="doctor-card__spec">Стоматолог-терапевт</span>
-            </div>
-            <h3>Белянская Анастасия Олеговна</h3>
-            <p class="doctor-card__desc">Лечение кариеса и сложных корневых каналов под микроскопом, бережная реставрация и профессиональная гигиена полости рта.</p>
-            <div class="doctor-card__facts">
-              <span>Оптика Carl Zeiss 25×</span>
-              <span>Гарантия на пломбы: 3 года</span>
-            </div>
-            <button
-              type="button"
-              class="btn btn--soft doctor-book-btn"
-              data-book-doctor="Белянская Анастасия Олеговна"
-              data-book-direction="Лечение под микроскопом"
-            >
-              Записаться к врачу
-            </button>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4) Оборудование и безопасность -->
-    <section class="section section--surface" id="equipment">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker">Клинический протокол</p>
-            <h2>Оборудование и безопасность</h2>
-          </div>
-          <p class="section-note">Контролируемая точность лечения и четырёхэтапная стерилизация инструментов перед каждым визитом.</p>
-        </div>
-
-        <div class="editorial-grid">
-          <article class="editorial-card">
-            <div class="editorial-card__media">
-              <img src="assets/microscope.webp" alt="Врач-эндодонтист работает с дентальным микроскопом в клинике Стиль Дент">
-            </div>
-            <div class="editorial-card__body">
-              <span class="editorial-card__tag">Увеличение до 25×</span>
-              <h3>Оптика Carl Zeiss для спасения сложных зубов</h3>
-              <p>При 25-кратном увеличении врач видит устья дополнительных каналов шириной 0,1 мм и микротрещины, которые невозможно различить без оптики. Это позволяет сохранять зубы даже при повторном лечении и не удалять здоровые ткани.</p>
-              <ul class="editorial-list">
-                <li>Фотофиксация этапов лечения до и после на экране</li>
-                <li>Изоляция зуба латексным коффердамом при каждой процедуре</li>
-                <li>Официальная гарантия 3 года на терапию и 5 лет на ортопедию</li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="editorial-card">
-            <div class="editorial-card__media">
-              <img src="assets/diagnostics.webp" alt="Цифровой конусно-лучевой компьютерный томограф в диагностическом кабинете">
-            </div>
-            <div class="editorial-card__body">
-              <span class="editorial-card__tag">Собственный КЛКТ-кабинет</span>
-              <h3>3D-диагностика на месте и стерилизация класса B</h3>
-              <p>Трёхмерный снимок выполняется прямо в клинике за 5 минут с минимальной лучевой нагрузкой. Все наконечники и микрохирургические инструменты проходят автоклавирование в вакуумных стерилизаторах класса B с индикатором на каждом крафт-пакете.</p>
-              <ul class="editorial-list">
-                <li>Вскрытие стерильного крафт-пакета строго в присутствии пациента</li>
-                <li>Планирование имплантации по цифровому 3D-снимку без догадок</li>
-                <li>Выдаём запись КЛКТ-исследования на руки или отправляем в Telegram</li>
-              </ul>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5) Отзывы пациентов -->
-    <section class="section" id="reviews">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker">Независимые площадки · Рейтинг 5.0</p>
-            <h2>Отзывы пациентов</h2>
-          </div>
-          <div class="review-platforms" aria-label="Площадки с отзывами">
-            <a class="platform-pill" href="https://yandex.ru/maps/org/stil_dent/122850406597/reviews/" target="_blank" rel="noopener noreferrer">
-              <strong>Яндекс Карты</strong> · 5.0 (574) ↗
-            </a>
-            <a class="platform-pill" href="https://prodoctorov.ru/tambov/lpu/91616-stil-dent/" target="_blank" rel="noopener noreferrer">
-              <strong>ПроДокторов</strong> · 4.9 ↗
-            </a>
-            <a class="platform-pill" href="https://2gis.ru/tambov/firm/70000001067969218/tab/reviews" target="_blank" rel="noopener noreferrer">
-              <strong>2ГИС</strong> · 4.9 ↗
-            </a>
-          </div>
-        </div>
-
-        <div class="reviews-grid">
-          <a class="review-card review-card--link" href="https://yandex.ru/maps/org/stil_dent/122850406597/reviews/?reviews%5BpublicId%5D=b0xp8bttxdxbdmy1e66ce5f2ym" target="_blank" rel="noopener noreferrer">
-            <div class="review-card__head">
-              <div>
-                <h3>Полина Щипилова</h3>
-                <span class="review-card__meta">Виниры и терапия · Степанян Д. Л.</span>
-              </div>
-              <span class="review-card__stars" aria-label="Оценка 5 из 5">★★★★★</span>
-            </div>
-            <p>«Давно хотела поставить виниры, очень долго выбирала клинику и врача. По рекомендации подруги пришла к доктору Степанян Джон Леваевич. Провел консультацию, прошла терапевтическое лечение по его назначениям, после чего приступили к работе. Очень довольна результатом, цена — качество соответствует на все 100%».</p>
-            <div class="review-card__date">
-              <span>Яндекс Карты · 7 сентября</span>
-              <span class="review-card__ext">Открыть отзыв ↗</span>
-            </div>
+        <div class="page-hub__grid">
+          <a href="prices.html" class="page-hub__card">
+            <span class="page-hub__eyebrow">Прайс-лист</span>
+            <h3>Прозрачный прайс-лист</h3>
+            <p>Честные цены на терапию, лечение под микроскопом, имплантацию, ортопедию и гигиену без скрытых доплат.</p>
+            <span class="page-hub__cta">Открыть прайс-лист →</span>
           </a>
-
-          <a class="review-card review-card--link" href="https://yandex.ru/maps/org/stil_dent/122850406597/reviews/?reviews%5BpublicId%5D=axy0t74ndvgdde3255d804cx0r" target="_blank" rel="noopener noreferrer">
-            <div class="review-card__head">
-              <div>
-                <h3>Лера Т.</h3>
-                <span class="review-card__meta">Сложное восстановление зуба</span>
-              </div>
-              <span class="review-card__stars" aria-label="Оценка 5 из 5">★★★★★</span>
-            </div>
-            <p>«Зуб был сложный, в других клиниках отправляли на удаление, Тигран Арменович восстановил его очень качественно, лучше, чем могла бы ожидать. На приеме все было комфортно, максимально безболезненно. Сама клиника очень приятная, все чистенько, аккуратненько».</p>
-            <div class="review-card__date">
-              <span>Яндекс Карты · 28 июня</span>
-              <span class="review-card__ext">Открыть отзыв ↗</span>
-            </div>
+          <a href="doctors.html" class="page-hub__card">
+            <span class="page-hub__eyebrow">Команда</span>
+            <h3>Врачи клиники</h3>
+            <p>Познакомьтесь со специалистами клиники и запишитесь напрямую к нужному врачу.</p>
+            <span class="page-hub__cta">Смотреть врачей →</span>
           </a>
-
-          <a class="review-card review-card--link" href="https://yandex.ru/maps/org/stil_dent/122850406597/reviews/?reviews%5BpublicId%5D=4pkw22v85fxw57z6tznnud8a6c" target="_blank" rel="noopener noreferrer">
-            <div class="review-card__head">
-              <div>
-                <h3>Вячеслав Полунин</h3>
-                <span class="review-card__meta">Лечение, протезирование и профгигиена</span>
-              </div>
-              <span class="review-card__stars" aria-label="Оценка 5 из 5">★★★★★</span>
-            </div>
-            <p>«Уже два года как клиент данной клиники, все профессионально и качественно, от лечения до протезирования. Всей семьёй здесь обслуживаемся. Сейчас делаем только профгигиену. Все зубы на 5+, благодаря профессиональному коллективу клиники СтильДент. Клиентский сервис на все 100».</p>
-            <div class="review-card__date">
-              <span>Яндекс Карты · 30 сентября</span>
-              <span class="review-card__ext">Открыть отзыв ↗</span>
-            </div>
+          <a href="equipment.html" class="page-hub__card">
+            <span class="page-hub__eyebrow">Технологии</span>
+            <h3>Оборудование и безопасность</h3>
+            <p>Стоматологический микроскоп, 3D-диагностика, стерилизация по стандарту Anti-AIDS / Anti-Hepatitis.</p>
+            <span class="page-hub__cta">Подробнее об оборудовании →</span>
+          </a>
+          <a href="reviews.html" class="page-hub__card">
+            <span class="page-hub__eyebrow">Репутация · 5.0</span>
+            <h3>Отзывы пациентов</h3>
+            <p>Реальные истории лечения и оценки пациентов на Яндекс Картах, ПроДокторов и 2ГИС.</p>
+            <span class="page-hub__cta">Читать отзывы →</span>
+          </a>
+          <a href="contacts.html" class="page-hub__card">
+            <span class="page-hub__eyebrow">Адрес и график</span>
+            <h3>Контакты и маршрут</h3>
+            <p>ул. Чичерина, д. 7/1, корп. 1 · Ежедневно 09:00–20:00. Телефоны, мессенджеры и карта проезда.</p>
+            <span class="page-hub__cta">Перейти в контакты →</span>
+          </a>
+          <a href="information.html" class="page-hub__card">
+            <span class="page-hub__eyebrow">Документы</span>
+            <h3>Правовая информация</h3>
+            <p>Лицензия, ИНН, ОГРН, законы РФ, перечень ЖНВЛП, правила оказания платных услуг и контролирующие органы.</p>
+            <span class="page-hub__cta">Открыть документы →</span>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- Контакты -->
-    <section class="section section--contacts" id="contacts">
-      <div class="container contacts-grid">
-        <div class="contacts-card">
-          <p class="section-kicker">Тамбов · Ежедневно 09:00–20:00</p>
-          <h2>Контакты и запись в клинику</h2>
-          <p class="contacts-card__lead">Позвоните администратору или напишите в мессенджер — подберём удобное окно на ближайшие дни и сориентируем по стоимости.</p>
-
-          <div class="contacts-list">
-            <div class="contact-row">
-              <span class="contact-row__label">Адрес клиники</span>
-              <a href="https://yandex.ru/maps/org/stil_dent/122850406597/" target="_blank" rel="noopener noreferrer" class="contact-row__value">г. Тамбов, ул. Чичерина, 7/1к1 (ЖК «Империал») ↗</a>
-            </div>
-            <div class="contact-row">
-              <span class="contact-row__label">Мобильный и мессенджеры</span>
-              <a href="tel:+79385420430" class="contact-row__value">+7 (938) 542-04-30</a>
-            </div>
-            <div class="contact-row">
-              <span class="contact-row__label">Городской телефон</span>
-              <a href="tel:+74752427275" class="contact-row__value">+7 (4752) 42-72-75</a>
-            </div>
-            <div class="contact-row">
-              <span class="contact-row__label">Режим работы</span>
-              <span class="contact-row__value">Ежедневно, 09:00–20:00</span>
-            </div>
-            <div class="contact-row">
-              <span class="contact-row__label">Рейтинг клиники</span>
-              <a class="contact-row__value" href="https://yandex.ru/maps/org/stil_dent/122850406597/reviews/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;text-underline-offset:3px;">5.0 на Яндекс Картах (574 отзыва) ↗</a>
-            </div>
-          </div>
-
-          <div class="contacts-actions">
-            <a href="https://wa.me/79385420430" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Написать в WhatsApp</a>
-            <a href="https://t.me/+79385420430" target="_blank" rel="noopener noreferrer" class="btn btn--soft">Написать в Telegram</a>
-            <a href="#booking" class="btn btn--outline">Онлайн-запись (3 шага)</a>
-          </div>
-        </div>
-
-        <div class="schedule-card">
-          <h3>Что происходит после записи</h3>
-          <ol class="timeline-list">
-            <li>
-              <span class="timeline-list__step">01</span>
-              <div>
-                <strong>Звонок администратора за 10 минут</strong>
-                <p>Уточняем жалобу, фиксируем врача и отправляем подтверждение визита в WhatsApp или Telegram.</p>
-              </div>
-            </li>
-            <li>
-              <span class="timeline-list__step">02</span>
-              <div>
-                <strong>Консультация и 3D-диагностика (30–40 минут)</strong>
-                <p>Врач проводит осмотр с фотопротоколом, при необходимости делаем КЛКТ на месте.</p>
-              </div>
-            </li>
-            <li>
-              <span class="timeline-list__step">03</span>
-              <div>
-                <strong>Фиксированная смета и гарантия в договоре</strong>
-                <p>Получаете письменный план с точными сроками и стоимостью, которая не вырастет в процессе лечения.</p>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
@@ -779,7 +393,8 @@
           <span class="footer-legal__disclaimer">Имеются противопоказания. Необходима консультация специалиста. Информация на сайте не является публичной офертой.</span>
         </div>
         <div class="footer-legal__docs">
-          <button type="button" class="footer-doc-btn" data-open-modal="licenseModal">Лицензия и документы</button>
+          <a href="information.html" class="footer-doc-btn">Правовая информация</a>
+          <button type="button" class="footer-doc-btn" data-open-modal="licenseModal">Лицензия и реквизиты</button>
           <button type="button" class="footer-doc-btn" data-open-modal="privacyModal">Политика конфиденциальности (152-ФЗ)</button>
           <button type="button" class="footer-doc-btn" id="a11yFooterBtn">👁 Версия для слабовидящих</button>
         </div>
