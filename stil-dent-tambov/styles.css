@@ -58,31 +58,6 @@
     --header-bg: rgba(250, 249, 246, 0.92);
     --badge-glass-bg: rgba(250, 249, 246, 0.92);
   }
-
-  .rating-strip {
-    background-color: var(--black-elevated);
-  }
-
-  .brand__mark {
-    background: linear-gradient(145deg, #FFFFFF 0%, #F3F1EC 100%);
-  }
-
-  .booking-widget {
-    background: linear-gradient(160deg, rgba(255, 255, 255, 0.96) 0%, rgba(243, 241, 236, 0.98) 100%);
-  }
-
-  .triptych-card figcaption {
-    background: linear-gradient(180deg, #FFFFFF 0%, #F3F1EC 100%);
-  }
-
-  .luxury-ribbon {
-    background: linear-gradient(90deg, #F3F1EC 0%, #EFE9DC 50%, #F3F1EC 100%);
-  }
-
-  .editorial-card,
-  .schedule-card {
-    background: linear-gradient(160deg, #FFFFFF 0%, #F3F1EC 100%);
-  }
 }
 
 *,
@@ -2077,5 +2052,36 @@ body.a11y-mode.a11y-theme-dark .a11y-btn--exit * {
   .page-hub__grid,
   .info-docs-list {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  .rating-strip {
+    background-color: var(--black-elevated);
+  }
+
+  .brand__mark {
+    background: linear-gradient(145deg, #FFFFFF 0%, #F3F1EC 100%);
+  }
+
+  .booking-widget {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.96) 0%, rgba(243, 241, 236, 0.98) 100%);
+  }
+
+  .step-pill {
+    background-color: rgba(17, 17, 20, 0.03);
+  }
+
+  .triptych-card figcaption {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F3F1EC 100%);
+  }
+
+  .luxury-ribbon {
+    background: linear-gradient(90deg, #F3F1EC 0%, #EFE9DC 50%, #F3F1EC 100%);
+  }
+
+  .editorial-card,
+  .schedule-card {
+    background: linear-gradient(160deg, #FFFFFF 0%, #F3F1EC 100%);
   }
 }
