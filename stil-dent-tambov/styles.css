@@ -1788,84 +1788,136 @@ button {
   color: #FFFFFF;
 }
 
-/* A11y mode overrides */
+/* A11y mode overrides (ГОСТ Р 52872-2019) */
 body.a11y-mode {
   letter-spacing: 0.02em;
 }
 
+body.a11y-mode.a11y-size-normal {
+  zoom: 1;
+}
+
 body.a11y-mode.a11y-size-large {
   font-size: 19px;
+  zoom: 1.12;
 }
 
 body.a11y-mode.a11y-size-xlarge {
   font-size: 22px;
+  zoom: 1.25;
 }
 
+body.a11y-mode *::before,
+body.a11y-mode *::after {
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* Light high-contrast theme (чёрный текст на белом фоне) */
 body.a11y-mode.a11y-theme-light,
-body.a11y-mode.a11y-theme-light .hero,
-body.a11y-mode.a11y-theme-light #equipment,
-body.a11y-mode.a11y-theme-light .section,
-body.a11y-mode.a11y-theme-light .luxury-ribbon,
-body.a11y-mode.a11y-theme-light .site-header,
-body.a11y-mode.a11y-theme-light .site-footer,
-body.a11y-mode.a11y-theme-light .rating-strip,
-body.a11y-mode.a11y-theme-light .booking-widget,
-body.a11y-mode.a11y-theme-light .schedule-card,
-body.a11y-mode.a11y-theme-light .editorial-card,
-body.a11y-mode.a11y-theme-light .doctor-card,
-body.a11y-mode.a11y-theme-light .review-card,
-body.a11y-mode.a11y-theme-light .price-item,
-body.a11y-mode.a11y-theme-light .contacts-card {
-  background: #FFFFFF !important;
+body.a11y-mode.a11y-theme-light *:not(img):not(svg):not(path):not(video):not(iframe) {
+  background-color: #FFFFFF !important;
   background-image: none !important;
   color: #000000 !important;
   border-color: #000000 !important;
   box-shadow: none !important;
+  text-shadow: none !important;
 }
 
-body.a11y-mode.a11y-theme-light * {
+body.a11y-mode.a11y-theme-light ::placeholder {
+  color: #333333 !important;
+  opacity: 1 !important;
+}
+
+body.a11y-mode.a11y-theme-light svg {
   color: #000000 !important;
-  border-color: #000000 !important;
+  fill: currentColor;
+}
+
+body.a11y-mode.a11y-theme-light a,
+body.a11y-mode.a11y-theme-light button {
+  text-decoration-color: #000000 !important;
+}
+
+body.a11y-mode.a11y-theme-light .btn,
+body.a11y-mode.a11y-theme-light .chip,
+body.a11y-mode.a11y-theme-light .price-tab,
+body.a11y-mode.a11y-theme-light input,
+body.a11y-mode.a11y-theme-light select,
+body.a11y-mode.a11y-theme-light textarea {
+  border: 2px solid #000000 !important;
 }
 
 body.a11y-mode.a11y-theme-light .btn--primary,
 body.a11y-mode.a11y-theme-light .chip.is-selected,
-body.a11y-mode.a11y-theme-light .price-tab.is-active {
-  background: #000000 !important;
+body.a11y-mode.a11y-theme-light .price-tab.is-active,
+body.a11y-mode.a11y-theme-light .a11y-btn.is-active,
+body.a11y-mode.a11y-theme-light .a11y-btn--exit {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+  border-color: #000000 !important;
+}
+
+body.a11y-mode.a11y-theme-light .btn--primary *,
+body.a11y-mode.a11y-theme-light .chip.is-selected *,
+body.a11y-mode.a11y-theme-light .price-tab.is-active *,
+body.a11y-mode.a11y-theme-light .a11y-btn.is-active *,
+body.a11y-mode.a11y-theme-light .a11y-btn--exit * {
+  background-color: transparent !important;
   color: #FFFFFF !important;
 }
 
+/* Dark high-contrast theme (белый текст на чёрном фоне) */
 body.a11y-mode.a11y-theme-dark,
-body.a11y-mode.a11y-theme-dark .hero,
-body.a11y-mode.a11y-theme-dark #equipment,
-body.a11y-mode.a11y-theme-dark .section,
-body.a11y-mode.a11y-theme-dark .luxury-ribbon,
-body.a11y-mode.a11y-theme-dark .site-header,
-body.a11y-mode.a11y-theme-dark .site-footer,
-body.a11y-mode.a11y-theme-dark .rating-strip,
-body.a11y-mode.a11y-theme-dark .booking-widget,
-body.a11y-mode.a11y-theme-dark .schedule-card,
-body.a11y-mode.a11y-theme-dark .editorial-card,
-body.a11y-mode.a11y-theme-dark .doctor-card,
-body.a11y-mode.a11y-theme-dark .review-card,
-body.a11y-mode.a11y-theme-dark .price-item,
-body.a11y-mode.a11y-theme-dark .contacts-card {
-  background: #000000 !important;
+body.a11y-mode.a11y-theme-dark *:not(img):not(svg):not(path):not(video):not(iframe) {
+  background-color: #000000 !important;
   background-image: none !important;
   color: #FFFFFF !important;
   border-color: #FFFFFF !important;
   box-shadow: none !important;
+  text-shadow: none !important;
 }
 
-body.a11y-mode.a11y-theme-dark * {
+body.a11y-mode.a11y-theme-dark ::placeholder {
+  color: #CCCCCC !important;
+  opacity: 1 !important;
+}
+
+body.a11y-mode.a11y-theme-dark svg {
   color: #FFFFFF !important;
-  border-color: #FFFFFF !important;
+  fill: currentColor;
+}
+
+body.a11y-mode.a11y-theme-dark a,
+body.a11y-mode.a11y-theme-dark button {
+  text-decoration-color: #FFFFFF !important;
+}
+
+body.a11y-mode.a11y-theme-dark .btn,
+body.a11y-mode.a11y-theme-dark .chip,
+body.a11y-mode.a11y-theme-dark .price-tab,
+body.a11y-mode.a11y-theme-dark input,
+body.a11y-mode.a11y-theme-dark select,
+body.a11y-mode.a11y-theme-dark textarea {
+  border: 2px solid #FFFFFF !important;
 }
 
 body.a11y-mode.a11y-theme-dark .btn--primary,
 body.a11y-mode.a11y-theme-dark .chip.is-selected,
-body.a11y-mode.a11y-theme-dark .price-tab.is-active {
-  background: #FFFFFF !important;
+body.a11y-mode.a11y-theme-dark .price-tab.is-active,
+body.a11y-mode.a11y-theme-dark .a11y-btn.is-active,
+body.a11y-mode.a11y-theme-dark .a11y-btn--exit {
+  background-color: #FFFFFF !important;
+  color: #000000 !important;
+  border-color: #FFFFFF !important;
+}
+
+body.a11y-mode.a11y-theme-dark .btn--primary *,
+body.a11y-mode.a11y-theme-dark .chip.is-selected *,
+body.a11y-mode.a11y-theme-dark .price-tab.is-active *,
+body.a11y-mode.a11y-theme-dark .a11y-btn.is-active *,
+body.a11y-mode.a11y-theme-dark .a11y-btn--exit * {
+  background-color: transparent !important;
   color: #000000 !important;
 }
 
