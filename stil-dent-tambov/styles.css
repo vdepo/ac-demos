@@ -38,6 +38,8 @@
 
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --header-bg: rgba(10, 10, 12, 0.92);
+  --badge-glass-bg: rgba(10, 10, 12, 0.84);
 }
 
 @media (prefers-color-scheme: light) {
@@ -53,6 +55,8 @@
 
     --gold-light: #8F6B28;
     --shadow-dark: 0 18px 44px rgba(10, 10, 12, 0.1);
+    --header-bg: rgba(250, 249, 246, 0.92);
+    --badge-glass-bg: rgba(250, 249, 246, 0.92);
   }
 }
 
@@ -194,7 +198,7 @@ button {
   position: sticky;
   top: 0;
   z-index: 40;
-  background-color: rgba(10, 10, 12, 0.92);
+  background-color: var(--header-bg);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--black-border);
   color: var(--text-light);
@@ -852,7 +856,7 @@ button {
   z-index: 2;
   padding: 6px 12px;
   border-radius: 999px;
-  background-color: rgba(10, 10, 12, 0.84);
+  background-color: var(--badge-glass-bg);
   backdrop-filter: blur(8px);
   border: 1px solid rgba(201, 164, 92, 0.55);
   color: var(--gold-light);
