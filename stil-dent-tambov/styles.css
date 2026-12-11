@@ -40,6 +40,22 @@
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
+@media (prefers-color-scheme: light) {
+  :root {
+    --black: #FAF9F6;
+    --black-elevated: #F3F1EC;
+    --black-card: #FFFFFF;
+    --black-border: rgba(201, 164, 92, 0.34);
+    --black-border-soft: rgba(17, 17, 20, 0.1);
+
+    --text-light: #111114;
+    --text-light-muted: #56544F;
+
+    --gold-light: #8F6B28;
+    --shadow-dark: 0 18px 44px rgba(10, 10, 12, 0.1);
+  }
+}
+
 *,
 *::before,
 *::after {
@@ -164,6 +180,9 @@ button {
 }
 
 .rating-strip__meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
   white-space: nowrap;
   letter-spacing: 0.02em;
 }
@@ -301,7 +320,7 @@ button {
 .header-phone:hover {
   background-color: var(--gold);
   border-color: var(--gold);
-  color: var(--black);
+  color: #0A0A0C;
 }
 
 .burger {
@@ -427,7 +446,7 @@ button {
 .btn--soft:hover {
   background-color: var(--gold);
   border-color: var(--gold);
-  color: var(--black);
+  color: #0A0A0C;
 }
 
 .btn--outline {
@@ -699,7 +718,7 @@ button {
 .chip.is-selected {
   background: var(--gold-gradient);
   border-color: transparent;
-  color: var(--black);
+  color: #0A0A0C;
   font-weight: 600;
 }
 
@@ -1725,12 +1744,6 @@ button {
 /* ===========================
    ACCESSIBILITY (ГОСТ Р 52872-2019)
    =========================== */
-.rating-strip__meta {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
 .a11y-trigger {
   display: inline-flex;
   align-items: center;
@@ -1747,7 +1760,7 @@ button {
 
 .a11y-trigger:hover {
   background: var(--gold);
-  color: var(--black);
+  color: #0A0A0C;
 }
 
 .a11y-bar {
