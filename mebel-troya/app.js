@@ -70,7 +70,7 @@
     shapeId: 'corner',
     materialId: 'mdf-enamel',
     gift: QUIZ_GIFTS[0],
-    submitted: false,
+    previewing: false,
   };
 
   const quizBody = document.getElementById('quiz-body');
@@ -114,7 +114,7 @@
       'Категория мебели',
       'Форма и размер',
       'Материал фасадов',
-      'Подарок и ориентир цены',
+      'Цена и пример опции',
     ];
 
     quizStepLabel.textContent = `Шаг ${quizState.step} из 4`;
@@ -124,10 +124,10 @@
     const est = calculateEstimate();
     quizLivePrice.textContent = `от ${formatRub(est.min)}`;
 
-    quizPrevBtn.hidden = quizState.step === 1 || quizState.submitted;
+    quizPrevBtn.hidden = quizState.step === 1 || quizState.previewing;
     quizNextBtn.hidden = quizState.step === 4;
     quizEstimatePill.hidden = quizState.step === 4;
-    quizFooter.hidden = quizState.submitted;
+    quizFooter.hidden = quizState.previewing;
 
     if (quizState.step === 1) {
       quizBody.innerHTML = `
@@ -197,26 +197,26 @@
         });
       });
     } else if (quizState.step === 4) {
-      if (quizState.submitted) {
+      if (quizState.previewing) {
         const cat = getSelectedCategory();
         quizBody.innerHTML = `
           <div class="modal-success" style="padding: 16px 0;">
-            <div class="success-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="m5 13 4 4L19 7" />
-              </svg>
-            </div>
-            <h3 class="modal-title">Расчёт отправлен дизайнеру!</h3>
+            <span class="section-kicker">Демо · Пример расчёта</span>
+            <h3 class="modal-title" tabindex="-1">Ничего не отправлено</h3>
             <p class="modal-subtitle">
-              Мы закрепили за вами подарок «${quizState.gift}» для проекта «${cat.label}». Дизайнер фабрики «Троя» свяжется с вами в ближайшее время.
+              ${cat.label} · ${getSelectedShape().label} · ${getSelectedMaterial().label}<br>
+              <strong>${formatRub(est.min)} – ${formatRub(est.max)}</strong> · ${est.timeline}<br>
+              Опция для примера: ${quizState.gift}.
             </p>
             <button type="button" class="btn btn-outline" id="quiz-reset-btn">Рассчитать ещё один проект</button>
           </div>
         `;
+        quizBody.querySelector('h3').focus();
         document.getElementById('quiz-reset-btn').addEventListener('click', () => {
-          quizState.submitted = false;
+          quizState.previewing = false;
           quizState.step = 1;
           renderQuiz();
+          quizBody.querySelector('.quiz-option').focus();
         });
         return;
       }
@@ -240,7 +240,7 @@
           </div>
 
           <div>
-            <p style="margin: 0 0 10px; font-size: 14px; font-weight: 600;">Выберите ваш бонус к проекту:</p>
+            <p style="margin: 0 0 10px; font-size: 14px; font-weight: 600;">Опция для примера, без бронирования:</p>
             <div class="quiz-gift-pills">
               ${QUIZ_GIFTS.map(
                 (gift) => `
@@ -251,18 +251,9 @@
               ).join('')}
             </div>
 
-            <form class="quiz-form" id="quiz-lead-form" novalidate>
-              <div class="form-field">
-                <label for="quiz-name">Ваше имя</label>
-                <input type="text" id="quiz-name" placeholder="Например, Ольга" required />
-              </div>
-              <div class="form-field">
-                <label for="quiz-phone">Телефон или WhatsApp</label>
-                <input type="tel" id="quiz-phone" placeholder="+7 (___) ___-__-__" required />
-              </div>
-              <p class="form-error" id="quiz-form-error" hidden></p>
-              <button type="submit" class="btn btn-primary btn-full">Получить точный расчёт и 3D-проект</button>
-            </form>
+            <div class="quiz-form">
+              <button type="button" class="btn btn-primary btn-full" data-demo-result>Посмотреть итог</button>
+            </div>
           </div>
         </div>
       `;
@@ -274,28 +265,8 @@
         });
       });
 
-      const quizLeadForm = document.getElementById('quiz-lead-form');
-      quizLeadForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const nameInput = document.getElementById('quiz-name');
-        const phoneInput = document.getElementById('quiz-phone');
-        const errEl = document.getElementById('quiz-form-error');
-
-        if (nameInput.value.trim().length < 2) {
-          errEl.textContent = 'Пожалуйста, укажите ваше имя.';
-          errEl.hidden = false;
-          nameInput.focus();
-          return;
-        }
-        if (phoneInput.value.replace(/\D/g, '').length < 10) {
-          errEl.textContent = 'Введите корректный номер телефона (минимум 10 цифр).';
-          errEl.hidden = false;
-          phoneInput.focus();
-          return;
-        }
-
-        errEl.hidden = true;
-        quizState.submitted = true;
+      quizBody.querySelector('[data-demo-result]').addEventListener('click', () => {
+        quizState.previewing = true;
         renderQuiz();
       });
     }
@@ -447,24 +418,21 @@
     });
   });
 
-  // === 5. LEAD REQUEST MODAL ===
+  // === 5. Project preview ===
   const modalBackdrop = document.getElementById('request-modal');
   const modalCloseBtn = document.getElementById('modal-close-btn');
   const successCloseBtn = document.getElementById('success-close-btn');
   const modalFormView = document.getElementById('modal-form-view');
   const modalSuccessView = document.getElementById('modal-success-view');
-  const leadForm = document.getElementById('lead-form');
+  const previewButton = modalBackdrop.querySelector('[data-demo-result]');
+  let opener;
   const leadCategorySelect = document.getElementById('lead-category');
-  const leadNameInput = document.getElementById('lead-name');
-  const leadPhoneInput = document.getElementById('lead-phone');
-  const formError = document.getElementById('form-error');
   const successSummary = document.getElementById('success-summary');
 
-  function openLeadModal(presetCategory) {
+  function openLeadModal(presetCategory, trigger) {
+    opener = trigger;
     modalFormView.hidden = false;
     modalSuccessView.hidden = true;
-    formError.hidden = true;
-    formError.textContent = '';
 
     if (presetCategory) {
       const hasOption = Array.from(leadCategorySelect.options).some(
@@ -477,17 +445,18 @@
 
     modalBackdrop.hidden = false;
     document.body.style.overflow = 'hidden';
-    setTimeout(() => leadNameInput.focus(), 50);
+    leadCategorySelect.focus();
   }
 
   function closeLeadModal() {
     modalBackdrop.hidden = true;
+    opener?.focus({ preventScroll: true });
     document.body.style.overflow = '';
   }
 
   document.querySelectorAll('[data-open-modal]').forEach((trigger) => {
     trigger.addEventListener('click', () => {
-      openLeadModal(trigger.dataset.openModal);
+      openLeadModal(trigger.dataset.openModal, trigger);
     });
   });
 
@@ -504,29 +473,14 @@
     }
   });
 
-  leadForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const nameVal = leadNameInput.value.trim();
-    const phoneVal = leadPhoneInput.value.trim();
-
-    if (nameVal.length < 2) {
-      formError.textContent = 'Пожалуйста, укажите ваше имя.';
-      formError.hidden = false;
-      leadNameInput.focus();
-      return;
-    }
-
-    if (phoneVal.replace(/\D/g, '').length < 10) {
-      formError.textContent = 'Введите корректный номер телефона (минимум 10 цифр).';
-      formError.hidden = false;
-      leadPhoneInput.focus();
-      return;
-    }
-
-    formError.hidden = true;
-    successSummary.textContent = `${nameVal}, заявка на «${leadCategorySelect.value}» передана дизайнеру фабрики «Троя». Мы свяжемся по номеру ${phoneVal} в ближайшее время.`;
+  previewButton.addEventListener('click', () => {
+    const topic = leadCategorySelect.value;
+    const hint = topic === 'Вызов замерщика'
+      ? 'Какие размеры и расположение коммуникаций стоит проверить?'
+      : 'Какие размеры, материалы и сроки изготовления подойдут?';
+    successSummary.textContent = `${topic}. ${hint}`;
     modalFormView.hidden = true;
     modalSuccessView.hidden = false;
-    leadForm.reset();
+    modalSuccessView.querySelector('h2').focus();
   });
 })();

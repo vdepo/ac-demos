@@ -48,8 +48,17 @@
   const resetFiltersBtn = document.getElementById('resetFiltersBtn');
   const emptyResetBtn = document.getElementById('emptyResetBtn');
 
-  const selectedObjectInput = document.getElementById('selectedObjectInput');
-  const bookingSection = document.getElementById('booking');
+  const selectedObject = document.getElementById('selectedObject');
+  const bookingSection = document.getElementById('bookingForm');
+  const formStatus = document.getElementById('formStatus');
+  const previewButton = bookingSection.querySelector('[data-demo-result]');
+
+  function previewChoice(text) {
+    selectedObject.textContent = text;
+    formStatus.hidden = true;
+    bookingSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    previewButton.focus({ preventScroll: true });
+  }
 
   const applyFilters = () => {
     let visibleCount = 0;
@@ -126,17 +135,7 @@
       const card = btn.closest('.property-card');
       const title = card?.dataset.title || '';
 
-      if (selectedObjectInput && title) {
-        selectedObjectInput.value = title;
-      }
-
-      if (bookingSection) {
-        bookingSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-
-      setTimeout(() => {
-        selectedObjectInput?.focus({ preventScroll: true });
-      }, 350);
+      if (title) previewChoice(title);
     });
   });
 
@@ -223,46 +222,16 @@
   bindSyncPair(calcTermInput, calcTermRange);
   bindSyncPair(calcRateInput, calcRateRange);
 
-  if (applyMortgageBtn && selectedObjectInput) {
-    applyMortgageBtn.addEventListener('click', () => {
-      const priceText = formatRub(calcPriceInput?.value || 6450000);
-      const paymentText = monthlyPaymentEl?.textContent || '';
-      if (!selectedObjectInput.value.trim()) {
-        selectedObjectInput.value = `Ипотека: бюджет ${priceText} (платёж ~${paymentText})`;
-      }
-    });
-  }
+  applyMortgageBtn.addEventListener('click', (event) => {
+    event.preventDefault();
+    const price = clamp(Number(calcPriceInput.value) || 6450000, 1500000, 30000000);
+    previewChoice(`Ипотека: стоимость ${formatRub(price)}, платёж около ${monthlyPaymentEl.textContent}.`);
+  });
 
-  /* 4. Форма заявки */
-  const bookingForm = document.getElementById('bookingForm');
-  const clientNameInput = document.getElementById('clientNameInput');
-  const clientPhoneInput = document.getElementById('clientPhoneInput');
-  const clientChannelSelect = document.getElementById('clientChannelSelect');
-  const formStatus = document.getElementById('formStatus');
-
-  if (bookingForm && formStatus) {
-    bookingForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-
-      const name = clientNameInput?.value.trim() || '';
-      const phone = clientPhoneInput?.value.trim() || '';
-      const objectText = selectedObjectInput?.value.trim() || 'индивидуальный подбор в Тамбове';
-      const channel = clientChannelSelect?.options[clientChannelSelect.selectedIndex]?.text || 'телефон';
-
-      if (name.length < 2 || phone.replace(/\D/g, '').length < 7) {
-        formStatus.hidden = false;
-        formStatus.className = 'form-status is-error';
-        formStatus.textContent = 'Пожалуйста, укажите имя и корректный номер телефона для связи.';
-        return;
-      }
-
-      formStatus.hidden = false;
-      formStatus.className = 'form-status is-success';
-      formStatus.textContent = `${name}, заявка принята! Специалист Century21 «Адрес» свяжется с вами (${channel}) по запросу: «${objectText}».`;
-      bookingForm.reset();
-    });
-  }
-
+  previewButton.addEventListener('click', () => {
+    formStatus.hidden = false;
+    formStatus.textContent = `Демо · Ничего не отправлено. ${selectedObject.textContent}`;
+  });
   applyFilters();
   updateMortgage();
 })();

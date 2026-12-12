@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Мебельная фабрика «Троя» — Кухни и мебель на заказ в Тамбове</title>
-  <meta name="description" content="Мебельная фабрика «Троя» в Тамбове: кухни, шкафы-купе, гардеробные и гостиные на заказ. 20+ лет опыта, 6 бесплатных опций под ключ." />
+  <meta name="description" content="Демо мебельной фабрики «Троя». Рассчитайте ориентировочную стоимость и срок без отправки заявки." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://vdepo.github.io/ac-demos/mebel-troya/" />
   <meta property="og:title" content="Мебельная фабрика «Троя» — Кухни и мебель на заказ в Тамбове" />
-  <meta property="og:description" content="Мебельная фабрика «Троя» в Тамбове: кухни, шкафы-купе, гардеробные и гостиные на заказ. 20+ лет опыта, 6 бесплатных опций под ключ." />
+  <meta property="og:description" content="Демо мебельной фабрики «Троя». Рассчитайте ориентировочную стоимость и срок без отправки заявки." />
   <meta property="og:image" content="https://vdepo.github.io/ac-demos/mebel-troya/assets/hero.jpg" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232C241E'/%3E%3Crect x='6' y='7' width='20' height='18' rx='2' stroke='%23C8A27A' stroke-width='1.8' fill='none'/%3E%3Cpath d='M10 12H22M16 12V21' stroke='%23F5EFE6' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -17,6 +17,8 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="demo-strip"><strong>Демо</strong> <span>Пример проекта без оформления заказа</span></div>
+  <noscript><div class="demo-strip">Для просмотра примера нужен JavaScript. Ничего не отправлено.</div></noscript>
   <!-- Header -->
   <header class="site-header" id="top">
     <div class="container header-inner">
@@ -46,7 +48,7 @@
       <div class="header-actions">
         <a href="tel:+74752563105" class="header-phone">+7 4752 56-31-05</a>
         <button type="button" class="btn btn-primary btn-sm" data-open-modal="Расчёт проекта">
-          Рассчитать проект
+          Пример проекта
         </button>
         <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-drawer">
           <span></span>
@@ -103,7 +105,7 @@
               </svg>
             </a>
             <button type="button" class="btn btn-outline btn-lg" data-open-modal="Вызов замерщика">
-              Вызвать замерщика
+              Пример замера
             </button>
           </div>
 
@@ -139,9 +141,9 @@
     <section class="quiz-section" id="quiz" aria-labelledby="quiz-heading">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">Онлайн-калькулятор</span>
+          <span class="section-kicker">Демо · Калькулятор</span>
           <h2 class="section-title" id="quiz-heading">Рассчитайте ориентировочную стоимость за 1 минуту</h2>
-          <p class="section-subtitle">Выберите категорию, размеры и материал фасадов — покажем вилку цены, срок и закрепим подарок.</p>
+          <p class="section-subtitle">Выберите форму и материал. Покажем примерную цену и срок, без оформления заказа.</p>
         </div>
 
         <div class="quiz-card">
@@ -214,7 +216,7 @@
               </dl>
               <div class="portfolio-actions">
                 <button type="button" class="btn btn-outline btn-sm" data-preview-project="0">Смотреть детали</button>
-                <button type="button" class="btn btn-primary btn-sm" data-open-modal="Кухня с матовыми фасадами">Хочу похожую</button>
+                <button type="button" class="btn btn-primary btn-sm" data-open-modal="Кухня с матовыми фасадами">Пример проекта</button>
               </div>
             </div>
           </article>
@@ -243,7 +245,7 @@
               </dl>
               <div class="portfolio-actions">
                 <button type="button" class="btn btn-outline btn-sm" data-preview-project="1">Смотреть детали</button>
-                <button type="button" class="btn btn-primary btn-sm" data-open-modal="Встроенный шкаф-купе">Хочу похожий</button>
+                <button type="button" class="btn btn-primary btn-sm" data-open-modal="Встроенный шкаф-купе">Пример проекта</button>
               </div>
             </div>
           </article>
@@ -272,7 +274,7 @@
               </dl>
               <div class="portfolio-actions">
                 <button type="button" class="btn btn-outline btn-sm" data-preview-project="2">Смотреть детали</button>
-                <button type="button" class="btn btn-primary btn-sm" data-open-modal="Система для гостиной">Хочу похожую</button>
+                <button type="button" class="btn btn-primary btn-sm" data-open-modal="Система для гостиной">Пример проекта</button>
               </div>
             </div>
           </article>
@@ -485,7 +487,7 @@
     </a>
   </div>
 
-  <!-- Lead Request Modal -->
+  <!-- Project preview -->
   <div class="modal-backdrop" id="request-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
     <div class="modal-card">
       <button type="button" class="modal-close" id="modal-close-btn" aria-label="Закрыть окно">
@@ -495,16 +497,16 @@
       </button>
 
       <div id="modal-form-view">
-        <span class="modal-kicker">Бесплатно · Без обязательств</span>
-        <h2 id="modal-title" class="modal-title">Вызов замерщика и 3D-проект</h2>
+        <span class="modal-kicker">Демо · Без заявки</span>
+        <h2 id="modal-title" class="modal-title">Пример проекта</h2>
         <p class="modal-subtitle">
-          Оставьте контакты — дизайнер фабрики «Троя» свяжется с вами, согласует удобное время замера в Тамбове и подготовит 3D-визуализацию.
+          Выберите тему. Покажем, что можно обсудить с дизайнером, без передачи данных на фабрику.
         </p>
 
-        <form id="lead-form" class="modal-form" novalidate>
+        <div id="lead-form" class="modal-form">
           <div class="form-field">
             <label for="lead-category">Направление / проект</label>
-            <select id="lead-category" name="category">
+            <select id="lead-category">
               <option value="Расчёт проекта">Расчёт проекта</option>
               <option value="Вызов замерщика">Вызов замерщика</option>
               <option value="Кухни на заказ">Кухни на заказ</option>
@@ -517,41 +519,14 @@
             </select>
           </div>
 
-          <div class="form-field">
-            <label for="lead-name">Ваше имя</label>
-            <input type="text" id="lead-name" name="name" placeholder="Например, Анна" required autocomplete="name" />
-          </div>
-
-          <div class="form-field">
-            <label for="lead-phone">Телефон или WhatsApp</label>
-            <input type="tel" id="lead-phone" name="phone" placeholder="+7 (___) ___-__-__" required autocomplete="tel" />
-          </div>
-
-          <div class="form-field">
-            <label for="lead-comment">Размеры или пожелания (необязательно)</label>
-            <textarea id="lead-comment" name="comment" rows="2" placeholder="Например: угловая кухня 3,2 м, фасады МДФ эмаль"></textarea>
-          </div>
-
-          <p class="form-error" id="form-error" role="alert" hidden></p>
-
-          <button type="submit" class="btn btn-primary btn-full">Отправить заявку</button>
-        </form>
+          <button type="button" class="btn btn-primary btn-full" data-demo-result>Что обсудить с дизайнером</button>
+        </div>
       </div>
 
       <div id="modal-success-view" class="modal-success" hidden>
-        <div class="success-icon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path d="m5 13 4 4L19 7" />
-          </svg>
-        </div>
-        <h2 class="modal-title">Заявка принята!</h2>
-        <p class="modal-subtitle" id="success-summary">
-          Мы получили ваш запрос и скоро свяжемся для уточнения деталей 3D-проекта.
-        </p>
-        <div class="modal-contacts-box">
-          <strong>+7 4752 56-31-05</strong>
-          <span>Тамбов · wa.me/79581918267 · vk.ru/mebeltroya</span>
-        </div>
+        <span class="modal-kicker">Демо · Пример проекта</span>
+        <h2 class="modal-title" tabindex="-1">Ничего не отправлено</h2>
+        <p class="modal-subtitle" id="success-summary"></p>
         <button type="button" class="btn btn-outline btn-full" id="success-close-btn">Закрыть</button>
       </div>
     </div>
@@ -578,7 +553,7 @@
             <span>Включено бесплатно (0 ₽):</span>
             <p>Консультация, лазерный замер, смета, 3D-проект, доставка по Тамбову и подъём на этаж.</p>
           </div>
-          <button type="button" class="btn btn-primary btn-full" id="pm-cta-btn">Рассчитать похожий проект</button>
+          <button type="button" class="btn btn-primary btn-full" id="pm-cta-btn">Посмотреть пример</button>
         </div>
       </div>
     </div>

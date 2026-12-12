@@ -29,10 +29,8 @@
   const modalSuccessView = document.getElementById('modalSuccessView');
   const modalCalcDetails = document.getElementById('modalCalcDetails');
   const cityBtns = document.querySelectorAll('#cityToggle .city-btn');
-  const measureForm = document.getElementById('measureForm');
-  const clientName = document.getElementById('clientName');
-  const clientPhone = document.getElementById('clientPhone');
-  const formError = document.getElementById('formError');
+  const previewButton = modal.querySelector('[data-demo-result]');
+  let opener;
   const successMessageText = document.getElementById('successMessageText');
 
   const openButtons = [
@@ -157,25 +155,28 @@
 
   cityBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      cityBtns.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
+      cityBtns.forEach((b) => {
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
       state.city = btn.dataset.city;
     });
   });
 
-  function openModal() {
+  function openModal(event) {
+    opener = event.currentTarget;
     updateCalculation();
     modalFormView.hidden = false;
     modalSuccessView.hidden = true;
-    formError.hidden = true;
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
-    setTimeout(() => clientName.focus(), 50);
+    modal.querySelector('.city-btn.active').focus();
   }
 
   function closeModal() {
     modal.hidden = true;
     document.body.style.overflow = '';
+    opener?.focus({ preventScroll: true });
   }
 
   openButtons.forEach((btn) => {
@@ -196,23 +197,11 @@
     }
   });
 
-  measureForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const nameVal = clientName.value.trim();
-    const phoneDigits = clientPhone.value.replace(/\D/g, '');
-
-    if (nameVal.length < 2 || phoneDigits.length < 10) {
-      formError.hidden = false;
-      return;
-    }
-
-    formError.hidden = true;
-    const { total } = getTotals();
-    const totalStr = formatRub(total);
-    successMessageText.textContent = `${nameVal}, заявка на бесплатный замер в г. ${state.city} (${state.area} м², ${state.type}, ${state.node}, ориентир ${totalStr}) принята. Перезвоним на ${clientPhone.value.trim()}.`;
+  previewButton.addEventListener('click', () => {
+    successMessageText.textContent = `${state.city} · ${modalCalcDetails.textContent}`;
     modalFormView.hidden = true;
     modalSuccessView.hidden = false;
-    measureForm.reset();
+    modalSuccessView.querySelector('h2').focus();
   });
 
   updateCalculation();

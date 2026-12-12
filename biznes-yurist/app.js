@@ -31,11 +31,11 @@
     urgency: ''
   };
 
-  const planRecommendations = {
-    'Банкротство': 'Рекомендуем аудит реестра кредиторов и сделок за 3 года по 127-ФЗ, подготовку заявления о банкротстве и защиту единственного жилья и доходов.',
-    'Арбитраж': 'Рекомендуем направить досудебную претензию, проверить основания для обеспечительных мер по ст. 90 АПК РФ и подготовить правовую позицию в АС Тамбовской области.',
-    'Семейный спор': 'Рекомендуем провести опись совместного имущества и долей в бизнесе по СК РФ, зафиксировать оценочную стоимость активов и оценить шанс мирового соглашения.',
-    'Взыскание': 'Рекомендуем проверить платёжеспособность должника, подать иск с ходатайством об аресте счетов и сопроводить исполнительный лист в ФССП.'
+  const exampleTopics = {
+    'Банкротство': 'В примере разбирают список кредиторов и историю сделок.',
+    'Арбитраж': 'В примере сравнивают условия договора с актами выполненных работ.',
+    'Семейный спор': 'В примере составляют список имущества и долей в бизнесе.',
+    'Взыскание': 'В примере сопоставляют суммы по договору и платёжным документам.'
   };
 
   const stepCounter = document.getElementById('stepCounter');
@@ -47,26 +47,7 @@
   const resultSpecs = document.getElementById('resultSpecs');
   const resultPlanText = document.getElementById('resultPlanText');
   const resetQuizBtn = document.getElementById('resetQuizBtn');
-  const sendTgLink = document.getElementById('sendTgLink');
-  const sendWaLink = document.getElementById('sendWaLink');
   const stepPanels = document.querySelectorAll('.quiz-step');
-
-  function updateMessengerLinks() {
-    const summaryText =
-      'Здравствуйте! Досье ситуации с сайта Бизнес-Юрист:\n' +
-      '• Категория: ' + state.category + '\n' +
-      '• Сумма вопроса: ' + state.amount + '\n' +
-      '• Срочность: ' + state.urgency;
-
-    const encoded = encodeURIComponent(summaryText);
-    if (sendWaLink) {
-      sendWaLink.href = 'https://wa.me/79049539052?text=' + encoded;
-    }
-    if (sendTgLink) {
-      sendTgLink.href = 'https://t.me/+79049539052';
-      sendTgLink.dataset.dossierText = summaryText;
-    }
-  }
 
   function renderQuiz() {
     const isFinished = state.step > 3;
@@ -116,12 +97,11 @@
         resultSpecs.appendChild(wrapper);
       });
 
-      const basePlan = planRecommendations[state.category] || '';
-      const urgencyNote = state.urgency.indexOf('Срочно') === 0
-        ? ' Приоритет — подача срочных процессуальных заявлений в ближайшие 48 часов.'
-        : ' Подготовим расчёт стоимости и сроков до заключения договора.';
-      resultPlanText.textContent = basePlan + urgencyNote;
-      updateMessengerLinks();
+      const urgencyNote = state.urgency.startsWith('Срочно')
+        ? ' Отдельный вопрос в этом сценарии — сроки судебных заседаний.'
+        : ' В этом сценарии есть время сверить даты и собрать документы.';
+      resultPlanText.textContent = exampleTopics[state.category] + urgencyNote;
+      resetQuizBtn.focus();
     }
   }
 
@@ -163,46 +143,7 @@
       document.querySelectorAll('.option-btn').forEach((item) => {
         item.classList.remove('is-selected');
       });
-      const feedback = document.getElementById('formFeedback');
-      if (feedback) {
-        feedback.textContent = '';
-        feedback.className = 'form-feedback';
-      }
       renderQuiz();
-    });
-  }
-
-  // Consultation form inside dossier result
-  const consultForm = document.getElementById('consultForm');
-  const clientNameInput = document.getElementById('clientName');
-  const clientPhoneInput = document.getElementById('clientPhone');
-  const formFeedback = document.getElementById('formFeedback');
-
-  if (consultForm && clientNameInput && clientPhoneInput && formFeedback) {
-    consultForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const nameVal = clientNameInput.value.trim();
-      const phoneVal = clientPhoneInput.value.trim();
-      const digits = phoneVal.replace(/\D/g, '');
-
-      if (nameVal.length < 2) {
-        formFeedback.textContent = 'Укажите ваше имя (минимум 2 символа).';
-        formFeedback.className = 'form-feedback is-error';
-        clientNameInput.focus();
-        return;
-      }
-
-      if (digits.length < 10) {
-        formFeedback.textContent = 'Введите корректный номер телефона (от 10 цифр).';
-        formFeedback.className = 'form-feedback is-error';
-        clientPhoneInput.focus();
-        return;
-      }
-
-      formFeedback.textContent =
-        'Заявка сформирована для ' + nameVal + '. Дежурный юрист свяжется по номеру ' + phoneVal + ' в рабочее время.';
-      formFeedback.className = 'form-feedback is-success';
-      consultForm.reset();
     });
   }
 

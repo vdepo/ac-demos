@@ -1,7 +1,7 @@
 (() => {
   const state = {
     service: 'Лечение зубов (кариес)',
-    day: 'Пн–Вт (ближайший)',
+    day: 'Пн–Вт',
     isSaturday: false,
     time: '11:30',
   };
@@ -13,11 +13,8 @@
   const widgetSummaryText = document.getElementById('widgetSummaryText');
   const serviceBookBtns = document.querySelectorAll('.service-book-btn');
 
-  // Hero embedded booking form
+  // Visit preview
   const heroBookingForm = document.getElementById('heroBookingForm');
-  const heroName = document.getElementById('heroName');
-  const heroPhone = document.getElementById('heroPhone');
-  const heroFormError = document.getElementById('heroFormError');
 
   // Modal elements
   const modal = document.getElementById('bookingModal');
@@ -25,15 +22,7 @@
   const modalSuccessView = document.getElementById('modalSuccessView');
   const modalSelectedDetails = document.getElementById('modalSelectedDetails');
   const bookingForm = document.getElementById('bookingForm');
-  const patientName = document.getElementById('patientName');
-  const patientPhone = document.getElementById('patientPhone');
-  const formError = document.getElementById('formError');
   const successMessageText = document.getElementById('successMessageText');
-
-  // Toast
-  const bookingToast = document.getElementById('bookingToast');
-  const toastText = document.getElementById('toastText');
-  let toastTimer = null;
 
   // Mobile menu
   const menuToggleBtn = document.getElementById('menuToggleBtn');
@@ -54,10 +43,6 @@
     document.getElementById('modalCloseBtn'),
     document.getElementById('successCloseBtn'),
   ];
-
-  function isValidPhone(phone) {
-    return phone.replace(/\D/g, '').length >= 10;
-  }
 
   function updateSummary() {
     const text = `${state.service} · ${state.day}, ${state.time}`;
@@ -96,37 +81,23 @@
     });
   }
 
-  function showToast(message) {
-    if (!bookingToast || !toastText) return;
-    toastText.textContent = message;
-    bookingToast.hidden = false;
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      bookingToast.hidden = true;
-    }, 4500);
-  }
-
-  function showSuccessModal(nameVal, phoneVal) {
-    if (!modal || !modalFormView || !modalSuccessView || !successMessageText) return;
-    successMessageText.textContent = `${nameVal}, заявка на «${state.service}» (${state.day}, ${state.time}) принята. Администратор перезвонит на ${phoneVal} для подтверждения.`;
+  function showPreview() {
+    successMessageText.textContent = `${state.service} · ${state.day}, ${state.time}. Визит не забронирован.`;
     modalFormView.hidden = true;
     modalSuccessView.hidden = false;
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
+    modalSuccessView.querySelector('button').focus();
   }
-
   function openModal() {
     closeDrawer();
     updateSummary();
     if (!modal) return;
     modalFormView.hidden = false;
     modalSuccessView.hidden = true;
-    formError.hidden = true;
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
-    setTimeout(() => {
-      if (patientName) patientName.focus();
-    }, 50);
+    bookingForm.querySelector('button').focus();
   }
 
   function closeModal() {
@@ -184,42 +155,9 @@
     });
   });
 
-  if (heroBookingForm) {
-    heroBookingForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const nameVal = heroName ? heroName.value.trim() : '';
-      const phoneVal = heroPhone ? heroPhone.value.trim() : '';
-
-      if (nameVal.length < 2 || !isValidPhone(phoneVal)) {
-        if (heroFormError) heroFormError.hidden = false;
-        return;
-      }
-
-      if (heroFormError) heroFormError.hidden = true;
-      heroBookingForm.reset();
-      showToast(`Заявка принята: ${state.service}, ${state.day}, ${state.time}`);
-      showSuccessModal(nameVal, phoneVal);
-    });
-  }
-
-  if (bookingForm) {
-    bookingForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const nameVal = patientName ? patientName.value.trim() : '';
-      const phoneVal = patientPhone ? patientPhone.value.trim() : '';
-
-      if (nameVal.length < 2 || !isValidPhone(phoneVal)) {
-        if (formError) formError.hidden = false;
-        return;
-      }
-
-      if (formError) formError.hidden = true;
-      bookingForm.reset();
-      showToast(`Заявка принята: ${state.service}, ${state.day}, ${state.time}`);
-      showSuccessModal(nameVal, phoneVal);
-    });
-  }
-
+  [heroBookingForm, bookingForm].forEach((panel) => {
+    panel.querySelector('[data-demo-result]').addEventListener('click', showPreview);
+  });
   openButtons.forEach((btn) => {
     if (btn) btn.addEventListener('click', openModal);
   });

@@ -87,10 +87,8 @@
   const modalFormView = document.getElementById('modal-form-view');
   const modalSuccessView = document.getElementById('modal-success-view');
   const modalEstimateSummary = document.getElementById('modal-estimate-summary');
-  const estimateForm = document.getElementById('estimate-form');
-  const leadNameInput = document.getElementById('lead-name');
-  const leadPhoneInput = document.getElementById('lead-phone');
-  const formError = document.getElementById('form-error');
+  const previewButton = modalBackdrop.querySelector('[data-demo-result]');
+  let opener;
   const successSummary = document.getElementById('success-summary');
 
   function roundToThousand(num) {
@@ -99,10 +97,6 @@
 
   function formatNumber(num) {
     return num.toLocaleString('ru-RU');
-  }
-
-  function isValidPhone(phone) {
-    return phone.replace(/\D/g, '').length >= 10;
   }
 
   function getEstimate() {
@@ -160,7 +154,7 @@
     calcBudget.textContent = est.budgetText;
     calcTimeline.textContent = est.timelineText;
     calcNote.textContent = `${est.housingLabel} · ${est.note} Предоплата 0 ₽.`;
-    calcCtaBtn.textContent = `Получить детальную смету (${state.area} м²)`;
+    calcCtaBtn.textContent = `Пример сметы (${state.area} м²)`;
   }
 
   function setMobileMenuOpen(isOpen) {
@@ -168,24 +162,24 @@
     mobileMenu.hidden = !isOpen;
   }
 
-  function openModal() {
+  function openModal(event) {
+    opener = event.currentTarget;
     const est = getEstimate();
     const designText = state.design === 'yes' ? ' · 3D-проект' : '';
     modalEstimateSummary.textContent = `${est.housingLabel} · ${state.area} м² · ${est.formatLabel}${designText} · ${est.budgetText}`;
     modalFormView.hidden = false;
     modalSuccessView.hidden = true;
-    formError.hidden = true;
-    formError.textContent = '';
 
     setMobileMenuOpen(false);
     modalBackdrop.hidden = false;
     document.body.style.overflow = 'hidden';
-    setTimeout(() => leadNameInput.focus(), 40);
+    previewButton.focus();
   }
 
   function closeModal() {
     modalBackdrop.hidden = true;
     document.body.style.overflow = '';
+    (opener?.offsetWidth ? opener : burgerBtn).focus({ preventScroll: true });
   }
 
   // Calculator listeners
@@ -242,7 +236,7 @@
 
   // Portfolio preset triggers
   presetCaseButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', (event) => {
       const nextHousing = btn.dataset.presetHousing;
       const nextArea = Number(btn.dataset.presetArea);
       const nextFormat = btn.dataset.presetFormat;
@@ -254,7 +248,7 @@
       if (DESIGN_PROJECT[nextDesign]) state.design = nextDesign;
 
       renderCalculator();
-      openModal();
+      openModal(event);
     });
   });
 
@@ -307,32 +301,13 @@
     }
   });
 
-  estimateForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const nameVal = leadNameInput.value.trim();
-    const phoneVal = leadPhoneInput.value.trim();
-
-    if (nameVal.length < 2) {
-      formError.textContent = 'Пожалуйста, укажите ваше имя.';
-      formError.hidden = false;
-      leadNameInput.focus();
-      return;
-    }
-
-    if (!isValidPhone(phoneVal)) {
-      formError.textContent = 'Введите корректный номер телефона (минимум 10 цифр).';
-      formError.hidden = false;
-      leadPhoneInput.focus();
-      return;
-    }
-
-    formError.hidden = true;
+  previewButton.addEventListener('click', () => {
     const est = getEstimate();
-    successSummary.textContent = `${nameVal}, заявка на выезд сметчика (${est.housingLabel}, ${state.area} м², ${est.formatLabel}) принята. Перезвоним на ${phoneVal}.`;
-
+    successSummary.textContent = `${modalEstimateSummary.textContent} · ${est.timelineText}`;
+    document.getElementById('work-details').textContent = est.note;
     modalFormView.hidden = true;
     modalSuccessView.hidden = false;
-    estimateForm.reset();
+    modalSuccessView.querySelector('h2').focus();
   });
 
   renderCalculator();

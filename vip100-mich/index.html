@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VIP 100 — Автосервис и подбор автозапчастей по VIN | Мичуринск</title>
-  <meta name="description" content="VIP 100 в Мичуринске: точный подбор оригинальных автозапчастей и аналогов по VIN-номеру, доставка в бокс и установка с единой гарантией." />
+  <meta name="description" content="Демо VIP 100. Попробуйте выбрать деталь или услугу без ввода VIN и бронирования времени." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://vdepo.github.io/ac-demos/vip100-mich/" />
   <meta property="og:title" content="VIP 100 — Автосервис и подбор автозапчастей по VIN | Мичуринск" />
-  <meta property="og:description" content="VIP 100 в Мичуринске: точный подбор оригинальных автозапчастей и аналогов по VIN-номеру, доставка в бокс и установка с единой гарантией." />
+  <meta property="og:description" content="Демо VIP 100. Попробуйте выбрать деталь или услугу без ввода VIN и бронирования времени." />
   <meta property="og:image" content="https://vdepo.github.io/ac-demos/vip100-mich/assets/hero.jpg" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111113'/%3E%3Ccircle cx='16' cy='16' r='8' stroke='%23EF4444' stroke-width='2.4' fill='none'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23FFFFFF'/%3E%3Cpath d='M16 5V8M16 24V27M5 16H8M24 16H27' stroke='%23EF4444' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -17,6 +17,8 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="demo-strip"><strong>Демо</strong> <span>Выбор запчастей и времени без записи</span></div>
+  <noscript><div class="demo-strip">Для просмотра примера нужен JavaScript. Ничего не отправлено.</div></noscript>
   <!-- Header -->
   <header class="site-header" id="top">
     <div class="container header-inner">
@@ -120,7 +122,7 @@
           </h1>
 
           <p class="hero-lead">
-            Выберите нужный поток: подберём оригиналы или проверенные аналоги по 17-значному VIN-коду и сразу установим в нашем сервисном боксе — без беготни по магазинам и риска ошибки артикула.
+            Попробуйте подбор детали на примере автомобиля или выберите вид работ. Демо не проверяет VIN и не бронирует время в сервисе.
           </p>
 
           <div class="hero-pillars">
@@ -142,7 +144,7 @@
           </div>
 
           <div class="hero-direct-bar">
-            <span class="direct-label">Быстрая связь:</span>
+            <span class="direct-label">Контакты сервиса:</span>
             <a href="tel:+79051226957" class="direct-link direct-phone">+7 905 122-69-57</a>
             <a href="https://t.me/+79051226957" target="_blank" rel="noopener noreferrer" class="direct-link">Telegram</a>
             <a href="https://vk.ru/autovip100" target="_blank" rel="noopener noreferrer" class="direct-link">ВКонтакте</a>
@@ -150,7 +152,7 @@
         </div>
 
         <!-- Right Column: Signature Dual-Flow Interactive Widget -->
-        <div class="flow-card" id="hero-widget" aria-label="Интерактивный подбор запчастей по VIN и запись в автосервис">
+        <div class="flow-card" id="hero-widget" aria-label="Демо подбора запчастей и записи">
           <div class="flow-card-top">
             <div class="segmented-switcher" role="tablist" aria-label="Выберите направление">
               <button
@@ -166,7 +168,7 @@
                   <circle cx="11" cy="11" r="7" />
                   <path d="m20 20-3.5-3.5" />
                 </svg>
-                <span>Подбор запчастей по VIN</span>
+                <span>Выбор детали</span>
               </button>
               <button
                 type="button"
@@ -180,66 +182,21 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z" />
                 </svg>
-                <span>Запись в автосервис</span>
+                <span>Пример записи</span>
               </button>
             </div>
           </div>
 
           <div class="flow-card-body">
             <!-- TAB 1: VIN PARTS LOOKUP -->
-            <form id="panel-parts" class="flow-form" role="tabpanel" aria-labelledby="tab-parts" novalidate>
+            <div id="panel-parts" class="flow-form" role="tabpanel" aria-labelledby="tab-parts">
               <div class="field-group">
-                <div class="label-row">
-                  <label for="vin-input" class="field-label">VIN-номер автомобиля (17 символов)</label>
-                  <div class="vin-hint-wrap">
-                    <button
-                      type="button"
-                      class="vin-help-btn"
-                      id="vin-help-toggle"
-                      aria-expanded="false"
-                      aria-controls="vin-help-popover"
-                    >
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <circle cx="12" cy="12" r="10" />
-                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
-                        <path d="M12 17h.01" />
-                      </svg>
-                      <span>Где найти VIN?</span>
-                    </button>
-
-                    <div class="vin-popover" id="vin-help-popover" role="tooltip" hidden>
-                      <div class="vin-popover-head">
-                        <strong>Где посмотреть VIN-код (17 знаков)</strong>
-                        <button type="button" class="popover-close" id="vin-help-close" aria-label="Закрыть подсказку">×</button>
-                      </div>
-                      <ul class="vin-sources">
-                        <li><strong>СТС / ПТС</strong> — строка «Идентификационный номер (VIN)»</li>
-                        <li><strong>Лобовое стекло</strong> — нижний левый угол со стороны водителя</li>
-                        <li><strong>Стойка двери</strong> — табличка на центральной стойке водительской двери</li>
-                      </ul>
-                      <p class="vin-note">В VIN не используются буквы <code>I</code>, <code>O</code>, <code>Q</code>.</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="vin-input-shell" id="vin-shell">
-                  <input
-                    id="vin-input"
-                    type="text"
-                    class="vin-input"
-                    maxlength="17"
-                    autocomplete="off"
-                    spellcheck="false"
-                    placeholder="Например: XW8ZZZ61ZJG012345"
-                    aria-describedby="vin-status-msg"
-                  />
-                  <span class="vin-counter" id="vin-counter">0 / 17</span>
-                </div>
-
-                <div class="vin-status-row">
-                  <span class="vin-status" id="vin-status-msg">Введите 17 символов латиницей и цифрами</span>
-                  <button type="button" class="vin-sample-btn" id="vin-sample-btn">Пример VIN</button>
-                </div>
+                <label for="parts-car" class="field-label">Демо · Автомобиль для примера</label>
+                <select id="parts-car" class="text-input select-input">
+                  <option>VW Polo, 2018</option>
+                  <option>Kia Rio, 2020</option>
+                  <option>Lada Vesta, 2021</option>
+                </select>
               </div>
 
               <div class="field-group">
@@ -250,12 +207,6 @@
                   <button type="button" class="node-chip" data-node="Подвеска">Подвеска</button>
                   <button type="button" class="node-chip" data-node="Двигатель">Двигатель</button>
                 </div>
-                <input
-                  id="parts-note"
-                  type="text"
-                  class="text-input compact-input"
-                  placeholder="Уточните деталь при желании (например: передние колодки и диски)"
-                />
               </div>
 
               <label class="install-check">
@@ -267,33 +218,20 @@
                 </span>
                 <span class="check-text">
                   <strong>Сразу установить в нашем автосервисе</strong>
-                  <span>Привезём деталь в бокс к вашему визиту с единой гарантией</span>
+                  <span>Включить установку в пример подбора</span>
                 </span>
               </label>
 
-              <div class="field-group">
-                <label for="parts-phone" class="field-label">Телефон или Telegram для расчёта</label>
-                <input
-                  id="parts-phone"
-                  type="tel"
-                  class="text-input"
-                  placeholder="+7 (905) 000-00-00"
-                  required
-                />
-              </div>
-
-              <p id="parts-error" class="form-error" role="alert" hidden></p>
-
-              <button type="submit" class="btn btn-primary btn-full btn-lg">
-                <span>Подобрать запчасти по VIN</span>
+              <button type="button" class="btn btn-primary btn-full btn-lg" data-demo-result>
+                <span>Показать пример подбора</span>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                   <path d="M5 12h14M12 5l7 7-7 7" />
                 </svg>
               </button>
-            </form>
+            </div>
 
             <!-- TAB 2: AUTO SERVICE BOOKING -->
-            <form id="panel-service" class="flow-form" role="tabpanel" aria-labelledby="tab-service" hidden novalidate>
+            <div id="panel-service" class="flow-form" role="tabpanel" aria-labelledby="tab-service" hidden>
               <div class="field-group">
                 <span class="field-label">Выберите вид работ</span>
                 <div class="service-grid" role="radiogroup" aria-label="Вид работ">
@@ -318,14 +256,12 @@
 
               <div class="field-row-2">
                 <div class="field-group">
-                  <label for="service-car" class="field-label">Марка и модель авто</label>
-                  <input
-                    id="service-car"
-                    type="text"
-                    class="text-input"
-                    placeholder="Например: VW Polo, 2018"
-                    required
-                  />
+                  <label for="service-car" class="field-label">Авто для примера</label>
+                  <select id="service-car" class="text-input select-input">
+                    <option>VW Polo, 2018</option>
+                    <option>Kia Rio, 2020</option>
+                    <option>Lada Vesta, 2021</option>
+                  </select>
                 </div>
                 <div class="field-group">
                   <label for="service-time" class="field-label">Удобное время</label>
@@ -340,54 +276,25 @@
                 </div>
               </div>
 
-              <div class="field-group">
-                <label for="service-phone" class="field-label">Телефон для подтверждения записи</label>
-                <input
-                  id="service-phone"
-                  type="tel"
-                  class="text-input"
-                  placeholder="+7 (905) 000-00-00"
-                  required
-                />
-              </div>
-
-              <div class="service-summary-strip">
-                <span class="compat-dot" aria-hidden="true"></span>
-                <span>При необходимости подберём все запчасти к вашему визиту в бокс VIP 100.</span>
-              </div>
-
-              <p id="service-error" class="form-error" role="alert" hidden></p>
-
-              <button type="submit" class="btn btn-primary btn-full btn-lg">
-                <span>Записаться в автосервис</span>
+              <button type="button" class="btn btn-primary btn-full btn-lg" data-demo-result>
+                <span>Показать пример записи</span>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                   <path d="M5 12h14M12 5l7 7-7 7" />
                 </svg>
               </button>
-            </form>
+            </div>
 
             <!-- CONFIRMATION STATE -->
             <div id="flow-success" class="flow-success" hidden>
-              <div class="success-badge">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
-                  <path d="m5 13 4 4L19 7" />
-                </svg>
-              </div>
-              <span class="success-tag" id="success-tag">ЗАЯВКА ПРИНЯТА · VIP 100</span>
-              <h2 class="success-title" id="success-title">Запрос отправлен</h2>
-              <p class="success-desc" id="success-desc">
-                Специалист VIP 100 уже проверяет варианты и свяжется с вами в ближайшее время.
-              </p>
-
+              <span class="success-tag" id="success-tag">ДЕМО · VIP 100</span>
+              <h2 class="success-title" id="success-title" tabindex="-1">Ничего не отправлено</h2>
+              <p class="success-desc" id="success-desc"></p>
               <dl class="success-summary" id="success-summary"></dl>
 
               <div class="success-actions">
                 <button type="button" id="reset-flow-btn" class="btn btn-outline btn-full">
-                  Создать ещё одну заявку
+                  Изменить выбор
                 </button>
-                <a href="https://t.me/+79051226957" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-full">
-                  Написать сразу в Telegram
-                </a>
               </div>
             </div>
           </div>
@@ -431,7 +338,7 @@
               </p>
               <div class="showcase-actions">
                 <button type="button" class="btn btn-primary btn-sm" data-jump-tab="service" data-jump-work="Плановое ТО и замена масла">
-                  Записаться на подъёмник
+                  Пример записи
                 </button>
                 <a href="tel:+79051226957" class="btn btn-outline btn-sm">Позвонить мастеру</a>
               </div>
@@ -460,7 +367,7 @@
               </p>
               <div class="showcase-actions">
                 <button type="button" class="btn btn-primary btn-sm" data-jump-tab="parts" data-jump-node="ТО и фильтры">
-                  Подобрать по VIN
+                  Пример подбора
                 </button>
                 <a href="https://t.me/+79051226957" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Спросить в Telegram</a>
               </div>
@@ -498,10 +405,10 @@
             </ul>
             <div class="cat-footer">
               <button type="button" class="cat-btn" data-jump-tab="parts" data-jump-node="ТО и фильтры">
-                Подобрать по VIN →
+                Пример подбора →
               </button>
               <button type="button" class="cat-btn-sec" data-jump-tab="service" data-jump-work="Плановое ТО и замена масла">
-                На ТО
+                Демо ТО
               </button>
             </div>
           </article>
@@ -520,7 +427,7 @@
             </ul>
             <div class="cat-footer">
               <button type="button" class="cat-btn" data-jump-tab="parts" data-jump-node="Тормоза">
-                Подобрать по VIN →
+                Пример подбора →
               </button>
               <button type="button" class="cat-btn-sec" data-jump-tab="service" data-jump-work="Ходовая и тормоза">
                 В сервис
@@ -542,7 +449,7 @@
             </ul>
             <div class="cat-footer">
               <button type="button" class="cat-btn" data-jump-tab="parts" data-jump-node="Подвеска">
-                Подобрать по VIN →
+                Пример подбора →
               </button>
               <button type="button" class="cat-btn-sec" data-jump-tab="service" data-jump-work="Ходовая и тормоза">
                 В сервис
@@ -564,7 +471,7 @@
             </ul>
             <div class="cat-footer">
               <button type="button" class="cat-btn" data-jump-tab="parts" data-jump-node="Двигатель">
-                Подобрать по VIN →
+                Пример подбора →
               </button>
               <button type="button" class="cat-btn-sec" data-jump-tab="service" data-jump-work="Двигатель и КПП">
                 В сервис
@@ -745,7 +652,7 @@
               </div>
               <div class="map-caption">
                 <strong>Автосервис и пункт подбора VIP 100</strong>
-                <span>г. Мичуринск · Точный ориентир и свободное время бокса уточнит мастер при подтверждении заявки</span>
+                <span>г. Мичуринск · Пример записи не связан с расписанием сервиса</span>
                 <div class="map-actions">
                   <a href="tel:+79051226957" class="btn btn-primary btn-sm">Позвонить</a>
                   <a href="https://t.me/+79051226957" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Написать в TG</a>

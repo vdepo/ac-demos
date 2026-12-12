@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Стоматология «Дентекс» — г. Уварово | Без боли и навязывания</title>
-  <meta name="description" content="Стоматология «Дентекс» в Уварово: бережное лечение кариеса без боли, протезирование, металлокерамика и профессиональная гигиена. Онлайн-запись без предоплаты." />
+  <meta name="description" content="Стоматология «Дентекс» в Уварово: бережное лечение кариеса без боли, протезирование, металлокерамика и профессиональная гигиена. Демо выбора времени без записи." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://vdepo.github.io/ac-demos/denteks-uvarovo/" />
   <meta property="og:title" content="Стоматология «Дентекс» — г. Уварово | Без боли и навязывания" />
-  <meta property="og:description" content="Стоматология «Дентекс» в Уварово: бережное лечение кариеса без боли, протезирование, металлокерамика и профессиональная гигиена. Онлайн-запись без предоплаты." />
+  <meta property="og:description" content="Стоматология «Дентекс» в Уварово: бережное лечение кариеса без боли, протезирование, металлокерамика и профессиональная гигиена. Демо выбора времени без записи." />
   <meta property="og:image" content="https://vdepo.github.io/ac-demos/denteks-uvarovo/assets/hero.jpg" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F766E'/%3E%3Cpath d='M11.5 7.5C9.4 7.5 8 9.2 8 11.5C8 14.7 9.8 17.4 10.7 20.9C11.1 22.5 11.8 23.5 12.8 23.5C13.8 23.5 14.3 21.9 14.9 19.8C15.2 18.7 15.6 18.2 16 18.2C16.4 18.2 16.8 18.7 17.1 19.8C17.7 21.9 18.2 23.5 19.2 23.5C20.2 23.5 20.9 22.5 21.3 20.9C22.2 17.4 24 14.7 24 11.5C24 9.2 22.6 7.5 20.5 7.5C18.9 7.5 17.7 8.3 16 8.3C14.3 8.3 13.1 7.5 11.5 7.5Z' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -41,7 +41,7 @@
 
       <div class="header-actions">
         <a href="tel:+79806757595" class="header-phone">+7 980 675-75-95</a>
-        <button type="button" class="btn btn-primary btn-sm" id="headerBookBtn">Записаться</button>
+        <button type="button" class="btn btn-primary btn-sm" id="headerBookBtn">Демо визита</button>
         <button
           type="button"
           class="menu-toggle"
@@ -70,7 +70,7 @@
           <p class="drawer-hours">Пн–Пт 9:00–18:30 · Сб 9:00–16:00 · Вс выходной</p>
           <div class="drawer-cta">
             <a href="tel:+79806757595" class="btn btn-outline btn-full">+7 980 675-75-95</a>
-            <button type="button" class="btn btn-primary btn-full" id="drawerBookBtn">Записаться на приём</button>
+            <button type="button" class="btn btn-primary btn-full" id="drawerBookBtn">Демо визита</button>
           </div>
         </div>
       </div>
@@ -131,16 +131,18 @@
         </div>
 
         <!-- Embedded Quick-Booking Card -->
-        <aside class="booking-card" id="bookingWidget" aria-label="Быстрая онлайн-запись">
+        <aside class="booking-card" id="bookingWidget" aria-label="Демо визита">
           <div class="booking-card-head">
             <div>
-              <span class="booking-eyebrow">Онлайн-запись</span>
+              <span class="booking-eyebrow">Демо визита</span>
               <h2 class="booking-title">Выберите удобное время</h2>
             </div>
-            <span class="booking-badge">0 ₽ предоплата</span>
+            <span class="booking-badge">Без записи</span>
           </div>
 
-          <form id="heroBookingForm" class="booking-form" novalidate>
+          <div id="heroBookingForm" class="booking-form">
+            <p>Демо: выберите пример услуги и времени. Это не расписание клиники, записи и отправки нет.</p>
+            <noscript>Для выбора нужен JavaScript.</noscript>
             <div class="control-group">
               <span class="control-label">1. Что вас беспокоит или какая услуга нужна</span>
               <div class="service-grid" id="serviceChips" role="radiogroup" aria-label="Выбор услуги">
@@ -167,9 +169,9 @@
             <div class="control-group">
               <span class="control-label">2. Удобный день</span>
               <div class="day-grid" id="dayChips" role="radiogroup" aria-label="Выбор дня">
-                <button type="button" class="day-chip active" data-day="Пн–Вт (ближайший)" data-saturday="false">
-                  <span class="day-main">Ближайший</span>
-                  <span class="day-sub">Пн–Пт</span>
+                <button type="button" class="day-chip active" data-day="Пн–Вт" data-saturday="false">
+                  <span class="day-main">Начало недели</span>
+                  <span class="day-sub">Пн–Вт</span>
                 </button>
                 <button type="button" class="day-chip" data-day="Среда–Пятница" data-saturday="false">
                   <span class="day-main">Середина недели</span>
@@ -195,32 +197,11 @@
 
             <div class="booking-summary-box">
               <span class="summary-label">Ваш выбор</span>
-              <strong class="summary-value" id="widgetSummaryText">Лечение зубов (кариес) · Пн–Вт (ближайший), 11:30</strong>
+              <strong class="summary-value" id="widgetSummaryText">Лечение зубов (кариес) · Пн–Вт, 11:30</strong>
             </div>
 
-            <div class="inline-fields">
-              <div class="field-group">
-                <label for="heroName">Ваше имя</label>
-                <input type="text" id="heroName" name="heroName" placeholder="Например, Анна" required autocomplete="name" />
-              </div>
-              <div class="field-group">
-                <label for="heroPhone">Телефон</label>
-                <input type="tel" id="heroPhone" name="heroPhone" placeholder="+7 (___) ___-__-__" required autocomplete="tel" />
-              </div>
-            </div>
-
-            <p class="form-error" id="heroFormError" role="alert" hidden>
-              Пожалуйста, укажите имя и корректный номер телефона.
-            </p>
-
-            <button type="submit" class="btn btn-primary btn-full btn-lg">
-              Записаться на приём
-            </button>
-
-            <p class="booking-footnote">
-              Администратор перезвонит для подтверждения времени. Слот 17:30 доступен в будни.
-            </p>
-          </form>
+            <button type="button" data-demo-result class="btn btn-primary btn-full btn-lg">Показать пример визита</button>
+          </div>
         </aside>
       </div>
     </section>
@@ -258,7 +239,7 @@
                 <li>Эстетичная светоотверждаемая пломба</li>
               </ul>
               <button type="button" class="btn btn-outline btn-full service-book-btn" data-service-select="Лечение зубов (кариес)">
-                Записаться на лечение
+                Лечение · демо
               </button>
             </div>
           </article>
@@ -282,7 +263,7 @@
                 <li>Фиксация коронок и проверка прикуса</li>
               </ul>
               <button type="button" class="btn btn-outline btn-full service-book-btn" data-service-select="Протезирование и металлокерамика">
-                Записаться на протезирование
+                Протезирование · демо
               </button>
             </div>
           </article>
@@ -306,7 +287,7 @@
                 <li>Рекомендации по домашнему уходу</li>
               </ul>
               <button type="button" class="btn btn-outline btn-full service-book-btn" data-service-select="Профессиональная гигиена и отбеливание">
-                Записаться на гигиену
+                Гигиена · демо
               </button>
             </div>
           </article>
@@ -465,7 +446,7 @@
             <span class="section-eyebrow">Контакты в Уварово</span>
             <h2 class="section-title" id="contactsHeading">Ждём вас в стоматологии «Дентекс»</h2>
             <p class="contacts-lead">
-              Удобный приём в будние дни и по субботам. Запись по телефону, во ВКонтакте или через форму на сайте без предоплаты.
+              Для реальной записи обратитесь в клинику по телефону или во ВКонтакте.
             </p>
 
             <div class="contacts-details">
@@ -490,9 +471,9 @@
 
           <div class="contacts-cta-panel">
             <h3>Нужна помощь с выбором времени?</h3>
-            <p>Оставьте заявку на сайте — администратор подберёт удобное окно и ответит на все вопросы по телефону.</p>
+            <p>В демо можно посмотреть пример визита. Свободное время уточняйте в клинике.</p>
             <div class="contacts-cta-buttons">
-              <button type="button" class="btn btn-primary btn-full" id="contactsBookBtn">Записаться онлайн</button>
+              <button type="button" class="btn btn-primary btn-full" id="contactsBookBtn">Демо визита</button>
               <a href="tel:+79806757595" class="btn btn-outline btn-full">Позвонить: +7 980 675-75-95</a>
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
                 <a href="https://wa.me/79806757595" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full">WhatsApp</a>
@@ -520,22 +501,14 @@
       </div>
     </div>
     <div class="container footer-demo-note">
-      <span>Демо-концепт сайта для стоматологии «Дентекс» (Уварово). Онлайн-запись работает в демонстрационном режиме.</span>
+      <span>Демо-концепт сайта для стоматологии «Дентекс» (Уварово). Записаться на сайте нельзя.</span>
     </div>
   </footer>
 
   <!-- Sticky Mobile Bottom CTA Bar (<=768px) -->
   <div class="mobile-bottom-bar" aria-label="Быстрые действия">
     <a href="tel:+79806757595" class="btn btn-outline mobile-bar-btn">Позвонить</a>
-    <button type="button" class="btn btn-primary mobile-bar-btn" id="mobileBarBookBtn">Записаться</button>
-  </div>
-
-  <!-- Confirmation Toast -->
-  <div class="toast" id="bookingToast" role="status" aria-live="polite" hidden>
-    <span class="toast-icon" aria-hidden="true">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 13 4 4L19 7"/></svg>
-    </span>
-    <span id="toastText">Заявка принята!</span>
+    <button type="button" class="btn btn-primary mobile-bar-btn" id="mobileBarBookBtn">Демо визита</button>
   </div>
 
   <!-- Booking Modal -->
@@ -549,45 +522,22 @@
 
       <div id="modalFormView">
         <span class="section-eyebrow">Стоматология «Дентекс»</span>
-        <h2 class="modal-title" id="modalTitle">Запись на приём</h2>
-        <p class="modal-subtitle">Оставьте контакты — администратор подтвердит выбранное время по телефону.</p>
+        <h2 class="modal-title" id="modalTitle">Демо визита</h2>
+        <p class="modal-subtitle">Время условное. Ничего не бронируется и не отправляется в клинику.</p>
 
         <div class="modal-summary">
-          <span class="summary-label">Выбранный слот</span>
-          <strong id="modalSelectedDetails">Лечение зубов (кариес) · Пн–Вт (ближайший), 11:30</strong>
+          <span class="summary-label">Пример визита</span>
+          <strong id="modalSelectedDetails">Лечение зубов (кариес) · Пн–Вт, 11:30</strong>
         </div>
 
-        <form id="bookingForm" class="modal-form" novalidate>
-          <div class="field-group">
-            <label for="patientName">Ваше имя</label>
-            <input type="text" id="patientName" name="name" placeholder="Например, Анна" required autocomplete="name" />
-          </div>
-          <div class="field-group">
-            <label for="patientPhone">Телефон</label>
-            <input type="tel" id="patientPhone" name="phone" placeholder="+7 (___) ___-__-__" required autocomplete="tel" />
-          </div>
-          <p class="form-error" id="formError" role="alert" hidden>
-            Пожалуйста, укажите имя и корректный номер телефона.
-          </p>
-          <button type="submit" class="btn btn-primary btn-full btn-lg">Подтвердить запись</button>
-        </form>
+        <div id="bookingForm" class="modal-form">
+          <button type="button" data-demo-result class="btn btn-primary btn-full btn-lg">Посмотреть итог</button>
+        </div>
       </div>
 
       <div id="modalSuccessView" class="modal-success" hidden>
-        <div class="success-icon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-            <path d="m5 13 4 4L19 7"/>
-          </svg>
-        </div>
-        <h2 class="modal-title">Заявка принята</h2>
-        <p class="modal-subtitle" id="successMessageText">
-          Администратор клиники «Дентекс» свяжется с вами в ближайшее время для подтверждения визита.
-        </p>
-        <div class="modal-summary">
-          <span class="summary-label">Адрес клиники</span>
-          <strong>г. Уварово, 2 мкр, д. 8, кв. 51</strong>
-          <span class="summary-sub">Тел.: +7 980 675-75-95 · vk.ru/uvarovo.dentex</span>
-        </div>
+        <h2 class="modal-title">Демо · Ничего не отправлено</h2>
+        <p class="modal-subtitle" id="successMessageText" role="status"></p>
         <button type="button" class="btn btn-outline btn-full" id="successCloseBtn">Готово</button>
       </div>
     </div>

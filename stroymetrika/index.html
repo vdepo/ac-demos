@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Стройметрика — Ремонт под ключ и дизайн интерьера в Тамбове</title>
-  <meta name="description" content="Ремонт квартир и домов под ключ в Тамбове с фиксированной сметой в договоре, поэтапной оплатой без предоплаты и скидками 10–30% на материалы." />
+  <meta name="description" content="Демо «Стройметрика». Посмотрите примерную стоимость и срок ремонта без вызова специалиста." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://vdepo.github.io/ac-demos/stroymetrika/" />
   <meta property="og:title" content="Стройметрика — Ремонт под ключ и дизайн интерьера в Тамбове" />
-  <meta property="og:description" content="Ремонт квартир и домов под ключ в Тамбове с фиксированной сметой в договоре, поэтапной оплатой без предоплаты и скидками 10–30% на материалы." />
+  <meta property="og:description" content="Демо «Стройметрика». Посмотрите примерную стоимость и срок ремонта без вызова специалиста." />
   <meta property="og:image" content="https://vdepo.github.io/ac-demos/stroymetrika/assets/work-1.jpg" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2318181B'/%3E%3Cpath d='M8 23V9H14V18H24V23H8Z' fill='%23D97706'/%3E%3Cpath d='M14 9H24V14H18' stroke='%23F4F4F5' stroke-width='2' fill='none'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -17,6 +17,8 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="demo-strip"><strong>Демо</strong> <span>Пример сметы без вызова специалиста</span></div>
+  <noscript><div class="demo-strip">Для просмотра примера нужен JavaScript. Ничего не отправлено.</div></noscript>
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="Стройметрика — на главную">
@@ -47,7 +49,7 @@
           <span class="phone-note">Бесплатно по РФ</span>
         </a>
         <button type="button" class="btn btn-primary btn-sm header-cta" data-open-modal="header">
-          Рассчитать смету
+          Демо сметы
         </button>
         <button type="button" class="burger-btn" id="burger-btn" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
           <span></span>
@@ -72,7 +74,7 @@
             <a href="https://vk.ru/stroymetrikaru" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">ВКонтакте</a>
           </div>
           <button type="button" class="btn btn-primary btn-full" data-open-modal="mobile-menu">
-            Рассчитать смету бесплатно
+            Демо сметы
           </button>
         </div>
       </div>
@@ -114,7 +116,7 @@
 
           <div class="hero-actions">
             <button type="button" class="btn btn-primary" data-open-modal="hero">
-              <span>Вызвать сметчика бесплатно</span>
+              <span>Посмотреть пример сметы</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                 <path d="M5 12h14M12 5l7 7-7 7"/>
               </svg>
@@ -139,7 +141,7 @@
         <aside class="calc-card" aria-label="Калькулятор сметы ремонта">
           <div class="calc-card-head">
             <div>
-              <span class="calc-kicker">Онлайн-расчёт</span>
+              <span class="calc-kicker">Демо · Онлайн-расчёт</span>
               <h2 class="calc-title">Калькулятор сметы</h2>
             </div>
             <span class="calc-accuracy-badge">Точность ±10%</span>
@@ -231,7 +233,7 @@
             </div>
 
             <button type="button" class="btn btn-primary btn-full" id="calc-cta-btn" data-open-modal="calc">
-              Получить детальную смету
+              Посмотреть пример сметы
             </button>
           </div>
         </aside>
@@ -475,7 +477,7 @@
             Если не нашли нужный ответ — позвоните на бесплатную линию <a href="tel:88002018394" class="inline-link">8 800 201-83-94</a> или напишите в WhatsApp.
           </p>
           <button type="button" class="btn btn-primary" data-open-modal="faq">
-            Задать вопрос сметчику
+            Пример сметы
           </button>
         </div>
 
@@ -569,11 +571,11 @@
       <small>8 800 201-83-94</small>
     </a>
     <button type="button" class="btn btn-primary sticky-calc-btn" data-open-modal="sticky">
-      Рассчитать смету
+      Демо сметы
     </button>
   </div>
 
-  <!-- Estimate Request Modal -->
+  <!-- Estimate preview -->
   <div class="modal-backdrop" id="estimate-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
     <div class="modal-card">
       <button type="button" class="modal-close" id="modal-close-btn" aria-label="Закрыть окно">
@@ -583,46 +585,24 @@
       </button>
 
       <div id="modal-form-view">
-        <span class="calc-kicker">Бесплатный выезд сметчика в Тамбове</span>
-        <h2 id="modal-title" class="modal-title">Получить детальную смету</h2>
+        <span class="calc-kicker">Демо · Без вызова сметчика</span>
+        <h2 id="modal-title" class="modal-title">Посмотреть пример сметы</h2>
 
         <div class="modal-summary-box">
           <span class="summary-label">Выбранные параметры</span>
           <strong class="summary-value mono" id="modal-estimate-summary">Новостройка · 54 м² · Капитальный · 513 000 – 594 000 ₽</strong>
         </div>
 
-        <form id="estimate-form" class="modal-form" novalidate>
-          <div class="form-field">
-            <label for="lead-name">Ваше имя</label>
-            <input type="text" id="lead-name" name="name" placeholder="Например, Дмитрий" required autocomplete="name" />
-          </div>
-
-          <div class="form-field">
-            <label for="lead-phone">Телефон или WhatsApp</label>
-            <input type="tel" id="lead-phone" name="phone" placeholder="+7 (___) ___-__-__" required autocomplete="tel" />
-          </div>
-
-          <p class="form-error" id="form-error" role="alert" hidden></p>
-
-          <button type="submit" class="btn btn-primary btn-full">Вызвать сметчика бесплатно</button>
-          <p class="form-note">Выезд, замер и составление сметы бесплатны. Предоплата за работы — 0 ₽.</p>
-        </form>
+        <button type="button" class="btn btn-primary btn-full" data-demo-result>Показать состав работ и срок</button>
       </div>
 
       <div id="modal-success-view" class="modal-success" hidden>
-        <div class="success-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-            <path d="m5 13 4 4L19 7"/>
-          </svg>
-        </div>
-        <h2 class="modal-title">Заявка принята!</h2>
-        <p class="modal-subtitle" id="success-summary">
-          Инженер-сметчик «Стройметрики» свяжется с вами в ближайшее время.
-        </p>
+        <span class="calc-kicker">Демо · Пример сметы</span>
+        <h2 class="modal-title" tabindex="-1">Ничего не отправлено</h2>
+        <p class="modal-subtitle">Выезд сметчика не назначен.</p>
         <div class="modal-summary-box">
-          <span class="summary-label">Контакты Стройметрики</span>
-          <strong class="summary-value mono">8 800 201-83-94</strong>
-          <span class="summary-sub">Тамбов · wa.me/79029354545 · vk.ru/stroymetrikaru</span>
+          <strong class="summary-value mono" id="success-summary"></strong>
+          <span class="summary-sub" id="work-details"></span>
         </div>
         <button type="button" class="btn btn-outline btn-full" id="success-close-btn">Закрыть</button>
       </div>

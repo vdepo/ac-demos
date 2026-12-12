@@ -58,19 +58,12 @@
   const form = document.getElementById('quick-booking-form');
   const bookingWidget = document.getElementById('booking-widget');
   const successBox = document.getElementById('booking-success');
-  const errorEl = document.getElementById('widget-error');
   const resetBtn = document.getElementById('reset-widget-btn');
 
   const previewService = document.getElementById('preview-service');
   const previewDatetime = document.getElementById('preview-datetime');
   const summaryService = document.getElementById('summary-service');
   const summaryDatetime = document.getElementById('summary-datetime');
-  const summaryCar = document.getElementById('summary-car');
-  const summaryPhone = document.getElementById('summary-phone');
-
-  const carInput = document.getElementById('car-input');
-  const phoneInput = document.getElementById('phone-input');
-
   const serviceButtons = document.querySelectorAll('.option-btn[data-service]');
   const dayButtons = document.querySelectorAll('.day-btn[data-day]');
   const timeButtons = document.querySelectorAll('.slot-btn[data-time]');
@@ -81,15 +74,6 @@
   const modalFormView = document.getElementById('modal-form-view');
   const modalSuccessView = document.getElementById('modal-success-view');
   const modalForm = document.getElementById('modal-callback-form');
-  const modalError = document.getElementById('modal-error');
-  const modalCar = document.getElementById('modal-car');
-  const modalPhone = document.getElementById('modal-phone');
-
-  function isValidPhone(value) {
-    const digits = value.replace(/\D/g, '');
-    return digits.length >= 10;
-  }
-
   function updateCalculatorUI(serviceName) {
     const meta = SERVICE_CATALOG[serviceName];
     if (!meta) return;
@@ -117,22 +101,10 @@
     updatePreview();
   }
 
-  function scrollToBooking(focusInput = true) {
-    if (successBox && form) {
-      successBox.hidden = true;
-      form.hidden = false;
-    }
-    if (errorEl) {
-      errorEl.hidden = true;
-    }
-    if (bookingWidget) {
-      bookingWidget.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-    if (focusInput && carInput) {
-      setTimeout(() => {
-        carInput.focus();
-      }, 350);
-    }
+  function scrollToBooking() {
+    successBox.hidden = true;
+    form.hidden = false;
+    bookingWidget.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   calcTabs.forEach((tab) => {
@@ -146,7 +118,7 @@
 
   if (calcBookBtn) {
     calcBookBtn.addEventListener('click', () => {
-      scrollToBooking(true);
+      scrollToBooking();
     });
   }
 
@@ -182,51 +154,22 @@
       if (targetService) {
         selectService(targetService);
       }
-      scrollToBooking(true);
+      scrollToBooking();
     });
   });
 
-  if (form) {
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      errorEl.hidden = true;
+  form.querySelector('[data-demo-result]').addEventListener('click', () => {
+    summaryService.textContent = state.service;
+    summaryDatetime.textContent = `${state.day}, ${state.time}`;
+    form.hidden = true;
+    successBox.hidden = false;
+    resetBtn.focus();
+  });
 
-      const car = carInput.value.trim();
-      const phone = phoneInput.value.trim();
-
-      if (car.length < 2) {
-        errorEl.textContent = 'Укажите марку и модель автомобиля.';
-        errorEl.hidden = false;
-        carInput.focus();
-        return;
-      }
-
-      if (!isValidPhone(phone)) {
-        errorEl.textContent = 'Введите корректный номер телефона (минимум 10 цифр).';
-        errorEl.hidden = false;
-        phoneInput.focus();
-        return;
-      }
-
-      summaryService.textContent = state.service;
-      summaryDatetime.textContent = `${state.day}, ${state.time}`;
-      summaryCar.textContent = car;
-      summaryPhone.textContent = phone;
-
-      form.hidden = true;
-      successBox.hidden = false;
-    });
-  }
-
-  if (resetBtn) {
-    resetBtn.addEventListener('click', () => {
-      successBox.hidden = true;
-      form.hidden = false;
-      form.reset();
-      errorEl.hidden = true;
-    });
-  }
-
+  resetBtn.addEventListener('click', () => {
+    scrollToBooking();
+    form.querySelector('.option-btn.active')?.focus({ preventScroll: true });
+  });
   // FAQ Accordion
   const faqQuestions = document.querySelectorAll('.faq-question');
   faqQuestions.forEach((question) => {
@@ -245,12 +188,10 @@
     if (!modal) return;
     modalFormView.hidden = false;
     modalSuccessView.hidden = true;
-    modalError.hidden = true;
+    document.getElementById('demo-service').textContent = state.service;
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
-    setTimeout(() => {
-      if (modalCar) modalCar.focus();
-    }, 50);
+    modalForm.querySelector('button').focus();
   }
 
   function closeModal() {
@@ -279,30 +220,12 @@
     }
   });
 
-  if (modalForm) {
-    modalForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-      modalError.hidden = true;
-
-      if (modalCar.value.trim().length < 2) {
-        modalError.textContent = 'Укажите марку авто или кратко опишите вопрос.';
-        modalError.hidden = false;
-        modalCar.focus();
-        return;
-      }
-
-      if (!isValidPhone(modalPhone.value.trim())) {
-        modalError.textContent = 'Введите корректный номер телефона.';
-        modalError.hidden = false;
-        modalPhone.focus();
-        return;
-      }
-
-      modalForm.reset();
-      modalFormView.hidden = true;
-      modalSuccessView.hidden = false;
-    });
-  }
-
+  modalForm.querySelector('[data-demo-result]').addEventListener('click', () => {
+    document.getElementById('demo-reply').textContent =
+      `${state.service}: ориентировочно ${SERVICE_CATALOG[state.service].duration}. Звонка не будет.`;
+    modalFormView.hidden = true;
+    modalSuccessView.hidden = false;
+    modalSuccessView.querySelector('button').focus();
+  });
   selectService(state.service);
 })();

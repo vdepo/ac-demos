@@ -966,3 +966,41 @@ input {
     align-items: flex-start;
   }
 }
+
+/* Always visible before interaction, even if scripts are unavailable. */
+.demo-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 9px 16px;
+  background: #fff2e8;
+  color: #532b15;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.demo-strip strong {
+  color: #933800;
+  padding: 2px 7px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+[data-demo-result] {
+  white-space: normal;
+  min-height: 44px;
+}
+
+/* Keep the preview in reach; messenger links are also available in the footer. */
+@media (max-width: 720px) {
+  .header-actions a { display: none; }
+  .header-actions { flex-shrink: 0; }
+  .site-header { gap: 8px; }
+  .brand { gap: 6px; min-width: 0; }
+  .brand-sub { overflow-wrap: anywhere; }
+  .footer-links { flex-wrap: wrap; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .config-header, .spec-sheet-head { flex-wrap: wrap; }
+}

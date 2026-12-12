@@ -9,11 +9,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 
-  <meta name="description" content="Живой каталог квартир и домов с фильтрами, ипотечный калькулятор и запись на просмотр. Рейтинг 5.0.">
+  <meta name="description" content="Демо каталога квартир и домов с фильтрами и ипотечным калькулятором. Рейтинг 5.0.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vdepo.github.io/ac-demos/century21-adres/">
   <meta property="og:title" content="Century21 Адрес — недвижимость в Тамбове | Концепт AC+ Team">
-  <meta property="og:description" content="Живой каталог квартир и домов с фильтрами, ипотечный калькулятор и запись на просмотр. Рейтинг 5.0.">
+  <meta property="og:description" content="Демо каталога квартир и домов с фильтрами и ипотечным калькулятором. Рейтинг 5.0.">
   <meta property="og:image" content="https://vdepo.github.io/ac-demos/century21-adres/assets/hero.webp">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23B89B5E%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22system-ui%2Csans-serif%22%20font-size%3D%2226%22%20font-weight%3D%22700%22%20fill%3D%22%23ffffff%22%3EC2%3C/text%3E%3C/svg%3E">
 </head>
@@ -37,7 +37,7 @@
 
       <div class="header-actions">
         <a href="tel:+79304700460" class="header-phone">+7 (930) 470-04-60</a>
-        <a href="#booking" class="btn btn-sm btn-primary">Подобрать объект</a>
+        <a href="#catalog" class="btn btn-sm btn-primary">Выбрать объект</a>
         <button
           type="button"
           class="burger-btn"
@@ -58,7 +58,7 @@
         <a href="#catalog">Каталог объектов</a>
         <a href="#mortgage">Ипотечный калькулятор</a>
         <a href="#process">Как проходит сделка</a>
-        <a href="#booking">Записаться на просмотр</a>
+        <a href="#catalog">Демо подбора</a>
       </nav>
       <div class="mobile-contacts">
         <a href="tel:+79304700460" class="mobile-phone">+7 (930) 470-04-60</a>
@@ -92,7 +92,7 @@
               <span class="metric-label">подтверждённых отзывов ↗</span>
             </a>
             <div class="metric-item">
-              <span class="metric-value">48 ч</span>
+              <span class="metric-value">Демо</span>
               <span class="metric-label">подбор по параметрам</span>
             </div>
           </div>
@@ -123,14 +123,16 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-kicker">Актуальная база Тамбова</span>
-            <h2>Каталог проверенных объектов</h2>
+            <span class="section-kicker">Демо · без записи на просмотр</span>
+            <h2>Каталог объектов Тамбова</h2>
           </div>
           <div class="catalog-counter" id="catalogCounter" aria-live="polite">
             Найдено объектов: <strong>6</strong>
           </div>
         </div>
 
+        <p>Выберите пример объекта. Агентство не получит ваш выбор.</p>
+        <noscript>Для фильтров и расчёта нужен JavaScript.</noscript>
         <div class="catalog-layout">
           <aside class="filter-sidebar" aria-label="Фильтры каталога">
             <div class="filter-panel">
@@ -170,8 +172,8 @@
               </div>
 
               <div class="sidebar-note">
-                <p>Не нашли нужный этаж или планировку? Оставьте заявку — пришлём закрытую подборку из 5–7 вариантов за 48 часов.</p>
-                <a href="#booking" class="sidebar-link">Заказать индивидуальный подбор →</a>
+                <p>Сравните объекты или посмотрите пример расчёта ипотеки.</p>
+                <a href="#mortgage" class="sidebar-link">К калькулятору →</a>
               </div>
             </div>
           </aside>
@@ -213,7 +215,7 @@
                     <span class="price-sub">100 467 ₽ / м²</span>
                   </div>
                   <div class="card-actions">
-                    <button type="button" class="btn btn-primary btn-sm js-book-btn">Записаться на просмотр</button>
+                    <button type="button" class="btn btn-primary btn-sm js-book-btn">Выбрать · демо</button>
                   </div>
                 </div>
               </article>
@@ -253,7 +255,7 @@
                     <span class="price-sub">102 631 ₽ / м²</span>
                   </div>
                   <div class="card-actions">
-                    <button type="button" class="btn btn-primary btn-sm js-book-btn">Записаться на просмотр</button>
+                    <button type="button" class="btn btn-primary btn-sm js-book-btn">Выбрать · демо</button>
                   </div>
                 </div>
               </article>
@@ -293,7 +295,7 @@
                     <span class="price-sub">96 216 ₽ / м²</span>
                   </div>
                   <div class="card-actions">
-                    <button type="button" class="btn btn-primary btn-sm js-book-btn">Записаться на просмотр</button>
+                    <button type="button" class="btn btn-primary btn-sm js-book-btn">Выбрать · демо</button>
                   </div>
                 </div>
               </article>
@@ -333,7 +335,7 @@
                     <span class="price-sub">71 795 ₽ / м²</span>
                   </div>
                   <div class="card-actions">
-                    <button type="button" class="btn btn-primary btn-sm js-book-btn">Записаться на просмотр</button>
+                    <button type="button" class="btn btn-primary btn-sm js-book-btn">Выбрать · демо</button>
                   </div>
                 </div>
               </article>
@@ -373,7 +375,7 @@
                     <span class="price-sub">78 629 ₽ / м²</span>
                   </div>
                   <div class="card-actions">
-                    <button type="button" class="btn btn-primary btn-sm js-book-btn">Записаться на просмотр</button>
+                    <button type="button" class="btn btn-primary btn-sm js-book-btn">Выбрать · демо</button>
                   </div>
                 </div>
               </article>
@@ -413,7 +415,7 @@
                     <span class="price-sub">125 455 ₽ / м²</span>
                   </div>
                   <div class="card-actions">
-                    <button type="button" class="btn btn-primary btn-sm js-book-btn">Записаться на просмотр</button>
+                    <button type="button" class="btn btn-primary btn-sm js-book-btn">Выбрать · демо</button>
                   </div>
                 </div>
               </article>
@@ -421,7 +423,7 @@
 
             <div class="empty-state" id="emptyState" hidden>
               <h3>По выбранным параметрам объектов нет</h3>
-              <p>Попробуйте снять один из фильтров или закажите индивидуальный подбор по вашей цене и району Тамбова.</p>
+              <p>Измените параметры или сбросьте фильтры, чтобы увидеть все варианты.</p>
               <button type="button" class="btn btn-outline btn-sm" id="emptyResetBtn">Показать все 6 объектов</button>
             </div>
           </div>
@@ -438,7 +440,7 @@
             <h2>Ипотечный калькулятор</h2>
           </div>
           <p class="section-subtitle">
-            Оцените ежемесячный платёж и итоговую переплату до подачи заявки в банк. Поможем оформить семейную, IT или базовую программу.
+            Демо: укажите условную стоимость, взнос и срок. Расчёт выполняется на странице, данные не отправляются в банк.
           </p>
         </div>
 
@@ -506,7 +508,7 @@
               </div>
             </dl>
 
-            <a href="#booking" class="btn btn-primary btn-block" id="applyMortgageBtn">Подобрать банк и ставку</a>
+            <a href="#bookingForm" class="btn btn-primary btn-block" id="applyMortgageBtn">Посмотреть итог расчёта</a>
             <p class="summary-disclaimer">Расчёт предварительный. Точный график зависит от программы банка и подтверждения дохода.</p>
           </div>
         </div>
@@ -549,14 +551,14 @@
       </div>
     </section>
 
-    <!-- 5. Форма заявки и контакты -->
+    <!-- 5. Контакты и локальный пример -->
     <section class="booking-section" id="booking">
       <div class="container booking-grid">
         <div class="booking-info">
           <span class="section-kicker">Консультация и показы в Тамбове</span>
-          <h2>Запишитесь на просмотр или подбор объекта</h2>
+          <h2>Контакты агентства</h2>
           <p class="booking-desc">
-            Отвечаем в течение 15 минут в рабочее время (Пн–Сб 09:00–19:00). Согласуем удобное время просмотра и заранее подготовим пакет документов по объекту.
+            О просмотре можно договориться напрямую с агентством. Демо на странице не связано с офисом.
           </p>
 
           <figure class="booking-preview">
@@ -590,54 +592,16 @@
           </div>
         </div>
 
-        <form class="booking-form" id="bookingForm" novalidate>
-          <h3>Заявка на просмотр / подбор</h3>
-
+        <div class="booking-form" id="bookingForm">
+          <h3>Демо · ваш выбор</h3>
           <div class="form-field">
-            <label for="selectedObjectInput">Интересующий объект или запрос</label>
-            <input
-              type="text"
-              id="selectedObjectInput"
-              name="object"
-              placeholder="Например: 2-комн. квартира в Центре или свой запрос"
-            >
+            <p>Это пример. Ничего не отправляется, просмотр не назначается.</p>
+            <strong id="selectedObject">Пример: двухкомнатная квартира в Тамбове</strong>
           </div>
-
-          <div class="form-field">
-            <label for="clientNameInput">Ваше имя</label>
-            <input
-              type="text"
-              id="clientNameInput"
-              name="name"
-              placeholder="Иван"
-              required
-            >
-          </div>
-
-          <div class="form-field">
-            <label for="clientPhoneInput">Телефон для связи</label>
-            <input
-              type="tel"
-              id="clientPhoneInput"
-              name="phone"
-              placeholder="+7 (930) 000-00-00"
-              required
-            >
-          </div>
-
-          <div class="form-field">
-            <label for="clientChannelSelect">Где удобнее получить подборку?</label>
-            <select id="clientChannelSelect" name="channel">
-              <option value="phone">Звонок специалиста</option>
-              <option value="whatsapp">WhatsApp</option>
-              <option value="telegram">Telegram</option>
-            </select>
-          </div>
-
-          <button type="submit" class="btn btn-primary btn-block">Отправить заявку</button>
-          <p class="form-note">Комиссия фиксируется до начала работы и оплачивается по факту сделки.</p>
-          <div class="form-status" id="formStatus" role="status" aria-live="polite" hidden></div>
-        </form>
+          <button type="button" data-demo-result class="btn btn-primary btn-block">Показать итог</button>
+          <div class="form-status is-success" id="formStatus" role="status" hidden></div>
+          <p class="form-note"><a href="#catalog">Изменить выбор</a> · <a href="#mortgage">К расчёту</a></p>
+        </div>
       </div>
     </section>
   </main>
