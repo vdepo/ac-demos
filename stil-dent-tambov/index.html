@@ -9,11 +9,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 
-  <meta name="description" content="Лечение под микроскопом, прозрачный прайс и онлайн-запись за 30 секунд. Рейтинг 5.0 (574 отзыва).">
+  <meta name="description" content="Демосайт «Стиль Дент». Попробуйте выбрать врача и время приёма без отправки заявки в клинику.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vdepo.github.io/ac-demos/stil-dent-tambov/">
   <meta property="og:title" content="Стиль Дент — стоматология в Тамбове | Концепт AC+ Team">
-  <meta property="og:description" content="Лечение под микроскопом, прозрачный прайс и онлайн-запись за 30 секунд. Рейтинг 5.0 (574 отзыва).">
+  <meta property="og:description" content="Демосайт «Стиль Дент». Попробуйте выбрать врача и время приёма без отправки заявки в клинику.">
   <meta property="og:image" content="https://vdepo.github.io/ac-demos/stil-dent-tambov/assets/hero.webp">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230B0B0D%22/%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2258%22%20height%3D%2258%22%20rx%3D%2211%22%20fill%3D%22none%22%20stroke%3D%22%23C9A45C%22%20stroke-width%3D%222%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2226%22%20font-weight%3D%22700%22%20fill%3D%22%23E2C483%22%3E%D0%A1%D0%94%3C/text%3E%3C/svg%3E">
 </head>
@@ -57,7 +57,7 @@
         <span class="brand__mark" aria-hidden="true">СД</span>
         <span class="brand__text">
           <span class="brand__name">Стиль Дент</span>
-          <span class="brand__city">Стоматология · Тамбов</span>
+          <span class="brand__city">Демосайт · Тамбов</span>
         </span>
       </a>
 
@@ -84,7 +84,7 @@
     <div class="mobile-nav" id="mobileNav" hidden>
       <div class="container mobile-nav__inner">
         <nav class="mobile-nav__links" aria-label="Мобильное меню">
-          <a href="index.html" class="is-active" aria-current="page">Онлайн-запись и о клинике</a>
+          <a href="index.html" class="is-active" aria-current="page">Главная и пример записи</a>
           <a href="prices.html">Прозрачный прайс-лист</a>
           <a href="doctors.html">Врачи клиники</a>
           <a href="equipment.html">Оборудование и безопасность</a>
@@ -105,30 +105,35 @@
   </header>
 
   <main>
-    <section class="hero" id="booking">
+    <section class="hero">
       <div class="container hero-grid">
         <div class="hero-left">
           <p class="hero-eyebrow">Клиника в Тамбове · 3D-диагностика КЛКТ на приёме</p>
           <h1>Стоматология «Стиль Дент» — <em>лечение под микроскопом</em> с гарантией до 5 лет</h1>
           <p class="hero-lead">Фиксируем план лечения и стоимость в договоре до начала процедур. Работаем ежедневно с 09:00 до 20:00 без выходных.</p>
 
-          <div class="booking-widget" id="bookingWidget" aria-label="Быстрая запись на приём">
-            <div class="booking-steps" role="tablist" aria-label="Шаги записи">
-              <button type="button" class="step-pill is-active" data-step-nav="1" aria-selected="true">
+          <div class="booking-widget" id="booking" role="region" aria-label="Пример записи на приём">
+            <div class="demo-note">
+              <strong>Демо</strong>
+              <span>Попробуйте выбрать врача и время. Это пример, запись в клинику не создаётся.</span>
+            </div>
+            <noscript>Чтобы пройти пример, включите JavaScript.</noscript>
+            <div class="booking-steps" role="group" aria-label="Шаги записи" hidden>
+              <button type="button" class="step-pill is-active" data-step-nav="1" aria-current="step">
                 <span class="step-pill__num">01</span>
-                <span class="step-pill__label">Направление</span>
+                <span class="step-pill__label">Услуга</span>
               </button>
-              <button type="button" class="step-pill" data-step-nav="2" aria-selected="false">
+              <button type="button" class="step-pill" data-step-nav="2">
                 <span class="step-pill__num">02</span>
                 <span class="step-pill__label">Врач</span>
               </button>
-              <button type="button" class="step-pill" data-step-nav="3" aria-selected="false">
+              <button type="button" class="step-pill" data-step-nav="3">
                 <span class="step-pill__num">03</span>
-                <span class="step-pill__label">Время и телефон</span>
+                <span class="step-pill__label">Время</span>
               </button>
             </div>
 
-            <form id="bookingForm" novalidate>
+            <div id="bookingForm" hidden>
               <!-- Step 1 -->
               <div class="step-panel is-active" data-step-panel="1">
                 <div class="step-panel__head">
@@ -162,21 +167,21 @@
                   <button type="button" class="text-back" data-go-step="1">← Изменить направление</button>
                 </div>
                 <div class="doctor-choice-list">
-                  <button type="button" class="choice-card choice-card--row" data-doctor="Степанян Джон Лёваевич">
+                  <button type="button" class="choice-card choice-card--row" id="demo-ortho" data-doctor="Степанян Джон Лёваевич" data-service="Ортопедия и коронки">
                     <span>
                       <span class="choice-card__title">Степанян Джон Лёваевич</span>
                       <span class="choice-card__meta">Главный врач · Стоматолог-ортопед</span>
                     </span>
                     <span class="choice-card__tag">Ортопедия</span>
                   </button>
-                  <button type="button" class="choice-card choice-card--row" data-doctor="Сорокин Егор Андреевич">
+                  <button type="button" class="choice-card choice-card--row" id="demo-implant" data-doctor="Сорокин Егор Андреевич" data-service="Имплантация и 3D-снимок">
                     <span>
                       <span class="choice-card__title">Сорокин Егор Андреевич</span>
                       <span class="choice-card__meta">Стоматолог-хирург, имплантолог</span>
                     </span>
                     <span class="choice-card__tag">Имплантация</span>
                   </button>
-                  <button type="button" class="choice-card choice-card--row" data-doctor="Белянская Анастасия Олеговна">
+                  <button type="button" class="choice-card choice-card--row" id="demo-micro" data-doctor="Белянская Анастасия Олеговна" data-service="Лечение под микроскопом">
                     <span>
                       <span class="choice-card__title">Белянская Анастасия Олеговна</span>
                       <span class="choice-card__meta">Стоматолог-терапевт</span>
@@ -186,9 +191,9 @@
                   <button type="button" class="choice-card choice-card--row" data-doctor="Любой свободный специалист">
                     <span>
                       <span class="choice-card__title">Любой свободный специалист</span>
-                      <span class="choice-card__meta">Ближайшее окно сегодня или завтра</span>
+                      <span class="choice-card__meta">Без предпочтений по врачу</span>
                     </span>
-                    <span class="choice-card__tag">Быстрый приём</span>
+                    <span class="choice-card__tag">На выбор</span>
                   </button>
                 </div>
               </div>
@@ -196,7 +201,7 @@
               <!-- Step 3 -->
               <div class="step-panel" data-step-panel="3" hidden>
                 <div class="step-panel__head">
-                  <h2>Шаг 3. Удобный день, время и телефон</h2>
+                  <h2>Шаг 3. Выберите день и время</h2>
                   <button type="button" class="text-back" data-go-step="2">← Сменить врача</button>
                 </div>
 
@@ -223,30 +228,16 @@
                   </div>
                 </div>
 
-                <div class="phone-row">
-                  <div class="input-wrap">
-                    <label for="patientPhone" class="field-label">Телефон для подтверждения</label>
-                    <input
-                      id="patientPhone"
-                      name="phone"
-                      type="tel"
-                      inputmode="tel"
-                      autocomplete="tel"
-                      placeholder="+7 (999) 000-00-00"
-                      required
-                    >
-                    <p class="field-error" id="phoneError" role="alert" hidden>Введите корректный номер телефона (10–11 цифр)</p>
-                  </div>
-                  <button type="submit" class="btn btn--primary btn--submit">Записаться на приём</button>
+                <div class="demo-review">
+                  <button type="button" class="btn btn--primary" id="previewBookingBtn">Посмотреть итог</button>
+                  <span>Без отправки заявки</span>
                 </div>
-                <p class="form-consent">Нажимая «Записаться на приём», вы даёте согласие на обработку персональных данных в соответствии с <button type="button" class="inline-link" data-open-modal="privacyModal">Политикой конфиденциальности (152-ФЗ)</button>.</p>
               </div>
-            </form>
+            </div>
 
-            <!-- Success state -->
             <div class="booking-success" id="bookingSuccess" hidden>
-              <div class="booking-success__badge">Заявка принята</div>
-              <h3>Заявка принята — администратор свяжется за 10 минут</h3>
+              <h3 tabindex="-1">Заявка не отправлена</h3>
+              <p>Время не забронировано. Ниже только пример вашего выбора.</p>
               <dl class="booking-success__summary">
                 <div>
                   <dt>Направление</dt>
@@ -260,15 +251,9 @@
                   <dt>Желаемое время</dt>
                   <dd id="doneSlot"></dd>
                 </div>
-                <div>
-                  <dt>Телефон</dt>
-                  <dd id="donePhone"></dd>
-                </div>
               </dl>
               <div class="booking-success__actions">
-                <a id="waDuplicateLink" href="https://wa.me/79385420430" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Дублировать в WhatsApp</a>
-                <a id="tgDuplicateLink" href="https://t.me/+79385420430" target="_blank" rel="noopener noreferrer" class="btn btn--soft">Открыть Telegram</a>
-                <button type="button" class="text-back" id="resetBookingBtn">Создать новую заявку</button>
+                <button type="button" class="btn btn--primary" id="resetBookingBtn">Пройти заново</button>
               </div>
             </div>
           </div>
@@ -395,7 +380,7 @@
         <div class="footer-legal__docs">
           <a href="information.html" class="footer-doc-btn">Правовая информация</a>
           <button type="button" class="footer-doc-btn" data-open-modal="licenseModal">Лицензия и реквизиты</button>
-          <button type="button" class="footer-doc-btn" data-open-modal="privacyModal">Политика конфиденциальности (152-ФЗ)</button>
+          <button type="button" class="footer-doc-btn" data-open-modal="privacyModal">Данные в демоверсии</button>
           <button type="button" class="footer-doc-btn" id="a11yFooterBtn">👁 Версия для слабовидящих</button>
         </div>
       </div>
@@ -418,16 +403,14 @@
     </div>
   </div>
 
-  <!-- Модальное окно: Политика обработки ПДн (152-ФЗ) -->
+  <!-- Модальное окно: данные в демоверсии -->
   <div class="legal-modal" id="privacyModal" hidden role="dialog" aria-modal="true" aria-labelledby="privacyModalTitle">
     <div class="legal-modal__backdrop" data-close-modal></div>
     <div class="legal-modal__dialog">
       <button type="button" class="legal-modal__close" data-close-modal aria-label="Закрыть">×</button>
-      <h3 id="privacyModalTitle">Политика обработки персональных данных (152-ФЗ)</h3>
-      <p>Настоящая Политика определяет порядок обработки и защиты персональных данных пользователей сайта стоматологической клиники <strong>ООО «СТИЛЬ ДЕНТ»</strong> (ИНН 6800001188, г. Тамбов, ул. Чичерина, д. 7/1, корп. 1) в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных».</p>
-      <p><strong>1. Состав данных:</strong> номер телефона и параметры желаемой записи (направление, врач, удобное время), передаваемые пользователем добровольно через форму онлайн-записи.</p>
-      <p><strong>2. Цель обработки:</strong> обратная связь с пациентом, подтверждение и согласование времени приёма в клинике.</p>
-      <p><strong>3. Защита и хранение:</strong> персональные данные не передаются третьим лицам, за исключением случаев, предусмотренных законодательством РФ. Пользователь вправе отозвать согласие, обратившись по телефону +7 (4752) 42-72-75 или лично в регистратуру клиники.</p>
+      <h3 id="privacyModalTitle">Данные в демоверсии</h3>
+      <p>Пример записи не запрашивает имя или телефон. Выбранные услуга, врач и время нужны только для показа результата на этой странице. Клиника не получает заявку и не бронирует время.</p>
+      <p>Настройки версии для слабовидящих сохраняются в этом браузере. Внешние ссылки открывают сторонние сервисы.</p>
     </div>
   </div>
 

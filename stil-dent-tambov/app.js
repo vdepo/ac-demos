@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const state = {
+  const initialChoices = {
     step: 1,
     direction: "Лечение под микроскопом",
     doctor: "Любой свободный специалист",
@@ -7,14 +7,17 @@ document.addEventListener("DOMContentLoaded", () => {
     time: "09:00–13:00",
   };
 
+  const state = { ...initialChoices };
+
   // Elements
   const burgerBtn = document.getElementById("burgerBtn");
   const mobileNav = document.getElementById("mobileNav");
   const bookingForm = document.getElementById("bookingForm");
   const bookingSuccess = document.getElementById("bookingSuccess");
   const resetBookingBtn = document.getElementById("resetBookingBtn");
-  const phoneInput = document.getElementById("patientPhone");
-  const phoneError = document.getElementById("phoneError");
+  const widget = document.getElementById("booking");
+  const steps = document.querySelector(".booking-steps");
+  const previewButton = document.getElementById("previewBookingBtn");
 
   const stepNavButtons = Array.from(document.querySelectorAll("[data-step-nav]"));
   const stepPanels = Array.from(document.querySelectorAll("[data-step-panel]"));
@@ -29,13 +32,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const doneDirection = document.getElementById("doneDirection");
   const doneDoctor = document.getElementById("doneDoctor");
   const doneSlot = document.getElementById("doneSlot");
-  const donePhone = document.getElementById("donePhone");
-  const waDuplicateLink = document.getElementById("waDuplicateLink");
-  const tgDuplicateLink = document.getElementById("tgDuplicateLink");
 
   const priceTabs = Array.from(document.querySelectorAll("[data-price-tab]"));
   const pricePanels = Array.from(document.querySelectorAll("[data-price-panel]"));
-  const doctorBookButtons = Array.from(document.querySelectorAll(".doctor-book-btn"));
 
   // Mobile menu
   function setMenuOpen(open) {
@@ -65,6 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
     elements.forEach((el) => {
       const match = el.getAttribute(attrName) === value;
       el.classList.toggle("is-selected", match);
+      el.setAttribute("aria-pressed", String(match));
     });
   }
 
@@ -75,7 +75,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const num = Number(btn.getAttribute("data-step-nav"));
       btn.classList.toggle("is-active", num === targetStep);
       btn.classList.toggle("is-done", num < targetStep);
-      btn.setAttribute("aria-selected", String(num === targetStep));
+      if (num === targetStep) btn.setAttribute("aria-current", "step");
+      else btn.removeAttribute("aria-current");
     });
 
     stepPanels.forEach((panel) => {
@@ -86,6 +87,10 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     syncSummary();
+    const heading = document.querySelector(".step-panel.is-active h2");
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+    widget.scrollIntoView({ block: "start" });
   }
 
   directionCards.forEach((card) => {
@@ -133,87 +138,43 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Phone input formatting & validation
-  function extractDigits(value) {
-    return value.replace(/\D/g, "");
-  }
-
-  function formatPhoneDisplay(raw) {
-    const digits = extractDigits(raw);
-    if (!digits) return "";
-    let d = digits;
-    if (d.startsWith("8") || d.startsWith("7")) {
-      d = d.slice(1);
+  // Local preview only: no form, contact field, storage or outgoing message.
+  if (widget) {
+    function showChoices(step) {
+      bookingSuccess.hidden = true;
+      steps.hidden = bookingForm.hidden = false;
+      highlightSelection(directionCards, "data-direction", state.direction);
+      highlightSelection(doctorCards, "data-doctor", state.doctor);
+      highlightSelection(dayChips, "data-day", state.day);
+      highlightSelection(timeChips, "data-time", state.time);
+      if (step) goToStep(step);
+      else syncSummary();
     }
-    d = d.slice(0, 10);
-    let out = "+7";
-    if (d.length > 0) out += " (" + d.slice(0, 3);
-    if (d.length >= 3) out += ")";
-    if (d.length > 3) out += " " + d.slice(3, 6);
-    if (d.length > 6) out += "-" + d.slice(6, 8);
-    if (d.length > 8) out += "-" + d.slice(8, 10);
-    return out;
-  }
 
-  function isPhoneValid(raw) {
-    const digits = extractDigits(raw);
-    return digits.length === 10 || (digits.length === 11 && (digits.startsWith("7") || digits.startsWith("8")));
-  }
-
-  if (phoneInput) {
-    phoneInput.addEventListener("input", () => {
-      phoneInput.value = formatPhoneDisplay(phoneInput.value);
-      if (phoneInput.classList.contains("is-invalid") && isPhoneValid(phoneInput.value)) {
-        phoneInput.classList.remove("is-invalid");
-        if (phoneError) phoneError.hidden = true;
-      }
+    previewButton.addEventListener("click", () => {
+      doneDirection.textContent = state.direction;
+      doneDoctor.textContent = state.doctor;
+      doneSlot.textContent = `${state.day}, ${state.time}`;
+      steps.hidden = bookingForm.hidden = true;
+      bookingSuccess.hidden = false;
+      bookingSuccess.querySelector("h3").focus({ preventScroll: true });
+      widget.scrollIntoView({ block: "start" });
     });
-  }
 
-  if (bookingForm) {
-    bookingForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const rawPhone = phoneInput ? phoneInput.value.trim() : "";
-      if (!isPhoneValid(rawPhone)) {
-        if (phoneInput) {
-          phoneInput.classList.add("is-invalid");
-          phoneInput.focus();
-        }
-        if (phoneError) phoneError.hidden = false;
-        return;
-      }
-
-      if (phoneInput) phoneInput.classList.remove("is-invalid");
-      if (phoneError) phoneError.hidden = true;
-
-      const slotText = `${state.day}, ${state.time}`;
-      if (doneDirection) doneDirection.textContent = state.direction;
-      if (doneDoctor) doneDoctor.textContent = state.doctor;
-      if (doneSlot) doneSlot.textContent = slotText;
-      if (donePhone) donePhone.textContent = rawPhone;
-
-      const msg = `Здравствуйте! Запись в Стиль Дент (Тамбов): ${state.direction}, врач — ${state.doctor}, время — ${slotText}, тел. ${rawPhone}`;
-      if (waDuplicateLink) {
-        waDuplicateLink.href = `https://wa.me/79385420430?text=${encodeURIComponent(msg)}`;
-      }
-      if (tgDuplicateLink) {
-        tgDuplicateLink.href = "https://t.me/+79385420430";
-      }
-
-      bookingForm.hidden = true;
-      document.querySelector(".booking-steps")?.setAttribute("hidden", "true");
-      if (bookingSuccess) bookingSuccess.hidden = false;
-    });
-  }
-
-  if (resetBookingBtn) {
     resetBookingBtn.addEventListener("click", () => {
-      if (bookingSuccess) bookingSuccess.hidden = true;
-      document.querySelector(".booking-steps")?.removeAttribute("hidden");
-      if (bookingForm) bookingForm.hidden = false;
-      if (phoneInput) phoneInput.value = "";
-      goToStep(1);
+      Object.assign(state, initialChoices);
+      showChoices(1);
     });
+
+    // A fragment, unlike a query string, does not send the choice to the host.
+    // Accept only the listed specialists, including links from the older demo.
+    const params = new URLSearchParams(location.search);
+    const doctor = doctorCards.find((el) => el.id && location.hash === "#" + el.id)
+      || doctorCards.find((el) => el.dataset.doctor === params.get("doctor"));
+    const direction = directionCards.find((el) => el.dataset.direction === params.get("direction"));
+    if (doctor) state.doctor = doctor.dataset.doctor;
+    state.direction = doctor?.dataset.service || direction?.dataset.direction || state.direction;
+    showChoices(doctor || direction ? 3 : null);
   }
 
   // Price tabs
@@ -233,55 +194,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Doctor card CTA -> prefill booking widget (or redirect to index.html)
-  doctorBookButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const doctor = btn.getAttribute("data-book-doctor");
-      const direction = btn.getAttribute("data-book-direction");
-      const widget = document.getElementById("bookingWidget");
-      if (!widget) {
-        const params = new URLSearchParams();
-        if (doctor) params.set("doctor", doctor);
-        if (direction) params.set("direction", direction);
-        window.location.href = `index.html?${params.toString()}#booking`;
-        return;
-      }
-      if (direction) {
-        state.direction = direction;
-        highlightSelection(directionCards, "data-direction", state.direction);
-      }
-      if (doctor) {
-        state.doctor = doctor;
-        highlightSelection(doctorCards, "data-doctor", state.doctor);
-      }
-      if (bookingSuccess && !bookingSuccess.hidden) {
-        bookingSuccess.hidden = true;
-        document.querySelector(".booking-steps")?.removeAttribute("hidden");
-        if (bookingForm) bookingForm.hidden = false;
-      }
-      goToStep(3);
-      widget.scrollIntoView({ behavior: "smooth", block: "center" });
-      setTimeout(() => phoneInput?.focus({ preventScroll: true }), 350);
-    });
-  });
-
-  // Read URL params on index.html (?doctor=...&direction=...)
-  const urlParams = new URLSearchParams(window.location.search);
-  const paramDoctor = urlParams.get("doctor");
-  const paramDirection = urlParams.get("direction");
-  if ((paramDoctor || paramDirection) && document.getElementById("bookingWidget")) {
-    if (paramDirection) state.direction = paramDirection;
-    if (paramDoctor) state.doctor = paramDoctor;
-    highlightSelection(directionCards, "data-direction", state.direction);
-    highlightSelection(doctorCards, "data-doctor", state.doctor);
-    goToStep(3);
-  } else {
-    highlightSelection(directionCards, "data-direction", state.direction);
-    highlightSelection(doctorCards, "data-doctor", state.doctor);
-    syncSummary();
-  }
-
-  // Legal modals (License & 152-FZ)
+  // License and demo information
   const openModalButtons = Array.from(document.querySelectorAll("[data-open-modal]"));
   const legalModals = Array.from(document.querySelectorAll(".legal-modal"));
 
