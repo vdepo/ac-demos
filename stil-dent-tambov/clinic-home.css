@@ -1,0 +1,172 @@
+/* Only loaded on the demo home page. */
+.clinic-home {
+  --pine: #0c493e;
+  --mist: #e4f0e9;
+  --paper: #fcfaf4;
+  --text-light: #15362f;
+  --text-light-muted: #48635c;
+  --text-dark: var(--text-light);
+  --text-dark-muted: var(--text-light-muted);
+  --gold: var(--pine);
+  --gold-bright: var(--pine);
+  --gold-light: var(--pine);
+  --gold-dark: var(--pine);
+  --gold-gradient: linear-gradient(var(--pine), var(--pine));
+  --black: var(--paper);
+  --black-elevated: #f0f3ec;
+  --black-card: white;
+  --black-border: #cfddd6;
+  --black-border-soft: #d7e3dd;
+  --header-bg: var(--paper);
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --head: 72px;
+  color: var(--text-light);
+  background: var(--paper);
+  overflow-x: visible;
+}
+.clinic-home :focus-visible { outline: 3px solid #176a9b; outline-offset: 3px; }
+.clinic-home #booking, .clinic-home #patient-reviews { scroll-margin-top: calc(var(--head) + 17px); }
+.clinic-home .rating-strip { color: var(--text-light-muted); background:#edf2eb; }
+.clinic-home .rating-strip__inner { padding-block: 4px; font-size: 13px; }
+.clinic-home .a11y-trigger { color: var(--pine); background: transparent; border: 0; text-decoration: underline; text-underline-offset: 3px; }
+.clinic-home .brand__mark {
+  border-radius: 50%; border: 1px solid #bb9253; background: var(--pine);
+  color: #ffda92; font-size: 17px; box-shadow: inset 0 0 0 3px var(--pine), inset 0 0 0 4px #b59c64;
+}
+.clinic-home .brand__name { letter-spacing: -.03em; }
+.clinic-home .brand__city { letter-spacing: .06em; font-size: 11px; }
+.clinic-home .desktop-nav { gap: clamp(14px,1.7vw,22px); }
+.clinic-home .header-inner { min-height: var(--head); }
+.clinic-home .header-phone, .clinic-home .btn--primary {
+  background: var(--pine); color: white; border: 1px solid var(--pine); box-shadow:none;
+}
+.clinic-home .header-phone:hover, .clinic-home .btn--primary:not(:disabled):hover { background:#07362f; color: white;box-shadow:none; }
+.clinic-home .hero { border:0; background: var(--paper); padding-block: 28px 54px; }
+.clinic-home .hero-grid {
+  display:grid;grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+  grid-template-areas:"lead art" "chooser art"; gap:20px 44px;
+}
+.clinic-home .service-lead { grid-area:lead; align-self:end; }
+.clinic-home .place {
+  margin:0 0 8px; color:var(--text-light-muted);font-size:12px;
+  letter-spacing:.12em; font-weight:650; text-transform:uppercase;
+}
+.clinic-home .service-lead h1 {
+  margin:0; font:normal clamp(40px,4.7vw,64px)/1.02 var(--font-display);
+  letter-spacing:-.043em; max-width:18ch; text-wrap:balance;
+}
+.clinic-home [data-active-specialty] { font-size:17px;line-height:1.45; color:var(--text-light-muted);margin:14px 0 0;max-width:49ch; }
+.clinic-home .service-art {
+  grid-area:art; align-self:center; display:grid;place-items:center;
+  background:radial-gradient(closest-side,#e5f2ed,transparent);
+}
+.clinic-home .instrument { width:100%;height:auto; }
+.clinic-home [data-scene], .clinic-home #booking:is([data-current-service="1"],[data-current-service="2"],[data-current-service="3"]) .scope { display:none; }
+.clinic-home #booking[data-current-service="1"] [data-scene="1"],
+.clinic-home #booking[data-current-service="2"] [data-scene="2"],
+.clinic-home #booking[data-current-service="3"] [data-scene="3"] { display:block; }
+.clinic-home .booking-widget {
+  grid-area:chooser; padding:20px; border:1px solid var(--black-border);
+  background:#fff;box-shadow:0 9px 26px #0f443809;border-radius:20px;
+}
+.clinic-home .demo-note { margin:0 0 12px; color:var(--pine);font-size:15px;font-weight:600;gap:8px; }
+.clinic-home .demo-note:before { content:"";width:8px;height:8px;background:#267664;border-radius:50%; }
+.clinic-home .booking-steps { border:none;padding:0;margin:0 0 15px;gap:5px; }
+.clinic-home .step-pill {
+  justify-content:center;flex-direction:row;gap:6px;border-radius:9px;
+  font-size:14px; padding:6px; color:var(--pine); background:#eff5f1;
+}
+.clinic-home .step-pill .step-pill__num { font:600 13px var(--font-body);color:inherit; }
+.clinic-home .step-pill.is-active,.clinic-home .chip.is-selected {
+  background:var(--pine);color:white;border-color:var(--pine);
+}
+.clinic-home .step-pill:disabled,.clinic-home #previewBookingBtn:disabled {
+  color:#54635d; background:#f0f2f1; border-color:#e1e6e3; opacity:1;cursor:not-allowed;transform:none;
+}
+.clinic-home .step-pill.is-done { border-color:#84ada1; }
+.clinic-home .step-panel__head { margin-bottom:12px;gap:4px 14px;align-items:center; }
+.clinic-home .step-panel__head h2,.clinic-home .booking-success h3 {
+  font:500 24px/1.2 var(--font-display);letter-spacing:-.025em;
+}
+.clinic-home .choice-card {padding:13px 15px;gap:3px;line-height:1.35;position:relative;}
+.clinic-home .choice-card__title { font-size:15px; }
+.clinic-home .choice-card__meta { font-size:14px; }
+.clinic-home .choice-card[data-direction] {padding-right:33px;}
+.clinic-home .choice-card[data-direction]:after {content:"›";font-size:24px;color:var(--pine);position:absolute;right:13px;top:50%;transform:translateY(-50%);}
+.clinic-home .choice-card:hover,.clinic-home .choice-card.is-selected,.clinic-home .choice-card__tag,.clinic-home .selected-summary {
+  border-color:#6f988c;background:var(--mist);transform:none;
+}
+.clinic-home .choice-card__tag { font-size:12px; }
+.clinic-home .text-back { font-size:14px; }
+.clinic-home .chip { font-size:14px; padding:9px; }
+.clinic-home .booking-success__summary { grid-template-columns:1fr;padding-block:4px;gap:0; }
+.clinic-home .booking-success__summary>div { padding-block:9px; }
+.clinic-home .booking-success__summary>div+div { border-top:1px solid var(--black-border); }
+.clinic-home .booking-success__summary dd { display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px 6px; }
+.clinic-home .booking-success__summary .text-back { white-space:nowrap; }
+.clinic-home .page-hub__card,.clinic-home .footer-doc-btn,.clinic-home .btn--soft {border-color:var(--black-border);background:white;color:var(--pine);}
+.clinic-home .site-footer {background:#f0f3ec;color:var(--text-light);}
+.clinic-home .mobile-nav {background:var(--paper);max-height:calc(100dvh - var(--head));overflow:auto;}
+@media(max-width:1090px){
+  .clinic-home .desktop-nav {display:none;}
+  .clinic-home .burger {display:inline-flex;}
+  .clinic-home .hero-grid {gap:18px 24px;}
+}
+@media(max-width:930px){
+  .clinic-home .hero-grid {grid-template-columns:1fr 33%;grid-template-areas:"lead art" "chooser chooser";gap:16px;}
+  .clinic-home .service-lead {align-self:center;}
+  .clinic-home .service-art {max-width:226px;}
+}
+@media(max-width:720px){
+  .clinic-home {--head:60px;}
+  .clinic-home .container {padding-inline:16px;}
+  .clinic-home .rating-strip__meta {display:flex;}
+  .clinic-home .rating-strip__inner>span {display:none;}
+  .clinic-home .rating-strip__inner {justify-content:flex-end;padding-block:0;}
+  .clinic-home .rating-strip {display:block;}
+  .clinic-home .a11y-trigger {min-height:44px;}
+  .clinic-home .header-inner {gap:8px;}
+  .clinic-home .burger {width:44px;height:44px;}
+  .clinic-home .hero {padding-block:15px 25px;}
+  .clinic-home .hero-grid {grid-template-columns:minmax(0,1fr) 35%;grid-template-areas:"lead art" "text text" "chooser chooser"; gap:11px 6px;}
+  .clinic-home .service-lead {display:contents;}
+  .clinic-home .place {display:none;}
+  .clinic-home .service-lead h1 {
+    align-self:center;grid-area:lead;font-size:clamp(25px,7vw,38px);
+    line-height:1.09;max-width:none;overflow-wrap:anywhere;letter-spacing:-.038em;
+  }
+  .clinic-home .service-art {max-width:148px;justify-self:end;}
+  .clinic-home [data-active-specialty] {grid-area:text;margin:0;font-size:15px;line-height:1.4;}
+  .clinic-home .booking-widget {padding:14px;border-radius:16px;margin-top:3px;}
+  .clinic-home .demo-note {margin:0 0 10px;font-size:14px;}
+  .clinic-home .step-pill {font-size:13px;gap:4px;padding-inline:3px;}
+  .clinic-home .step-pill__num {font-size:12px;}
+  .clinic-home .step-panel__head h2 {font-size:22px;}
+  .clinic-home .booking-steps {margin-bottom:13px;}
+  .clinic-home .choice-grid {gap:7px;}
+  .clinic-home .choice-card {padding:12px;gap:2px;}
+  .clinic-home .choice-card__title {font-size:16px;}
+  .clinic-home .choice-card[data-direction] {padding-right:26px;}
+  .clinic-home .choice-card__tag {display:none;}
+  .clinic-home .chip-group {gap:5px;}
+  .clinic-home .chip {padding-inline:8px;font-size:13px;}
+  .clinic-home .demo-review {gap:7px;}
+  .clinic-home #previewBookingBtn,.clinic-home #resetBookingBtn {width:100%;}
+  .clinic-home #sections {padding-top:32px;}
+}
+@media(max-width:359px){
+  .clinic-home .container {padding-inline:11px;}
+  .clinic-home .booking-widget {padding:10px;}
+  .clinic-home .choice-card__title {font-size:15px;}
+  .clinic-home .choice-card__meta {font-size:13px;}
+  .clinic-home .step-pill {font-size:12px;gap:3px;}
+  .clinic-home .service-lead h1 {font-size:24px;}
+}
+.clinic-home.a11y-mode .step-pill.is-active {text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;}
+.clinic-home.a11y-mode .choice-card.is-selected,.clinic-home.a11y-mode .step-pill.is-active {outline:2px solid currentColor;outline-offset:-3px;}
+@media(prefers-reduced-motion:reduce){.clinic-home *{transition:none!important;}}
+
+.clinic-home:not(.a11y-mode) .chip-group { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+.clinic-home:not(.a11y-mode) .chip { width:100%; padding-inline:2px; }
+@media(max-width:359px){.clinic-home:not(.a11y-mode) .chip {font-size:12px;}}

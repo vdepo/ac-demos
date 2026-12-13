@@ -1,38 +1,8 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const initialChoices = {
-    step: 1,
-    direction: "Лечение под микроскопом",
-    doctor: "Любой свободный специалист",
-    day: "Сегодня",
-    time: "09:00–13:00",
-  };
-
-  const state = { ...initialChoices };
-
   // Elements
   const burgerBtn = document.getElementById("burgerBtn");
   const mobileNav = document.getElementById("mobileNav");
-  const bookingForm = document.getElementById("bookingForm");
-  const bookingSuccess = document.getElementById("bookingSuccess");
-  const resetBookingBtn = document.getElementById("resetBookingBtn");
   const widget = document.getElementById("booking");
-  const steps = document.querySelector(".booking-steps");
-  const previewButton = document.getElementById("previewBookingBtn");
-
-  const stepNavButtons = Array.from(document.querySelectorAll("[data-step-nav]"));
-  const stepPanels = Array.from(document.querySelectorAll("[data-step-panel]"));
-  const directionCards = Array.from(document.querySelectorAll("[data-direction]"));
-  const doctorCards = Array.from(document.querySelectorAll("[data-doctor]"));
-  const dayChips = Array.from(document.querySelectorAll("[data-day]"));
-  const timeChips = Array.from(document.querySelectorAll("[data-time]"));
-  const goStepButtons = Array.from(document.querySelectorAll("[data-go-step]"));
-
-  const summaryDirection = document.getElementById("summaryDirection");
-  const summaryDoctor = document.getElementById("summaryDoctor");
-  const doneDirection = document.getElementById("doneDirection");
-  const doneDoctor = document.getElementById("doneDoctor");
-  const doneSlot = document.getElementById("doneSlot");
-
   const priceTabs = Array.from(document.querySelectorAll("[data-price-tab]"));
   const pricePanels = Array.from(document.querySelectorAll("[data-price-panel]"));
 
@@ -54,127 +24,155 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Booking wizard
-  function syncSummary() {
-    if (summaryDirection) summaryDirection.textContent = state.direction;
-    if (summaryDoctor) summaryDoctor.textContent = state.doctor;
-  }
-
-  function highlightSelection(elements, attrName, value) {
-    elements.forEach((el) => {
-      const match = el.getAttribute(attrName) === value;
-      el.classList.toggle("is-selected", match);
-      el.setAttribute("aria-pressed", String(match));
-    });
-  }
-
-  function goToStep(targetStep) {
-    state.step = targetStep;
-
-    stepNavButtons.forEach((btn) => {
-      const num = Number(btn.getAttribute("data-step-nav"));
-      btn.classList.toggle("is-active", num === targetStep);
-      btn.classList.toggle("is-done", num < targetStep);
-      if (num === targetStep) btn.setAttribute("aria-current", "step");
-      else btn.removeAttribute("aria-current");
-    });
-
-    stepPanels.forEach((panel) => {
-      const num = Number(panel.getAttribute("data-step-panel"));
-      const active = num === targetStep;
-      panel.hidden = !active;
-      panel.classList.toggle("is-active", active);
-    });
-
-    syncSummary();
-    const heading = document.querySelector(".step-panel.is-active h2");
-    heading.tabIndex = -1;
-    heading.focus({ preventScroll: true });
-    widget.scrollIntoView({ block: "start" });
-  }
-
-  directionCards.forEach((card) => {
-    card.addEventListener("click", () => {
-      state.direction = card.getAttribute("data-direction") || state.direction;
-      highlightSelection(directionCards, "data-direction", state.direction);
-      goToStep(2);
-    });
-  });
-
-  doctorCards.forEach((card) => {
-    card.addEventListener("click", () => {
-      state.doctor = card.getAttribute("data-doctor") || state.doctor;
-      highlightSelection(doctorCards, "data-doctor", state.doctor);
-      goToStep(3);
-    });
-  });
-
-  stepNavButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const num = Number(btn.getAttribute("data-step-nav"));
-      if (bookingSuccess && !bookingSuccess.hidden) return;
-      goToStep(num);
-    });
-  });
-
-  goStepButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const num = Number(btn.getAttribute("data-go-step"));
-      goToStep(num);
-    });
-  });
-
-  dayChips.forEach((chip) => {
-    chip.addEventListener("click", () => {
-      state.day = chip.getAttribute("data-day") || state.day;
-      highlightSelection(dayChips, "data-day", state.day);
-    });
-  });
-
-  timeChips.forEach((chip) => {
-    chip.addEventListener("click", () => {
-      state.time = chip.getAttribute("data-time") || state.time;
-      highlightSelection(timeChips, "data-time", state.time);
-    });
-  });
-
-  // Local preview only: no form, contact field, storage or outgoing message.
+  // Everything below belongs to this tab only. No submit, persistence or network.
   if (widget) {
-    function showChoices(step) {
-      bookingSuccess.hidden = true;
-      steps.hidden = bookingForm.hidden = false;
-      highlightSelection(directionCards, "data-direction", state.direction);
-      highlightSelection(doctorCards, "data-doctor", state.doctor);
-      highlightSelection(dayChips, "data-day", state.day);
-      highlightSelection(timeChips, "data-time", state.time);
-      if (step) goToStep(step);
-      else syncSummary();
+    const choices = { direction: "", doctor: "", day: "", time: "" };
+    const byId = (id) => document.getElementById(id);
+    const all = (selector) => Array.from(widget.querySelectorAll(selector));
+    const steps = widget.querySelector(".booking-steps");
+    const bookingForm = byId("bookingForm");
+    const summary = byId("bookingSuccess");
+    const preview = byId("previewBookingBtn");
+    const slotHint = widget.querySelector("[data-slot-hint]");
+    const panels = all("[data-step-panel]");
+    const nav = all("[data-step-nav]");
+    const fields = {
+      direction: all("[data-direction]"),
+      doctor: all("[data-doctor]"),
+      day: all("[data-day]"),
+      time: all("[data-time]"),
+    };
+    const labels = Array.from(document.querySelectorAll("[data-active-direction], [data-active-specialty]"),
+      node => ({ node, initial: node.textContent }));
+    const captions = [
+      "Лечение кариеса и каналов под увеличением.",
+      "3D-снимок челюстей для планирования имплантации.",
+      "Ультразвуковая чистка, AirFlow и полировка.",
+      "Цифровое сканирование и подбор коронки.",
+    ];
+
+    function focusPanel(panel) {
+      const heading = panel.querySelector("h2, h3") || panel;
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+      widget.scrollIntoView({ block: "start", behavior: "instant" });
     }
 
-    previewButton.addEventListener("click", () => {
-      doneDirection.textContent = state.direction;
-      doneDoctor.textContent = state.doctor;
-      doneSlot.textContent = `${state.day}, ${state.time}`;
-      steps.hidden = bookingForm.hidden = true;
-      bookingSuccess.hidden = false;
-      bookingSuccess.querySelector("h3").focus({ preventScroll: true });
-      widget.scrollIntoView({ block: "start" });
+    function updateSlots() {
+      const { day, time } = choices;
+      preview.disabled = !(day && time);
+      if (slotHint) {
+        slotHint.textContent = !day && !time ? "Выберите день и время."
+          : !day ? "Выберите день." : !time ? "Выберите время."
+          : "Демо: выбранный интервал не бронируется.";
+      }
+    }
+
+    function highlight(key) {
+      fields[key].forEach((item) => {
+        const selected = !!choices[key] && choices[key] === item.dataset[key];
+        item.classList.toggle("is-selected", selected);
+        item.setAttribute("aria-pressed", String(selected));
+      });
+    }
+
+    function render(step, focus = true) {
+      const { direction, doctor } = choices;
+      const available = !direction ? 1 : !doctor ? 2 : 3;
+      if (step < 1 || step > available || !Number.isInteger(step)) return;
+      summary.hidden = true;
+      bookingForm.hidden = false;
+      if (steps) steps.hidden = false;
+      nav.forEach((item) => {
+        const n = Number(item.dataset.stepNav);
+        item.disabled = n > available;
+        item.classList.toggle("is-active", n === step);
+        item.classList.toggle("is-done", n < step);
+        if (n === step) item.setAttribute("aria-current", "step");
+        else item.removeAttribute("aria-current");
+      });
+      const current = panels.find(p => Number(p.dataset.stepPanel) === step);
+      panels.forEach((panel) => {
+        panel.hidden = panel !== current;
+        panel.classList.toggle("is-active", panel === current);
+      });
+
+      // Keep markup order for matched specialists, then the unassigned option.
+      // Services without a named specialist (e.g. hygiene) get only that option.
+      fields.doctor.forEach(card => {
+        card.hidden = !!card.dataset.service && card.dataset.service !== direction;
+      });
+      Object.keys(fields).forEach(highlight);
+      const index = fields.direction.findIndex(card => card.dataset.direction === direction);
+      widget.dataset.currentService = String(index);
+      labels.forEach(({node, initial}) => {
+        node.textContent = index < 0 ? initial : node.hasAttribute("data-active-direction")
+          ? direction : captions[index] || initial;
+      });
+      byId("summaryDirection").textContent = direction || "Не выбрано";
+      byId("summaryDoctor").textContent = doctor || "Не выбран";
+      updateSlots();
+      if (focus) focusPanel(current);
+    }
+
+    fields.direction.forEach((card) => card.addEventListener("click", () => {
+      if (choices.direction !== card.dataset.direction) choices.doctor = "";
+      choices.direction = card.dataset.direction;
+      render(2);
+    }));
+    fields.doctor.forEach((card) => card.addEventListener("click", () => {
+      if (card.hidden || !choices.direction) return;
+      choices.doctor = card.dataset.doctor;
+      render(3);
+    }));
+    for (const key of ["day", "time"]) {
+      fields[key].forEach((card) => card.addEventListener("click", () => {
+        choices[key] = card.dataset[key];
+        highlight(key);
+        updateSlots();
+      }));
+    }
+    nav.forEach(btn => btn.addEventListener("click", () => render(Number(btn.dataset.stepNav))));
+    all("[data-go-step]").forEach(btn =>
+      btn.addEventListener("click", () => render(Number(btn.dataset.goStep))));
+
+    preview.addEventListener("click", () => {
+      const { direction, doctor, day, time } = choices;
+      if (!direction || !doctor || !day || !time) return;
+      byId("doneDirection").textContent = direction;
+      byId("doneDoctor").textContent = doctor;
+      byId("doneSlot").textContent = day + ", " + time;
+      if (steps) steps.hidden = true;
+      bookingForm.hidden = true;
+      summary.hidden = false;
+      focusPanel(summary);
     });
 
-    resetBookingBtn.addEventListener("click", () => {
-      Object.assign(state, initialChoices);
-      showChoices(1);
+    byId("resetBookingBtn").addEventListener("click", () => {
+      Object.keys(choices).forEach(key => { choices[key] = ""; });
+      ["doneDirection", "doneDoctor", "doneSlot"].forEach(id => { byId(id).textContent = ""; });
+      render(1);
     });
 
-    // A fragment, unlike a query string, does not send the choice to the host.
-    // Accept only the listed specialists, including links from the older demo.
+    // Match only the three published fragments and known older query values.
     const params = new URLSearchParams(location.search);
-    const doctor = doctorCards.find((el) => el.id && location.hash === "#" + el.id)
-      || doctorCards.find((el) => el.dataset.doctor === params.get("doctor"));
-    const direction = directionCards.find((el) => el.dataset.direction === params.get("direction"));
-    if (doctor) state.doctor = doctor.dataset.doctor;
-    state.direction = doctor?.dataset.service || direction?.dataset.direction || state.direction;
-    showChoices(doctor || direction ? 3 : null);
+    const fromDoctor = fields.doctor.find(card => card.id && location.hash === "#" + card.id)
+      || fields.doctor.find(card => card.dataset.service && card.dataset.doctor === params.get("doctor"));
+    const fromService = fields.direction.find(card => card.dataset.direction === params.get("direction"));
+    choices.direction = fromDoctor?.dataset.service || fromService?.dataset.direction || "";
+    choices.doctor = fromDoctor?.dataset.doctor || "";
+    const initialStep = choices.doctor ? 3 : choices.direction ? 2 : 1;
+    render(initialStep, false);
+    if (initialStep > 1 || location.hash === "#booking") {
+      const align = () => {
+        const current = panels.find(p => !p.hidden);
+        if (current && !bookingForm.hidden && (!document.activeElement || document.activeElement === document.body || document.activeElement === widget)) {
+          focusPanel(current);
+        }
+      };
+      if (document.readyState === "complete") align();
+      else window.addEventListener("load", align, { once: true });
+    }
   }
 
   // Price tabs

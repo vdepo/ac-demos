@@ -3,21 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Стоматология «Стиль Дент» в Тамбове — лечение под микроскопом с гарантией до 5 лет</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <title>Стиль Дент · Стоматология в Тамбове | Демо выбора приёма</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="clinic-home.css">
 
   <meta name="description" content="Демосайт «Стиль Дент». Попробуйте выбрать врача и время приёма без отправки заявки в клинику.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vdepo.github.io/ac-demos/stil-dent-tambov/">
   <meta property="og:title" content="Стиль Дент — стоматология в Тамбове | Концепт AC+ Team">
   <meta property="og:description" content="Демосайт «Стиль Дент». Попробуйте выбрать врача и время приёма без отправки заявки в клинику.">
-  <meta property="og:image" content="https://vdepo.github.io/ac-demos/stil-dent-tambov/assets/hero.webp">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230B0B0D%22/%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2258%22%20height%3D%2258%22%20rx%3D%2211%22%20fill%3D%22none%22%20stroke%3D%22%23C9A45C%22%20stroke-width%3D%222%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2226%22%20font-weight%3D%22700%22%20fill%3D%22%23E2C483%22%3E%D0%A1%D0%94%3C/text%3E%3C/svg%3E">
 </head>
-<body data-archetype="process-timeline-clinic">
+<body class="clinic-home" data-archetype="process-timeline-clinic">
 
   <div class="a11y-bar" id="a11yBar" hidden role="region" aria-label="Настройки версии для слабовидящих">
     <div class="container a11y-bar__inner">
@@ -38,12 +35,8 @@
 
   <div class="rating-strip">
     <div class="container rating-strip__inner">
-      <a class="rating-strip__badge" href="https://yandex.ru/maps/org/stil_dent/122850406597/reviews/" target="_blank" rel="noopener noreferrer">
-        <span class="rating-strip__star" aria-hidden="true">★</span>
-        <span>5.0 на Яндекс Картах · 574 отзыва ↗</span>
-      </a>
+      <span>Тамбов, ул. Чичерина, 7/1, корп. 1</span>
       <div class="rating-strip__meta">
-        <span>Тамбов, ул. Чичерина, 7/1к1 · 09:00–20:00</span>
         <button type="button" class="a11y-trigger" id="a11yToggleBtn" aria-pressed="false">
           <span aria-hidden="true">👁</span> Версия для слабовидящих
         </button>
@@ -66,7 +59,7 @@
         <a href="prices.html">Прайс-лист</a>
         <a href="doctors.html">Врачи</a>
         <a href="equipment.html">Оборудование</a>
-        <a href="reviews.html">Отзывы</a>
+        <a href="#patient-reviews">Отзывы</a>
         <a href="contacts.html">Контакты</a>
         <a href="information.html">Информация</a>
       </nav>
@@ -85,10 +78,10 @@
       <div class="container mobile-nav__inner">
         <nav class="mobile-nav__links" aria-label="Мобильное меню">
           <a href="index.html" class="is-active" aria-current="page">Главная и пример записи</a>
-          <a href="prices.html">Прозрачный прайс-лист</a>
+          <a href="prices.html">Прайс-лист</a>
           <a href="doctors.html">Врачи клиники</a>
           <a href="equipment.html">Оборудование и безопасность</a>
-          <a href="reviews.html">Отзывы пациентов</a>
+          <a href="#patient-reviews">Отзывы пациентов</a>
           <a href="contacts.html">Контакты</a>
           <a href="information.html">Правовая информация</a>
         </nav>
@@ -105,18 +98,45 @@
   </header>
 
   <main>
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-left">
-          <p class="hero-eyebrow">Клиника в Тамбове · 3D-диагностика КЛКТ на приёме</p>
-          <h1>Стоматология «Стиль Дент» — <em>лечение под микроскопом</em> с гарантией до 5 лет</h1>
-          <p class="hero-lead">Фиксируем план лечения и стоимость в договоре до начала процедур. Работаем ежедневно с 09:00 до 20:00 без выходных.</p>
-
-          <div class="booking-widget" id="booking" role="region" aria-label="Пример записи на приём">
-            <div class="demo-note">
-              <strong>Демо</strong>
-              <span>Попробуйте выбрать врача и время. Это пример, запись в клинику не создаётся.</span>
-            </div>
+    <section class="hero" aria-label="Стоматология в Тамбове">
+      <div class="container hero-grid" id="booking" data-current-service="-1">
+        <div class="service-lead">
+          <p class="place">Стоматология в Тамбове</p>
+          <h1 data-active-direction>Лечение под микроскопом</h1>
+          <p data-active-specialty>Микроскоп помогает врачу рассмотреть детали зуба под увеличением.</p>
+        </div>
+        <div class="service-art" aria-hidden="true">
+          <img class="instrument scope" src="assets/dental-scope.svg" width="480" height="450" alt="">
+          <svg class="instrument" data-scene="1" viewBox="0 0 360 360" fill="none">
+            <circle cx="180" cy="180" r="151" fill="#cfe4dc"/>
+            <g stroke="#1b5449" stroke-width="5" stroke-linejoin="round">
+              <path d="M137 139H223L202 283L180 307L157 283Z" fill="#89b7ac"/>
+              <path d="M132 167L226 152M135 190L222 176M139 211L217 199M144 232L215 221M148 254L208 244M151 273L206 265"/>
+              <path d="M122 146C120 115 79 74 119 53Q144 39 180 56Q227 41 244 55C277 78 243 121 242 146Z" fill="#fffdf5"/>
+              <path d="M143 73Q168 87 198 77M148 291H86V178M212 291H274V178" stroke-linecap="round"/>
+            </g>
+          </svg>
+          <svg class="instrument" data-scene="2" viewBox="0 0 360 360" fill="none">
+            <circle cx="180" cy="180" r="151" fill="#cfe4dc"/>
+            <g stroke="#1b5449" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M172 116C106 80 67 129 101 187S125 290 146 290S149 209 180 209S189 290 214 290S234 233 256 189C287 131 246 85 188 122Z" fill="#fffdf5"/>
+              <path d="M124 145Q111 163 134 190M166 135Q193 146 222 130"/>
+              <path d="M226 40Q227 91 276 94Q225 95 226 146Q224 95 176 94Q225 91 226 40Z" fill="#fffcf0"/>
+              <path d="M100 67V99M84 83H116M277 192V222M262 207H292"/>
+            </g>
+          </svg>
+          <svg class="instrument" data-scene="3" viewBox="0 0 360 360" fill="none">
+            <circle cx="180" cy="180" r="151" fill="#cfe4dc"/>
+            <g stroke="#1b5449" stroke-width="5" stroke-linejoin="round">
+              <path d="M115 144C108 109 77 51 129 50Q150 48 180 62Q211 48 231 50C278 55 255 109 245 144Q182 119 115 144Z" fill="#fffdf5"/>
+              <path d="M113 211L135 175Q180 152 225 175L247 211C219 251 242 303 215 303S208 228 180 228S172 303 145 303S141 251 113 211Z" fill="#90b5ad"/>
+              <path d="M110 158Q177 132 250 158" stroke-dasharray="6 8"/>
+              <path d="M125 85Q146 60 167 83" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+        <div class="booking-widget" role="region" aria-label="Пример записи на приём">
+            <div class="demo-note">Демо: запись не создаётся.</div>
             <noscript>Чтобы пройти пример, включите JavaScript.</noscript>
             <div class="booking-steps" role="group" aria-label="Шаги записи" hidden>
               <button type="button" class="step-pill is-active" data-step-nav="1" aria-current="step">
@@ -137,25 +157,24 @@
               <!-- Step 1 -->
               <div class="step-panel is-active" data-step-panel="1">
                 <div class="step-panel__head">
-                  <h2>Шаг 1. Выберите направление</h2>
-                  <span class="step-panel__hint">Нажмите на услугу для перехода к выбору врача</span>
+                  <h2>Выберите услугу</h2>
                 </div>
                 <div class="choice-grid">
                   <button type="button" class="choice-card" data-direction="Лечение под микроскопом">
                     <span class="choice-card__title">Лечение под микроскопом</span>
-                    <span class="choice-card__meta">Кариес, каналы · от 5 400 ₽</span>
+                    <span class="choice-card__meta">Лечение кариеса и каналов</span>
                   </button>
                   <button type="button" class="choice-card" data-direction="Имплантация и 3D-снимок">
                     <span class="choice-card__title">Имплантация и 3D-снимок</span>
-                    <span class="choice-card__meta">Osstem / Straumann · от 28 500 ₽</span>
+                    <span class="choice-card__meta">Планирование имплантации</span>
                   </button>
                   <button type="button" class="choice-card" data-direction="Профгигиена AirFlow">
                     <span class="choice-card__title">Профгигиена AirFlow</span>
-                    <span class="choice-card__meta">5 этапов за 50 минут · 4 500 ₽</span>
+                    <span class="choice-card__meta">Профессиональная чистка</span>
                   </button>
                   <button type="button" class="choice-card" data-direction="Ортопедия и коронки">
                     <span class="choice-card__title">Ортопедия и коронки</span>
-                    <span class="choice-card__meta">Цирконий / E-max · от 24 000 ₽</span>
+                    <span class="choice-card__meta">Восстановление зубов</span>
                   </button>
                 </div>
               </div>
@@ -163,14 +182,14 @@
               <!-- Step 2 -->
               <div class="step-panel" data-step-panel="2" hidden>
                 <div class="step-panel__head">
-                  <h2>Шаг 2. Выберите врача</h2>
+                  <h2>Выберите врача</h2>
                   <button type="button" class="text-back" data-go-step="1">← Изменить направление</button>
                 </div>
                 <div class="doctor-choice-list">
                   <button type="button" class="choice-card choice-card--row" id="demo-ortho" data-doctor="Степанян Джон Лёваевич" data-service="Ортопедия и коронки">
                     <span>
                       <span class="choice-card__title">Степанян Джон Лёваевич</span>
-                      <span class="choice-card__meta">Главный врач · Стоматолог-ортопед</span>
+                      <span class="choice-card__meta">Стоматолог-ортопед</span>
                     </span>
                     <span class="choice-card__tag">Ортопедия</span>
                   </button>
@@ -188,10 +207,10 @@
                     </span>
                     <span class="choice-card__tag">Микроскоп</span>
                   </button>
-                  <button type="button" class="choice-card choice-card--row" data-doctor="Любой свободный специалист">
+                  <button type="button" class="choice-card choice-card--row" data-doctor="Без предпочтений">
                     <span>
-                      <span class="choice-card__title">Любой свободный специалист</span>
-                      <span class="choice-card__meta">Без предпочтений по врачу</span>
+                      <span class="choice-card__title">Без предпочтений</span>
+                    <span class="choice-card__meta">Без выбора конкретного врача</span>
                     </span>
                     <span class="choice-card__tag">На выбор</span>
                   </button>
@@ -201,7 +220,7 @@
               <!-- Step 3 -->
               <div class="step-panel" data-step-panel="3" hidden>
                 <div class="step-panel__head">
-                  <h2>Шаг 3. Выберите день и время</h2>
+                  <h2>Выберите день и время</h2>
                   <button type="button" class="text-back" data-go-step="2">← Сменить врача</button>
                 </div>
 
@@ -213,7 +232,7 @@
                   <div class="slot-group">
                     <span class="field-label">День</span>
                     <div class="chip-group" role="group" aria-label="Выбор дня">
-                      <button type="button" class="chip is-selected" data-day="Сегодня">Сегодня</button>
+                      <button type="button" class="chip" data-day="Сегодня">Сегодня</button>
                       <button type="button" class="chip" data-day="Завтра">Завтра</button>
                       <button type="button" class="chip" data-day="Выходные">Выходные</button>
                     </div>
@@ -221,7 +240,7 @@
                   <div class="slot-group">
                     <span class="field-label">Время</span>
                     <div class="chip-group" role="group" aria-label="Выбор времени">
-                      <button type="button" class="chip is-selected" data-time="09:00–13:00">09:00–13:00</button>
+                      <button type="button" class="chip" data-time="09:00–13:00">09:00–13:00</button>
                       <button type="button" class="chip" data-time="13:00–17:00">13:00–17:00</button>
                       <button type="button" class="chip" data-time="17:00–20:00">17:00–20:00</button>
                     </div>
@@ -229,15 +248,15 @@
                 </div>
 
                 <div class="demo-review">
-                  <button type="button" class="btn btn--primary" id="previewBookingBtn">Посмотреть итог</button>
-                  <span>Без отправки заявки</span>
+                  <button type="button" class="btn btn--primary" id="previewBookingBtn" disabled>Посмотреть итог</button>
+                  <span data-slot-hint aria-live="polite">Выберите день и время.</span>
                 </div>
               </div>
             </div>
 
             <div class="booking-success" id="bookingSuccess" hidden>
-              <h3 tabindex="-1">Заявка не отправлена</h3>
-              <p>Время не забронировано. Ниже только пример вашего выбора.</p>
+              <h3 tabindex="-1">Ваш выбор</h3>
+              <p>Ничего не отправлено. Время не забронировано.</p>
               <dl class="booking-success__summary">
                 <div>
                   <dt>Направление</dt>
@@ -245,11 +264,11 @@
                 </div>
                 <div>
                   <dt>Врач</dt>
-                  <dd id="doneDoctor"></dd>
+                  <dd><span id="doneDoctor"></span> <button class="text-back" type="button" data-go-step="2">Изменить врача</button></dd>
                 </div>
                 <div>
                   <dt>Желаемое время</dt>
-                  <dd id="doneSlot"></dd>
+                  <dd><span id="doneSlot"></span> <button class="text-back" type="button" data-go-step="3">Изменить время</button></dd>
                 </div>
               </dl>
               <div class="booking-success__actions">
@@ -257,49 +276,8 @@
               </div>
             </div>
           </div>
-        </div>
-
-        <aside class="hero-triptych" aria-label="Фотографии клиники Стиль Дент">
-          <figure class="triptych-card triptych-card--main">
-            <span class="triptych-badge" aria-hidden="true">★ 5.0 · 574 отзыва</span>
-            <img src="assets/hero.webp" alt="Светлый лечебный кабинет стоматологии Стиль Дент в Тамбове">
-            <figcaption>Кабинет терапевтического приёма · 09:00–20:00</figcaption>
-          </figure>
-          <div class="triptych-subgrid">
-            <figure class="triptych-card">
-              <img src="assets/diagnostics.webp" alt="Компьютерный 3D-томограф для точной диагностики перед лечением и имплантацией">
-              <figcaption>КЛКТ-диагностика за 5 минут</figcaption>
-            </figure>
-            <figure class="triptych-card">
-              <img src="assets/microscope.webp" alt="Дентальный микроскоп с 25-кратным увеличением для лечения корневых каналов">
-              <figcaption>Оптика Carl Zeiss · 25× увеличение</figcaption>
-            </figure>
-          </div>
-        </aside>
       </div>
     </section>
-
-    <section class="luxury-ribbon" aria-label="Ключевые стандарты клиники">
-      <div class="container luxury-ribbon__grid">
-        <div class="ribbon-item">
-          <span class="ribbon-item__val">25×</span>
-          <span class="ribbon-item__label">Оптика Carl Zeiss при лечении каналов</span>
-        </div>
-        <div class="ribbon-item">
-          <span class="ribbon-item__val">5 лет</span>
-          <span class="ribbon-item__label">Гарантия в договоре на имплантацию и ортопедию</span>
-        </div>
-        <div class="ribbon-item">
-          <span class="ribbon-item__val">5 мин</span>
-          <span class="ribbon-item__label">Собственный 3D-томограф КЛКТ на месте</span>
-        </div>
-        <div class="ribbon-item">
-          <span class="ribbon-item__val">5.0 ★</span>
-          <span class="ribbon-item__label">574 подтверждённых отзыва на Яндекс Картах</span>
-        </div>
-      </div>
-    </section>
-
     <section class="section section--surface" id="sections">
       <div class="container">
         <div class="section-head">
@@ -307,32 +285,32 @@
             <span class="eyebrow">Разделы клиники</span>
             <h2>Всё о клинике «Стиль Дент»</h2>
           </div>
-          <p class="section-lead">Выберите нужный раздел: актуальные цены, состав врачей, оборудование, отзывы пациентов или правовые документы.</p>
+          <p class="section-lead">Цены, расписание и условия лечения уточняйте у администратора.</p>
         </div>
         <div class="page-hub__grid">
           <a href="prices.html" class="page-hub__card">
             <span class="page-hub__eyebrow">Прайс-лист</span>
-            <h3>Прозрачный прайс-лист</h3>
-            <p>Честные цены на терапию, лечение под микроскопом, имплантацию, ортопедию и гигиену без скрытых доплат.</p>
+            <h3>Стоимость услуг</h3>
+            <p>Разделы прайса по направлениям стоматологии.</p>
             <span class="page-hub__cta">Открыть прайс-лист →</span>
           </a>
           <a href="doctors.html" class="page-hub__card">
             <span class="page-hub__eyebrow">Команда</span>
             <h3>Врачи клиники</h3>
-            <p>Познакомьтесь со специалистами клиники и запишитесь напрямую к нужному врачу.</p>
+            <p>Специальности врачей и примеры выбора приёма.</p>
             <span class="page-hub__cta">Смотреть врачей →</span>
           </a>
           <a href="equipment.html" class="page-hub__card">
             <span class="page-hub__eyebrow">Технологии</span>
             <h3>Оборудование и безопасность</h3>
-            <p>Стоматологический микроскоп, 3D-диагностика, стерилизация по стандарту Anti-AIDS / Anti-Hepatitis.</p>
+            <p>Как выглядит оборудование для диагностики и лечения зубов.</p>
             <span class="page-hub__cta">Подробнее об оборудовании →</span>
           </a>
-          <a href="reviews.html" class="page-hub__card">
-            <span class="page-hub__eyebrow">Репутация · 5.0</span>
+          <a id="patient-reviews" class="page-hub__card" href="https://yandex.ru/maps/org/stil_dent/122850406597/reviews/" target="_blank" rel="noopener noreferrer">
+            <span class="page-hub__eyebrow">Яндекс Карты</span>
             <h3>Отзывы пациентов</h3>
-            <p>Реальные истории лечения и оценки пациентов на Яндекс Картах, ПроДокторов и 2ГИС.</p>
-            <span class="page-hub__cta">Читать отзывы →</span>
+            <p>Мнения пациентов и ответы клиники на странице организации.</p>
+            <span class="page-hub__cta">Читать на Яндекс Картах ↗</span>
           </a>
           <a href="contacts.html" class="page-hub__card">
             <span class="page-hub__eyebrow">Адрес и график</span>
@@ -343,7 +321,7 @@
           <a href="information.html" class="page-hub__card">
             <span class="page-hub__eyebrow">Документы</span>
             <h3>Правовая информация</h3>
-            <p>Лицензия, ИНН, ОГРН, законы РФ, перечень ЖНВЛП, правила оказания платных услуг и контролирующие органы.</p>
+            <p>Справочная информация для пациентов.</p>
             <span class="page-hub__cta">Открыть документы →</span>
           </a>
         </div>
@@ -358,11 +336,6 @@
         <div class="footer-brand">
           <strong>Стоматология «Стиль Дент», Тамбов</strong>
           <span>ул. Чичерина, д. 7/1, корп. 1 · Ежедневно 09:00–20:00</span>
-          <span>
-            <a href="https://yandex.ru/maps/org/stil_dent/122850406597/reviews/" target="_blank" rel="noopener noreferrer" class="footer-ext">Яндекс Карты 5.0 ↗</a> ·
-            <a href="https://prodoctorov.ru/tambov/lpu/91616-stil-dent/" target="_blank" rel="noopener noreferrer" class="footer-ext">ПроДокторов ↗</a> ·
-            <a href="https://2gis.ru/tambov/firm/70000001067969218/tab/reviews" target="_blank" rel="noopener noreferrer" class="footer-ext">2ГИС ↗</a>
-          </span>
         </div>
         <div class="footer-links">
           <a href="tel:+79385420430">+7 (938) 542-04-30</a>
@@ -374,12 +347,12 @@
 
       <div class="footer-legal">
         <div class="footer-legal__org">
-          <span><strong>ООО «СТИЛЬ ДЕНТ»</strong> · ИНН 6800001188 · Генеральный директор: Степанян Джон Лёваевич · г. Тамбов, ул. Чичерина, 7/1к1</span>
+          <span>Неофициальная демонстрация интерфейса. Запись на приём не создаётся.</span>
           <span class="footer-legal__disclaimer">Имеются противопоказания. Необходима консультация специалиста. Информация на сайте не является публичной офертой.</span>
         </div>
         <div class="footer-legal__docs">
           <a href="information.html" class="footer-doc-btn">Правовая информация</a>
-          <button type="button" class="footer-doc-btn" data-open-modal="licenseModal">Лицензия и реквизиты</button>
+          <button type="button" class="footer-doc-btn" data-open-modal="licenseModal">О демоверсии</button>
           <button type="button" class="footer-doc-btn" data-open-modal="privacyModal">Данные в демоверсии</button>
           <button type="button" class="footer-doc-btn" id="a11yFooterBtn">👁 Версия для слабовидящих</button>
         </div>
@@ -387,19 +360,14 @@
     </div>
   </footer>
 
-  <!-- Модальное окно: Лицензия и правовая информация -->
+  <!-- Модальное окно: О демоверсии -->
   <div class="legal-modal" id="licenseModal" hidden role="dialog" aria-modal="true" aria-labelledby="licenseModalTitle">
     <div class="legal-modal__backdrop" data-close-modal></div>
     <div class="legal-modal__dialog">
       <button type="button" class="legal-modal__close" data-close-modal aria-label="Закрыть">×</button>
-      <h3 id="licenseModalTitle">Лицензия и правовые сведения</h3>
-      <p><strong>Полное наименование:</strong> Общество с ограниченной ответственностью «СТИЛЬ ДЕНТ»</p>
-      <p><strong>ИНН:</strong> 6800001188</p>
-      <p><strong>Руководитель:</strong> Генеральный директор Степанян Джон Лёваевич</p>
-      <p><strong>Адрес осуществления медицинской деятельности:</strong> 392029, Тамбовская область, г. Тамбов, ул. Чичерина, д. 7/1, корп. 1</p>
-      <div class="legal-modal__notice">
-        <strong>Медицинская лицензия:</strong> скан-копия лицензии на осуществление медицинской деятельности, выписка из реестра Росздравнадзора, график приёма граждан и адреса контролирующих органов размещаются в этом разделе при запуске сайта на основном домене клиники.
-      </div>
+      <h3 id="licenseModalTitle">О клинике</h3>
+      <p>Стоматология «Стиль Дент» в Тамбове, ул. Чичерина, д. 7/1, корп. 1.</p>
+      <p>Это неофициальная демонстрация. Сведения о документах и условиях приёма уточняйте в клинике.</p>
     </div>
   </div>
 
@@ -414,7 +382,6 @@
     </div>
   </div>
 
-  <script src="../_shared/core.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>
