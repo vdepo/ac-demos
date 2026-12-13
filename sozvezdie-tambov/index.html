@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Натяжные потолки в Тамбове · Созвездие · Демо</title>
+  <meta name="description" content="Пример расчёта потолка по площади, типу примыкания и свету. Условные цены и выбор времени без отправки заявки.">
+  <meta property="og:title" content="Созвездие · Натяжные потолки в Тамбове">
+  <meta property="og:description" content="Демо: сравните варианты потолка и освещения без ввода телефона.">
+  <meta property="og:image" content="https://vdepo.github.io/ac-demos/sozvezdie-tambov/assets/wide.webp">
+  <link rel="icon" href="./assets/star.svg">
+  <link rel="stylesheet" href="../_shared/base.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="../_shared/core.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body data-archetype="constellation-exploded-room">
+<header class="container">
+  <div class="brand"><img src="./assets/star.svg" alt="Знак с двумя звёздами" width="36" height="36">Созвездие</div>
+  <span class="location">Тамбов и область</span>
+  <a class="header-phone" href="tel:+79537075858">+7 953 707-58-58</a>
+</header>
+<main class="container">
+  <section class="stage" aria-labelledby="title">
+    <div class="lead">
+      <span class="eyebrow">Демо · Без заявки</span>
+      <h1 id="title">Натяжные потолки <span>в Тамбове</span></h1>
+      <p>Меняйте площадь, примыкание и свет. Сразу увидите разницу в цене.</p>
+    </div>
+    <figure class="scheme">
+    <svg class="room" viewBox="0 0 540 310" role="img" aria-labelledby="roomTitle">
+<title id="roomTitle">Схема комнаты с точечным освещением</title>
+<defs>
+ <linearGradient id="glass" x2="0" y2="1">
+  <stop stop-color="#98d4fa"/><stop offset="1" stop-color="#fafaff"/>
+ </linearGradient>
+ <linearGradient id="wall" x2="1" y2=".2">
+  <stop stop-color="#b8cdea"/><stop offset="1" stop-color="#e6f4fa"/>
+ </linearGradient>
+ <linearGradient id="lid" x2=".8" y2=".5">
+  <stop stop-color="#fff"/><stop offset="1" stop-color="#dceffa"/>
+ </linearGradient>
+ <g id="spot"><ellipse rx="15" ry="6" fill="#d2e5f4"/><ellipse rx="11" ry="4.3" fill="#ffe1a3" stroke="#516781" stroke-width="1.5"/><ellipse rx="9" ry="3" fill="#fffdf3"/></g>
+</defs>
+<path d="M37 213 236 140 511 219 301 301Z" fill="#bad3ec"/>
+<path d="M54 199 241 126 486 208 299 283Z" fill="#f3f8fc" stroke="#526d9c"/>
+<path d="M54 199V115L241 45V126Z" fill="url(#wall)" stroke="#526d9c"/>
+<path d="M241 45 486 127V208L241 126Z" fill="#a5bbd8" stroke="#526d9c"/>
+<g transform="matrix(1 -.375 0 1 80 114)" stroke="#f8fcff" stroke-width="4">
+ <rect width="126" height="62" fill="url(#glass)"/><path d="M43 0V62M85 0V62"/>
+</g>
+<path d="M87 188 208 143 363 195 242 242Z" fill="#fff"/>
+<path d="M159 205 275 161 414 208 298 252Z" fill="#ccdeeb"/>
+<g stroke="#203f89" stroke-linejoin="round">
+ <path d="M277 137 313 123 451 168V204L397 225 257 179V161L277 154Z" fill="#265fb0"/>
+ <path d="M257 161 312 140 451 186 397 207Z" fill="#749bea"/>
+ <path d="M277 137 313 123 451 168 416 181Z" fill="#8bb4ff"/>
+ <path d="M277 137V153L416 199V181Z" fill="#4579cd"/>
+ <path d="M326 183V201M326 183 346 175V160L381 146M397 207V225" fill="none"/>
+</g>
+<ellipse cx="261" cy="214" rx="39" ry="14" fill="#8b9fc2"/>
+<path d="M225 197V211Q260 232 297 211V197Z" fill="#e1a877"/>
+<ellipse cx="261" cy="197" rx="36" ry="13" fill="#ffdfb4" stroke="#b37d55"/>
+<path d="M54 115V77M241 45V7M486 127V89M299 192V154" stroke="#1951be" stroke-dasharray="4 4"/>
+<path id="rim" d="M54 77 241 7 486 89V97L299 168 54 85Z" fill="#81a6dd" stroke="#36558b"/>
+<path d="M54 77 241 7 486 89 299 160Z" fill="url(#lid)" stroke="#36558b"/>
+<g id="spots">
+ <use href="#spot" x="170" y="77"/><use href="#spot" x="370" y="90"/>
+ <use href="#spot" x="251" y="47"/><use href="#spot" x="289" y="120"/>
+ <use href="#spot" x="229" y="98" opacity="0"/><use href="#spot" x="311" y="68" opacity="0"/>
+</g>
+<g stroke="#275ccc" stroke-width="1.4" fill="none">
+ <path d="M40 218 286 302M36 224 44 212M282 308 290 296M315 292 500 218M311 286 319 298M496 212 504 224"/>
+</g>
+</svg>
+    <figcaption id="caption" hidden>На схеме меняются край потолка и свет</figcaption>
+    </figure>
+  </section>
+  <section class="panel" aria-label="Калькулятор">
+    <div class="note"><b>Демо</b> Цены и время замера условные.</div>
+    <div id="calc" hidden>
+      <div class="choices">
+        <div>
+          <div class="line"><label for="area">Площадь, м²</label><small id="range">5–500 м² · шаг 0,01</small></div>
+          <input class="input" type="text" inputmode="decimal" id="area" value="18" autocomplete="off" aria-describedby="range error">
+          <div class="sizes" role="group" aria-label="Готовые площади">
+            <button type="button" value="12" aria-pressed="false">12 м²</button>
+            <button type="button" value="18" aria-pressed="true">18 м²</button>
+            <button type="button" value="25" aria-pressed="false">25 м²</button>
+            <button type="button" value="40" aria-pressed="false">40 м²</button>
+          </div>
+          <p id="error" role="alert"></p>
+        </div>
+        <div>
+          <div class="line"><label for="edge">Примыкание к стене</label><small id="rate"></small></div>
+          <select class="select" id="edge" aria-describedby="rate">
+            <option value="600">Со вставкой</option>
+            <option value="800">Теневое</option>
+          </select>
+        </div>
+        <fieldset>
+          <legend><span class="line">Точечные светильники <small>350 ₽ за точку</small></span></legend>
+          <div class="lamps">
+            <button type="button" value="0" aria-pressed="false">Нет</button>
+            <button type="button" value="4" aria-pressed="true">4 шт.</button>
+            <button type="button" value="6" aria-pressed="false">6 шт.</button>
+          </div>
+        </fieldset>
+      </div>
+      <div class="total">
+        <div aria-live="polite" aria-atomic="true">
+          <span id="formula"></span>
+          <strong id="price"></strong>
+        </div>
+        <button type="button" class="btn btn-primary" id="pick" aria-expanded="false" aria-controls="schedule">Выбрать время замера <span aria-hidden="true">→</span></button>
+      </div>
+      <section id="schedule" hidden aria-labelledby="scheduleTitle">
+        <h2 tabindex="-1" id="scheduleTitle">Когда вам удобно?</h2>
+        <p>Демо · Примеры интервалов, без бронирования.</p>
+        <div class="slots">
+          <button type="button">Будни, 10:00–12:00</button>
+          <button type="button">Будни, 16:00–18:00</button>
+          <button type="button">Суббота, 12:00–14:00</button>
+        </div>
+        <div id="summary" hidden>
+          <h3 tabindex="-1">Ничего не отправлено</h3>
+          <p id="detail"></p>
+          <p>Это пример. Время не забронировано.</p>
+        </div>
+        <button type="button" id="edit">Изменить расчёт</button>
+      </section>
+    </div>
+    <div id="example">
+      <h2>Пример расчёта</h2>
+      <p>18 м² со вставкой × 600 ₽ + 4 светильника × 350 ₽ = 12 200 ₽. Ничего не отправлено.</p>
+      <noscript>Чтобы менять параметры и посмотреть пример времени замера, включите JavaScript.</noscript>
+    </div>
+  </section>
+  <section class="guide">
+    <figure>
+      <!-- Original AI interior visualization for this demo, 2026-12-13. Not client photography. -->
+      <img src="./assets/wide.webp" alt="Светлая гостиная с точечным освещением и чёрным треком на потолке" width="1600" height="900" loading="lazy">
+      <figcaption>Визуализация, не фотография объекта</figcaption>
+    </figure>
+    <div>
+      <h2>Что уточнить при замере</h2>
+      <ol class="checks" role="list">
+        <li><h3>Примыкание</h3>
+          <p>Вставка закрывает стык со стеной. Теневой профиль оставляет узкий зазор по периметру.</p></li>
+        <li><h3>Освещение</h3>
+          <p>Отметьте, где нужны люстра, треки и световые линии. Здесь в расчёт входят только точечные светильники.</p></li>
+        <li><h3>Карнизы</h3>
+          <p>Для скрытого карниза обсудите ширину ниши и подсветку. Эти работы в пример не включены.</p></li>
+      </ol>
+    </div>
+  </section>
+</main>
+<footer class="container">
+  <h2>Связаться с компанией</h2>
+  <p>Прямые контакты «Созвездия». Параметры расчёта не передаются.</p>
+  <nav aria-label="Контакты компании">
+    <a href="tel:+79537075858">+7 953 707-58-58</a>
+    <a href="https://wa.me/79537075858" rel="noreferrer">WhatsApp ↗</a>
+    <a href="https://vk.ru/potolok_tambov" rel="noreferrer">ВКонтакте ↗</a>
+    <a href="https://sozvezdie68.ru/" rel="noreferrer">Сайт компании ↗</a>
+  </nav>
+</footer>
+</body>
+</html>

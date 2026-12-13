@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#161816">
+  <meta name="referrer" content="no-referrer">
+  <title>Натяжные потолки в Тамбове — Reputation | Демо</title>
+  <meta name="description" content="Четыре варианта потолка в интерьере. Сравните теневой профиль, световые линии, парящий потолок и классику по условным расценкам. Демо без отправки данных.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Reputation — натяжные потолки в Тамбове">
+  <meta property="og:description" content="Демо: выберите интерьер и посмотрите, как меняется пример стоимости для вашей площади.">
+  <meta property="og:image" content="https://vdepo.github.io/ac-demos/reputation-tambov/assets/lines.webp">
+  <meta property="og:image:alt" content="Визуализация интерьера со световыми линиями на потолке">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23161816'/%3E%3Cpath d='M6 17 20 9l14 8-14 8zm0 6 14 8 14-8' fill='none' stroke='%23d1f58c' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../_shared/base.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="../_shared/core.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body data-archetype="cinematic-ceiling-showroom">
+  <header class="mast wrap">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true">
+        <path d="M3 16 20 7l17 9-17 9zM3 23l17 9 17-9"/>
+      </svg>
+      Reputation
+    </div>
+    <a class="header-phone" href="tel:+79202307469">+7 920 230-74-69</a>
+  </header>
+
+  <main>
+    <section class="showroom wrap" aria-labelledby="galleryTitle">
+      <div class="intro">
+        <h1 id="galleryTitle">Натяжные потолки <em>в Тамбове</em></h1>
+        <p><strong class="demo">Демо</strong> <span id="guide">Четыре решения для интерьера</span></p>
+      </div>
+      <div class="gallery" id="gallery" role="group" aria-label="Варианты потолка">
+        <label class="scene">
+          <input type="radio" name="ceiling" value="shadow" aria-label="Теневой профиль" aria-describedby="demo-shadow" hidden checked>
+          <img src="./assets/shadow.webp" width="1200" height="900" alt="Визуализация узкого теневого зазора между стеной и потолком" fetchpriority="high">
+          <span class="mark" aria-hidden="true"></span>
+          <span class="style">Теневой профиль</span>
+          <span class="rate" id="demo-shadow">Демо · <span id="rate-shadow">1 100 ₽/м²</span></span>
+          <span class="description">Между стеной и потолком остаётся узкая тёмная линия.</span>
+        </label>
+        <label class="scene">
+          <input type="radio" name="ceiling" value="lines" aria-label="Световые линии" aria-describedby="demo-lines" hidden>
+          <img src="./assets/lines.webp" width="1200" height="900" alt="Визуализация световых полос в плоскости потолка">
+          <span class="mark" aria-hidden="true"></span>
+          <span class="style">Световые линии</span>
+          <span class="rate" id="demo-lines">Демо · <span id="rate-lines">1 500 ₽/м²</span></span>
+          <span class="description">Встроенные полосы света выделяют отдельные зоны комнаты.</span>
+        </label>
+        <label class="scene">
+          <input type="radio" name="ceiling" value="floating" aria-label="Парящий потолок" aria-describedby="demo-floating" hidden>
+          <img src="./assets/floating.webp" width="1200" height="900" alt="Визуализация парящего потолка с подсветкой вдоль стен">
+          <span class="mark" aria-hidden="true"></span>
+          <span class="style">Парящий потолок</span>
+          <span class="rate" id="demo-floating">Демо · <span id="rate-floating">1 300 ₽/м²</span></span>
+          <span class="description">Подсветка по краю зрительно отделяет потолок от стен.</span>
+        </label>
+        <label class="scene">
+          <input type="radio" name="ceiling" value="classic" aria-label="Классика" aria-describedby="demo-classic" hidden>
+          <img src="./assets/classic.webp" width="1200" height="900" alt="Визуализация классического светлого потолка без контурной подсветки">
+          <span class="mark" aria-hidden="true"></span>
+          <span class="style">Классика</span>
+          <span class="rate" id="demo-classic">Демо · <span id="rate-classic">900 ₽/м²</span></span>
+          <span class="description">Ровное полотно без подсветки по периметру.</span>
+        </label>
+      </div>
+      <p class="caption">Визуализации, не фотографии объектов Reputation.</p>
+    </section>
+
+    <section class="estimate" aria-labelledby="estimateTitle">
+      <div class="wrap">
+        <div class="estimate-head">
+          <h2 id="estimateTitle">Пример расчёта</h2>
+          <p>Условные расценки, не прайс Reputation.</p>
+        </div>
+        <div id="calculator" hidden>
+          <div class="chosen">
+            <h3 id="choice"></h3>
+            <p id="effect"></p>
+          </div>
+          <div class="area">
+            <label for="area">Площадь, м²</label>
+            <div class="presets" role="group" aria-label="Площадь комнаты">
+              <button type="button" value="12" aria-pressed="false" aria-label="12 м²">12<span> м²</span></button>
+              <button type="button" value="20" aria-pressed="true" aria-label="20 м²">20<span> м²</span></button>
+              <button type="button" value="35" aria-pressed="false" aria-label="35 м²">35<span> м²</span></button>
+            </div>
+            <div class="stepper">
+              <button type="button" id="less" aria-label="Уменьшить площадь на один квадратный метр">−</button>
+              <input id="area" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="20" aria-describedby="range error">
+              <button type="button" id="more" aria-label="Увеличить площадь на один квадратный метр">+</button>
+            </div>
+            <small id="range">От 1 до 300 м²</small>
+          </div>
+          <div class="summary" role="status" aria-live="polite" aria-atomic="true">
+            <span class="visually-hidden" id="selectedName"></span>
+            <strong id="amount"></strong>
+            <span id="formula"></span>
+            <span id="error" hidden></span>
+            <small>Ничего не отправлено.</small>
+          </div>
+        </div>
+        <noscript>
+          <p>Теневой профиль: 20 м² × 1 100 ₽/м² = <strong>22 000 ₽</strong>. Ничего не отправлено.</p>
+          <p>Для пересчёта включите JavaScript или умножьте площадь на ставку из карточки.</p>
+        </noscript>
+        <details>
+          <summary>Как сравнить варианты</summary>
+          <div class="rates">
+            <p>Для примера взяли одну ставку на квадратный метр для каждого решения. В реальном проекте можно сочетать свет и профиль. На итог влияют периметр комнаты, длина подсветки и число светильников.</p>
+            <dl id="rateList" aria-label="Условные ставки" hidden></dl>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contacts wrap" aria-labelledby="contactTitle">
+    <div>
+      <h2 id="contactTitle">Связаться с Reputation</h2>
+      <p>Прямые контакты. Расчёт не передаётся.</p>
+    </div>
+    <nav aria-label="Контакты Reputation">
+      <a href="tel:+79202307469">+7 920 230-74-69</a>
+      <a href="https://t.me/Reputation68" target="_blank" rel="noopener noreferrer">Telegram <span aria-hidden="true">↗</span></a>
+      <a href="https://wa.me/79202307469" target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span></a>
+    </nav>
+  </footer>
+</body>
+</html>
