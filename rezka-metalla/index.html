@@ -1,391 +1,129 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dMKydI/WS7fQqKeHrUpkjWYqpRkakS+1d8CIa57njIQ='; img-src data:;style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jpMVAfIu89A1ftQqmKyNQgVAtZyjnMPXOWfFVPgLjq4='; img-src data:;style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; connect-src 'none'">
 <title>Резка металла в Тамбове / Черновик запроса</title>
 <style>
-
-:root {
-  --bg: #F8FAFC;
-  --surface: #FFFFFF;
-  --text: #111827;
-  --muted: #64748B;
-  --accent: #0F766E;
-  --accent-hover: #0D5E58;
-  --accent2: #E2E8F0;
-  --accent-contrast: #FFFFFF;
-  --border: rgba(15, 23, 42, 0.12);
-  --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.06);
-  --shadow-md: 0 14px 36px rgba(15, 23, 42, 0.10);
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --container-max: 1200px;
-  --section-py: clamp(48px, 6vw, 84px);
-  --font-display: Georgia, "Times New Roman", serif;
-  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-}
-
-*, *::before, *::after { box-sizing: border-box; }
-[hidden] { display: none !important; }
-
-html {
-  scroll-behavior: smooth;
-  overflow-x: clip;
-  -webkit-text-size-adjust: 100%;
-}
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: clip;
-}
-
-img, picture, svg, video { display: block; max-width: 100%; height: auto; }
-a { color: inherit; text-decoration: none; }
-button, input, select, textarea { font: inherit; color: inherit; }
-button { cursor: pointer; background: none; border: 0; padding: 0; }
-button:disabled { opacity: 0.45; cursor: not-allowed; }
-
-:where(h1, h2, h3, h4) {
-  margin: 0;
-  font-family: var(--font-display);
-  line-height: 1.12;
-  letter-spacing: -0.015em;
-}
-:where(h1) { font-size: clamp(2rem, 4.4vw, 3.5rem); }
-:where(h2) { font-size: clamp(1.6rem, 3vw, 2.4rem); }
-:where(h3) { font-size: clamp(1.15rem, 1.8vw, 1.45rem); }
-:where(p) { margin: 0; }
-:where(ul, ol) { margin: 0; padding: 0; list-style: none; }
-
-
-.container {
-  width: 100%;
-  max-width: var(--container-max);
-  margin-inline: auto;
-  padding-inline: 20px;
-}
-
-.section { padding-block: var(--section-py); }
-.section-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: clamp(24px, 3.5vw, 40px);
-}
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-.muted { color: var(--muted); }
-
-
-.grid-2, .grid-3, .grid-4 {
-  display: grid;
-  gap: 20px;
-}
-.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 46px;
-  padding: 11px 22px;
-  border-radius: var(--radius-sm);
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.2;
-  white-space: nowrap;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
-}
-.btn:active { transform: translateY(1px); }
-.btn-primary {
-  background: var(--accent);
-  color: var(--accent-contrast);
-  border: 1px solid var(--accent);
-}
-.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-.btn-outline {
-  background: transparent;
-  color: var(--text);
-  border: 1px solid var(--border);
-}
-.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
-.btn-sm { min-height: 38px; padding: 8px 14px; font-size: 14px; }
-
-
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 22px;
-  box-shadow: var(--shadow-sm);
-}
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 600;
-  background: var(--accent2);
-  color: var(--text);
-}
-
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-  font-weight: 700;
-}
-.header-phone {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 600;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-
-[data-menu-toggle] {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  flex-shrink: 0;
-}
-
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.field label { font-size: 13px; font-weight: 600; color: var(--muted); }
-.input, .select, .textarea {
-  width: 100%;
-  min-height: 44px;
-  padding: 10px 14px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  color: var(--text);
-  outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-.input:focus, .select:focus, .textarea:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
-}
-.textarea { min-height: 92px; resize: vertical; }
-
-
-[data-modal] {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  background: rgba(15, 23, 42, 0.62);
-  backdrop-filter: blur(4px);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity 0.2s ease, visibility 0.2s ease;
-}
-[data-modal].is-open {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-}
-.modal-card {
-  position: relative;
-  width: 100%;
-  max-width: 460px;
-  max-height: calc(100vh - 32px);
-  overflow-y: auto;
-  background: var(--surface);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 28px;
-  box-shadow: var(--shadow-md);
-}
-[data-modal-close] {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 20px;
-  line-height: 1;
-  color: var(--muted);
-  background: transparent;
-}
-[data-modal-close]:hover { background: var(--border); color: var(--text); }
-
-
-@media (max-width: 960px) {
-  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (max-width: 768px) {
-  .container { padding-inline: 16px; }
-  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
-  [data-menu-toggle] { display: inline-flex; }
-  [data-menu] {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background: var(--surface);
-    color: var(--text);
-    border-bottom: 1px solid var(--border);
-    padding: 16px;
-    box-shadow: var(--shadow-md);
-    z-index: 90;
-  }
-  [data-menu].is-open { display: flex; flex-direction: column; gap: 12px; }
-  .header-phone { font-size: 13px; padding: 6px 10px; }
-  .modal-card { padding: 22px 18px; }
-}
-
 *{box-sizing:border-box}
-:root{--ink:#172630;--sub:#485e6c;--rule:#c7d0d5;--hot:#ff743b;--sand:#f3f5f5}
-body{margin:0;background:#e8edee;color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
-main{width:min(1010px,100%);margin:clamp(0px,calc(7vw - 27px),70px) auto}
-header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}
-header{margin:0 0 16px}.technical{font:600 .75rem/1.4 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.075em}
-header span:first-child:before{content:"";display:inline-block;background:var(--hot);width:10px;height:10px;margin-right:8px;transform:skew(-22deg)}
-.tag{border:1px solid var(--ink);padding:4px 8px;white-space:nowrap}
-.wrap{display:grid;grid-template-columns:42% 1fr;background:white;box-shadow:0 16px 54px #34465212;border-radius:20px;overflow:hidden}
-.hero{background-color:var(--ink);background-image:linear-gradient(90deg,#ffffff08 1px,transparent 1px),linear-gradient(#ffffff08 1px,transparent 1px);background-size:26px 26px;color:white;display:flex;flex-direction:column;justify-content:space-between;padding:36px 32px 28px}
-h1,h2,p{margin:0}h1{font-size:clamp(2rem,4vw,2.85rem);line-height:1.04;letter-spacing:-.043em;font-weight:720}
-.hero p{margin:14px 0 0;color:#d4dfe2;max-width:29ch}.hero .technical{color:#ff9968}
-.drawing{width:100%;margin:16px auto;max-width:335px;display:block}
-#spec{padding-top:16px;border-top:1px solid #536571;font-size:.95rem;font-weight:600;overflow-wrap:anywhere}
-.panel{padding:32px 40px;min-width:0}h2{font-size:1.65rem;letter-spacing:-.035em;line-height:1.12}
-.sub{color:var(--sub);font-size:.875rem;line-height:1.4;margin-top:8px}
-fieldset{min-width:0;border:0;padding:0;margin:0}legend,label{padding:0;font-size:.92rem;font-weight:620}
-.options,.pair{display:flex;gap:6px;margin-top:7px}.options label{flex:1;position:relative;display:flex;min-width:0}
-.options label.wide{flex:1.6}.options input{position:absolute;width:1px;height:1px;opacity:0}
-.options span,select,input[type=text]{min-height:48px;width:100%;border:1px solid #aebec6;border-radius:9px;color:var(--ink);background:#fff;font-size:1rem;line-height:1.25}
-select,input[type=text],button{font:inherit;font-size:1rem}
-select,input[type=text]{padding:10px 12px;margin-top:7px;display:block;font-weight:500;min-width:0}
-.options span{display:flex;align-items:center;justify-content:center;cursor:pointer;text-align:center;padding:8px 5px;font-size:.9rem;font-weight:500}
-.options input:checked+span{background:var(--ink);color:#fff;font-weight:650;box-shadow:inset 0 -3px var(--hot)}
-.options input:focus-visible+span,:focus-visible{outline:3px solid #0376c0;outline-offset:3px}
-.pair{gap:14px;margin:0}.pair label{flex:1;min-width:0}
-.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:22px}
-button{border:0;cursor:pointer;color:inherit;font-weight:650;background:none;min-height:48px;line-height:1.25}
-.primary{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px;text-align:left;background:var(--hot);border-radius:10px;min-height:54px;padding:12px 18px;font-size:1.03rem}
-.primary:hover{background:#ff8956}.arrow{font-size:1.5rem;line-height:1}.secondary{padding:4px 0;text-decoration:underline;text-underline-offset:4px;font-size:.91rem}
-#msg{border:1px solid var(--rule);border-left:4px solid var(--hot);background:var(--sand);padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;border-radius:5px;-webkit-user-select:text;user-select:text}
-#notice{font-size:.9rem;color:var(--sub);margin-top:8px}.error{color:#a12700;margin-top:6px;font-size:.875rem}
-[aria-invalid=true]{border:2px solid #b03000!important}
-footer{padding:16px 1px;color:var(--sub);font-size:.82rem;flex-wrap:wrap}
+:root{--bg:#e9edef;--surface:#fff;--text:#142630;--muted:#49606d;--rule:#c9d4db;--accent:#ff763d;--accent2:#a9e3ed;--font-display:"Helvetica Neue",Arial,sans-serif;--font-body:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{margin:0;color:var(--text);background:var(--bg);font:16px/1.42 var(--font-body)}
+main{max-width:1090px;margin:auto;padding:0 24px}
+h1,h2,h3,p,fieldset,legend{margin:0;padding:0}fieldset{min-width:0;border:0}h1,h2,h3{font-family:var(--font-display);letter-spacing:-.04em;line-height:1.08}h1{font-size:clamp(2rem,4vw,3.35rem)}h2{font-size:1.65rem}h3{font-size:1.12rem}
+header,footer,.line,.contacts,.sample .technical{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin:10px 0}.technical,.step{font:650 .73rem/1.3 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.065em}
+.brand{min-width:0}.brand:before{content:"";display:inline-block;width:10px;height:10px;margin-right:14px;transform:skew(-22deg);background:var(--accent);box-shadow:4px 0 var(--bg),6px 0 var(--accent)}
+.header-phone{font-weight:620;font-size:.9rem;display:inline-flex;align-items:center;min-height:44px;color:inherit;text-underline-offset:5px;text-decoration-thickness:1px;flex-shrink:0}
+.wrap{display:grid;grid-template-columns:42% 1fr;border-radius:20px;box-shadow:0 12px 36px #19313b0a;background:white}
+.hero{background-color:var(--text);background-image:linear-gradient(90deg,#ffffff0a 1px,transparent 1px),linear-gradient(#ffffff0a 1px,transparent 1px),radial-gradient(ellipse at 60% 48%,#254454 0,transparent 65%);background-size:27px 27px,27px 27px,cover;color:#fff;border-radius:20px 0 0 20px;display:flex;flex-direction:column;justify-content:space-between;padding:34px 30px}
+.hero p{margin-top:16px;color:#c9dae1;max-width:29ch}.drawing{display:block;width:100%;margin:12px auto;max-width:370px}
+.sample .technical{font-size:.68rem;color:#c0d0d6;flex-wrap:wrap;gap:6px;letter-spacing:.025em}
+#method{color:#ffa174}#spec{border-top:1px solid #536571;font-size:.96rem;font-weight:630;overflow-wrap:anywhere;padding-top:12px;margin-top:12px}
+.panel{padding:27px 36px;min-width:0}
+.step{font-size:.76rem;color:var(--muted);white-space:nowrap;letter-spacing:0}
+.sub,.hint,.error,#notice,.tips{font-size:.87rem;line-height:1.42;color:var(--muted);margin-top:6px}
+button,input,select{font:inherit;color:inherit;border:0;background:white;min-width:0}
+button{cursor:pointer;min-height:44px;padding:4px;font-weight:610}
+button:disabled{opacity:.5;cursor:default}
+.presets{margin-top:14px;justify-content:flex-start;gap:8px;color:var(--muted);font-size:.84rem}
+.presets button{border:1px solid var(--rule);padding:4px 12px;background:#fff;border-radius:24px;color:var(--text);font-size:.84rem}
+.presets [aria-pressed=true]{border-color:#b8d7dc;background:#e6f4f6;color:#124454}
+.presets button:hover{border-color:var(--muted)}
+.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:15px;margin-top:17px}
+label,legend,.label{font-weight:630;font-size:.91rem;display:block}
+.method{position:relative}#howHelp{position:absolute;right:0;top:-32px;font-size:.81rem;text-decoration:underline;text-underline-offset:3px;color:var(--muted);background:none;min-height:32px;padding:0 0 2px 6px}
+.hint,.tips{background:#edf5f6;padding:10px 12px;border-radius:9px;color:#2c4c58}.hint{margin:8px 0}.error{color:#a12700}
+.options,.pair{display:flex;gap:7px}.options,.stepper,input[type=text],select{margin-top:6px}
+.options label{flex:1;position:relative;display:flex;min-width:0}.options label.wide{flex:1.55}.options input{position:absolute;width:1px;height:1px;opacity:0}
+.options span,select,input[type=text],.stepper{width:100%;border:1px solid #99acb7;border-radius:9px;min-height:46px;background:#fff}
+.options span{display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 3px;cursor:pointer;font-size:.9rem;font-weight:510;line-height:1.2}
+.options input:checked+span{background:var(--text);border-color:var(--text);box-shadow:inset 0 -3px var(--accent);font-weight:650;color:white}
+.options input:not(:checked)+span:hover{background:#eff6f6}.options input:focus-visible+span,:focus-visible{outline:3px solid #0075b0;outline-offset:3px}
+h2:focus,section:focus{outline:none}
+select,input[type=text]{font-weight:480;padding:8px 11px;font-size:1rem;display:block}
+.pair{gap:12px}.pair>*{flex:1;min-width:0}.stepper{display:flex;align-items:center}
+.stepper button{background:#eff4f6;border-radius:8px 0 0 8px;flex:none;width:44px;font-size:1.15rem;font-weight:500}.stepper button:last-child{border-radius:0 8px 8px 0}
+.stepper input[type=text]{border:0;text-align:center;padding:0;margin:0;min-height:42px}
+input[aria-invalid=true]{box-shadow:inset 0 0 0 2px #b03000}
+.sizes{border-top:1px dashed var(--rule);padding-top:10px}.sizes .label{margin-bottom:8px}.sizes .label span{font-weight:450;color:var(--muted);font-size:.87rem}
+.primary{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;width:100%;border-radius:10px;min-height:52px;padding:12px 17px;font-size:1.03rem;font-weight:690;background:var(--accent)}.primary:hover{background:#ff8956}
+.arrow{font-size:1.4rem;line-height:1}.secondary{padding:4px 0;text-decoration:underline;text-underline-offset:4px;font-size:.9rem}
+#msg{border:1px solid var(--rule);border-left:4px solid var(--accent);background:#fafbfb;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;border-radius:6px;-webkit-user-select:text;user-select:text}
+.tips{margin:0;padding:15px 16px}.tips h3{font-size:1rem;letter-spacing:-.018em}.tips ul{margin:7px 0 0;padding-left:17px}.tips li+li{margin-top:4px}
+.guide,.contacts{margin-top:18px;border-radius:18px;padding:26px 34px;background:#fff}
+.guide .technical,.contacts .technical{margin-bottom:10px;color:var(--muted)}.guide h2{margin-bottom:20px}
+.entry{display:grid;grid-template-columns:120px 1fr;align-items:center;padding:16px 0;border-top:1px solid var(--rule)}.entry:last-child{padding-bottom:0}
+.entry p,.contacts p{color:var(--muted);margin-top:5px;max-width:67ch}.entry img{max-width:100%;height:auto;border-radius:8px}
+.contacts{background:#d6e5e9}.contacts strong{font-size:1.3rem;display:block}.contacts p{overflow-wrap:anywhere}
+footer{padding:10px 0;color:var(--muted);font-size:.81rem;flex-wrap:wrap}
 [hidden]{display:none!important}
-@media(max-width:1050px){main{padding:0 20px}.panel{padding:30px 26px}}
+@media(max-width:980px){main{padding:0 14px}.panel,.hero{padding:24px 20px}.hero h1{font-size:2rem}.presets button{padding:4px 8px}}
 @media(max-width:760px){
-body{background:white}main{padding:0;margin:0 auto;width:min(520px,100%)}header{margin:0;padding:12px 16px}header .technical{font-size:.68rem}
-.wrap{display:block;box-shadow:none;border-radius:0}.hero{padding:18px 16px 14px;display:grid;grid-template-columns:minmax(0,1fr) 36%;gap:12px 0;align-items:center}
-h1{font-size:clamp(1.6rem,7.3vw,2.1rem)}.hero p{font-size:.84rem;margin-top:8px;line-height:1.32}.drawing{margin:0}.hero .technical{display:none}
-#spec{grid-column:span 2;font-size:.83rem;padding-top:10px}
-.panel{padding:20px 16px 12px}h2{font-size:1.4rem}.stack{margin-top:16px;gap:14px}
-.options span{font-size:.84rem;letter-spacing:-.025em}.options label.wide{flex:1.9}
-footer{padding:12px 16px 18px;gap:4px;border-top:1px solid var(--rule);margin-top:8px}.options{gap:5px}.pair{gap:10px}
+body{background:white}main{padding:0;width:min(540px,100%)}header{margin:0;padding:0 16px}header .technical{font-size:.66rem}.header-phone{font-size:.83rem}
+.wrap{display:block;box-shadow:none;border-radius:0}.hero{padding:14px 16px 10px;display:grid;grid-template-columns:minmax(0,1fr) 34%;gap:8px 6px;align-items:center;border-radius:0}
+.hero h1{font-size:clamp(1.48rem,7.15vw,2.1rem)}.hero p{margin-top:6px;font-size:.81rem;line-height:1.28}.drawing{margin:0}
+.sample{grid-column:span 2}.sample .technical{display:none}.blueprint text,.blueprint circle,.blueprint path:nth-of-type(2){display:none}#spec{margin:0;font-size:.8rem;padding-top:8px}
+.panel{padding:16px 16px 12px}h2{font-size:1.36rem}.step{font-size:.71rem}
+.sub{font-size:.82rem;margin-top:5px}.presets{gap:6px;font-size:.78rem;margin-top:9px}.presets button{font-size:.78rem;padding:3px 9px}
+.stack{margin-top:11px;gap:11px}.options{gap:5px}.options span{font-size:.83rem;letter-spacing:-.02em}.options label.wide{flex:1.85}
+.pair{gap:10px}.pair>div{flex:1.16}label,legend,.label{font-size:.86rem}
+.options,.stepper,input[type=text],select{margin-top:5px}.primary{min-height:50px}
+.guide,.contacts{padding:20px 16px;margin-top:0;border-radius:0}.guide{border-top:1px solid var(--rule)}.guide h2{margin-bottom:13px}.entry{grid-template-columns:65px minmax(0,1fr);gap:12px;align-items:start;padding:14px 0}.entry h3{font-size:1rem}.entry p,.contacts p{font-size:.9rem}.contacts{display:grid;gap:12px}
+footer{gap:4px;padding:8px 16px 18px;font-size:.76rem}
 }
-@media(max-width:350px){.options span{font-size:.77rem;padding:6px 2px}.panel{padding-inline:12px}.technical{letter-spacing:.035em}}
-@media print{body,main,.wrap,.hero{background:white;color:black;display:block;margin:0;box-shadow:none;padding:0}.hero p,.hero .technical,.drawing,button,.primary,#notice,#spec{display:none}.panel{padding:15px 0}#msg{border:none;padding:0}}
-:root{--bg:#e8edee;--surface:#fff;--text:#172630;--accent:#ff743b;--accent2:#b4dbe8;--font-display:"Helvetica Neue",Arial,sans-serif;--font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-body{background:var(--bg);font-family:var(--font-body)}html,body{overflow-x:visible}html{scroll-behavior:auto}.brand{min-width:0;gap:0}.header-phone{border-bottom:1px solid var(--ink);padding:4px 0;min-height:44px}
-h1,h2,h3{font-family:var(--font-display)}h1{font-size:clamp(2rem,3.8vw,2.7rem);line-height:1.04}
-main{margin:18px auto}.panel{padding-block:26px}.hero .technical{margin-bottom:10px}
-.guide,.contacts{margin-top:18px;border-radius:20px;padding:28px 34px;background:#fff}.guide .technical,.contacts .technical{margin-bottom:10px;color:var(--sub)}
-.entry{display:grid;grid-template-columns:125px 1fr;align-items:center;padding:17px 0;border-top:1px solid var(--rule)}.entry:first-of-type{margin-top:18px}.entry:last-child{padding-bottom:0}.guide h2{margin-bottom:22px}
-.entry p,.contacts p{color:var(--sub);margin-top:5px;max-width:67ch}.entry h3{font-size:1.15rem}.entry img{width:100px;border-radius:8px}
-.contacts{display:flex;justify-content:space-between;align-items:center;gap:18px;background:#d6e5e9}.contacts strong{font-size:1.3rem;display:block}.contacts p{overflow-wrap:anywhere}
-@media(max-width:760px){main{margin:0 auto}header{padding-block:4px}.header-phone{font-size:.84rem;padding:0;border-bottom:0}
-.hero{padding-block:14px 12px;gap:8px}.sample{grid-column:span 2}#spec{padding-top:8px;font-size:.81rem}
-h1{font-size:clamp(1.48rem,7vw,2.08rem)}.hero p{margin-top:7px}.panel{padding-top:16px}
-.stack{gap:12px;margin-top:12px}.options,.pair{margin-top:5px}.pair{margin-top:0}
-.guide,.contacts{padding:21px 16px;margin-top:0;border-radius:0}.guide h2{margin-bottom:14px}.entry{grid-template-columns:68px minmax(0,1fr);gap:12px;align-items:start;padding:14px 0}.entry h3{font-size:1rem}.entry p,.contacts p{font-size:.91rem}.contacts{display:grid;gap:12px}.guide{border-top:1px solid var(--rule)}footer{margin-top:0}
-} 
-@media(max-width:350px){.hero{grid-template-columns:minmax(0,1fr) 32%}.entry{grid-template-columns:52px minmax(0,1fr)}.entry h3{font-size:.94rem}.entry img{max-width:100%}}
-@media print{.guide,.header-phone{display:none}.contacts{padding:12px 0}}
+@media(max-width:355px){.hero,.panel,header{padding-inline:12px}.hero h1{font-size:1.4rem}.options span{font-size:.75rem;padding-inline:1px}.presets button{font-size:.75rem;padding:3px 6px}.stepper button{width:36px}.stepper input[type=text]{font-size:.875rem}.entry{grid-template-columns:50px minmax(0,1fr)}.entry h3{font-size:.92rem}}
+@media print{body,main,.wrap,.hero{background:white;color:black;display:block;margin:0;box-shadow:none;padding:0}.hero p,.hero .technical,.drawing,button,.primary,#notice,#spec,.guide,.header-phone,.contacts,.step,.tips,.arrow,.presets{display:none}.panel{padding:16px 0}#msg{border:none;padding:0}.hero h1{font-size:1.6rem}.hero h1 br{display:none}}
 </style></head>
-<body data-archetype="engineering-cut-sheet"><main>
-<header><span class="technical brand">Тамбов / Демо</span><a class="header-phone" href="#contacts">Контакты цеха ↓</a></header>
+<body data-archetype="engineering-cut-sheet"><main id="top">
+<header><span class="technical brand">Неофициальное демо</span><a class="header-phone" href="#contacts">Контакты ↓</a></header>
 <div class="wrap">
 <section class="hero" aria-label="Пример детали">
-<div><h1>Резка металла в&nbsp;Тамбове: 2&nbsp;способа</h1><p>Подготовьте запрос на расчёт.</p></div>
+<div class="hero-copy"><h1>Резка металла <br>в&nbsp;Тамбове</h1><p>2 способа резки. Соберите запрос для мастера.</p></div>
 <svg aria-hidden="true" class="drawing" viewBox="0 0 320 244" fill="none">
 <defs>
 <linearGradient id="steel" x2=".95" y2=".75"><stop stop-color="#f8ffff"/><stop offset=".35" stop-color="#adbec7"/><stop offset=".67" stop-color="#dce8ed"/><stop offset="1" stop-color="#839ca9"/></linearGradient>
 <path id="part" d="M22 131 103 83 126 95 202 51 292 101 292 127 195 183 170 169 111 203 22 153Z"/>
 </defs>
 <g stroke="#7392a3" stroke-width="1" stroke-dasharray="4 5"><path d="M0 118 209 236M111 228 318 110M2 142 201 27M175 35 314 112"/></g>
-<use href="#part" y="12" fill="#64818f" stroke="#90a5ad"/><use href="#part" fill="url(#steel)" stroke="white"/>
+<use id="edge" href="#part" y="12" fill="#64818f" stroke="#90a5ad"/><use href="#part" fill="url(#steel)" stroke="white"/>
 <path d="M22 131 22 153 111 203 170 169 195 183 292 127 292 101" stroke="#e9f1f4"/>
 <g id="holes" fill="#172630" stroke="#e5f1f6" stroke-width="2">
 <ellipse cx="104" cy="145" rx="26" ry="15"/><ellipse cx="200" cy="94" rx="17" ry="10"/><ellipse cx="239" cy="116" rx="17" ry="10"/>
 </g>
-<g id="jet" stroke="#fa7034" stroke-width="2.5"><path d="M176 130 146 159 154 168M176 130V59"/><path d="M153 109l12 11M187 124l22-9M188 134l27 7M166 135l-27 4M182 118l8-21"/></g>
-<path d="M150 10h52v29l-17 19h-18l-17-19Z" fill="#344c5b" stroke="#c6d6de" stroke-width="2"/><path d="M151 28h50m-49 8h48m-34 20h20" stroke="#ff8853" stroke-width="4"/>
-<circle cx="176" cy="130" r="7" fill="#ff7740"/><circle cx="176" cy="130" r="3" fill="white"/>
-</svg>
-<div class="sample"><div class="technical">Пример / не чертёж</div><div id="spec">Углеродистая сталь  / 3 мм / 10 шт.</div></div>
+<g id="water" visibility="hidden" stroke="#77e4ff" stroke-width="3"><path d="M175 58V129 M179 58V130 M178 130Q201 102 222 114 M175 130Q145 103 131 124 M180 132Q206 121 213 136 M173 128L151 145"/><circle cx="225" cy="111" r="2"/><circle cx="124" cy="127" r="2"/></g><g id="laser"><g id="jet" stroke="#fa7034" stroke-width="2.5"><path d="M176 130 146 159 154 168M176 130V59"/><path d="M153 109l12 11M187 124l22-9M188 134l27 7M166 135l-27 4M182 118l8-21"/></g>
+</g><g id="head"><path d="M150 10h52v29l-17 19h-18l-17-19Z" fill="#344c5b" stroke="#c6d6de" stroke-width="2"/><path id="nozzle" d="M151 28h50m-49 8h48m-34 20h20" stroke="#ff8853" stroke-width="4"/>
+<circle id="glow" cx="176" cy="130" r="7" fill="#ff7740"/><circle cx="176" cy="130" r="3" fill="white"/>
+</g>
+<g class="blueprint" stroke="#92afbf" stroke-width="1" opacity=".92">
+<path d="M5 24V6H23M297 6H315V24M315 220V238H297M5 220V238H23"/>
+<path d="M30 46H90L125 87" stroke-dasharray="3 3"/><circle cx="125" cy="87" r="3" fill="#162632"/>
+<text id="drawingThick" x="30" y="39" font-size="13" font-family="monospace" stroke="none" fill="#d4f1ff">3 мм</text></g>
+<g id="dimension" stroke="#c1d9e7" stroke-width="1.25" visibility="hidden">
+<path d="M113 233L309 120M106 225L114 239M302 113L311 128 M11 162L108 218M16 154L7 169M112 210L103 226"/>
+<g fill="#e1eff5" font-size="16" stroke="none" text-anchor="middle" font-family="monospace">
+<text id="drawingLength" transform="translate(220 184) rotate(-30)"></text><text id="drawingWidth" transform="translate(52 203) rotate(30)"></text>
+</g></g></svg>
+<div class="sample"><div class="technical"><span id="method">Лазерная резка</span><span>Схема, не чертёж</span></div><div id="spec">Углеродистая сталь / 3 мм / 10 шт.</div></div>
 </section>
 <section class="panel" aria-label="Подготовка запроса">
 <noscript>Для подготовки черновика включите JavaScript. Это демонстрация, данные никуда не отправляются.</noscript>
 <div id="editor" hidden>
-<h2 tabindex="-1" id="start">Параметры детали</h2>
-<p class="sub">Пример. Без отправки и загрузки файлов.</p>
+<div class="line"><h2 tabindex="-1" id="start">Параметры детали</h2><span class="step" aria-label="Шаг 1 из 2">01 / 02</span></div>
+<p class="sub">Без отправки и загрузки файлов.</p>
+<div class="line presets" role="group" aria-label="Готовые примеры">
+<span>Пример</span><button type="button" aria-pressed="true" id="steelExample">Сталь, 10 шт.</button><button type="button" aria-pressed="false" id="aluExample">Алюминий, 42 шт.</button></div>
 <div class="stack">
-<fieldset><legend>Способ резки</legend><div class="options">
+<fieldset class="method"><legend>Способ резки</legend>
+<button id="howHelp" type="button" aria-controls="help" aria-expanded="false">Как выбрать?</button><div id="help" class="hint" hidden>Листовой металл можно резать обоими способами. Для плитки и керамогранита цех предлагает гидроабразивную резку. Если сомневаетесь, нажмите «Не знаю»: в тексте появится вопрос мастеру.</div>
+<div class="options">
 <label><input name="how" type="radio" value="лазерная" checked><span>Лазерная</span></label>
 <label class="wide"><input name="how" type="radio" value="гидроабразивная"><span>Гидроабразивная</span></label>
 <label><input name="how" type="radio" value="совет"><span>Не знаю</span></label>
 </div></fieldset>
-<label>Материал<select id="metal"><option>Углеродистая сталь</option><option>Нержавеющая сталь</option><option>Оцинкованная сталь</option><option>Алюминий</option><option>Медь</option><option>Латунь</option><option>Другой материал</option></select></label>
-<div class="pair">
-<label>Толщина, мм<input type="text" inputmode="decimal" autocomplete="off" id="mm" value="3" maxlength="7" aria-describedby="err"></label>
-<label>Количество, шт.<input type="text" inputmode="numeric" autocomplete="off" id="qty" value="10" maxlength="6" aria-describedby="err"></label>
-</div>
+<label>Материал<select id="metal"><option>Углеродистая сталь</option><option>Нержавеющая сталь</option><option>Оцинкованная сталь</option><option>Алюминий</option><option>Медь</option><option>Латунь</option><option>Титан</option><option>Бронза</option><option>Другой материал</option></select></label>
+<div><div class="pair">
+<label>Толщина, мм<input type="text" inputmode="decimal" autocomplete="off" id="mm" value="3" aria-describedby="mmError"></label>
+<div><label for="qty">Количество, шт.</label><div class="stepper"><button id="minus" type="button" aria-label="Уменьшить количество">−</button><input type="text" inputmode="numeric" autocomplete="off" id="qty" value="10" aria-describedby="qtyError"><button id="plus" type="button" aria-label="Увеличить количество">+</button></div></div>
+</div><p class="error" role="alert" id="mmError" hidden></p><p class="error" role="alert" id="qtyError" hidden></p><p class="hint" id="limit" role="status" hidden></p></div>
 <fieldset><legend>Есть отверстия?</legend><div class="options">
 <label><input name="holes" type="radio" value="есть" checked><span>Да</span></label>
 <label><input name="holes" type="radio" value="нет"><span>Нет</span></label>
@@ -396,90 +134,145 @@ h1{font-size:clamp(1.48rem,7vw,2.08rem)}.hero p{margin-top:7px}.panel{padding-to
 <label><input name="plan" type="radio" value="эскиз"><span>Есть эскиз</span></label>
 <label><input name="plan" type="radio" value="нет"><span>Пока нет</span></label>
 </div></fieldset>
-<div><p id="err" role="alert" class="error" hidden></p>
+<div class="sizes" id="sizes" hidden><div class="label">Габариты детали <span>(если известны)</span></div>
+<div class="pair"><label>Длина, мм<input id="length" type="text" inputmode="decimal" autocomplete="off" aria-describedby="sizeError" placeholder="Например, 120"></label>
+<label>Ширина, мм<input id="width" type="text" inputmode="decimal" autocomplete="off" aria-describedby="sizeError" placeholder="Например, 80"></label></div>
+<p class="error" role="alert" id="sizeError" hidden></p></div>
+<div>
 <button type="button" class="primary" id="generate">Показать черновик <span aria-hidden="true" class="arrow">→</span></button>
 <p class="sub">Цену и возможность резки подтверждает мастер.</p></div>
 </div></div>
-<div id="result" hidden><h2 tabindex="-1" id="ready">Черновик запроса</h2>
-<p class="sub">Это пример сообщения. Ничего не отправлено.</p>
+<div id="result" hidden><div class="line"><h2 tabindex="-1" id="ready">Черновик запроса</h2><span class="step">02 / 02</span></div>
+<p class="sub">Демо. Ничего не отправлено.</p>
 <div class="stack">
 <div id="msg" tabindex="0"></div>
-<p id="tip" class="sub"></p>
-<div><button class="primary" id="select" type="button">Выделить текст <span class="arrow" aria-hidden="true">↗</span></button><p id="notice" role="status"></p></div>
+<aside class="tips"><h3>Перед отправкой</h3><ul id="tip"></ul></aside>
+<div><button class="primary" id="select" type="button">Выделить текст <svg width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 20 20"><path d="M3 6V3H6M14 3H17V6M17 14V17H14M6 17H3V14M4 10H16"/></svg></button><p id="notice" role="status"></p></div>
 <div class="line"><button class="secondary" id="back" type="button">← Изменить</button><button class="secondary" id="reset" type="button">Вернуть пример</button></div>
 </div></div>
 </section></div>
 <section class="guide" aria-labelledby="process">
-<div class="technical">Памятка / 01–03</div>
+<div class="technical">Памятка</div>
 <h2 id="process">Что учтут при расчёте</h2>
 <div class="entry"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iNzIiIHZpZXdCb3g9IjAgMCAxMDAgNzIiPjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iNzIiIGZpbGw9IiMxNzI2MzAiLz48cGF0aCBmaWxsPSIjOGNhNGFmIiBkPSJNNyA1NkwzMCA0MUg5Mkw2OSA1NloiLz48cGF0aCBkPSJNNTAgNDVMMzYgNTFIMjUiIHN0cm9rZT0iI2ZmZiIvPjxwYXRoIGQ9Ik0zNiA5SDY0TDU3IDIzSDQzWiIgZmlsbD0iI2M2ZDZkZSIvPjxwYXRoIHN0cm9rZT0iI2ZmNzQzYiIgc3Ryb2tlLXdpZHRoPSIyLjUiIGQ9Ik01MCAyM1Y0NSBNNDIgNDBMMjggMzQgTTU2IDQwTDY2IDMyTTU1IDQ3TDc2IDQ5Ii8+PGNpcmNsZSBmaWxsPSIjZmZmIiBjeD0iNTAiIGN5PSI0NSIgcj0iMyIvPjwvc3ZnPg==" alt="Схема резки листа лучом" width="100" height="72"><div><h3>Лазерная резка</h3><p>Для листового металла. Укажите вид металла и толщину листа: от них зависит стоимость метра реза.</p></div></div>
-<div class="entry"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iNzIiIHZpZXdCb3g9IjAgMCAxMDAgNzIiPjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iNzIiIGZpbGw9IiMxNzI2MzAiLz48cGF0aCBmaWxsPSIjOGNhNGFmIiBkPSJNOSA0OUwyOCA0MEg5NEw3MiA0OVoiLz48cGF0aCBmaWxsPSIjNTE2Yjc2IiBkPSJNOSA0OUg3MlY1N0g5WiIvPjxwYXRoIGZpbGw9IiNjNmQ2ZGUiIGQ9Ik00MCA4SDYwVjIxTDU0IDI2SDQ2TDQwIDIxWiIvPjxwYXRoIGQ9Ik00OSAyNlY1Nk01MyAyNlY0OE00NSA0MlEzNyAzMyAzMCAzOU01NCA0M1E2NiAyOSA2OSAzNiIgc3Ryb2tlPSIjNmFlNGZjIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBzdHJva2U9IiNmZmYiIGQ9Ik00MyA1OEwzOSA2Nk01MCA1OFY2N001NSA1OEw2MSA2NSIvPjwvc3ZnPg==" alt="Схема гидроабразивной струи" width="100" height="72"><div><h3>Гидроабразивная резка</h3><p>Помимо металла, цех работает с плиткой и керамогранитом. Размер рабочего поля по данным цеха — 2 000 × 4 000 мм.</p></div></div>
+<div class="entry"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iNzIiIHZpZXdCb3g9IjAgMCAxMDAgNzIiPjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iNzIiIGZpbGw9IiMxNzI2MzAiLz48cGF0aCBmaWxsPSIjOGNhNGFmIiBkPSJNOSA0OUwyOCA0MEg5NEw3MiA0OVoiLz48cGF0aCBmaWxsPSIjNTE2Yjc2IiBkPSJNOSA0OUg3MlY1N0g5WiIvPjxwYXRoIGZpbGw9IiNjNmQ2ZGUiIGQ9Ik00MCA4SDYwVjIxTDU0IDI2SDQ2TDQwIDIxWiIvPjxwYXRoIGQ9Ik00OSAyNlY1Nk01MyAyNlY0OE00NSA0MlEzNyAzMyAzMCAzOU01NCA0M1E2NiAyOSA2OSAzNiIgc3Ryb2tlPSIjNmFlNGZjIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBzdHJva2U9IiNmZmYiIGQ9Ik00MyA1OEwzOSA2Nk01MCA1OFY2N001NSA1OEw2MSA2NSIvPjwvc3ZnPg==" alt="Схема гидроабразивной струи" width="100" height="72"><div><h3>Гидроабразивная резка</h3><p>Помимо металла, цех работает с плиткой и керамогранитом. Размер рабочего поля по данным цеха — 2 000 × 4 000 мм.</p></div></div>
 <div class="entry"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iNzIiIHZpZXdCb3g9IjAgMCAxMDAgNzIiPjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iNzIiIGZpbGw9IiMxNzI2MzAiLz48ZyBzdHJva2U9IiNjNmQ2ZGUiIHN0cm9rZS13aWR0aD0iMS41IiBmaWxsPSIjMzU0YTU4Ij48cGF0aCBkPSJNMTcgMTVINjFWMjRIODNWNTdIMTdaIi8+PC9nPjxnIHN0cm9rZT0iI2ZmODk1NiIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSIjMTcyNjMwIj48Y2lyY2xlIGN4PSIzNCIgY3k9IjM2IiByPSIxMCIvPjxjaXJjbGUgY3g9IjY1IiBjeT0iMzMiIHI9IjUiLz48Y2lyY2xlIGN4PSI2NSIgY3k9IjQ4IiByPSI1Ii8+PC9nPjxwYXRoIGQ9Ik03IDM2SDU4TTM0IDVWNjhNNjUgMjBWNjQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLWRhc2hhcnJheT0iMyAzIi8+PC9zdmc+" alt="Контур детали с тремя отверстиями" width="100" height="72"><div><h3>Контур детали</h3><p>Отверстия и врезки влияют на цену. Если чертежа нет, можно уточнить у цеха условия его разработки.</p></div></div>
 </section>
-<section class="contacts" id="contacts" aria-labelledby="shop">
-<div><div class="technical">Контакты / 04</div><h2 id="shop">Кавалерийская, 17</h2><p>Тамбов. Ежедневно с 9:00 до 18:00.</p></div>
+<section class="contacts" id="contacts" tabindex="-1" aria-labelledby="shop">
+<div><div class="technical">Контакты цеха</div><h2 id="shop">Кавалерийская, 17</h2><p>Тамбов. Ежедневно с 9:00 до 18:00.</p></div>
 <div><strong>+7 909 233-44-55</strong><p>lazer-tmb@mail.ru</p><p class="sub">Справочно. Звонки и отправка отключены.</p></div>
 </section>
-<footer><span>Неофициальный макет для цеха</span><span>Источник: rezka-metalla-68.ru</span></footer>
+<footer><a class="header-phone" href="#top">К началу ↑</a><span>Неофициальный макет для цеха</span><span>Источник: rezka-metalla-68.ru</span></footer>
 </main>
 <script>
-(function(){
+(()=>{
 'use strict';
-const by=id=>document.getElementById(id);
+const el=id=>document.getElementById(id);
 const choice=name=>document.querySelector('input[name="'+name+'"]:checked').value;
-const mm=by('mm'), qty=by('qty'), metal=by('metal');
-function parse(){
-  const raw=mm.value.trim(), count=qty.value.trim();
-  const thick=/^\d{1,3}([.,]\d{1,3})?$/.test(raw)?Number(raw.replace(',','.')):0;
-  const amount=/^[1-9]\d{0,5}$/.test(count)?Number(count):0;
-  return {thick:thick?String(thick).replace('.',','):'', amount};
+const mm=el('mm'), qty=el('qty'), metal=el('metal'), len=el('length'), wid=el('width');
+const radio=(name,value)=>document.querySelector('input[name="'+name+'"][value="'+value+'"]').checked=true;
+const exampleA=['лазерная','Углеродистая сталь','3','10','есть','есть'];
+const exampleB=['гидроабразивная','Алюминий','1,5','42','нет','нет'];
+const numeric=(s,n)=>new RegExp('^\\d{1,'+n+'}([.,]\\d{1,3})?$').test(s.trim())?Number(s.trim().replace(',','.')):0;
+const fmt=n=>n?String(n).replace('.',','):'—';
+const state=()=>{
+  const how=choice('how'), plan=choice('plan'), holes=choice('holes'), material=metal.value;
+  const thickness=numeric(mm.value,3), count=/^[1-9]\d{0,5}$/.test(qty.value.trim())?Number(qty.value):0;
+  const dimensions=plan!=='есть'&&!!(len.value.trim()||wid.value.trim());
+  const a=dimensions?numeric(len.value,5):0, b=dimensions?numeric(wid.value,5):0;
+  const outside=(how==='лазерная'&&thickness>36)||(how==='гидроабразивная'&&thickness>200);
+  return {how,plan,holes,material,thickness,count,dimensions,a,b,outside};
+};
+function issue(field,name,message){
+  const alert=el(name);
+  alert.hidden=!message;alert.textContent=message;
+  field.forEach(node=>{if(message)node.setAttribute('aria-invalid','true');else node.removeAttribute('aria-invalid')});
 }
-function preview(){
-  const {thick,amount}=parse();
-  by('spec').textContent=metal.value+' / '+(thick||'—')+' мм / '+(amount||'—')+' шт.';
-  by('holes').style.display=choice('holes')==='есть'?'':'none';
-  by('jet').setAttribute('stroke',choice('how')==='гидроабразивная'?'#3eaace':'#fa7034');
-  by('err').hidden=true;
-  [mm,qty].forEach(i=>i.removeAttribute('aria-invalid'));
+let tried=false;
+function refresh(){
+  const {how,plan,holes,material,thickness,count,dimensions,a,b,outside}=state();
+  const values=[how,material,fmt(thickness),String(count),holes,plan];
+  ['steelExample','aluExample'].forEach((id,i)=>el(id).setAttribute('aria-pressed',String(!dimensions&&values.every((v,k)=>v===[exampleA,exampleB][i][k]))));
+  el('spec').textContent=material+' / '+fmt(thickness)+' мм / '+(count||'—')+' шт.';
+  el('sizes').hidden=plan==='есть';
+  el('method').textContent=how==='совет'?'Выбор за мастером':how+' резка';
+  el('holes').style.display=holes==='нет'?'none':'';
+  el('holes').setAttribute('opacity',holes==='уточню'?'.33':'1');
+  const wet=how==='гидроабразивная', unsure=how==='совет', tone=wet?'#70def6':'#ff9256';
+  el('method').style.color=unsure?'#fff':tone;
+  el('laser').setAttribute('visibility',!wet&&!unsure?'visible':'hidden');
+  el('water').setAttribute('visibility',wet?'visible':'hidden');
+  el('head').setAttribute('visibility',unsure?'hidden':'visible');
+  el('nozzle').setAttribute('stroke',tone);el('glow').setAttribute('fill',tone);
+  el('drawingThick').textContent=fmt(thickness)+' мм';
+  el('edge').setAttribute('y',String(4+Math.min(18,Math.sqrt(thickness)*3.5)));
+  const colors=material==='Медь'?['#efb791','#b86840']:material==='Латунь'?['#ebd293','#ba8836']:material==='Бронза'?['#cd9c71','#845634']:['#dce8ed','#839ca9'];
+  const stops=el('steel').querySelectorAll('stop');
+  stops[1].setAttribute('stop-color',colors[1]);stops[2].setAttribute('stop-color',colors[0]);
+  el('dimension').setAttribute('visibility',a&&b?'visible':'hidden');
+  el('drawingLength').textContent=fmt(a);el('drawingWidth').textContent=fmt(b);
+  el('limit').hidden=!outside;
+  el('limit').textContent=outside?'В описании услуги указан предел '+(wet?'200':'36')+' мм. В черновике попросим мастера проверить эту толщину.':'';
+  el('minus').disabled=count<=1;el('plus').disabled=!count||count>=999999;
+  issue([mm],'mmError',tried&&!thickness?'Нужна толщина больше нуля. Например, 1,5 мм. До трёх цифр до и после запятой.':'');
+  issue([qty],'qtyError',tried&&!count?'Количество должно быть целым числом от 1 до 999 999.':'');
+  issue([len,wid],'sizeError',tried&&dimensions&&(!a||!b)?'Укажите оба размера больше нуля или оставьте оба поля пустыми. Например, 120 и 80.':'');
+  if(a)len.removeAttribute('aria-invalid'); if(b)wid.removeAttribute('aria-invalid');
 }
-function show(isResult){
-  by('editor').hidden=isResult; by('result').hidden=!isResult;
-  const heading=by(isResult?'ready':'start');
+function sample([h,m,t,q,o,p]){
+  radio('how',h);radio('holes',o);radio('plan',p);metal.value=m;mm.value=t;qty.value=q;
+  len.value='';wid.value='';tried=false;refresh();
+}
+function show(done){
+  el('editor').hidden=done;el('result').hidden=!done;
+  const heading=el(done?'ready':'start');
   heading.focus({preventScroll:true});
   if(heading.getBoundingClientRect().top<0||innerWidth<=760)heading.scrollIntoView({block:'start'});
 }
-by('editor').addEventListener('input',preview);
-by('editor').addEventListener('change',preview);
-by('generate').onclick=()=>{
-  const {thick,amount}=parse();
-  if(!thick||!amount){
-    const elem=thick?qty:mm;
-    by('err').textContent=thick?'Укажите целое количество от 1 до 999 999.':'Укажите толщину больше нуля. Например, 1,5 мм. До трёх цифр до и после запятой.';
-    by('err').hidden=false;elem.setAttribute('aria-invalid','true');elem.focus();return;
-  }
-  const plan=choice('plan'), how=choice('how');
-  const body=['Здравствуйте! Подскажите, пожалуйста, стоимость и срок резки деталей.','',
+el('steelExample').onclick=()=>sample(exampleA);
+el('aluExample').onclick=()=>sample(exampleB);
+el('howHelp').onclick=()=>{
+  el('help').hidden=!el('help').hidden;
+  el('howHelp').setAttribute('aria-expanded',String(!el('help').hidden));
+};
+for(const [id,diff] of [['plus',1],['minus',-1]]){
+  el(id).onclick=()=>{qty.value=String(state().count+diff);refresh();if(el(id).disabled)qty.focus()};
+}
+el('editor').addEventListener('input',refresh);
+el('editor').addEventListener('change',refresh);
+el('generate').onclick=()=>{
+  tried=true;refresh();
+  const invalid=el('editor').querySelector('[aria-invalid="true"]');
+  if(invalid){invalid.focus();return}
+  const {how,plan,holes,material,thickness,count,dimensions,a,b,outside}=state();
+  const other=material==='Другой материал';
+  const lines=['Здравствуйте! Подскажите, пожалуйста, стоимость и срок резки деталей.','',
     how==='совет'?'Помогите выбрать способ резки.':'Способ резки: '+how+'.',
-    'Материал: '+(metal.selectedIndex===6?'уточню отдельно':metal.value.toLowerCase())+'.',
-    'Толщина: '+thick+' мм.',
-    'Количество: '+amount+' шт.',
-    'Отверстия: '+choice('holes')+'.','',
-    plan==='нет'?'Чертежа пока нет. Сможете помочь с разработкой?':plan==='эскиз'?'Есть эскиз. Подойдёт ли он для расчёта?':'Есть чертёж. В каком формате его лучше передать?'];
-  by('msg').textContent=body.join('\n');
-  by('tip').textContent=(metal.selectedIndex===6?'Уточните материал. ':'')+(plan==='нет'?'Подготовьте габариты и размеры отверстий, если они есть.':'Перед отправкой проверьте размеры на '+(plan==='эскиз'?'эскизе.':'чертеже.')+' Файл нужно приложить отдельно.');
-  by('notice').textContent='';show(true);
+    'Материал: '+(other?'уточню отдельно':material.toLowerCase())+'.',
+    'Толщина: '+fmt(thickness)+' мм.','Количество: '+count+' шт.'];
+  if(dimensions)lines.push('Габариты: '+fmt(a)+' × '+fmt(b)+' мм.');
+  lines.push('Отверстия: '+holes+'.','');
+  if(outside)lines.push('Возможна ли резка такой толщины?');
+  lines.push(plan==='нет'?'Чертежа пока нет. Сможете помочь с разработкой?':plan==='эскиз'?'Есть эскиз. Подойдёт ли он для расчёта?':'Есть чертёж. В каком формате его лучше передать?');
+  el('msg').textContent=lines.join('\n');
+  const tips=[];
+  if(other)tips.push('Уточните материал у мастера.');
+  if(outside)tips.push('Подтвердите с мастером допустимую толщину.');
+  if(holes==='есть')tips.push('Проверьте диаметр и расположение отверстий.');
+  if(holes==='уточню')tips.push('Уточните, нужны ли отверстия.');
+  if(plan==='нет')tips.push(dimensions?'Проверьте габариты. Схема в демо условная.':'Если возможно, добавьте длину и ширину детали.');
+  else tips.push(plan==='эскиз'?'Проверьте размеры на эскизе. Его нужно приложить отдельно.':'Чертёж не загружен. Согласуйте формат и приложите файл отдельно.');
+  el('tip').textContent='';
+  tips.forEach(s=>{const li=document.createElement('li');li.textContent=s;el('tip').appendChild(li)});
+  el('notice').textContent='';show(true);
 };
-by('select').onclick=()=>{
+el('select').onclick=()=>{
   const range=document.createRange(),selection=window.getSelection();
-  range.selectNodeContents(by('msg'));selection.removeAllRanges();selection.addRange(range);
-  by('notice').textContent='Скопируйте выделенный текст через меню устройства. Ничего не отправлено.';
+  range.selectNodeContents(el('msg'));selection.removeAllRanges();selection.addRange(range);
+  el('notice').textContent='Выделен только текст запроса. Для копирования используйте меню устройства или Ctrl / ⌘ + C.';
 };
-by('back').onclick=()=>show(false);
-by('reset').onclick=()=>{
-  [mm,qty].forEach(el=>el.value=el.defaultValue);metal.selectedIndex=0;
-  document.querySelectorAll('input[type=radio]').forEach(i=>i.checked=i.defaultChecked);
-  preview();show(false);
-};
-preview();by('editor').hidden=false;
+el('back').onclick=()=>show(false);
+el('reset').onclick=()=>{sample(exampleA);el('help').hidden=true;el('howHelp').setAttribute('aria-expanded','false');show(false)};
+refresh();el('editor').hidden=false;
 })();
 </script></body></html>
