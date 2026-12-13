@@ -1652,7 +1652,7 @@ button {
 }
 
 .footer-legal__disclaimer {
-  color: rgba(169, 166, 158, 0.78);
+  color: var(--text-light-muted);
 }
 
 .footer-legal__docs {
