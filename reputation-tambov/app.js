@@ -1,118 +1,212 @@
 (() => {
   'use strict';
+
   const byId = id => document.getElementById(id);
-  const gallery = byId('gallery');
-  const area = byId('area');
-  const less = byId('less');
-  const more = byId('more');
-  const presets = [...document.querySelectorAll('.presets button')];
-  const amount = byId('amount');
+
+  const STYLES = {
+    shadow: {
+      index: '01 / 04',
+      name: 'Теневой профиль',
+      desc: 'Ровный тёмный зазор 6 мм по периметру без резиновой вставки.',
+      rate: 1100,
+      img: './assets/shadow.webp',
+      alt: 'Визуализация узкого теневого зазора между стеной и потолком'
+    },
+    lines: {
+      index: '02 / 04',
+      name: 'Световые линии',
+      desc: 'Встроенный линейный свет в плоскости потолка зонирует комнату.',
+      rate: 1500,
+      img: './assets/lines.webp',
+      alt: 'Визуализация световых полос в плоскости потолка'
+    },
+    floating: {
+      index: '03 / 04',
+      name: 'Парящий потолок',
+      desc: 'Мягкая LED-подсветка 3000K по периметру отделяет потолок от стен.',
+      rate: 1300,
+      img: './assets/floating.webp',
+      alt: 'Визуализация парящего потолка с подсветкой вдоль стен'
+    },
+    classic: {
+      index: '04 / 04',
+      name: 'Классика',
+      desc: 'Ровное матовое полотно без контурной подсветки под люстру или точки.',
+      rate: 900,
+      img: './assets/classic.webp',
+      alt: 'Визуализация классического светлого потолка без контурной подсветки'
+    }
+  };
+
+  const LAMP_RATE = 350;
+  const MIN = 100;     // 1.00 m²
+  const MAX = 30000;   // 300.00 m²
+
+  const fmt = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 });
+  const format = n => fmt.format(n);
+
+  const stageImg = byId('stageImg');
+  const stageIndex = byId('stageIndex');
+  const stageName = byId('stageName');
+  const stageDesc = byId('stageDesc');
+  const stageRate = byId('stageRate');
+
+  const calcThumb = byId('calcThumb');
+  const choiceName = byId('choiceName');
+  const choiceDesc = byId('choiceDesc');
+
+  const areaInput = byId('area');
+  const lessBtn = byId('less');
+  const moreBtn = byId('more');
+  const amountEl = byId('amount');
+  const formulaEl = byId('formula');
+  const errorEl = byId('areaError');
+  const resetBtn = byId('resetCalc');
+
+  const railButtons = [...document.querySelectorAll('#stageList .rail-item')];
+  const stylePills = [...document.querySelectorAll('#stylePills button')];
+  const workCards = [...document.querySelectorAll('#bentoGallery .work-card')];
+  const pickButtons = [...document.querySelectorAll('.work-pick')];
+  const areaPresets = [...document.querySelectorAll('.presets button')];
+  const lampButtons = [...document.querySelectorAll('#lampPills button')];
+
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let pulse;
   motion.addEventListener?.('change', () => pulse?.cancel());
-  const formatter = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 });
-  const format = n => formatter.format(n);
-  const styles = [...gallery.querySelectorAll('input[type="radio"]')].map(input => {
-    const card = input.closest('.scene');
-    const rateText = byId('rate-' + input.value).textContent.split('₽')[0];
-    return {
-      input, card,
-      name: card.querySelector('.style').textContent,
-      description: card.querySelector('.description').textContent,
-      rate: Number(rateText.replace(/\s/g, ''))
-    };
-  });
 
-  // Both the comparison and the estimate read the displayed card prices.
-  const rateList = byId('rateList');
-  for (const style of styles) {
-    const row = document.createElement('div');
-    const name = document.createElement('dt');
-    const rate = document.createElement('dd');
-    name.textContent = style.name;
-    rate.textContent = format(style.rate) + ' ₽/м²';
-    row.append(name, rate);
-    rateList.append(row);
-  }
-  rateList.hidden = false;
+  let currentStyle = 'shadow';
+  let lampCount = 4;
 
-  // Keep the area in hundredths of a square metre, never parse a partial value.
-  const min = 100;
-  const max = 30000;
-  function hundredths() {
-    const value = area.value.trim();
-    if (!/^\d{1,3}(?:[.,]\d{1,2})?$/.test(value)) return null;
-    const [whole, fraction = ''] = value.split(/[.,]/);
-    const n = Number(whole) * 100 + Number(fraction.padEnd(2, '0'));
-    return n >= min && n <= max ? n : null;
+  function parseHundredths() {
+    const raw = areaInput.value.trim();
+    if (!/^\d{1,3}(?:[.,]\d{1,2})?$/.test(raw)) return null;
+    const [whole, frac = ''] = raw.split(/[.,]/);
+    const val = Number(whole) * 100 + Number(frac.padEnd(2, '0'));
+    return val >= MIN && val <= MAX ? val : null;
   }
 
-  let lastState;
-  function update() {
-    const style = styles.find(item => item.input.checked);
-    if (!style) return;
-    const size = hundredths();
-    const state = style.input.value + ':' + (size ?? (area.value.trim() ? 'invalid' : 'empty'));
-    if (state === lastState) return;
-    lastState = state;
-    for (const button of presets) {
-      button.setAttribute('aria-pressed', String(size === Number(button.value) * 100));
-    }
-    for (const item of styles) item.card.classList.toggle('active', item === style);
-    byId('choice').textContent = style.name;
-    byId('effect').textContent = style.description;
-    byId('selectedName').textContent = style.name + '. ';
-    const invalid = size === null;
-    area.setAttribute('aria-invalid', String(invalid));
-    less.disabled = invalid || size === min;
-    more.disabled = invalid || size === max;
-    byId('error').hidden = !invalid;
-    byId('error').textContent = invalid
-      ? (area.value.trim() ? 'Введите от 1 до 300 м², до двух знаков после запятой.' : 'Укажите площадь комнаты.')
-      : '';
-    const nextAmount = invalid ? '—' : format(Math.round(size * style.rate / 100)) + ' ₽';
-    const animate = amount.textContent && !invalid && amount.textContent !== nextAmount;
-    amount.textContent = nextAmount;
-    pulse?.cancel();
-    if (animate && !motion.matches && amount.animate) {
-      pulse = amount.animate(
-        [{ transform: 'scale(1)' }, { transform: 'scale(1.045)' }, { transform: 'scale(1)' }],
-        { duration: 180, easing: 'ease-out' }
-      );
-    }
-    const formula = byId('formula');
-    if (invalid) {
-      formula.textContent = '';
-    } else {
-      const rate = document.createElement('span');
-      rate.textContent = format(style.rate) + ' ₽/м²';
-      formula.replaceChildren(format(size / 100) + ' м² × ', rate);
-    }
-  }
+  function renderStage() {
+    const item = STYLES[currentStyle];
+    stageImg.src = item.img;
+    stageImg.alt = item.alt;
+    stageIndex.textContent = item.index;
+    stageName.textContent = item.name;
+    stageDesc.textContent = item.desc;
+    stageRate.textContent = 'Демо · ' + format(item.rate) + ' ₽/м²';
 
-  function step(delta) {
-    const size = hundredths();
-    if (size === null) return;
-    const next = Math.min(max, Math.max(min, size + delta * 100));
-    area.value = format(next / 100);
-    update();
-  }
+    calcThumb.src = item.img;
+    calcThumb.alt = 'Миниатюра: ' + item.name;
+    choiceName.textContent = item.name;
+    choiceDesc.textContent = item.desc;
 
-  for (const button of presets) {
-    button.addEventListener('click', () => {
-      area.value = button.value;
-      update();
+    railButtons.forEach(btn => {
+      const active = btn.dataset.style === currentStyle;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-checked', String(active));
+    });
+
+    stylePills.forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.style === currentStyle));
+    });
+
+    workCards.forEach(card => {
+      card.classList.toggle('is-selected', card.dataset.style === currentStyle);
     });
   }
-  area.addEventListener('input', update);
-  area.addEventListener('change', update);
-  less.addEventListener('click', () => step(-1));
-  more.addEventListener('click', () => step(1));
-  gallery.addEventListener('change', update);
-  window.addEventListener('pageshow', update);
-  byId('guide').textContent = 'Выберите потолок и укажите площадь.';
-  for (const item of styles) item.input.hidden = false;
-  update();
-  gallery.classList.add('ready');
+
+  function renderCalc() {
+    const item = STYLES[currentStyle];
+    const size = parseHundredths();
+    const invalid = size === null;
+
+    areaPresets.forEach(btn => {
+      btn.setAttribute('aria-pressed', String(size === Number(btn.value) * 100));
+    });
+
+    lampButtons.forEach(btn => {
+      btn.setAttribute('aria-pressed', String(Number(btn.value) === lampCount));
+    });
+
+    areaInput.setAttribute('aria-invalid', String(invalid));
+    lessBtn.disabled = invalid || size <= MIN;
+    moreBtn.disabled = invalid || size >= MAX;
+
+    errorEl.hidden = !invalid;
+    errorEl.textContent = invalid
+      ? (areaInput.value.trim() ? 'Введите площадь от 1 до 300 м², например 18,5.' : 'Укажите площадь комнаты.')
+      : '';
+
+    const totalNum = invalid ? null : Math.round((size * item.rate) / 100) + lampCount * LAMP_RATE;
+    const nextText = invalid ? '—' : format(totalNum) + ' ₽';
+
+    if (amountEl.textContent !== nextText) {
+      pulse?.cancel();
+      if (!invalid && amountEl.textContent && !motion.matches && amountEl.animate) {
+        pulse = amountEl.animate(
+          [{ transform: 'scale(1)' }, { transform: 'scale(1.04)' }, { transform: 'scale(1)' }],
+          { duration: 170, easing: 'ease-out' }
+        );
+      }
+      amountEl.textContent = nextText;
+    }
+
+    if (invalid) {
+      formulaEl.textContent = 'Проверьте площадь для расчёта';
+    } else {
+      const areaLabel = format(size / 100) + ' м² × ' + format(item.rate) + ' ₽';
+      const lampLabel = lampCount > 0 ? ' + ' + lampCount + ' шт. × ' + LAMP_RATE + ' ₽' : ' · без точечного света';
+      formulaEl.textContent = areaLabel + lampLabel;
+    }
+  }
+
+  function selectStyle(key, scrollToCalc = false) {
+    if (!STYLES[key]) return;
+    currentStyle = key;
+    renderStage();
+    renderCalc();
+    if (scrollToCalc) {
+      byId('calc-section').scrollIntoView({ behavior: motion.matches ? 'instant' : 'smooth', block: 'start' });
+    }
+  }
+
+  function stepArea(delta) {
+    const size = parseHundredths();
+    if (size === null) return;
+    const next = Math.min(MAX, Math.max(MIN, size + delta * 100));
+    areaInput.value = format(next / 100);
+    renderCalc();
+  }
+
+  railButtons.forEach(btn => btn.addEventListener('click', () => selectStyle(btn.dataset.style)));
+  stylePills.forEach(btn => btn.addEventListener('click', () => selectStyle(btn.dataset.style)));
+  pickButtons.forEach(btn => btn.addEventListener('click', () => selectStyle(btn.dataset.pick, true)));
+
+  areaPresets.forEach(btn => btn.addEventListener('click', () => {
+    areaInput.value = btn.value;
+    renderCalc();
+  }));
+
+  lampButtons.forEach(btn => btn.addEventListener('click', () => {
+    lampCount = Number(btn.value);
+    renderCalc();
+  }));
+
+  areaInput.addEventListener('input', renderCalc);
+  areaInput.addEventListener('change', renderCalc);
+  lessBtn.addEventListener('click', () => stepArea(-1));
+  moreBtn.addEventListener('click', () => stepArea(1));
+
+  resetBtn.addEventListener('click', () => {
+    currentStyle = 'shadow';
+    lampCount = 4;
+    areaInput.value = '20';
+    renderStage();
+    renderCalc();
+  });
+
+  // Reveal JS-powered controls
+  pickButtons.forEach(btn => { btn.hidden = false; });
   byId('calculator').hidden = false;
+  renderStage();
+  renderCalc();
 })();
