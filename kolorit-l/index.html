@@ -14,11 +14,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=calc2" />
 </head>
-<body>
-  <div class="demo-strip"><strong>Демо</strong> <span>Пример расчёта без вызова замерщика</span></div>
-  <noscript><div class="demo-strip">Для просмотра примера нужен JavaScript. Ничего не отправлено.</div></noscript>
+<body data-archetype="ceiling-blueprint">
+  <div class="demo-strip"><strong>Демо</strong> <span>Условные цены. Без заявки и вызова замерщика.</span></div>
+  <noscript><div class="demo-strip">Ниже — пример для 18 м². Для изменения параметров нужен JavaScript. Ничего не отправлено.</div></noscript>
   <div class="blueprint-shell">
     <header class="site-header">
       <a href="#" class="brand" aria-label="Колорит Л">
@@ -31,7 +31,7 @@
         </span>
         <span class="brand-text">
           <span class="brand-name">КОЛОРИТ Л</span>
-          <span class="brand-sub">ПРОИЗВОДСТВО ПОТОЛКОВ · С 2006 Г.</span>
+          <span class="brand-sub"><span class="brand-product">ПОТОЛКИ </span>С 2006 ГОДА</span>
         </span>
       </a>
 
@@ -41,10 +41,8 @@
       </div>
 
       <div class="header-actions">
-        <a href="https://wa.me/74752445618" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">WhatsApp</a>
-        <a href="https://t.me/+74752445618" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Telegram</a>
-        <a href="tel:+74752445618" class="phone-link">+7 4752 44-56-18</a>
-        <button type="button" class="btn btn-primary btn-sm" id="headerMeasureBtn">Демо сметы</button>
+        <a href="tel:+74752445618" class="phone-link header-phone">+7 4752 44-56-18</a>
+        <button type="button" class="btn btn-primary btn-sm" id="headerMeasureBtn" aria-haspopup="dialog">Демо сметы</button>
       </div>
     </header>
 
@@ -53,7 +51,7 @@
       <section class="hero-main">
         <div class="hero-top-bar">
           <span class="mono-tag">SPEC // 01 — СИСТЕМЫ ПОТОЛКОВ</span>
-          <span class="mono-tag muted">МОНТАЖ КОМПОЗИТНЫМИ БАЛЛОНАМИ</span>
+          <span class="mono-tag muted">ТАМБОВ И МИЧУРИНСК</span>
         </div>
 
         <div class="hero-copy">
@@ -62,12 +60,12 @@
             <span class="title-accent">с точным раскроем в цеху</span>
           </h1>
           <p class="hero-subtitle">
-            ПВХ и тканевые полотна из Франции и Германии, теневые профили и контурный свет. Собственное производство без посредников и фиксированная смета по договору.
+            Выберите площадь, полотно и профиль. Сравните, как меняется примерная стоимость потолка с теневым зазором или контурным светом.
           </p>
 
           <div class="hero-cta-row">
-            <button type="button" class="btn btn-primary" id="heroMeasureBtn">
-              <span>Посмотреть пример сметы</span>
+            <button type="button" class="btn btn-primary" id="heroMeasureBtn" aria-controls="calcWidget">
+              <span>Настроить расчёт</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                 <path d="M5 12h14M12 5l7 7-7 7"/>
               </svg>
@@ -78,42 +76,42 @@
           </div>
         </div>
 
-        <div class="metrics-strip" aria-label="Производственные показатели">
+        <div class="metrics-strip" aria-label="Параметры примера">
           <div class="metric-cell">
             <span class="metric-value">2006</span>
-            <span class="metric-label">год основания цеха</span>
+            <span class="metric-label">начало работы</span>
           </div>
           <div class="metric-cell">
-            <span class="metric-value">8</span>
-            <span class="metric-label">станков раскроя ТВЧ</span>
+            <span class="metric-value">4</span>
+            <span class="metric-label">типа полотна</span>
           </div>
           <div class="metric-cell">
-            <span class="metric-value">УФ</span>
-            <span class="metric-label">собственная фотопечать</span>
+            <span class="metric-value">3</span>
+            <span class="metric-label">варианта профиля</span>
           </div>
           <div class="metric-cell">
-            <span class="metric-value">10 лет</span>
-            <span class="metric-label">гарантия по договору</span>
+            <span class="metric-value">2</span>
+            <span class="metric-label">города</span>
           </div>
         </div>
 
         <figure class="hero-figure">
           <div class="figure-frame">
-            <img src="assets/ceiling-hero.jpg" alt="Установленный натяжной потолок от Колорит Л" class="figure-img" />
+            <img width="1344" height="756" src="assets/ceiling-hero.jpg" alt="Пример потолка в светлой комнате" class="figure-img" />
           </div>
           <figcaption class="figure-caption">
-            <span class="mono-tag">FIG. 01 — ОБЪЕКТ В ТАМБОВЕ</span>
-            <span class="caption-note">Точный раскрой полотна в собственном цеху · Чистый монтаж без пыли</span>
+            <span class="mono-tag">FIG. 01 — ПРИМЕР</span>
+            <span class="caption-note">Натяжной потолок в интерьере</span>
           </figcaption>
         </figure>
       </section>
 
       <!-- Right: Engineering Configurator & Estimate -->
-      <aside class="configurator" id="calcWidget" aria-label="Конфигуратор сметы натяжного потолка">
+      <aside class="configurator" id="calcWidget" tabindex="-1" aria-label="Конфигуратор сметы натяжного потолка">
         <div class="config-header">
           <div>
             <span class="mono-tag">CALC // 02 — СПЕЦИФИКАЦИЯ</span>
-            <h2 class="config-title">Расчёт сметы онлайн</h2>
+            <h2 class="config-title">Пример расчёта</h2>
           </div>
           <span class="status-badge">ДЕМО</span>
         </div>
@@ -124,15 +122,15 @@
             <div class="control-head">
               <label for="areaInput" class="control-label">01. Площадь помещения</label>
               <div class="area-input-box">
-                <input type="number" id="areaInput" min="4" max="120" value="18" aria-label="Площадь в квадратных метрах" />
+                <input type="text" inputmode="decimal" autocomplete="off" id="areaInput" aria-describedby="areaHelp areaError" value="18" aria-label="Площадь в квадратных метрах" />
                 <span>м²</span>
               </div>
             </div>
-            <input type="range" id="areaRange" min="4" max="120" value="18" class="range-slider" aria-label="Ползунок площади" />
+            <p class="control-hint" id="areaHelp">От 4 до 120 м², до двух знаков после запятой.</p>
+            <p class="form-error" id="areaError" role="status" hidden></p>
+            <input type="range" step="0.01" id="areaRange" min="4" max="120" value="18" class="range-slider" aria-label="Ползунок площади" />
             <div class="range-ticks" aria-hidden="true">
               <span>4 м²</span>
-              <span>30 м²</span>
-              <span>60 м²</span>
               <span>120 м²</span>
             </div>
           </div>
@@ -140,7 +138,7 @@
           <!-- Canvas type -->
           <div class="control-block">
             <span class="control-label">02. Тип полотна</span>
-            <div class="option-grid" id="canvasChips" role="radiogroup" aria-label="Выбор типа полотна">
+            <div class="option-grid" id="canvasChips" role="group" aria-label="Выбор типа полотна">
               <button type="button" class="option-btn active" data-type="Матовый ПВХ" data-rate="450" data-desc="Классическая ровная фактура без бликов">
                 <span class="opt-name">Матовый ПВХ</span>
                 <span class="opt-price">450 ₽/м²</span>
@@ -164,7 +162,7 @@
           <!-- Profile / Lighting node -->
           <div class="control-block">
             <span class="control-label">03. Узел примыкания и свет</span>
-            <div class="node-list" id="nodeChips" role="radiogroup" aria-label="Выбор профиля и подсветки">
+            <div class="node-list" id="nodeChips" role="group" aria-label="Выбор профиля и подсветки">
               <button type="button" class="node-btn active" data-node="Базовый профиль" data-extra="0">
                 <span class="node-name">Базовый профиль</span>
                 <span class="node-extra">+0 ₽/м²</span>
@@ -196,18 +194,18 @@
                 <span class="mono-val" id="specNodeCost">0 ₽</span>
               </div>
               <div class="spec-row">
-                <span>Выезд замерщика и раскрой</span>
-                <span class="mono-val accent-val">0 ₽</span>
+                <span>Выезд и раскрой</span>
+                <span class="mono-val accent-val">Не учтены</span>
               </div>
             </div>
             <div class="spec-total">
-              <span>Итого ориентир</span>
-              <strong class="total-price" id="resultPrice">8 100 ₽</strong>
+              <span>Ориентир</span>
+              <strong class="total-price" id="resultPrice" role="status" aria-label="Примерная стоимость">8 100 ₽</strong>
             </div>
-            <p class="spec-note">Это пример без вызова замерщика. Углы и светильники в расчёт не входят.</p>
+            <p class="spec-note">Условные ставки за м². Углы и светильники не учтены. Точную смету уточните в компании.</p>
           </div>
 
-          <button type="button" class="btn btn-primary btn-full" id="widgetMeasureBtn">
+          <button type="button" class="btn btn-primary btn-full" id="widgetMeasureBtn" aria-haspopup="dialog">
             Посмотреть пример сметы
           </button>
         </div>
@@ -218,16 +216,16 @@
     <section class="projects-section" aria-labelledby="projectsHeading">
       <div class="section-head">
         <div>
-          <span class="mono-tag">PROJECTS // 03 — ПОРТФОЛИО МОНТАЖА</span>
-          <h2 class="section-title" id="projectsHeading">Реальные объекты в Тамбове и Мичуринске</h2>
+          <span class="mono-tag">PROJECTS // 03 — ПРИМЕРЫ</span>
+          <h2 class="section-title" id="projectsHeading">Три варианта потолка</h2>
         </div>
-        <p class="section-desc">Выберите реализованный узел — параметры полотна и подсветки сразу подставятся в смету.</p>
+        <p class="section-desc">Выберите пример, чтобы перенести площадь, полотно и профиль в калькулятор.</p>
       </div>
 
       <div class="projects-grid">
         <article class="project-card">
           <div class="project-photo-wrap">
-            <img src="assets/ceiling-contour.jpg" alt="Матовый потолок с контурной подсветкой" class="project-photo" loading="lazy" />
+            <img width="1344" height="756" src="assets/ceiling-contour.jpg" alt="Матовый потолок с контурной подсветкой" class="project-photo" loading="lazy" />
           </div>
           <div class="project-body">
             <div class="project-meta-row">
@@ -244,7 +242,7 @@
 
         <article class="project-card">
           <div class="project-photo-wrap">
-            <img src="assets/ceiling-shadow.jpg" alt="Сатиновый потолок с теневым профилем" class="project-photo" loading="lazy" />
+            <img width="1344" height="756" src="assets/ceiling-shadow.jpg" alt="Сатиновый потолок с теневым профилем" class="project-photo" loading="lazy" />
           </div>
           <div class="project-body">
             <div class="project-meta-row">
@@ -261,7 +259,7 @@
 
         <article class="project-card">
           <div class="project-photo-wrap">
-            <img src="assets/ceiling-track.jpg" alt="Глянцевый натяжной потолок с трековым светом" class="project-photo" loading="lazy" />
+            <img width="1344" height="756" src="assets/ceiling-track.jpg" alt="Глянцевый натяжной потолок с трековым светом" class="project-photo" loading="lazy" />
           </div>
           <div class="project-body">
             <div class="project-meta-row">
@@ -269,7 +267,7 @@
               <span class="mono-tag accent">БАЗОВЫЙ ПРОФИЛЬ</span>
             </div>
             <h3 class="project-title">Глянец и трековое освещение</h3>
-            <p class="project-text">Зеркальный глянец визуально добавляет высоту помещению, подчёркивая геометрию треков.</p>
+            <p class="project-text">В смете примера учтены глянцевое полотно и базовый профиль. Трековое освещение не включено.</p>
             <button type="button" class="btn btn-outline btn-sm project-calc-btn" data-canvas-select="Глянцевый ПВХ" data-node-select="Базовый профиль" data-area-select="22">
               Подставить в смету
             </button>
@@ -284,11 +282,10 @@
         <span class="footer-sep">/</span>
         <span>ТАМБОВ И МИЧУРИНСК</span>
         <span class="footer-sep">/</span>
-        <span>ПРОИЗВОДСТВО С 2006 ГОДА</span>
+        <span>С 2006 ГОДА</span>
       </div>
       <div class="footer-links">
-        <a href="https://wa.me/74752445618" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a href="https://t.me/+74752445618" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="https://kolorit-l.com/contact/" rel="noopener noreferrer" target="_blank">Контакты компании</a>
         <a href="https://vk.ru/klkolorit" target="_blank" rel="noopener noreferrer">vk.ru/klkolorit</a>
         <a href="tel:+74752445618">+7 4752 44-56-18</a>
       </div>
@@ -307,7 +304,7 @@
       <div id="modalFormView">
         <span class="mono-tag">ДЕМО // СМЕТА</span>
         <h2 class="modal-title" id="modalTitle">Пример сметы</h2>
-        <p class="modal-subtitle">Выберите город для примера. Это расчёт без вызова замерщика.</p>
+        <p class="modal-subtitle">Город указывается для примера и не влияет на цену. Вызова замерщика не будет.</p>
 
         <div class="modal-calc-summary">
           <span class="mono-tag muted">ВАША СПЕЦИФИКАЦИЯ</span>
@@ -329,14 +326,15 @@
 
       <div id="modalSuccessView" class="modal-success" hidden>
         <span class="mono-tag">ДЕМО // СМЕТА</span>
-        <h2 class="modal-title" tabindex="-1">Ничего не отправлено</h2>
+        <h2 class="modal-title" id="summaryTitle" tabindex="-1">Ничего не отправлено</h2>
         <p class="modal-subtitle">Замер не назначен. Это пример расчёта.</p>
         <div class="modal-calc-summary"><strong id="successMessageText"></strong></div>
+        <button type="button" class="btn btn-primary btn-full" id="editEstimate">Изменить расчёт</button>
         <button type="button" class="btn btn-outline btn-full" id="successCloseBtn">Закрыть</button>
       </div>
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=calc2"></script>
 </body>
 </html>
