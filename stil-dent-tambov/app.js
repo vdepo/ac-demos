@@ -175,10 +175,20 @@ document.addEventListener("DOMContentLoaded", () => {
     if (doctor) state.doctor = doctor.dataset.doctor;
     state.direction = doctor?.dataset.service || direction?.dataset.direction || state.direction;
     showChoices(doctor || direction ? 3 : null);
-    // Re-align direct mobile links after fonts and images settle.
-    if (location.hash === "#booking" && matchMedia("(max-width: 720px)").matches) {
-      window.addEventListener("load", () => {
-        if (location.hash === "#booking") widget.scrollIntoView({ block: "start", behavior: "instant" });
+    // Font swaps can move the anchor after the browser jumps to the fragment.
+    if (location.hash === "#booking") {
+      let interrupted = false;
+      const cancel = () => { interrupted = true; };
+      const events = ["pointerdown", "keydown", "wheel", "touchstart"];
+      events.forEach(type => window.addEventListener(type, cancel, { passive: true }));
+      window.addEventListener("load", async () => {
+        await document.fonts?.ready;
+        requestAnimationFrame(() => {
+          events.forEach(type => window.removeEventListener(type, cancel));
+          if (!interrupted && location.hash === "#booking") {
+            widget.scrollIntoView({ block: "start", behavior: "instant" });
+          }
+        });
       }, { once: true });
     }
   }
