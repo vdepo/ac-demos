@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ТамбовБизнесСтрой · Сколько камня понадобится?</title>
+<meta name="description" content="Демо расчёта декоративного камня в Тамбове. Сравните две серии по количеству упаковок.">
+<meta name="theme-color" content="#f7f4ec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23923f26' d='M1 2h11v7H1zm13 0h5v7h-5zM1 11h5v7H1zm7 0h11v7H8z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-archetype="mineral-sample-ledger">
+<header>
+  <div class="brand"><svg viewBox="0 0 40 30" aria-hidden="true"><path fill="currentColor" d="M0 0h25v8H0zm28 0h12v8H28zM0 11h12v8H0zm15 0h25v8H15zM0 22h25v8H0zm28 0h12v8H28z"/></svg>ТамбовБизнесСтрой</div>
+  <span class="tag">Демо</span>
+</header>
+<main>
+<h1>Декоративный камень <em>в Тамбове</em></h1>
+<p class="intro">Сколько пачек нужно для стены? Выберите серию и укажите площадь без окон и дверей.</p>
+<noscript><p>Пример для стены 5,1 м²: «Старый кирпич» по 0,25 м² — 21 пачка, «Сланец» по 0,5 м² — 11 пачек. Углы указывают отдельно в погонных метрах. Для изменения расчёта включите JavaScript.</p></noscript>
+<section id="calculator" aria-label="Расчёт материала" hidden>
+<div class="gallery" role="group" aria-label="Серия камня">
+  <button type="button" class="tile" aria-pressed="true">
+    <svg class="art" viewBox="0 0 560 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <span class="label"><b>Старый кирпич</b><small>0,25 м² в пачке</small></span>
+  </button>
+  <button type="button" class="tile" aria-pressed="false">
+    <svg class="art" viewBox="0 0 560 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <span class="label"><b>Сланец</b><small>0,5 м² в пачке</small></span>
+  </button>
+</div>
+<div class="caption">Рисунки передают характер кладки, а не точный оттенок.</div>
+<div class="measure">
+  <div class="inputs">
+    <div class="guide"><h2>Размеры стены</h2><button type="button" id="reset">Пример 5,1 м²</button></div>
+    <div class="fields">
+      <label>Площадь стены<span class="control"><input id="area" inputmode="decimal" value="5,1" autocomplete="off" aria-describedby="hint error" required>м²</span></label>
+      <label>Длина углов<span class="control"><input id="edges" inputmode="decimal" placeholder="0" autocomplete="off" aria-describedby="hint error">пог. м</span></label>
+    </div>
+    <p id="hint" class="hint">Если нужны угловые элементы, укажите общую длину углов. В площадь стены их не переводим.</p>
+    <p id="error" role="alert" hidden></p>
+  </div>
+  <div class="result" role="status" aria-atomic="true">
+    <div class="over" id="series"></div>
+    <div class="recap"><b id="packs"></b><span id="coverage"></span></div>
+    <p id="extra"></p>
+  </div>
+</div>
+</section>
+</main>
+<footer>
+  <p><b>Ничего не отправлено.</b> В примере округляем вверх до целых пачек, без запаса на подрезку. Кратность продажи уточните у поставщика.</p>
+  <details><summary>Как проверить расчёт?</summary><p>Разделите площадь под плоский камень на метраж одной пачки. Например, для 5,1 м² «Старого кирпича» нужно 5,1 ÷ 0,25 = 20,4 пачки. Округляем до 21. Это 5,25 м², то есть на 0,15 м² больше указанной площади. Углы считаются отдельно.</p></details>
+</footer>
+<script defer src="app.js"></script>
+</body>
+</html>
