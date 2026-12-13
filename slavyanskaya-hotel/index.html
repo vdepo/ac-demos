@@ -56,7 +56,12 @@
           </div>
         </div>
         <div class="hero-img">
-          <img src="assets/hero.jpg" alt="Уютный номер бутик-отеля Славянская в Тамбове" width="800" height="600">
+          <picture>
+            <source type="image/webp" media="(max-width: 860px)"
+                    srcset="assets/hero-480.webp 480w, assets/hero-800.webp 800w, assets/hero-1152.webp 1152w"
+                    sizes="calc(100vw - 32px)">
+            <img src="assets/hero.jpg" alt="Уютный номер бутик-отеля Славянская в Тамбове" width="1152" height="864" loading="eager" fetchpriority="high">
+          </picture>
         </div>
       </div>
     </section>

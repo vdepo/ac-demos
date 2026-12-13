@@ -1271,6 +1271,24 @@ input {
     padding-inline: 16px;
   }
 
+  .header-inner {
+    gap: 8px;
+  }
+
+  .brand {
+    min-width: 0;
+  }
+
+  .header-actions {
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .header-actions .btn {
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+
   .hero-section {
     padding-block: 24px 40px;
   }

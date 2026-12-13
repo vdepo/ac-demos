@@ -183,13 +183,21 @@
 
         <div class="hero-visual">
           <div class="hero-photo-card">
-            <img
-              src="assets/hero.jpg"
-              alt="Чистый ремонтный бокс автосервиса Навигатор в Мичуринске"
-              class="hero-photo"
-              loading="eager"
-              decoding="async"
-            />
+            <picture>
+              <!-- 16:9 в портретной рамке 4:4.4: object-fit: cover растягивает фото почти до двух ширин. -->
+              <source type="image/webp" media="(max-width: 1024px)"
+                      srcset="assets/hero-896.webp 896w, assets/hero-1344.webp 1344w"
+                      sizes="200vw" />
+              <img
+                src="assets/hero.jpg"
+                alt="Чистый ремонтный бокс автосервиса Навигатор в Мичуринске"
+                class="hero-photo"
+                width="1344" height="756"
+                fetchpriority="high"
+                loading="eager"
+                decoding="async"
+              />
+            </picture>
             <div class="hero-photo-overlay">
               <div class="overlay-stat">
                 <span class="overlay-label">Свободные окна</span>
