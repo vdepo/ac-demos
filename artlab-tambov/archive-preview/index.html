@@ -1,0 +1,79 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>АртЛаб · Архив мастер-классов</title>
+<style>
+:root{--ink:#202d24;--line:#c9bca5;--blue:#292d8b;--red:#aa281d;--serif:Georgia,'Times New Roman',serif;color:var(--ink);background:#faf2de;font:15px -apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box}body{max-width:1070px;margin:auto;padding:0 clamp(16px,4vw,36px)}p,h1,h2{margin:0}header,.toolbar,.hero,.options,article,.tags,.meta{display:flex;align-items:center;justify-content:space-between}
+button,select,summary{font:inherit;cursor:pointer;background:none;color:var(--blue);border:none;min-height:44px;padding:0}button:hover,summary:hover{text-decoration:underline}button:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--red);outline-offset:2px}button[aria-pressed=true]{color:var(--red)}
+header{border-bottom:2px solid var(--ink);height:68px}header b{font:bold 29px var(--serif);letter-spacing:-.05em}header small,.meta,.tags,footer{font-weight:600;letter-spacing:.13em;text-transform:uppercase;font-size:11px}
+.hero{padding:42px 0 34px;border-bottom:1px solid var(--ink);align-items:end}
+.meta{gap:12px;justify-content:start}.meta i{height:1px;background:var(--ink);width:38px}
+h1{font:normal clamp(67px,9vw,104px)/1.07 var(--serif);letter-spacing:-.065em;margin:10px 0 4px -.035em;color:var(--blue)}h1 em{color:var(--red)}
+.note{font:italic 22px/1.26 var(--serif);padding:0 0 10px 20px}
+.toolbar{gap:10px;font-size:14px}.toolbar>div{display:flex;gap:22px;align-items:center}.toolbar span{font-variant-numeric:tabular-nums}
+summary{display:flex;align-items:center;gap:6px;list-style:none}summary::-webkit-details-marker{display:none}summary:before{content:'+';font-size:21px;font-weight:300}details[open] summary:before{content:'−'}
+.controls{position:relative;padding:6px 0}details[open] .options{position:absolute;top:56px;left:0;right:0;height:85px;gap:16px;justify-content:start;align-items:end;padding-bottom:14px}.controls:has(details[open]){padding-bottom:91px}
+label{display:flex;flex-direction:column;flex:1;gap:4px;font-size:13px;min-width:0}select{font-size:15px;border-bottom:1px solid var(--line);border-radius:0;max-width:100%;min-width:0}
+article{border-top:1px solid var(--line);gap:24px;padding:24px 0}article:first-child{border-color:var(--ink)}.date{display:flex;width:158px;gap:18px;align-items:center}.date strong{font:normal 65px/1 var(--serif);letter-spacing:-.055em;color:var(--red);min-width:68px}.date span{font-size:14px;line-height:1.55}.name{flex:1}.name h2{font:normal clamp(25px,2.7vw,34px)/1.12 var(--serif);letter-spacing:-.035em}.name p{margin-top:7px;line-height:1.4;font-size:14px;color:#4b544d}.ask{font-size:14px}.save{min-width:44px;font-size:22px}.save svg{width:16px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}.save[aria-pressed=true] svg{fill:currentColor}
+footer{padding:25px 0;border-top:1px solid;letter-spacing:.04em;line-height:1.5;text-transform:none;font-weight:400;font-size:13px}dialog{background:#fffaf0;color:var(--ink);border:1px solid;padding:25px;width:min(88%,440px);font:23px/1.4 var(--serif)}dialog button,dialog small{display:block;font:14px/1.4 -apple-system,sans-serif;margin-top:18px}dialog::backdrop{background:#202d2470}.empty{padding:30px 0;border-top:1px solid}
+@media(max-width:750px){
+header{height:56px}header b{font-size:24px}header small,.meta{font-size:10px}.hero{display:block;padding:28px 0 21px}h1{font-size:clamp(46px,15.5vw,80px);margin:12px 0 9px;white-space:nowrap}h1.long{white-space:normal;font-size:clamp(46px,13vw,68px)}.note{padding:0;font-size:18px}.note br{display:none}@media(max-width:350px){.note{font-size:15px}}
+.toolbar{font-size:13px}.toolbar>div{gap:10px}.toolbar span{display:none}details[open] .options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:auto;gap:9px 18px}.controls:has(details[open]){padding-bottom:224px}
+article{display:grid;grid-template-columns:57px 1fr 30px;gap:5px 12px;align-items:start;padding:17px 0 6px}.date{display:block;width:auto;grid-row:span 2}.date strong{font-size:40px;display:block;min-width:auto}.date span{font-size:12px;line-height:1.4;display:block;margin-top:4px}.name h2{font-size:23px}.name p{font-size:13px;margin-top:5px}.save{grid-column:3;grid-row:1;min-width:40px;margin:-8px 0 0 -7px}.ask{grid-column:2/4;text-align:left;font-size:13px}.save svg{width:14px}
+}
+</style>
+<header><b>АртЛаб</b><small>Тамбов · Демо</small></header>
+<main><section class="hero"><div><div class="meta">Архив <i></i><span id="year"></span><select hidden id="month" aria-label="Месяц архива"></select></div>
+<h1>Афиша <em id="title"></em></h1></div><p class="note"><span id="total"></span> <span id="plural">мастер-классов</span>.<br> Запись закрыта.</p></section>
+<div class="controls"><div class="toolbar"><div><details><summary>Фильтры</summary><div class="options">
+<label>Для кого<select id="age"><option value="">Все</option><option value="7">7–9 лет</option><option value="10">10–17 лет</option><option value="18">Взрослые</option></select></label>
+<label>Дни<select id="day"><option value="">Все дни</option><option value="0">Будни</option><option value="1">Сб, вс</option></select></label>
+<label>Техника<select id="tech"><option value="">Все техники</option></select></label>
+<label>Дата<select id="date"><option value="">Любая дата</option></select></label>
+<label>Начало<select id="time"><option value="">Любое время</option></select></label></div></details><button id="clear" hidden>Сбросить</button><span id="count" aria-live="polite"></span></div>
+<button id="saved" aria-pressed="false">Избранное (0)</button></div></div>
+<div id="list"></div></main>
+<footer>Независимый макет, не официальный сайт школы. Источник: июньские афиши АртЛаб в Тамбове.</footer>
+<dialog><p id="question"></p><small>Пример вопроса. Ничего не отправлено.</small><button onclick="this.parentNode.close()">Закрыть</button></dialog>
+<script>
+const archive={'2026-06':[
+[10,'12:00','Летний пикник',7,['Акрил']],
+[12,'14:00','Разноцветные горы',7,['Акрил']],
+[13,'17:00','Бабочка',18,['Текстурная паста','Акрил','Поталь']],
+[14,'12:00','Тропики',10,['Масло']],
+[14,'17:00','Лилии',18,['Акрил','Текстурная паста']],
+[17,'12:00','Рисование на спиле',7,['Акрил']],
+[20,'17:00','Пение китов',18,['Текстурная паста','Акрил','Поталь']],
+[21,'12:00','Кролик',7,['Акрил']],
+[24,'12:00','Флюид-арт',7,['Жидкий акрил']]
+]}, $=id=>document.getElementById(id), selected=new Set();
+let onlySaved=false;
+const keys=['age','day','tech','date','time'],months=Object.keys(archive).filter(m=>archive[m].length).sort().reverse();
+const local=(m,d,options)=>new Date(m+'-'+String(d).padStart(2,'0')+'T12:00:00').toLocaleDateString('ru-RU',options);
+months.forEach(m=>$('month').add(new Option(local(m,1,{month:'long',year:'numeric'}),m)));
+$('month').hidden=months.length<2;$('year').hidden=months.length>1;
+function refresh(){
+ const m=$('month').value,lessons=archive[m],name=local(m,1,{day:'numeric',month:'long'}).slice(2);
+ $('title').textContent=name;$('year').textContent=m.slice(0,4);$('title').parentElement.classList.toggle('long',name.length>4);
+ $('total').textContent=lessons.length;$('plural').textContent='мастер-класс'+({one:'',few:'а',many:'ов'})[new Intl.PluralRules('ru').select(lessons.length)];
+ const fill=(id,a,fmt=x=>x)=>{const s=$(id),v=s.value;s.options.length=1;new Set(a).forEach(item=>s.add(new Option(fmt(item),item)));s.value=v;if(s.selectedIndex<0)s.selectedIndex=0};
+ $('date').value='';fill('date',lessons.map(a=>a[0]),x=>x+' '+name);fill('time',lessons.map(a=>a[1]).sort());fill('tech',lessons.flatMap(a=>a[4]));render()
+}
+function render(){
+ const m=$('month').value,lessons=archive[m],list=$('list'), [a,w,t,d,h]=keys.map(k=>$(k).value);
+ list.replaceChildren();let n=0;
+ lessons.forEach(([date,time,title,age,media],index)=>{
+ const key=m+':'+index,weekday=local(m,date,{weekday:'short'}),weekend=['сб','вс'].includes(weekday);
+ if(onlySaved&&!selected.has(key)||a&&(a==18?age!==18:age>+a)||w&&+w!==+weekend||t&&!media.includes(t)||d&&d!=date||h&&h!==time)return;
+ n++;
+ const item=document.createElement('article');
+ item.innerHTML='<div class="date"><strong>'+date+'</strong><span>'+weekday.toUpperCase()+'<br>'+time+'</span></div><div class="name"><h2>'+title+'</h2><p>'+(age===18?'Взрослые':age+'+')+' · '+media.join(', ')+'</p></div><button class="ask">Узнать о повторе ↗</button><button class="save" aria-pressed="'+selected.has(key)+'" aria-label="В избранное: '+title+'"><svg viewBox="0 0 16 20" aria-hidden="true"><path d="M2 2H14V18L8 14L2 18Z"/></svg></button>';
+ item.querySelector('.save').onclick=()=>{selected.has(key)?selected.delete(key):selected.add(key);render()};
+ item.querySelector('.ask').onclick=()=>{$('question').textContent='Здравствуйте! Планируете повторить мастер-класс «'+title+'» из архива? Когда и сколько будет стоить занятие?';document.querySelector('dialog').showModal()};
+ list.append(item)
+ });
+ $('count').textContent=n+' из '+lessons.length;$('clear').hidden=!keys.some(k=>$(k).value);
+ $('saved').setAttribute('aria-pressed',String(onlySaved));$('saved').textContent=(onlySaved?'К афише':'Избранное')+' ('+[...selected].filter(k=>k.startsWith(m)).length+')';
+ if(!n){const p=document.createElement('p');p.className='empty';p.textContent=onlySaved?'Нет избранных занятий для этой подборки.':'Нет подходящих занятий. Измените фильтры.';list.append(p)}
+}
+$('clear').onclick=()=>{keys.forEach(k=>$(k).value='');render()};$('saved').onclick=()=>{onlySaved=!onlySaved;render()};$('month').onchange=refresh;keys.forEach(k=>$(k).onchange=render);refresh()
+</script></html>
