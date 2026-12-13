@@ -15,13 +15,10 @@
   <meta property="og:image" content="https://vdepo.github.io/ac-demos/sozvezdie-tambov/assets/wide.webp">
   <meta property="og:image:alt" content="Светлая гостиная с натяжным потолком и магнитным треком">
   <link rel="icon" href="./assets/star.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../_shared/base.css?v=2">
-  <link rel="stylesheet" href="./styles.css?v=2">
+  <link rel="stylesheet" href="./styles.css?v=3">
   <script defer src="../_shared/core.js?v=2"></script>
-  <script defer src="./app.js?v=2"></script>
+  <script defer src="./app.js?v=3"></script>
 </head>
 <body data-archetype="editorial-atelier-ceilings">
   <header class="site-header">
@@ -49,7 +46,7 @@
         <div class="hero-copy">
           <span class="atelier-tag">Демо · Без отправки заявки</span>
           <h1 id="heroTitle">Натяжные потолки <em>в Тамбове</em></h1>
-          <p class="hero-lead">Тёплый архитектурный свет, ровное матовое полотно и аккуратные узлы примыкания. Соберите условную смету и примерьте удобное окно замера за 30 секунд.</p>
+          <p class="hero-lead">Сравните три варианта отделки, добавьте свет и посмотрите, как меняется смета.</p>
           <div class="hero-actions">
             <a class="btn-indigo" href="#calc-section">Рассчитать стоимость <span aria-hidden="true">→</span></a>
             <a class="btn-ghost" href="#solutions">Смотреть 3 решения</a>
@@ -60,7 +57,7 @@
               <dd>вставка, теневой, скрытый карниз</dd>
             </div>
             <div>
-              <dt>От 5 до 500 м²</dt>
+              <dt>5–500 м²</dt>
               <dd>мгновенный пересчёт сметы</dd>
             </div>
           </dl>
@@ -69,7 +66,7 @@
         <figure class="hero-visual">
           <div class="hero-frame">
             <!-- Original AI interior visualization for this demo, 2026-12-13. Not client photography. -->
-            <img src="./assets/wide.webp" alt="Светлая гостиная с натяжным потолком, точечным освещением и чёрным магнитным треком" width="1600" height="900" fetchpriority="high">
+            <img data-scene="600" class="on" src="./assets/wide.webp" alt="Светлая гостиная с натяжным потолком, точечным освещением и чёрным магнитным треком" width="1600" height="900" fetchpriority="high">
           </div>
           <figcaption>Визуализация примера решения, не фотография объекта «Созвездия»</figcaption>
         </figure>
@@ -89,6 +86,7 @@
         <div class="solutions-grid">
           <article class="sol-card" data-profile="600">
             <div class="sol-media">
+              <span class="active-label" aria-hidden="true">✓ В расчёте</span>
               <img src="./assets/wide.webp" alt="Светлая гостиная с классическим матовым потолком и трековым светом" width="1600" height="900" loading="lazy">
             </div>
             <div class="sol-body">
@@ -105,6 +103,7 @@
           <article class="sol-card" data-profile="800">
             <div class="sol-media">
               <!-- Original AI interior visualization for this demo, 2026-12-13. Not client photography. -->
+              <span class="active-label" aria-hidden="true">✓ В расчёте</span>
               <img src="./assets/shadow-edge.webp" alt="Спальня с матовым потолком и узким чёрным теневым зазором по периметру стен" width="1440" height="810" loading="lazy">
             </div>
             <div class="sol-body">
@@ -121,6 +120,7 @@
           <article class="sol-card" data-profile="1050">
             <div class="sol-media">
               <!-- Original AI interior visualization for this demo, 2026-12-13. Not client photography. -->
+              <span class="active-label" aria-hidden="true">✓ В расчёте</span>
               <img src="./assets/hidden-curtain.webp" alt="Гостиная со скрытой нишей для штор и тёплой подсветкой вдоль окна" width="1440" height="810" loading="lazy">
             </div>
             <div class="sol-body">
@@ -163,6 +163,10 @@
               </div>
               <input class="area-input" type="text" inputmode="decimal" id="area" value="18" autocomplete="off" aria-describedby="range error">
               <p id="error" role="alert"></p>
+              <input id="areaSlider" type="range" min="5" max="120" step="1" value="18"
+                     aria-label="Быстрый выбор площади в квадратных метрах" aria-describedby="sliderHint">
+              <div class="scale" aria-hidden="true"><span>5 м²</span><span>120 м²</span></div>
+              <small id="sliderHint">Ползунок до 120 м². Точное значение введите в поле выше.</small>
             </div>
 
             <fieldset class="field-block">
@@ -214,6 +218,7 @@
             <div class="sheet-total" aria-live="polite" aria-atomic="true">
               <span id="formula">18 м² × 600 ₽ + 4 × 350 ₽</span>
               <strong id="price">12 200 ₽</strong>
+              <p class="per-meter"><span>Итого за 1 м² с учётом света</span> <b id="perMeter"></b></p>
             </div>
 
             <button type="button" class="btn-indigo sheet-cta" id="pick" aria-expanded="false" aria-controls="schedule">

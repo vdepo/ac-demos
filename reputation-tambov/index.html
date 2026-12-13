@@ -15,13 +15,10 @@
   <meta property="og:image" content="https://vdepo.github.io/ac-demos/reputation-tambov/assets/lines.webp">
   <meta property="og:image:alt" content="Визуализация интерьера со световыми линиями на потолке">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%230E0F11'/%3E%3Cpath d='M7 16 20 8l13 8-13 8zm0 7 13 8 13-8' fill='none' stroke='%23E2B872' stroke-width='2.6' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../_shared/base.css?v=2">
-  <link rel="stylesheet" href="./styles.css?v=2">
+  <link rel="stylesheet" href="./styles.css?v=3">
   <script defer src="../_shared/core.js?v=2"></script>
-  <script defer src="./app.js?v=2"></script>
+  <script defer src="./app.js?v=3"></script>
 </head>
 <body data-archetype="dark-gallery-showroom">
   <header class="mast">
@@ -53,14 +50,19 @@
             <span class="demo-pill">Демо · Без отправки заявки</span>
             <h1 id="heroTitle">Натяжные потолки <span class="accent-word">в Тамбове</span></h1>
           </div>
-          <p class="hero-lead">Архитектурные профили и встроенный свет. Переключайте решения на экране и сразу смотрите условную смету под свою комнату.</p>
+          <p class="hero-lead">Архитектурные профили и встроенный свет. Сравните четыре решения и посмотрите пример сметы для своей комнаты.</p>
         </div>
 
-        <div class="stage-grid">
+        <div class="stage-grid" id="stage">
           <figure class="stage-viewport">
             <div class="stage-frame">
               <img id="stageImg" src="./assets/shadow.webp" width="1200" height="900" alt="Визуализация узкого теневого зазора между стеной и потолком" fetchpriority="high">
-              <span class="stage-index" id="stageIndex" aria-hidden="true">01 / 04</span>
+              <div class="stage-nav" hidden>
+                <button type="button" class="arrow" data-step="-1" aria-label="Предыдущий вариант">←</button>
+                <span id="stageIndex" class="stage-index" aria-live="polite" aria-atomic="true">01 / 04</span>
+                <button type="button" class="arrow" data-step="1" aria-label="Следующий вариант">→</button>
+              </div>
+              <div class="stage-track" aria-hidden="true" hidden><span id="stageProgress"></span></div>
             </div>
             <figcaption class="stage-bar">
               <div>
@@ -72,8 +74,9 @@
           </figure>
 
           <div class="stage-rail">
-            <div class="rail-label">Выберите сценарий потолка</div>
-            <div class="rail-list" id="stageList" role="radiogroup" aria-label="Сценарии потолка">
+            <noscript>Все четыре варианта с описаниями и условными ставками есть в галерее ниже.</noscript>
+            <div class="rail-label" hidden>Выберите сценарий потолка</div>
+            <div class="rail-list" id="stageList" hidden role="radiogroup" aria-label="Сценарии потолка">
               <button type="button" class="rail-item is-active" role="radio" aria-checked="true" data-style="shadow">
                 <span class="rail-num">01</span>
                 <span class="rail-info">
@@ -108,7 +111,7 @@
               </button>
             </div>
             <div class="rail-foot">
-              <a class="cta-amber" href="#calc-section">Рассчитать под вашу площадь <span aria-hidden="true">→</span></a>
+              <a class="cta-amber" href="#calc-section"><span id="calcLinkLabel">К примеру расчёта</span> <span aria-hidden="true">→</span></a>
               <p class="honest-note">Визуализации примеров решений, не фото объектов Reputation.</p>
             </div>
           </div>
@@ -123,12 +126,17 @@
             <span class="sec-kicker">01 · Галерея решений</span>
             <h2 id="galleryTitle">Четыре архитектуры потолка</h2>
           </div>
-          <p class="sec-note">Клик по карточке подставит выбранный тип потолка в калькулятор ниже.</p>
+          <p class="sec-note">Визуализации интерьеров, не фотографии объектов Reputation. Все ставки условные.</p>
         </div>
 
         <div class="bento-gallery" id="bentoGallery">
           <article class="work-card is-wide is-selected" data-style="shadow">
             <div class="work-media">
+              <button type="button" class="work-zoom" data-zoom="shadow" aria-label="Увеличить: Теневой профиль" aria-haspopup="dialog" aria-controls="lightbox" hidden>
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3h5v5M17 3l-6 6M8 17H3v-5m0 5 6-6"/>
+                </svg> Увеличить
+              </button>
               <img src="./assets/shadow.webp" width="1200" height="900" alt="Спальня с матовым потолком и узким теневым зазором вдоль стен" loading="lazy">
             </div>
             <div class="work-body">
@@ -144,6 +152,11 @@
 
           <article class="work-card" data-style="lines">
             <div class="work-media">
+              <button type="button" class="work-zoom" data-zoom="lines" aria-label="Увеличить: Световые линии" aria-haspopup="dialog" aria-controls="lightbox" hidden>
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3h5v5M17 3l-6 6M8 17H3v-5m0 5 6-6"/>
+                </svg> Увеличить
+              </button>
               <img src="./assets/lines.webp" width="1200" height="900" alt="Кухня-гостиная со встроенными световыми линиями в плоскости потолка" loading="lazy">
             </div>
             <div class="work-body">
@@ -159,6 +172,11 @@
 
           <article class="work-card" data-style="floating">
             <div class="work-media">
+              <button type="button" class="work-zoom" data-zoom="floating" aria-label="Увеличить: Парящий потолок" aria-haspopup="dialog" aria-controls="lightbox" hidden>
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3h5v5M17 3l-6 6M8 17H3v-5m0 5 6-6"/>
+                </svg> Увеличить
+              </button>
               <img src="./assets/floating.webp" width="1200" height="900" alt="Гостиная с парящим потолком и тёплой контурной подсветкой по периметру" loading="lazy">
             </div>
             <div class="work-body">
@@ -174,6 +192,11 @@
 
           <article class="work-card is-wide" data-style="classic">
             <div class="work-media">
+              <button type="button" class="work-zoom" data-zoom="classic" aria-label="Увеличить: Классика" aria-haspopup="dialog" aria-controls="lightbox" hidden>
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3h5v5M17 3l-6 6M8 17H3v-5m0 5 6-6"/>
+                </svg> Увеличить
+              </button>
               <img src="./assets/classic.webp" width="1200" height="900" alt="Светлая столовая с классическим матовым потолком и минималистичной люстрой" loading="lazy">
             </div>
             <div class="work-body">
@@ -196,7 +219,7 @@
           <div class="calc-top">
             <div>
               <span class="sec-kicker">02 · Калькулятор · Демо</span>
-              <h2 id="calcTitle">Пример расчёта сметы</h2>
+              <h2 id="calcTitle" tabindex="-1">Пример расчёта сметы</h2>
             </div>
             <p class="calc-disclaimer">Условные расценки для демонстрации, не прайс Reputation. Заявка не отправляется.</p>
           </div>
@@ -246,7 +269,12 @@
                     <button type="button" value="6" aria-pressed="false">6 шт.</button>
                     <button type="button" value="8" aria-pressed="false">8 шт.</button>
                   </div>
-                  <small class="field-hint">Для примера расчёта. В проекте можно добавить треки и скрытый карниз.</small>
+                  <button type="button" class="cornice" id="corniceToggle" value="3500" aria-pressed="false" aria-describedby="corniceHint">
+                    <span class="switch" aria-hidden="true"></span>
+                    <span>Скрытый карниз</span>
+                    <span class="cornice-rate">+3 500 ₽</span>
+                  </button>
+                  <small class="field-hint" id="corniceHint">Условная доплата за один карниз на комнату.</small>
                 </div>
               </div>
             </div>
@@ -269,7 +297,7 @@
           <noscript>
             <div class="noscript-box">
               <p><strong>Пример расчёта (демо):</strong> Теневой профиль · 20 м² × 1 100 ₽ + 4 светильника × 350 ₽ = <strong>23 400 ₽</strong>. Ничего не отправлено.</p>
-              <p>Включите JavaScript, чтобы менять тип потолка, площадь и количество светильников.</p>
+              <p>Скрытый карниз в примере не учтён. Условная доплата за него: 3 500 ₽. Для пересчёта включите JavaScript.</p>
             </div>
           </noscript>
         </div>
@@ -283,11 +311,12 @@
             <span class="sec-kicker">03 · Техническое сравнение</span>
             <h2 id="compareTitle">Чем отличаются профили</h2>
           </div>
-          <p class="sec-note">Краткая шпаргалка перед замером: высота опускания, свет и условная ставка.</p>
+          <p class="sec-note">Примерные параметры для сравнения. Высота опускания и схема света зависят от проекта.</p>
         </div>
 
         <div class="compare-grid">
-          <div class="compare-card">
+          <div class="compare-card" data-style="shadow">
+            <span class="choice-badge" hidden>Ваш выбор</span>
             <span class="compare-num">01</span>
             <h3>Теневой профиль</h3>
             <dl>
@@ -297,7 +326,8 @@
               <div><dt>Условная ставка</dt><dd>1 100 ₽/м²</dd></div>
             </dl>
           </div>
-          <div class="compare-card">
+          <div class="compare-card" data-style="lines">
+            <span class="choice-badge" hidden>Ваш выбор</span>
             <span class="compare-num">02</span>
             <h3>Световые линии</h3>
             <dl>
@@ -307,7 +337,8 @@
               <div><dt>Условная ставка</dt><dd>1 500 ₽/м²</dd></div>
             </dl>
           </div>
-          <div class="compare-card">
+          <div class="compare-card" data-style="floating">
+            <span class="choice-badge" hidden>Ваш выбор</span>
             <span class="compare-num">03</span>
             <h3>Парящий потолок</h3>
             <dl>
@@ -317,7 +348,8 @@
               <div><dt>Условная ставка</dt><dd>1 300 ₽/м²</dd></div>
             </dl>
           </div>
-          <div class="compare-card">
+          <div class="compare-card" data-style="classic">
+            <span class="choice-badge" hidden>Ваш выбор</span>
             <span class="compare-num">04</span>
             <h3>Классика</h3>
             <dl>
@@ -331,6 +363,27 @@
       </div>
     </section>
   </main>
+
+  <dialog id="lightbox" class="lightbox" aria-labelledby="viewerTitle" aria-describedby="viewerDesc">
+    <div class="lightbox-shell">
+      <div class="lightbox-tools">
+        <div class="viewer-steps">
+          <button type="button" class="arrow" data-step="-1" aria-label="Предыдущая визуализация">←</button>
+          <span id="viewerIndex"></span>
+          <button type="button" class="arrow" data-step="1" aria-label="Следующая визуализация">→</button>
+        </div>
+        <button type="button" id="viewerClose" aria-label="Закрыть" autofocus>×</button>
+      </div>
+      <img id="viewerImg" src="./assets/shadow.webp" width="1200" height="900" alt="Визуализация потолка с теневым профилем">
+      <div class="viewer-info">
+        <span class="sec-kicker">Демо · Визуализация</span>
+        <h2 id="viewerTitle" aria-live="polite" aria-atomic="true"></h2>
+        <p id="viewerDesc"></p>
+        <div id="viewerSpecs"></div>
+        <button type="button" class="cta-amber" id="viewerPick">Рассчитать этот вариант <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </dialog>
 
   <footer class="contacts" aria-labelledby="contactTitle">
     <div class="wrap contacts-inner">

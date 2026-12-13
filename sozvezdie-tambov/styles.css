@@ -941,3 +941,131 @@ button[aria-pressed="true"],
     transition: none;
   }
 }
+
+/* Atelier: a warm backdrop without remote fonts or raster effects. */
+.hero {
+  background: radial-gradient(ellipse at 74% 40%, #ecd7ad73, transparent 56%), var(--bg);
+}
+.hero-frame, .estimate-sheet { position: relative; }
+.hero-frame::after, .estimate-sheet::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  pointer-events: none;
+  border: 1px solid #fff9e694;
+  border-radius: 15px;
+  z-index: 3;
+}
+.estimate-sheet::after { border-color: #9a6f2e38; }
+.hero-frame { isolation: isolate; aspect-ratio: 16 / 10; }
+.hero-frame img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0s 320ms;
+}
+.hero-frame img.outgoing { z-index: 1; }
+.hero-frame img.on {
+  z-index: 2;
+  opacity: 1;
+  transition: opacity 300ms ease;
+}
+@starting-style {
+  .hero-frame img.on:not(:first-child) { opacity: 0; }
+}
+.sol-media { position: relative; }
+.active-label {
+  display: none;
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  left: 14px;
+  padding: 6px 12px;
+  background: #fffaf1;
+  color: #704b15;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.sol-card.is-active .active-label { display: block; }
+.sol-card { transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease; position: relative; }
+.sol-card:focus-within, .sol-card.is-active {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 30px -8px #88592140;
+}
+.sol-btn::after { position: absolute; inset: 0; content: ""; z-index: 2; }
+.sol-btn { min-height: 44px; }
+@media (hover:hover) {
+  .sol-card:hover { transform: translateY(-4px); box-shadow: 0 16px 30px -8px #88592140; }
+}
+#areaSlider {
+  margin: 0;
+  width: 100%;
+  height: 44px;
+  display: block;
+  appearance: none;
+  -webkit-appearance: none;
+  accent-color: var(--brass);
+  cursor: pointer;
+  background: linear-gradient(to right, var(--brass) var(--pos), var(--border) var(--pos))
+              center / calc(100% - 22px) 5px no-repeat;
+}
+#areaSlider::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  background: var(--brass);
+  border: 3px solid white;
+  box-shadow: 0 0 0 1px var(--brass);
+  border-radius: 50%;
+}
+#areaSlider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: var(--brass);
+  border: 3px solid white;
+  box-shadow: 0 0 0 1px var(--brass);
+  border-radius: 50%;
+}
+.scale { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; }
+#sliderHint { display: block; margin-top: 5px; font-size: 13px; color: var(--muted); }
+.per-meter {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  column-gap: 8px;
+  font-size: 14px;
+  padding-top: 13px;
+  color: #80591f;
+  font-weight: 500;
+}
+.per-meter b { white-space: nowrap; font-variant-numeric: tabular-nums; }
+#top, #calc, main section[id], footer, #scheduleTitle, .demo-result { scroll-margin-top: 92px; }
+@media (min-width:1021px) {
+  .estimate-sheet:not(:has(#pick[aria-expanded=true])) { position: sticky; top: 96px; }
+}
+@media (max-width:720px) {
+  .hero { padding-block: 20px 34px; }
+  .hero-grid { gap: 18px; }
+  .hero-copy { display: contents; }
+  .atelier-tag { justify-self: start; }
+  h1 { margin-top: -6px; font-size: clamp(36px,10.7vw,50px); }
+  .hero-lead { margin: 0; line-height: 1.45; }
+  .hero-actions { margin: 0; gap: 8px; }
+  .hero-actions a { width: 100%; min-height: 46px; }
+  .hero-visual { grid-row: 5; }
+  .hero-visual figcaption { text-align: left; }
+  .hero-facts { margin: 0; padding-top: 15px; }
+  .hero-facts dt { font-size: 22px; }
+  #price { font-size: clamp(29px,8.6vw,38px); }
+  .sheet-rows > div { flex-wrap: wrap; gap: 3px 8px; }
+  .sheet-head { flex-wrap: wrap; gap: 6px; }
+  .sheet-cta { padding-inline: 8px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior: auto; }
+  .sol-card, .hero-frame img, .hero-frame img.on, .sol-media img, .sol-btn, .field-block button, .schedule-box button, .hero-actions a { transition: none; }
+  .sol-card:hover, .sol-card.is-active, .sol-card:focus-within, .sol-card:hover .sol-media img { transform: none; }
+}
