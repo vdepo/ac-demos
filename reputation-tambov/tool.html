@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>Список для замера · Reputation · Демо</title>
+  <meta name="description" content="Многокомнатный сборщик замера натяжных потолков: выбор варианта по комнатам, живой подсчёт суммарной площади и вопросы мастеру. Без отправки заявок.">
+  
+  <meta property="og:title" content="Список для замера · Reputation · Демо">
+  <meta property="og:description" content="Выбор оформления по комнатам и подсчёт общей площади. Без запроса телефона и отправки заявок.">
+  <meta property="og:image" content="https://vdepo.github.io/ac-demos/reputation-tambov/assets/lines.svg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23141312' stroke='%23D8B98A' stroke-width='1.5'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' text-anchor='middle' fill='%23D8B98A' font-size='21'%3ER%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Golos+Text:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../_shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="../_shared/core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-archetype="ceiling-room-filmstrip">
+  <header class="site-header">
+    <div class="frame bar">
+      <a class="brand" href="index.html">Reputation <span class="brand-badge">Демо</span></a>
+      <nav class="site-nav" aria-label="Основное меню">
+        <a href="index.html">Обзор</a>
+        <a href="solutions.html">Варианты</a>
+        <a href="tool.html" aria-current="page">Проект</a>
+      </nav>
+      <a class="header-phone" href="tel:+79202307469">+7 920 230-74-69</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="frame">
+        <span class="kicker">Сборщик замера · До 6 помещений</span>
+        <h1>Список <em>по комнатам</em></h1>
+        <p class="lead">Укажите примерную площадь и вариант потолка для каждого помещения — общая площадь и перечень вопросов к мастеру соберутся автоматически.</p>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <div class="frame">
+        <noscript>
+          <div class="noscript-box">
+            <p><strong>JavaScript отключён.</strong> Вы всё равно можете подготовиться к замеру: запишите площадь каждой комнаты и выбранный вариант со страницы <a class="text-link" href="solutions.html">«Варианты»</a>, сложите площади и уточните у мастера стоимость полотна, профиля и света по отдельности.</p>
+          </div>
+        </noscript>
+
+        <div class="preset-bar" id="preset-bar" hidden>
+          <span class="preset-label">Быстрый старт:</span>
+          <button type="button" class="preset-btn" data-preset="two">2 комнаты · 32 м²</button>
+          <button type="button" class="preset-btn" data-preset="flat">Квартира (4 комнаты) · 58 м²</button>
+          <button type="button" class="preset-btn" data-preset="reset">Сбросить к 1 комнате</button>
+        </div>
+
+        <div class="work" hidden>
+          <div class="builder-col">
+            <div id="rooms"></div>
+            <div class="builder-footer">
+              <button type="button" class="add-btn" id="add">+ Добавить комнату</button>
+              <span class="rooms-counter" id="rooms-counter">1 из 6 помещений</span>
+            </div>
+            <a class="text-link" href="solutions.html">← Вернуться к сравнению систем</a>
+          </div>
+
+          <aside class="summary-panel" aria-live="polite" aria-atomic="false">
+            <div class="summary-head">
+              <h2>Для замерщика</h2>
+              <span class="summary-count" id="room-count">1 помещение</span>
+            </div>
+
+            <div class="summary-total-row">
+              <span class="summary-total-label">Суммарная площадь</span>
+              <strong class="summary-total" id="total">20 м²</strong>
+            </div>
+
+            <div class="breakdown-chips" id="breakdown" aria-label="Разбивка площади по вариантам потолка"></div>
+
+            <ol class="summary-list" id="list"></ol>
+
+            <div class="summary-actions">
+              <button type="button" class="btn-brass" id="copy-list">Скопировать список</button>
+              <button type="button" class="btn-ghost" id="print-list">Печать</button>
+            </div>
+            <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+
+            <p class="demo-disclaimer">Демо. Ничего не отправлено. Это не смета — точную стоимость полотна, профиля и света уточните после замера.</p>
+          </aside>
+        </div>
+
+        <template id="row">
+          <fieldset class="room-card">
+            <div class="room-card-head">
+              <legend></legend>
+              <button class="remove" type="button">Убрать</button>
+            </div>
+            <div class="fields">
+              <label class="field-label">
+                Помещение
+                <select class="room">
+                  <option>Гостиная</option>
+                  <option>Спальня</option>
+                  <option>Кухня</option>
+                  <option>Прихожая</option>
+                  <option>Детская</option>
+                  <option>Ванная</option>
+                  <option>Кабинет</option>
+                </select>
+              </label>
+              <label class="field-label">
+                Площадь, м²
+                <div class="area-control">
+                  <button type="button" class="area-step" data-delta="-1" aria-label="Уменьшить площадь на 1 м²">−</button>
+                  <select class="area" aria-label="Площадь комнаты в квадратных метрах"></select>
+                  <button type="button" class="area-step" data-delta="1" aria-label="Увеличить площадь на 1 м²">+</button>
+                </div>
+              </label>
+            </div>
+            <label class="field-label">
+              Вариант потолка
+              <select class="type">
+                <option value="lines" data-note="Где будет блок питания и как к нему добраться после установки?">Световые линии</option>
+                <option value="shadow" data-note="Как будет выглядеть зазор возле углов и встроенных шкафов?">Теневой профиль</option>
+                <option value="floating" data-note="Можно ли включать подсветку независимо от основного света?">Парящий потолок</option>
+                <option value="classic" data-note="Нужно ли заранее выбрать светильник и передать его размеры?">Классика</option>
+              </select>
+            </label>
+            <p class="room-hint"></p>
+          </fieldset>
+        </template>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="frame end">
+      <div>
+        <strong>Reputation</strong>
+        <p>Тамбов · натяжные потолки</p>
+        <a href="tel:+79202307469">+7 920 230-74-69</a>
+      </div>
+      <div>
+        <p>Телефон из исходного макета.<br>Актуальность требует проверки.</p>
+      </div>
+      <div>
+        <p>Демонстрационная версия · Ничего не отправляется</p>
+        <a href="index.html">Вернуться к обзору →</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <meta name="format-detection" content="telephone=no">
+  <title>Окна и балконы в Тамбове · Сфера · Демо</title>
+  <meta name="description" content="Окна ПВХ и остекление балконов в Тамбове. Эскиз с открыванием створок, выбор помещения и список вопросов замерщику без точных размеров.">
+  <meta property="og:title" content="Окна и балконы в Тамбове · Сфера · Демо">
+  <meta property="og:description" content="Окна ПВХ и остекление балконов в Тамбове. Эскиз с открыванием створок и список вопросов до замера.">
+  <meta property="og:image" content="https://vdepo.github.io/ac-demos/sfera-okna/cover.svg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap">
+  <link rel="stylesheet" href="../_shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="../_shared/core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-archetype="woodland-window-sash">
+  <a class="skip-main" href="#main">К содержанию</a>
+
+  <header class="site-header">
+    <div class="wrap mast">
+      <a class="brand" href="index.html">
+        <img src="favicon.svg" alt="Знак демо-сайта Сфера" width="34" height="34">
+        <span>Сфера</span>
+      </a>
+      <span class="demo-pill">Демо · неофициальный сайт</span>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="index.html" aria-current="page">Главная</a>
+        <a href="catalog.html">Окна и двери</a>
+        <a href="tool.html">План замера</a>
+      </nav>
+      <a class="header-phone" href="tel:+74752435004">+7 (4752) 43-50-04</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap hero-sheet" aria-labelledby="window-title">
+      <div class="hero-top">
+        <div class="hero-heading">
+          <span class="kicker">Подготовка к замеру без точных размеров</span>
+          <h1 id="window-title">Окна ПВХ и остекление балконов <em>в&nbsp;Тамбове</em></h1>
+          <p class="lead">Выберите помещение и активную створку — сравните схему открывания из комнаты и список вопросов замерщику до звонка.</p>
+        </div>
+        <div class="hero-meta">
+          <strong>Завод «Сфера» · Тамбов</strong>
+          <span>бульвар Строителей, 4</span>
+        </div>
+      </div>
+
+      <div class="planner-grid">
+        <!-- Левая часть: архитектурная подача окна + схема открывания + крупная подпись активной створки -->
+        <div class="stage-card">
+          <div class="stage-header">
+            <span class="stage-room-badge" id="stage-room-badge">Комната · жилое окно</span>
+            <span class="stage-view-note">Вид изнутри помещения</span>
+          </div>
+
+          <div class="opening-frame">
+            <img src="cover.svg" alt="Трёхстворчатое окно ПВХ в светлой комнате с видом на утренний сад, берёзы и хвойные деревья" width="860" height="600">
+            <svg id="tracing" class="opening-overlay" viewBox="0 0 860 600" role="img" aria-label="Условная схема открывания створок окна. Вид из комнаты." hidden>
+              <!-- Пассивные глухие метки -->
+              <g id="fixed-left" hidden>
+                <rect class="fixed-pane-rect" x="64" y="54" width="208" height="446" rx="4"/>
+                <rect class="fixed-pill-bg" x="114" y="258" width="108" height="32" rx="16"/>
+                <text class="fixed-pill-text" x="168" y="279">Глухая</text>
+              </g>
+
+              <g id="fixed-center">
+                <rect class="fixed-pill-bg" x="376" y="76" width="108" height="32" rx="16"/>
+                <text class="fixed-pill-text" x="430" y="97">Глухая</text>
+              </g>
+
+              <g id="fixed-right">
+                <rect class="fixed-pane-rect" x="588" y="54" width="208" height="446" rx="4"/>
+                <rect class="fixed-pill-bg" x="638" y="258" width="108" height="32" rx="16"/>
+                <text class="fixed-pill-text" x="692" y="279">Глухая</text>
+              </g>
+
+              <!-- Левая активная створка -->
+              <g id="open-left">
+                <rect class="sash-highlight" x="64" y="54" width="208" height="446" rx="4"/>
+                <!-- Линия откидывания (поворотно-откидной режим) -->
+                <path class="sash-tilt-dash" d="M68 496 168 62 268 496"/>
+                <!-- Линия поворота к левому откосу -->
+                <path class="sash-line-halo" d="M68 58 268 277 68 496"/>
+                <path class="sash-line-dash" d="M68 58 268 277 68 496"/>
+                <!-- Петли слева -->
+                <circle class="sash-hinge-dot" cx="68" cy="122" r="8"/>
+                <circle class="sash-hinge-dot" cx="68" cy="432" r="8"/>
+                <rect class="micro-tag-forest" x="78" y="138" width="64" height="24" rx="12"/>
+                <text class="micro-tag-text" x="110" y="154">Петли</text>
+                <!-- Ручка справа -->
+                <circle class="sash-handle-ring" cx="268" cy="277" r="11"/>
+                <rect class="micro-tag-terracotta" x="186" y="265" width="70" height="24" rx="12"/>
+                <text class="micro-tag-text" x="221" y="281">Ручка</text>
+                <!-- Бейдж активной створки -->
+                <rect class="sash-label-bg" x="76" y="76" width="184" height="38" rx="19"/>
+                <text class="sash-label-text" x="168" y="101">Левая активна</text>
+              </g>
+
+              <!-- Правая активная створка -->
+              <g id="open-right" hidden>
+                <rect class="sash-highlight" x="588" y="54" width="208" height="446" rx="4"/>
+                <!-- Линия откидывания -->
+                <path class="sash-tilt-dash" d="M592 496 692 62 792 496"/>
+                <!-- Линия поворота к правому откосу -->
+                <path class="sash-line-halo" d="M792 58 592 277 792 496"/>
+                <path class="sash-line-dash" d="M792 58 592 277 792 496"/>
+                <!-- Петли справа -->
+                <circle class="sash-hinge-dot" cx="792" cy="122" r="8"/>
+                <circle class="sash-hinge-dot" cx="792" cy="432" r="8"/>
+                <rect class="micro-tag-forest" x="718" y="138" width="64" height="24" rx="12"/>
+                <text class="micro-tag-text" x="750" y="154">Петли</text>
+                <!-- Ручка слева -->
+                <circle class="sash-handle-ring" cx="592" cy="277" r="11"/>
+                <rect class="micro-tag-terracotta" x="604" y="265" width="70" height="24" rx="12"/>
+                <text class="micro-tag-text" x="639" y="281">Ручка</text>
+                <!-- Бейдж активной створки -->
+                <rect class="sash-label-bg" x="600" y="76" width="184" height="38" rx="19"/>
+                <text class="sash-label-text" x="692" y="101">Правая активна</text>
+              </g>
+
+              <!-- Контекст помещения 1: КОМНАТА -->
+              <g id="home-ctx-room">
+                <rect x="292" y="534" width="276" height="58" rx="8" fill="rgba(248, 245, 238, 0.92)" stroke="#5D796C" stroke-width="2"/>
+                <path d="M312 544v38m26-38v38m26-38v38m26-38v38m26-38v38m26-38v38m26-38v38m26-38v38m26-38v38m26-38v38" stroke="#8C9E93" stroke-width="2"/>
+                <rect class="zone-banner-bg" x="150" y="532" width="560" height="42" rx="21"/>
+                <text class="zone-banner-text" x="430" y="559">Комната: подоконник и радиатор · проверьте вылет у мебели</text>
+              </g>
+
+              <!-- Контекст помещения 2: КУХНЯ -->
+              <g id="home-ctx-kitchen" hidden>
+                <rect x="44" y="528" width="772" height="12" rx="3" fill="rgba(235, 226, 209, 0.95)" stroke="#1E4231" stroke-width="2"/>
+                <!-- Контур мойки и высокого смесителя в правой зоне -->
+                <rect x="556" y="538" width="196" height="44" rx="6" fill="rgba(220, 231, 224, 0.96)" stroke="#1E4231" stroke-width="2"/>
+                <path d="M654 538v-54c0-18 30-18 30 0v14" fill="none" stroke="#C25E3A" stroke-width="6" stroke-linecap="round"/>
+                <text x="698" y="565" text-anchor="middle" fill="#1E4231" font-family="Inter, sans-serif" font-size="15" font-weight="700">Мойка и кран</text>
+                <rect class="zone-banner-bg" x="88" y="532" width="516" height="42" rx="21"/>
+                <text class="zone-banner-text" x="346" y="559">Кухня: столешница и смеситель · проверьте зазор</text>
+              </g>
+
+              <!-- Контекст помещения 3: БАЛКОН -->
+              <g id="home-ctx-balcony" hidden>
+                <rect x="44" y="524" width="772" height="66" rx="4" fill="rgba(239, 233, 220, 0.94)" stroke="#1E4231" stroke-width="2.5"/>
+                <path d="M44 544h772M44 566h772M140 524v66m116-66v66m116-66v66m116-66v66m116-66v66m116-66v66" stroke="#A69B89" stroke-width="1.6"/>
+                <!-- Боковые отметки зоны шкафа -->
+                <rect x="54" y="456" width="122" height="32" rx="16" fill="rgba(30, 66, 49, 0.9)"/>
+                <text x="115" y="477" text-anchor="middle" fill="#FFFCF7" font-family="Inter, sans-serif" font-size="14" font-weight="600">Зона шкафа?</text>
+                <rect x="684" y="456" width="122" height="32" rx="16" fill="rgba(30, 66, 49, 0.9)"/>
+                <text x="745" y="477" text-anchor="middle" fill="#FFFCF7" font-family="Inter, sans-serif" font-size="14" font-weight="600">Зона шкафа?</text>
+                <rect class="zone-banner-bg" x="150" y="532" width="560" height="42" rx="21"/>
+                <text class="zone-banner-text" x="430" y="559">Балкон: парапет, отлив и боковые шкафы</text>
+              </g>
+            </svg>
+
+            <!-- Интерактивные зоны клика по крайним створкам на самом окне -->
+            <div class="sash-hit-layer" id="sash-hit-layer" hidden>
+              <button type="button" class="sash-hotspot sash-hotspot-left" data-hit-side="left" aria-label="Выбрать левую створку на схеме"></button>
+              <button type="button" class="sash-hotspot sash-hotspot-right" data-hit-side="right" aria-label="Выбрать правую створку на схеме"></button>
+            </div>
+          </div>
+
+          <!-- Крупная, хорошо читаемая подпись активной створки -->
+          <div class="active-sash-readout" aria-live="polite">
+            <div class="readout-top">
+              <span class="readout-eyebrow" id="readout-eyebrow">Активная створка · Комната</span>
+              <span class="readout-pill" id="readout-pill">Петли слева · ручка справа</span>
+            </div>
+            <p class="readout-title" id="readout-title">Открывается левая створка (петли слева, ручка справа)</p>
+            <p class="readout-detail" id="readout-detail">Створка поворачивается внутрь к левому откосу. Убедитесь, что рядом нет стеллажа, высокого шкафа или плотной шторы на карнизе.</p>
+            <div class="readout-specs" id="readout-specs">
+              <span class="spec-chip">Глухие: центр и правая</span>
+              <span class="spec-chip">Режим: поворот + откидывание</span>
+              <span class="spec-chip">Зона: мебель и радиатор</span>
+            </div>
+          </div>
+
+          <p class="dimension-line"><span>Условная схема проёма — точные размеры снимает замерщик</span></p>
+        </div>
+
+        <!-- Правая часть: переключатели помещения и створки + вопросы замерщику -->
+        <div class="controls-panel">
+          <div class="control-card" id="home-controls">
+            <div class="control-group">
+              <div class="control-label">
+                <span>1. Где ставим остекление</span>
+                <span class="control-hint">меняет схему и вопросы</span>
+              </div>
+              <div class="pill-group" role="group" aria-label="Выбор помещения">
+                <button type="button" class="pill-btn" data-room="balcony" aria-pressed="false">Балкон</button>
+                <button type="button" class="pill-btn" data-room="kitchen" aria-pressed="false">Кухня</button>
+                <button type="button" class="pill-btn" data-room="room" aria-pressed="true">Комната</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>2. Какую створку открывать</span>
+                <span class="control-hint">или клик по окну</span>
+              </div>
+              <div class="pill-group" role="group" aria-label="Выбор активной створки">
+                <button type="button" class="pill-btn is-sash" data-side="left" aria-pressed="true">Левую</button>
+                <button type="button" class="pill-btn is-sash" data-side="right" aria-pressed="false">Правую</button>
+                <button type="button" class="pill-btn is-sash" data-side="both" aria-pressed="false">Обе крайние</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="questions-card" aria-live="polite">
+            <div class="questions-head">
+              <div class="questions-title-row">
+                <h2 id="questions-title">Вопросы замерщику: комната</h2>
+                <span class="compare-focus-chip" id="compare-focus-chip">Шум, откосы и мебель</span>
+              </div>
+              <p class="questions-sub" id="questions-sub">Подобраны под выбранное помещение и сторону открывания</p>
+            </div>
+            <ol class="question-list" id="question-list">
+              <li>Какой стеклопакет лучше сдерживает уличный шум с учётом стороны выхода окна?</li>
+              <li>Поместится ли поворот левой створки без удара о ближайшую мебель и карниз?</li>
+              <li>Нужен ли режим микропроветривания и на какой высоте удобнее расположить ручку?</li>
+              <li>Какой глубины сделать подоконник, чтобы не перекрывать тёплый воздух от радиатора?</li>
+            </ol>
+            <p class="check-eye-note" id="check-eye-note"><strong>Без рулетки:</strong> встаньте у окна и мысленно откройте левую створку внутрь на себя — посмотрите, не мешают ли шкаф, стол или светильник.</p>
+          </div>
+
+          <div class="panel-actions">
+            <a id="open-plan" class="btn btn-primary" href="tool.html?room=room&amp;side=left">Открыть лист подготовки к замеру →</a>
+            <a class="btn btn-outline" href="catalog.html">Честный разбор конструкций</a>
+            <p class="honest-note">Выбор сохраняется только в вашем браузере. Ничего не отправлено.</p>
+          </div>
+
+          <noscript>
+            <div class="noscript-box">
+              <strong>Работа без JavaScript:</strong> на главной показана базовая схема для комнаты с открыванием левой створки. Вы можете перейти в <a href="catalog.html">разбор конструкций</a>, открыть <a href="tool.html">лист подготовки к замеру</a> или позвонить на завод «Сфера» по телефону <a href="tel:+74752435004">+7 (4752) 43-50-04</a>. Ничего не отправлено.
+            </div>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="band-alt" aria-labelledby="prep-title">
+      <div class="wrap split-intro">
+        <div class="intro-copy">
+          <span class="kicker">До приезда мастера</span>
+          <h2 id="prep-title">Что проверить глазами, даже если под рукой нет рулетки</h2>
+          <p class="lead">Для первого разговора со специалистом не нужны миллиметры. Гораздо полезнее заранее понять, как вы пользуетесь окном каждый день и что мешает сейчас.</p>
+          <div>
+            <a class="btn btn-forest" href="tool.html">Собрать лист для звонка →</a>
+          </div>
+        </div>
+
+        <ol class="step-cards">
+          <li>
+            <div>
+              <strong>Свободная траектория створки</strong>
+              <p>На кухне проверьте зазор над смесителем и столешницей. В комнате — не упрётся ли створка в стеллаж, шкаф или цветочную полку. На балконе — не перекроет ли проход к боковому шкафу.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Удобная рука и уход за стеклом</strong>
+              <p>Решите, с какой стороны проще тянуться к ручке и как вы будете мыть глухую центральную часть. Для верхних этажей и длинных лоджий часто выбирают две крайние открывающиеся створки.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Главная бытовая задача</strong>
+              <p>Отметьте одно-два ощущения, которые хочется исправить: шум дороги, сквозняк по контуру рамы, перегрев на солнечной стороне или неудобное проветривание зимой.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band-light" aria-labelledby="directions-title">
+      <div class="wrap">
+        <span class="kicker">Направления завода «Сфера»</span>
+        <h2 id="directions-title">Три группы конструкций — без лишних обещаний</h2>
+        <div class="directions-grid">
+          <article class="dir-card">
+            <span class="dir-tag">Жилые и кухонные проёмы</span>
+            <h3>Окна ПВХ</h3>
+            <p>Подбор открывания, стеклопакета и проветривания под комнату, спальню или кухню. Помогаем заранее продумать ручку и зазор над рабочей зоной.</p>
+            <a class="btn-link" href="catalog.html#windows">Разбор окон ПВХ →</a>
+          </article>
+
+          <article class="dir-card">
+            <span class="dir-tag">Остекление и отделка раздельно</span>
+            <h3>Балконы и лоджии</h3>
+            <p>Разделяем задачу остекления и задачу утепления/отделки. Показываем, какие вопросы по парапету, вентиляции и нагрузке задать замерщику сразу.</p>
+            <a class="btn-link" href="catalog.html#balconies">Разбор балконов →</a>
+          </article>
+
+          <article class="dir-card">
+            <span class="dir-tag">Входные, межкомнатные, раздвижные</span>
+            <h3>Двери</h3>
+            <p>На сайте завода представлены входные, межкомнатные и раздвижные двери. Перед звонком полезно наметить сторону открывания и свободную стену.</p>
+            <a class="btn-link" href="catalog.html#doors">Разбор дверей →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <h2>Сфера</h2>
+          <p>Демонстрация AC+ Team для завода «Сфера» в Тамбове. Неофициальный демонстрационный сайт без онлайн-заявок и вымышленных цен.</p>
+        </div>
+        <div>
+          <h3>Разделы</h3>
+          <div class="foot-links">
+            <a href="index.html">Главная и эскиз окна</a>
+            <a href="catalog.html">Честный разбор конструкций</a>
+            <a href="tool.html">Лист подготовки к замеру</a>
+          </div>
+        </div>
+        <div>
+          <h3>Контакты завода</h3>
+          <div class="foot-links">
+            <a href="tel:+74752435004">+7 (4752) 43-50-04</a>
+            <a href="mailto:gksferaoffice@yandex.ru">gksferaoffice@yandex.ru</a>
+          </div>
+          <p>Тамбов, бульвар Строителей, 4</p>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>Демо · неофициальный сайт</span>
+        <span>Ничего не отправлено · схема условная, точные размеры снимает замерщик</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

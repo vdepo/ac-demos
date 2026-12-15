@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 320" fill="none">
+  <rect x="10" y="10" width="400" height="300" rx="6" fill="#FCFBF5" stroke="#1F442E" stroke-opacity="0.18" stroke-width="1.2"/>
+  <rect x="18" y="18" width="384" height="284" rx="4" stroke="#1F442E" stroke-opacity="0.1" stroke-dasharray="3 4"/>
+  <!-- Linden (Tilia) branch -->
+  <path d="M68 264C108 224 144 184 184 120" stroke="#5A4838" stroke-width="4" stroke-linecap="round"/>
+  <path d="M124 206C152 198 178 200 202 210" stroke="#5A4838" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Heart-shaped linden leaves -->
+  <g fill="#5C8760" stroke="#1F442E" stroke-width="1.4" stroke-linejoin="round">
+    <path d="M184 122C170 90 196 66 218 84C240 66 264 90 248 122C236 144 218 158 218 158C218 158 198 144 184 122Z"/>
+    <path d="M98 194C72 176 74 140 104 142C116 120 148 128 146 160C144 184 128 202 128 202C128 202 110 202 98 194Z"/>
+    <path d="M174 212C174 188 202 178 216 196C234 184 254 202 242 226C232 244 214 252 214 252C214 252 174 236 174 212Z"/>
+  </g>
+  <!-- Linden veins -->
+  <g stroke="#E5ECD9" stroke-width="1" stroke-linecap="round" opacity="0.8">
+    <path d="M218 88V154"/>
+    <path d="M106 148L126 196"/>
+    <path d="M214 200V248"/>
+  </g>
+  <!-- Linden bract & seed -->
+  <path d="M150 156C166 134 190 124 204 132C194 148 172 162 150 156Z" fill="#D5DEAA" stroke="#5E7342" stroke-width="1.1"/>
+  <circle cx="174" cy="166" r="4.5" fill="#9B8D58" stroke="#4D4529" stroke-width="1"/>
+  <circle cx="184" cy="172" r="4" fill="#9B8D58" stroke="#4D4529" stroke-width="1"/>
+  <!-- Thuja evergreen sprig -->
+  <g transform="translate(302 260)">
+    <path d="M0 10C4-54 10-112 18-174" stroke="#4A5C3D" stroke-width="3.6" stroke-linecap="round"/>
+    <g fill="#2F5C40" stroke="#1F442E" stroke-width="1.1" stroke-linejoin="round">
+      <path d="M4-24C-24-38-38-64-30-86C-14-72-2-50 4-24Z"/>
+      <path d="M6-28C32-44 46-68 38-90C22-76 12-54 6-28Z"/>
+      <path d="M8-68C-22-82-36-108-26-132C-10-118 2-94 8-68Z"/>
+      <path d="M10-72C36-86 48-112 38-134C24-118 14-96 10-72Z"/>
+      <path d="M14-112C-12-126-22-148-14-168C0-156 10-136 14-112Z"/>
+      <path d="M16-114C38-128 46-148 38-168C26-156 18-136 16-114Z"/>
+      <path d="M18-152C8-168 10-186 20-196C30-184 28-166 18-152Z"/>
+    </g>
+    <!-- Small thuja cones -->
+    <ellipse cx="-10" cy="-76" rx="4" ry="6" fill="#C8553D" stroke="#7A2C1D" stroke-width="0.9"/>
+    <ellipse cx="26" cy="-98" rx="3.8" ry="5.5" fill="#C8553D" stroke="#7A2C1D" stroke-width="0.9"/>
+  </g>
+  <!-- Herbarium masking tape -->
+  <path d="M66 232L118 206L125 220L73 246Z" fill="#DFC99B" fill-opacity="0.72" stroke="#B79E6A" stroke-width="0.8"/>
+  <path d="M278 238L334 234L335 249L279 253Z" fill="#DFC99B" fill-opacity="0.72" stroke="#B79E6A" stroke-width="0.8"/>
+  <!-- Botanical label -->
+  <text x="34" y="50" fill="#1F442E" font-family="Georgia, serif" font-size="13" letter-spacing="1.4">ЛИСТ 03 · ОЗЕЛЕНЕНИЕ</text>
+  <text x="34" y="286" fill="#4B5E4E" font-family="Georgia, serif" font-style="italic" font-size="14">Tilia cordata · Thuja occidentalis</text>
+</svg>

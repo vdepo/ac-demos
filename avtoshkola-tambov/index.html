@@ -1,77 +1,236 @@
 <!doctype html>
 <html lang="ru">
 <head>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src data:; form-action 'none'; base-uri 'none'">
-<title>Тамбовская центральная автошкола · выбор класса — демо</title>
-<meta name="description" content="Выберите категорию и один из двух учебных классов в Тамбове. Подготовьте вопрос о полной стоимости и начале курса. Неофициальное демо без записи.">
-<meta property="og:title" content="Тамбовская центральная автошкола · выбор класса">
-<meta property="og:description" content="Пример выбора категории и учебного класса. Демо без отправки данных.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffcf35'/%3E%3Cpath d='M13 48L42 19M18 19H43V44' stroke='%23181c21' fill='none' stroke-width='8'/%3E%3C/svg%3E">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' file: data:; form-action 'none'; base-uri 'none'">
+<title>Тамбовская центральная автошкола · Выбор категории и класса — демо</title>
+<meta name="description" content="Выберите категорию (A, B, C) и один из двух учебных классов в Тамбове. Мгновенная приборная сводка цены, адреса и вопроса для звонка. Неофициальное демо без записи.">
+<meta property="og:title" content="Тамбовская центральная автошкола · Выбор класса">
+<meta property="og:description" content="Интерактивный подбор категории и учебного класса в Тамбове. Демо без отправки данных.">
+<meta property="og:image" content="https://vdepo.github.io/ac-demos/avtoshkola-tambov/road.svg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F5C518'/%3E%3Cpath d='M13 48L42 19M18 19H43V44' stroke='%23111418' fill='none' stroke-width='8'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Unbounded:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="../_shared/base.css">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body data-archetype="road-sign-class-finder">
-<header>
-<div class="brand"><svg aria-hidden="true" viewBox="0 0 48 46"><path fill="#ffcf35" d="M21 4Q24 -1 27 4L47 39Q49 44 43 44H5Q-1 44 1 39Z"/><path d="M14 15L23 30M33 15L21 37" stroke="#191c20" stroke-width="5"/></svg><span>Тамбовская<br>центральная автошкола</span></div>
-<div class="header-phone"><small>Советская</small>25-04-04</div>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" aria-hidden="true" viewBox="0 0 48 46">
+        <path fill="#F5C518" d="M21 4Q24 -1 27 4L47 39Q49 44 43 44H5Q-1 44 1 39Z"/>
+        <path d="M15 15L23.5 29M33 15L21 37" stroke="#111418" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-text">
+        Тамбовская центральная автошкола
+        <span class="brand-sub">Дорожный атлас · Тамбов</span>
+      </span>
+    </a>
+    <a class="header-phone" id="headerPhone" href="tel:+74752250404">
+      <small id="headerBranch">Советская</small>
+      <span id="headerNumber">25-04-04</span>
+    </a>
+  </div>
 </header>
-<main>
-<section class="intro">
-<div><p class="mono">Тамбов / 2 класса</p>
-<h1>Куда<br>на учёбу<i>?</i></h1>
-<p class="lead">Выберите категорию и адрес. Подготовим вопрос о цене и старте группы.</p></div>
-<svg aria-hidden="true" viewBox="0 0 420 340" class="road" fill="none">
-<defs>
-<pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1" fill="#777" /></pattern>
-<path id="turn" d="M100 311H305C416 311 416 164 305 164H129C23 164 23 30 129 30H438"/>
-</defs>
-<path d="M16 0H420V340H16Z" fill="url(#dots)" opacity=".55"/>
-<use href="#turn" stroke="#90969c" stroke-width="59"/>
-<use href="#turn" stroke="#333940" stroke-width="54"/>
-<use href="#turn" stroke="#eeeadd" stroke-width="3" stroke-dasharray="14 12"/>
-<path d="M223 18l16 12-16 12m13-24 16 12-16 12M153 299l16 12-16 12m13-24 16 12-16 12" stroke="#ffcf35" stroke-width="7"/>
-<g transform="translate(255 164) rotate(180)">
-<rect x="-52" y="-25" width="107" height="55" rx="19" fill="#121619" opacity=".7"/>
-<path d="M-44-20Q-55 0-44 20L30 21Q52 21 52 10V-10Q52-21 30-21Z" stroke="#14181d" stroke-width="3" fill="#ffcf35"/>
-<path d="M18-18L30-15Q36 0 30 15L18 18Q22 0 18-18M-23-16L-35-13V13L-23 16Z" fill="#172030"/>
-<path d="M-20-17H13M-20 17H13" stroke="#191c20" stroke-width="4"/>
-<path d="M46-15V-8M46 15V8" stroke="#fff" stroke-width="5"/>
-<path d="M-44-13V-6M-44 13V6" stroke="#ed5937" stroke-width="5"/>
-<path d="M9 0L-10-11V11Z" fill="#fff" stroke="#d63521" stroke-width="3"/>
-</g>
-</svg>
-</section>
-<p class="demo"><b>ДЕМО</b>Без записи и отправки данных.</p>
-<div id="choices" class="layout" hidden>
-<section><div class="head"><span class="num">01</span><h2 id="catTitle">Категория прав</h2></div>
-<div class="cats" role="group" aria-labelledby="catTitle">
-<button type="button" aria-pressed="false" data-cat="A"><strong>A</strong>
-<svg aria-hidden="true" viewBox="0 0 66 32"><circle cx="13" cy="23" r="7"/><circle cx="53" cy="23" r="7"/><path d="M13 23L24 13H38L26 23ZM34 8H43L53 23M21 13L16 9H8M38 13L30 23"/></svg><span>Мотоцикл</span></button>
-<button type="button" aria-pressed="false" data-cat="B"><strong>B</strong>
-<svg aria-hidden="true" viewBox="0 0 66 32"><circle cx="16" cy="24" r="5"/><circle cx="51" cy="24" r="5"/><path d="M11 24H4V16L15 14L23 6H42L50 14L62 17V24H56M21 24H46M16 14H50M32 6V14"/></svg><span>Легковая</span></button>
-<button type="button" aria-pressed="false" data-cat="C"><strong>C</strong>
-<svg aria-hidden="true" viewBox="0 0 66 32"><circle cx="15" cy="25" r="5"/><circle cx="50" cy="25" r="5"/><path d="M10 24H4V4H39V24H20M39 10H52L60 18V24H55M39 24H45M46 10V18H60"/></svg><span>Грузовая</span></button>
-</div>
-<p class="note" id="status" role="status">Начните с категории или выберите удобный класс.</p>
-</section>
-<section><div class="head"><span class="num">02</span><h2 id="classTitle">Где удобнее учиться?</h2></div>
-<div role="group" aria-labelledby="classTitle">
-<button type="button" class="r" aria-pressed="false"><span class="pin">1</span><span><b>Советская</b><small>д. 194 № 4, офис 418</small></span><span aria-hidden="true" class="arrow">↗</span></button>
-<button type="button" class="r" aria-pressed="false"><span class="pin">2</span><span><b>Бульвар Энтузиастов</b><small>д. 1А/1</small></span><span aria-hidden="true" class="arrow">↗</span></button>
-</div>
-<p class="note">Набор по нужной категории в этом классе уточните у школы.</p></section></div>
-<section id="ticket" tabindex="-1" aria-labelledby="result">
-<div class="stamp mono"><span>Вопрос для школы</span><strong id="badge">Категория B</strong></div>
-<h2 id="result">Советская</h2>
-<p id="address">Тамбов, ул. Советская, д. 194 № 4, офис 418 · 25‑04‑04</p>
-<p class="label">Пример для разговора</p>
-<blockquote id="question">Здравствуйте! Есть ли на Советской набор на категорию B? Когда стартует ближайшая группа и сколько стоит весь курс с учётом обязательных платежей?</blockquote>
-<div class="bar"><strong>Демо. Ничего не отправлено.</strong>
-<div id="actions" hidden><button type="button" id="edit">Изменить выбор</button> <button type="button" id="reset">Сбросить</button></div></div>
-<noscript><p class="note">Это статический пример. Второй учебный класс: бульвар Энтузиастов, д. 1А/1, телефон 42-23-23. Для выбора включите JavaScript.</p></noscript>
-</section>
+
+<nav class="site-nav" aria-label="Разделы сайта">
+  <div class="wrap nav-inner">
+    <a aria-current="page" href="index.html">Подбор</a>
+    <a href="courses.html">Категории</a>
+    <a href="classes.html">Адреса</a>
+    <span class="demo-pill">Демо</span>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="mono-tag">Тамбов · 2 учебных класса · Пн–Пт 09:00–17:00</p>
+        <h1>Пора<br>за руль<span class="dot">.</span></h1>
+        <p class="hero-lead">Выберите категорию прав и удобный учебный класс — приборная панель сразу покажет цену, адрес, телефон и готовый вопрос для звонка в школу.</p>
+        <div class="hero-stats" aria-label="Ключевые ориентиры">
+          <div class="stat-chip">
+            <strong>A / B / C</strong>
+            <span>3 категории обучения</span>
+          </div>
+          <div class="stat-chip">
+            <strong>20–47 тыс. ₽</strong>
+            <span>цены на 14.12.2026</span>
+          </div>
+          <div class="stat-chip">
+            <strong>2 филиала</strong>
+            <span>Советская и б-р Энтузиастов</span>
+          </div>
+        </div>
+      </div>
+
+      <figure class="atlas-frame">
+        <div class="atlas-head">
+          <span>Маршрутный планшет</span>
+          <strong>Учебный трек 68</strong>
+        </div>
+        <div class="atlas-canvas">
+          <img src="road.svg" width="480" height="360" alt="Изгиб дороги, пешеходный переход, учебные конусы и жёлтый учебный автомобиль со знаком У">
+        </div>
+        <figcaption class="atlas-legend">
+          <span class="legend-item"><span class="legend-dot is-yellow" aria-hidden="true"></span>Учебная машина «У»</span>
+          <span class="legend-item"><span class="legend-dot is-orange" aria-hidden="true"></span>Зона площадки</span>
+          <span class="legend-item"><span class="legend-dot is-white" aria-hidden="true"></span>Переход и разметка</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="notice-strip" role="note">
+    <span><b>Демо-версия</b> — без онлайн-записи и отправки персональных данных.</span>
+    <span>Цены указаны по сайту школы на 14.12.2026.</span>
+  </div>
+
+  <section class="console-section" aria-label="Интерактивный пульт подбора">
+    <div class="console-grid">
+      <div id="choices" class="console-controls">
+        <div class="control-card">
+          <div class="step-head">
+            <span class="step-num">01</span>
+            <h2 id="catTitle">Категория прав</h2>
+          </div>
+          <div class="cats" role="group" aria-labelledby="catTitle">
+            <button type="button" class="cat-btn" aria-pressed="false" data-cat="A">
+              <strong>A</strong>
+              <svg aria-hidden="true" viewBox="0 0 66 32"><circle cx="13" cy="23" r="7"/><circle cx="53" cy="23" r="7"/><path d="M13 23L24 13H38L26 23ZM34 8H43L53 23M21 13L16 9H8M38 13L30 23"/></svg>
+              <span class="cat-name">Мотоцикл</span>
+              <small class="cat-price">20 000 ₽</small>
+            </button>
+            <button type="button" class="cat-btn" aria-pressed="true" data-cat="B">
+              <strong>B</strong>
+              <svg aria-hidden="true" viewBox="0 0 66 32"><circle cx="16" cy="24" r="5"/><circle cx="51" cy="24" r="5"/><path d="M11 24H4V16L15 14L23 6H42L50 14L62 17V24H56M21 24H46M16 14H50M32 6V14"/></svg>
+              <span class="cat-name">Легковая</span>
+              <small class="cat-price">47 000 ₽</small>
+            </button>
+            <button type="button" class="cat-btn" aria-pressed="false" data-cat="C">
+              <strong>C</strong>
+              <svg aria-hidden="true" viewBox="0 0 66 32"><circle cx="15" cy="25" r="5"/><circle cx="50" cy="25" r="5"/><path d="M10 24H4V4H39V24H20M39 10H52L60 18V24H55M39 24H45M46 10V18H60"/></svg>
+              <span class="cat-name">Грузовая</span>
+              <small class="cat-price">45 000 ₽</small>
+            </button>
+          </div>
+          <p class="status-line" id="status" role="status" aria-live="polite">Выбрана категория B · класс «Советская». Переключайте кнопки для мгновенного пересчёта.</p>
+        </div>
+
+        <div class="control-card">
+          <div class="step-head">
+            <span class="step-num">02</span>
+            <h2 id="classTitle">Учебный класс</h2>
+          </div>
+          <div class="room-list" role="group" aria-labelledby="classTitle">
+            <button type="button" class="room-btn r" aria-pressed="true" data-room="sovetskaya">
+              <span class="room-pin">01</span>
+              <span class="room-meta">
+                <b>Советская</b>
+                <small>ул. Советская, д. 194 № 4, офис 418 · 25-04-04</small>
+              </span>
+              <span aria-hidden="true" class="room-arrow">✓</span>
+            </button>
+            <button type="button" class="room-btn r" aria-pressed="false" data-room="entuziastov">
+              <span class="room-pin">02</span>
+              <span class="room-meta">
+                <b>Бульвар Энтузиастов</b>
+                <small>б-р Энтузиастов, д. 1А/1 · рядом с площадкой ГИБДД · 42-23-23</small>
+              </span>
+              <span aria-hidden="true" class="room-arrow">↗</span>
+            </button>
+          </div>
+          <p class="helper-note">Наличие набора по конкретной категории и расписание занятий уточняйте по телефону класса.</p>
+        </div>
+      </div>
+
+      <div class="dashboard-col">
+        <section class="instrument-cluster" aria-label="Приборная сводка выбранного курса">
+          <div class="cluster-top">
+            <span class="cluster-label">Приборная сводка</span>
+            <strong class="cluster-badge" id="badge">Категория B</strong>
+          </div>
+
+          <div class="cluster-metrics">
+            <div class="metric-box">
+              <span class="metric-k">Цена на сайте школы</span>
+              <strong class="metric-v" id="dashPrice">47 000 ₽</strong>
+            </div>
+            <div class="metric-box">
+              <span class="metric-k">График работы класса</span>
+              <strong class="metric-v is-text" id="dashHours">Пн–Пт 09:00–17:00</strong>
+            </div>
+            <div class="metric-box is-wide">
+              <span class="metric-k">Выбранный класс и адрес</span>
+              <strong class="metric-v is-text" id="dashAddress">Советская — Тамбов, ул. Советская, д. 194 № 4, офис 418</strong>
+            </div>
+          </div>
+
+          <div class="cluster-call">
+            <span class="helper-note" id="dashLandmark" style="margin:0;">Приём звонков по будням с 09:00 до 17:00</span>
+            <a class="call-link" id="dashPhone" href="tel:+74752250404">+7 (4752) 25-04-04</a>
+          </div>
+        </section>
+
+        <section id="ticket" tabindex="-1" aria-labelledby="result">
+          <div class="ticket-head">
+            <span>Путевой лист · вопрос для звонка</span>
+            <span id="ticketCode">B / 01</span>
+          </div>
+          <h2 class="ticket-title" id="result">Советская</h2>
+          <p class="ticket-sub" id="address">Тамбов, ул. Советская, д. 194 № 4, офис 418 · 25-04-04</p>
+          <p class="ticket-cost" id="cost">Цена на сайте школы: 47 000 ₽</p>
+
+          <p class="ticket-quote-label">Пример для разговора</p>
+          <blockquote id="question">Здравствуйте! Есть ли на Советской набор на категорию B? Когда начинается ближайшая группа? Можно ли выбрать коробку передач? В стоимость входят топливо и все часы вождения?</blockquote>
+
+          <div class="ticket-bar">
+            <strong class="ticket-demo-note">Демо. Ничего не отправлено.</strong>
+            <div id="actions" class="ticket-actions">
+              <button type="button" class="t-btn t-btn-dark" id="copyBtn">Скопировать вопрос</button>
+              <button type="button" class="t-btn t-btn-ghost" id="reset">Сбросить</button>
+            </div>
+          </div>
+          <noscript>
+            <p class="noscript-box">JavaScript отключён — показан пример для категории B и класса на ул. Советской (25-04-04). Второй учебный класс: Тамбов, б-р Энтузиастов, д. 1А/1 (рядом с площадкой ГИБДД), телефон +7 (4752) 42-23-23. Цены: A — 20 000 ₽, B — 47 000 ₽, C — 45 000 ₽.</p>
+          </noscript>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="quick-links" aria-label="Дополнительные разделы">
+    <a class="quick-card" href="courses.html">
+      <div>
+        <strong>Сравнить категории и путь обучения</strong>
+        <span>Цены A / B / C, чек-лист вопросов и дорожная карта от теории до экзамена</span>
+      </div>
+      <span class="quick-arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="quick-card" href="classes.html">
+      <div>
+        <strong>Сравнить два учебных класса</strong>
+        <span>Адреса, ориентиры, телефоны и режим работы в Тамбове</span>
+      </div>
+      <span class="quick-arrow" aria-hidden="true">↗</span>
+    </a>
+  </section>
 </main>
-<footer><span>Неофициальная демоверсия. Условия уточняйте в автошколе.</span><span>avtoshkola68.ru</span></footer>
-<script src="app.js" defer></script>
-</body></html>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>Демо · без записи и отправки данных. Цены школы на 14.12.2026.</span>
+    <a href="https://avtoshkola68.ru/" rel="noopener noreferrer">Официальный сайт автошколы ↗</a>
+  </div>
+</footer>
+
+<script defer src="../_shared/core.js"></script>
+<script defer src="app.js"></script>
+</body>
+</html>

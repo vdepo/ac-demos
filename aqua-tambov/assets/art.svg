@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" role="img" aria-labelledby="aqua-scheme-title aqua-scheme-desc">
+  <title id="aqua-scheme-title">Схема обмена бутылей 19 литров: 2 полные и 1 пустая на обмен</title>
+  <desc id="aqua-scheme-desc">Слева две полные бутыли по 19 литров (38 литров), в центре обмен 1 к 1, справа одна пустая бутыль на обмен и одно пустое место для недостающей тары.</desc>
+  <defs>
+    <linearGradient id="bg-card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FCFF"/>
+      <stop offset="55%" stop-color="#F0F8FF"/>
+      <stop offset="100%" stop-color="#E1F2FE"/>
+    </linearGradient>
+    <linearGradient id="water-body" x1="0" y1="0" x2="1" y2="0.18">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="35%" stop-color="#0EA5E9"/>
+      <stop offset="75%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#065A8C"/>
+    </linearGradient>
+    <linearGradient id="cap-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0A3D62"/>
+      <stop offset="55%" stop-color="#0E4F7D"/>
+      <stop offset="100%" stop-color="#062842"/>
+    </linearGradient>
+    <linearGradient id="glass-gloss" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="empty-body" x1="0" y1="0" x2="1" y2="0.2">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#E0F2FE" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#BAE6FD" stop-opacity="0.88"/>
+    </linearGradient>
+    <filter id="bottle-shadow" x="-16%" y="-10%" width="132%" height="128%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#0A3D62" flood-opacity="0.13"/>
+    </filter>
+    <clipPath id="bottle-clip">
+      <path d="M40 30 H80 V50 C80 68 114 65 114 98 V246 Q114 262 98 262 H22 Q6 262 6 246 V98 C6 65 40 68 40 50 Z"/>
+    </clipPath>
+
+    <!-- Full 19L Bottle (120x270 local) -->
+    <g id="bottle-full" filter="url(#bottle-shadow)">
+      <rect x="38" y="8" width="44" height="16" rx="4" fill="url(#cap-grad)"/>
+      <rect x="35" y="22" width="50" height="8" rx="4" fill="#073152"/>
+      <path d="M40 30 H80 V50 C80 68 114 65 114 98 V246 Q114 262 98 262 H22 Q6 262 6 246 V98 C6 65 40 68 40 50 Z" fill="url(#water-body)" stroke="#0A3D62" stroke-width="2.4"/>
+      <g clip-path="url(#bottle-clip)">
+        <rect x="6" y="30" width="108" height="26" fill="#E0F2FE" opacity="0.58"/>
+        <path d="M6 58 Q36 51 60 57 T114 55 V70 H6 Z" fill="#7DD3FC" opacity="0.55"/>
+        <rect x="16" y="62" width="20" height="196" rx="10" fill="url(#glass-gloss)"/>
+        <rect x="94" y="84" width="7" height="164" rx="3.5" fill="#062842" opacity="0.18"/>
+      </g>
+      <rect x="3" y="92" width="114" height="18" rx="8" fill="url(#water-body)" stroke="#0A3D62" stroke-width="2"/>
+      <line x1="13" y1="98" x2="107" y2="98" stroke="#BAE6FD" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+      <rect x="3" y="114" width="114" height="18" rx="8" fill="url(#water-body)" stroke="#0A3D62" stroke-width="2"/>
+      <line x1="13" y1="120" x2="107" y2="120" stroke="#BAE6FD" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+      <rect x="3" y="206" width="114" height="18" rx="8" fill="url(#water-body)" stroke="#0A3D62" stroke-width="2"/>
+      <line x1="13" y1="212" x2="107" y2="212" stroke="#BAE6FD" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
+      <rect x="3" y="228" width="114" height="18" rx="8" fill="url(#water-body)" stroke="#0A3D62" stroke-width="2"/>
+      <line x1="13" y1="234" x2="107" y2="234" stroke="#BAE6FD" stroke-width="1.8" stroke-linecap="round" opacity="0.65"/>
+      <rect x="10" y="140" width="100" height="58" rx="10" fill="#F8FCFF" stroke="#0A3D62" stroke-width="2"/>
+      <path d="M11 153 Q38 147 60 152 T109 150 V143 Q109 141 107 141 H13 Q11 141 11 143 Z" fill="#E0F2FE"/>
+      <text x="60" y="179" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="700" font-size="26" fill="#0A3D62" text-anchor="middle">19 л</text>
+      <text x="60" y="193" font-family="'Golos Text', system-ui, sans-serif" font-weight="700" font-size="10" fill="#0284C7" text-anchor="middle" letter-spacing="0.06em">ПОЛНАЯ</text>
+      <circle cx="28" cy="80" r="2.8" fill="#E0F2FE" opacity="0.85"/>
+      <circle cx="37" cy="73" r="1.8" fill="#FFFFFF" opacity="0.9"/>
+    </g>
+
+    <!-- Empty 19L Return Bottle -->
+    <g id="bottle-empty" filter="url(#bottle-shadow)">
+      <rect x="35" y="22" width="50" height="8" rx="4" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+      <path d="M40 30 H80 V50 C80 68 114 65 114 98 V246 Q114 262 98 262 H22 Q6 262 6 246 V98 C6 65 40 68 40 50 Z" fill="url(#empty-body)" stroke="#0284C7" stroke-width="2.3"/>
+      <rect x="16" y="64" width="17" height="186" rx="8.5" fill="#FFFFFF" opacity="0.72"/>
+      <rect x="3" y="92" width="114" height="18" rx="8" fill="#F0F9FF" fill-opacity="0.78" stroke="#7DD3FC" stroke-width="1.8"/>
+      <rect x="3" y="114" width="114" height="18" rx="8" fill="#F0F9FF" fill-opacity="0.78" stroke="#7DD3FC" stroke-width="1.8"/>
+      <rect x="3" y="206" width="114" height="18" rx="8" fill="#F0F9FF" fill-opacity="0.78" stroke="#7DD3FC" stroke-width="1.8"/>
+      <rect x="3" y="228" width="114" height="18" rx="8" fill="#F0F9FF" fill-opacity="0.78" stroke="#7DD3FC" stroke-width="1.8"/>
+      <rect x="12" y="142" width="96" height="54" rx="10" fill="#FFFFFF" stroke="#38BDF8" stroke-width="1.8"/>
+      <text x="60" y="170" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="700" font-size="19" fill="#0369A1" text-anchor="middle">ТАРА</text>
+      <text x="60" y="187" font-family="'Golos Text', system-ui, sans-serif" font-weight="700" font-size="10" fill="#476985" text-anchor="middle" letter-spacing="0.05em">НА ОБМЕН</text>
+    </g>
+
+    <!-- Missing Tare Slot -->
+    <g id="bottle-missing">
+      <rect x="35" y="22" width="50" height="8" rx="4" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8" stroke-dasharray="4 3"/>
+      <path d="M40 30 H80 V50 C80 68 114 65 114 98 V246 Q114 262 98 262 H22 Q6 262 6 246 V98 C6 65 40 68 40 50 Z" fill="#FFFBEB" fill-opacity="0.82" stroke="#D97706" stroke-width="2.2" stroke-dasharray="6 4"/>
+      <rect x="14" y="140" width="92" height="58" rx="10" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.8"/>
+      <text x="60" y="169" font-family="'JetBrains Mono', ui-monospace, monospace" font-weight="700" font-size="22" fill="#B45309" text-anchor="middle">−1</text>
+      <text x="60" y="187" font-family="'Golos Text', system-ui, sans-serif" font-weight="700" font-size="10" fill="#B45309" text-anchor="middle" letter-spacing="0.04em">НЕ ХВАТАЕТ</text>
+    </g>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="720" height="520" rx="28" fill="url(#bg-card)"/>
+
+  <!-- Water ripples -->
+  <circle cx="176" cy="240" r="190" fill="none" stroke="#BAE6FD" stroke-width="1.5" opacity="0.55"/>
+  <circle cx="176" cy="240" r="136" fill="none" stroke="#7DD3FC" stroke-width="1.2" opacity="0.45"/>
+  <circle cx="546" cy="240" r="175" fill="none" stroke="#BAE6FD" stroke-width="1.5" opacity="0.5"/>
+
+  <!-- Zone panels -->
+  <rect x="24" y="22" width="292" height="378" rx="22" fill="#FFFFFF" fill-opacity="0.65" stroke="#BAE6FD" stroke-width="1.4"/>
+  <rect x="404" y="22" width="292" height="378" rx="22" fill="#FFFFFF" fill-opacity="0.65" stroke="#BAE6FD" stroke-width="1.4"/>
+
+  <!-- Zone badges -->
+  <g font-family="'Golos Text', system-ui, sans-serif">
+    <rect x="42" y="38" width="204" height="32" rx="16" fill="#0A3D62"/>
+    <text x="144" y="59" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">ПРИВЕЗТИ · 2 ПОЛНЫЕ</text>
+
+    <rect x="422" y="38" width="224" height="32" rx="16" fill="#E0F2FE" stroke="#7DD3FC" stroke-width="1.4"/>
+    <text x="534" y="59" font-size="13" font-weight="700" fill="#0A3D62" text-anchor="middle">НА ОБМЕН · 1 ПУСТАЯ</text>
+  </g>
+
+  <!-- Bottles -->
+  <use href="#bottle-full" x="42" y="92"/>
+  <use href="#bottle-full" x="178" y="92"/>
+  <use href="#bottle-empty" x="422" y="92"/>
+  <use href="#bottle-missing" x="558" y="92"/>
+
+  <!-- Contact shadows -->
+  <ellipse cx="102" cy="364" rx="48" ry="7" fill="#0A3D62" opacity="0.11"/>
+  <ellipse cx="238" cy="364" rx="48" ry="7" fill="#0A3D62" opacity="0.11"/>
+  <ellipse cx="482" cy="364" rx="46" ry="7" fill="#0284C7" opacity="0.11"/>
+  <ellipse cx="618" cy="364" rx="44" ry="6" fill="#D97706" opacity="0.10"/>
+
+  <!-- Center Exchange Node -->
+  <g>
+    <circle cx="360" cy="222" r="36" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.2"/>
+    <path d="M342 211 H376 M367 202 L376 211 L367 220" fill="none" stroke="#0A3D62" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M378 233 H344 M353 224 L344 233 L353 242" fill="none" stroke="#0284C7" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="333" y="266" width="54" height="24" rx="12" fill="#0A3D62"/>
+    <text x="360" y="282" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">1 : 1</text>
+  </g>
+
+  <!-- Bottom telemetry bar -->
+  <rect x="24" y="418" width="672" height="80" rx="20" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.5"/>
+  <line x1="248" y1="436" x2="248" y2="480" stroke="#E0F2FE" stroke-width="2"/>
+  <line x1="472" y1="436" x2="472" y2="480" stroke="#E0F2FE" stroke-width="2"/>
+
+  <g text-anchor="middle">
+    <text x="136" y="447" font-family="'Golos Text', system-ui, sans-serif" font-size="13" font-weight="600" fill="#476985">Общий объём воды</text>
+    <text x="136" y="478" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="25" font-weight="700" fill="#0A3D62">38 л</text>
+
+    <text x="360" y="447" font-family="'Golos Text', system-ui, sans-serif" font-size="13" font-weight="600" fill="#476985">Уйдёт на обмен</text>
+    <text x="360" y="478" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="23" font-weight="700" fill="#0284C7">1 бутыль</text>
+
+    <text x="584" y="447" font-family="'Golos Text', system-ui, sans-serif" font-size="13" font-weight="600" fill="#476985">Остаток тары</text>
+    <text x="584" y="478" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="22" font-weight="700" fill="#B45309">−1 (не хватает)</text>
+  </g>
+</svg>

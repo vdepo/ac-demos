@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Объём и оборотная тара · Аква-Сервис · Демо</title>
+  <meta name="description" content="Артезианская вода для дома и офиса в Тамбове: рассчитайте количество литров, посчитайте тару на обмен и выберите оборудование.">
+  
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:title" content="Объём и оборотная тара · Аква-Сервис · Демо">
+  <meta property="og:description" content="Артезианская вода для дома и офиса в Тамбове: рассчитайте количество литров, посчитайте тару на обмен и выберите оборудование.">
+  <meta property="og:image" content="https://vdepo.github.io/ac-demos/aqua-tambov/assets/art.svg">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../_shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="../_shared/core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-archetype="aqua-ripples">
+  <a class="skip-main" href="#main">К содержанию</a>
+
+  <header class="site-header">
+    <div class="demo-bar">
+      <div class="bound demo-bar-inner">
+        <span class="demo-pill"><span class="demo-dot" aria-hidden="true"></span>Демо · Аква-Сервис</span>
+        <span class="demo-note">Неофициальное демо · локальный расчёт без отправки заявок</span>
+      </div>
+    </div>
+    <div class="bound mast">
+      <a class="word" href="index.html">
+        <img src="assets/mark.svg" width="34" height="34" alt="Аква-Сервис">
+        <span>Аква-Сервис</span>
+      </a>
+      <nav class="site-nav" aria-label="Меню">
+        <a href="index.html">Главная</a>
+        <a href="catalog.html">Каталог</a>
+        <a href="tool.html" aria-current="page">Расчёт объёма</a>
+      </nav>
+      <a class="header-phone" href="tel:+74752780727">+7 (4752) 78-07-27</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="bound">
+        <div class="eyebrow">Калькулятор 19 л · Дом и офис</div>
+        <h1>Сколько воды привезти?</h1>
+        <p class="lead" style="margin-top:14px;">Одна полная бутыль на одну пустую. Переключайте доставку домой и в офис, меняйте число полных и пустых бутылей — расчёт локальный, без цены и отправки заказа.</p>
+      </div>
+    </section>
+
+    <section id="calc" class="band band-white" aria-label="Калькулятор обмена бутылей">
+      <div class="bound">
+        <div class="calc-shell" data-calc data-sync-url="true">
+          <div class="calc-panel">
+            <div class="calc-group">
+              <div class="calc-label">
+                <span>Куда нужна вода?</span>
+                <span class="calc-hint">Сохраняется в ссылке</span>
+              </div>
+              <div class="seg-group" role="group" aria-label="Куда нужна вода">
+                <button type="button" class="seg-btn" data-where="home" aria-pressed="true">
+                  Домой
+                  <span>Доставка до двери</span>
+                </button>
+                <button type="button" class="seg-btn" data-where="office" aria-pressed="false">
+                  В офис
+                  <span>Пропуск и приёмка</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="calc-group">
+              <div class="calc-label">
+                <span>Марка артезианской воды</span>
+                <span class="calc-hint">19 л на обмен</span>
+              </div>
+              <div class="seg-group" role="group" aria-label="Марка воды">
+                <button type="button" class="seg-btn" data-water="ostrovskaya" aria-pressed="true">
+                  «Островская»
+                  <span>Бутыль 19 л</span>
+                </button>
+                <button type="button" class="seg-btn" data-water="vodlab" aria-pressed="false">
+                  VodLab
+                  <span>Бутыль 19 л</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="calc-group">
+              <div class="steppers-grid">
+                <div class="stepper-box">
+                  <label class="calc-label" for="full">
+                    <span>Полных бутылей</span>
+                    <span class="calc-hint mono">1–100</span>
+                  </label>
+                  <div class="stepper-row">
+                    <button type="button" class="step-btn" data-step="full:-1" aria-label="Уменьшить число полных бутылей">−</button>
+                    <input class="step-input" type="number" inputmode="numeric" id="full" aria-describedby="full-error" min="1" max="100" step="1" value="2" required>
+                    <button type="button" class="step-btn" data-step="full:+1" aria-label="Увеличить число полных бутылей">+</button>
+                  </div>
+                  <p id="full-error" class="field-error" hidden>От 1 до 100 целых бутылей. Например, 2.</p>
+                </div>
+
+                <div class="stepper-box">
+                  <label class="calc-label" for="empty">
+                    <span>Пустых на обмен</span>
+                    <span class="calc-hint mono">0–100</span>
+                  </label>
+                  <div class="stepper-row">
+                    <button type="button" class="step-btn" data-step="empty:-1" aria-label="Уменьшить число пустых бутылей">−</button>
+                    <input class="step-input" type="number" inputmode="numeric" id="empty" aria-describedby="empty-error" min="0" max="100" step="1" value="1" required>
+                    <button type="button" class="step-btn" data-step="empty:+1" aria-label="Увеличить число пустых бутылей">+</button>
+                  </div>
+                  <p id="empty-error" class="field-error" hidden>От 0 до 100 целых бутылей. Нет пустых? Введите 0.</p>
+                </div>
+              </div>
+
+              <div class="presets-row" aria-label="Быстрые сценарии">
+                <button type="button" class="preset-btn is-active" data-preset="2:1:home">Базовый <span class="mono">2 / 1</span></button>
+                <button type="button" class="preset-btn" data-preset="2:2:home">Ровный <span class="mono">2 / 2</span></button>
+                <button type="button" class="preset-btn" data-preset="3:0:home">Первый заказ <span class="mono">3 / 0</span></button>
+                <button type="button" class="preset-btn" data-preset="2:4:home">Лишняя тара <span class="mono">2 / 4</span></button>
+                <button type="button" class="preset-btn" data-preset="6:4:office">Офис <span class="mono">6 / 4</span></button>
+              </div>
+            </div>
+
+            <div class="exchange-flow" aria-hidden="true">
+              <div class="exchange-flow-head">
+                <span class="exchange-flow-title">Схема движения бутылей</span>
+                <span class="exchange-flow-eq" data-viz-eq>2 × 19 л = 38 л</span>
+              </div>
+              <div class="flow-lane">
+                <div class="flow-lane-info">
+                  <span class="flow-lane-label">Привезти полных</span>
+                  <span class="flow-lane-sub" data-viz-sub="full">2 шт. · 38 л</span>
+                </div>
+                <div class="viz-icons" data-viz="full"></div>
+              </div>
+              <div class="flow-lane">
+                <div class="flow-lane-info">
+                  <span class="flow-lane-label">Уйдёт на обмен 1:1</span>
+                  <span class="flow-lane-sub" data-viz-sub="empty">1 из 2 шт.</span>
+                </div>
+                <div class="viz-icons" data-viz="empty"></div>
+              </div>
+              <div class="flow-lane" data-viz-lane="balance" data-tone="warn">
+                <div class="flow-lane-info">
+                  <span class="flow-lane-label" data-viz-label="balance">Не хватает тары</span>
+                  <span class="flow-lane-sub" data-viz-sub="balance">−1 шт. без пары</span>
+                </div>
+                <div class="viz-icons" data-viz="balance"></div>
+              </div>
+            </div>
+
+            <noscript>
+              <p class="noscript-box">Пример расчёта для дома без JavaScript: две полных бутыли (38 л) и одна пустая на обмен — 1 уходит на обмен, 1 тары не хватает. См. таблицу сценариев ниже.</p>
+            </noscript>
+          </div>
+
+          <section class="result-card" aria-live="polite">
+            <div class="result-top">
+              <span class="result-tag" id="result-tag">Доставка домой</span>
+              <span class="mono" style="color:#7DD3FC;font-size:13px;" id="result-brand-tag">«Островская» · 19 л</span>
+            </div>
+            <div class="result-litres" id="litres">38 л</div>
+            <p class="result-order" id="order">Домой · «Островская» · 2 × 19 л</p>
+
+            <div class="ledger">
+              <div class="ledger-row">
+                <span>Привезти полных</span>
+                <b class="ledger-in" id="inbound">2 шт. (38 л)</b>
+              </div>
+              <div class="ledger-row">
+                <span>Забрать на обмен</span>
+                <b class="ledger-out" id="outbound">1 шт.</b>
+              </div>
+              <div class="ledger-row">
+                <span>Остаток тары</span>
+                <b class="ledger-bal-warn" id="balance">−1 шт. (не хватает)</b>
+              </div>
+            </div>
+
+            <p class="result-status" id="boxes" data-tone="warn">Уйдёт на обмен: 1 шт. Не хватает тары: 1 шт. — уточните у оператора условия по дополнительной таре.</p>
+
+            <div class="result-delivery">
+              <p class="result-note" id="note">Для дома: уточните у оператора условия обмена тары и удобное время доставки до двери.</p>
+              <ul class="result-checklist" id="delivery-checklist">
+                <li>Подойдёт механическая или электрическая помпа, либо настольный кулер.</li>
+                <li>При первой сдаче спросите оператора, подойдёт ли ваша текущая тара.</li>
+              </ul>
+            </div>
+
+            <div class="result-actions">
+              <a class="btn-light" href="tel:+74752780727">Позвонить +7 (4752) 78-07-27</a>
+              <a class="btn-light" href="https://wa.me/79051212146">WhatsApp ↗</a>
+            </div>
+
+            <div class="result-foot">
+              <span>Ничего не отправлено</span>
+              <span>Арифметический пример при обмене 1 к 1</span>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="compare-tool-heading">
+      <div class="bound">
+        <div class="band-head">
+          <div>
+            <div class="eyebrow">Сравнение доставки</div>
+            <h2 id="compare-tool-heading">Что меняется между домом и&nbsp;офисом</h2>
+          </div>
+        </div>
+        <div class="compare-grid">
+          <article class="compare-card is-active" data-compare-card="home">
+            <div class="compare-top">
+              <h3>Домой</h3>
+              <span class="compare-badge">До двери</span>
+            </div>
+            <ul class="check-list">
+              <li>Уточните удобное окно доставки до двери и подъём.</li>
+              <li>Уточните, подойдёт ли ваша оборотная тара при первом обмене.</li>
+              <li>Если кулера нет — можно выбрать механическую или электрическую помпу.</li>
+            </ul>
+            <button type="button" class="btn-ghost" data-set-mode="home">Выбрать «Домой» ↑</button>
+          </article>
+          <article class="compare-card" data-compare-card="office">
+            <div class="compare-top">
+              <h3>В офис</h3>
+              <span class="compare-badge">Пропуск и приёмка</span>
+            </div>
+            <ul class="check-list">
+              <li>Подготовьте данные для пропуска и телефон ответственного на месте.</li>
+              <li>Заранее посчитайте пустые бутыли на складе, чтобы избежать нехватки тары.</li>
+              <li>Уточните график санитарной обработки офисного кулера.</li>
+            </ul>
+            <button type="button" class="btn-ghost" data-set-mode="office">Выбрать «В офис» ↑</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-white" aria-labelledby="ref-table-heading">
+      <div class="bound">
+        <div class="band-head">
+          <div>
+            <div class="eyebrow">Справка</div>
+            <h2 id="ref-table-heading">Типовые сценарии обмена 19&nbsp;л</h2>
+          </div>
+          <a class="btn-ghost" href="catalog.html">← В каталог</a>
+        </div>
+        <div class="table-wrap">
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>Сценарий</th>
+                <th>Полных</th>
+                <th>Объём</th>
+                <th>Пустых</th>
+                <th>Итог по таре</th>
+                <th>Расчёт</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-row-preset="2:1:home">
+                <td>Пример с главной (дом)</td>
+                <td class="mono">2 шт.</td>
+                <td class="mono">38 л</td>
+                <td class="mono">1 шт.</td>
+                <td>1 на обмен, не хватает 1 тары</td>
+                <td><button type="button" class="ref-apply-btn" data-preset="2:1:home">Подставить</button></td>
+              </tr>
+              <tr data-row-preset="2:2:home">
+                <td>Ровный обмен домой</td>
+                <td class="mono">2 шт.</td>
+                <td class="mono">38 л</td>
+                <td class="mono">2 шт.</td>
+                <td>Ровный обмен 1 к 1 (остаток 0)</td>
+                <td><button type="button" class="ref-apply-btn" data-preset="2:2:home">Подставить</button></td>
+              </tr>
+              <tr data-row-preset="3:0:home">
+                <td>Первый заказ без тары</td>
+                <td class="mono">3 шт.</td>
+                <td class="mono">57 л</td>
+                <td class="mono">0 шт.</td>
+                <td>Не хватает 3 тары (уточнить условия)</td>
+                <td><button type="button" class="ref-apply-btn" data-preset="3:0:home">Подставить</button></td>
+              </tr>
+              <tr data-row-preset="6:4:office">
+                <td>Поставка в офис</td>
+                <td class="mono">6 шт.</td>
+                <td class="mono">114 л</td>
+                <td class="mono">4 шт.</td>
+                <td>4 на обмен, не хватает 2 тары</td>
+                <td><button type="button" class="ref-apply-btn" data-preset="6:4:office">Подставить</button></td>
+              </tr>
+              <tr data-row-preset="2:4:home">
+                <td>Возврат лишних бутылей</td>
+                <td class="mono">2 шт.</td>
+                <td class="mono">38 л</td>
+                <td class="mono">4 шт.</td>
+                <td>2 на обмен, 2 лишние (уточнить возврат)</td>
+                <td><button type="button" class="ref-apply-btn" data-preset="2:4:home">Подставить</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="bound footer-grid">
+      <div class="footer-brand">
+        <strong>Аква-Сервис · Тамбов</strong>
+        <span>Неофициальное демо · без отправки заявок · цены и сроки не указаны</span>
+      </div>
+      <div class="contacts">
+        <a href="https://aqua-tambov.ru/">«Аква-Сервис» ↗</a>
+        <a href="mailto:aqua-tambov@yandex.ru">aqua-tambov@yandex.ru</a>
+        <a href="https://wa.me/79051212146">WhatsApp ↗</a>
+        <a href="tel:+74752780727">+7 (4752) 78-07-27</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

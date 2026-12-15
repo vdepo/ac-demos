@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 390" role="img" aria-label="Техническая схема вентилируемого тормозного диска и суппорта">
+  <defs>
+    <pattern id="grid-sm" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#252A33" stroke-width="1"/>
+    </pattern>
+    <pattern id="grid-lg" width="128" height="128" patternUnits="userSpaceOnUse">
+      <path d="M128 0H0V128" fill="none" stroke="#2E3540" stroke-width="1.2"/>
+    </pattern>
+    <radialGradient id="rotor-face" cx="45%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#D7DCE3"/>
+      <stop offset="68%" stop-color="#9CA6B4"/>
+      <stop offset="100%" stop-color="#6E7887"/>
+    </radialGradient>
+    <radialGradient id="rotor-hat" cx="45%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#4A5361"/>
+      <stop offset="100%" stop-color="#222730"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="640" height="390" fill="#16181C"/>
+  <rect width="640" height="390" fill="url(#grid-sm)"/>
+  <rect width="640" height="390" fill="url(#grid-lg)"/>
+
+  <!-- Рамка чертежа и осевые линии -->
+  <rect x="14" y="14" width="612" height="362" fill="none" stroke="#2F3640" stroke-width="1.2"/>
+  <g stroke="#4E5868" stroke-width="1.4" fill="none">
+    <path d="M320 20V370M26 195H614" stroke-dasharray="14 6 3 6"/>
+    <path d="M48 72H134L176 116"/>
+    <path d="M48 318H136L208 256"/>
+    <circle cx="176" cy="116" r="3" fill="#E05A2B" stroke="none"/>
+    <circle cx="208" cy="256" r="3" fill="#E5E7EB" stroke="none"/>
+  </g>
+
+  <!-- Тормозной диск и суппорт -->
+  <g transform="translate(320 195)">
+    <circle r="158" fill="#323945" stroke="#B4BDC9" stroke-width="2.5"/>
+    <circle r="146" fill="url(#rotor-face)" stroke="#14171C" stroke-width="2"/>
+    <circle r="126" fill="none" stroke="#626D7C" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <circle r="92" fill="#C7CDD6" stroke="#3B4350" stroke-width="5"/>
+    <circle r="74" fill="url(#rotor-hat)" stroke="#14171C" stroke-width="2.5"/>
+    <circle r="34" fill="#16181C" stroke="#576273" stroke-width="6"/>
+
+    <!-- 5 крепёжных отверстий -->
+    <g fill="#16181C" stroke="#D1D5DB" stroke-width="2.5">
+      <circle cx="0" cy="-56" r="9.5" transform="rotate(0)"/>
+      <circle cx="0" cy="-56" r="9.5" transform="rotate(72)"/>
+      <circle cx="0" cy="-56" r="9.5" transform="rotate(144)"/>
+      <circle cx="0" cy="-56" r="9.5" transform="rotate(216)"/>
+      <circle cx="0" cy="-56" r="9.5" transform="rotate(288)"/>
+    </g>
+
+    <!-- Перфорация и слоты охлаждения -->
+    <g stroke="#4B5563" stroke-width="3.2" stroke-linecap="round">
+      <path d="M0 105L13 136" transform="rotate(0)"/>
+      <path d="M0 105L13 136" transform="rotate(22.5)"/>
+      <path d="M0 105L13 136" transform="rotate(45)"/>
+      <path d="M0 105L13 136" transform="rotate(67.5)"/>
+      <path d="M0 105L13 136" transform="rotate(90)"/>
+      <path d="M0 105L13 136" transform="rotate(112.5)"/>
+      <path d="M0 105L13 136" transform="rotate(135)"/>
+      <path d="M0 105L13 136" transform="rotate(157.5)"/>
+      <path d="M0 105L13 136" transform="rotate(180)"/>
+      <path d="M0 105L13 136" transform="rotate(202.5)"/>
+      <path d="M0 105L13 136" transform="rotate(225)"/>
+      <path d="M0 105L13 136" transform="rotate(247.5)"/>
+      <path d="M0 105L13 136" transform="rotate(270)"/>
+      <path d="M0 105L13 136" transform="rotate(292.5)"/>
+      <path d="M0 105L13 136" transform="rotate(315)"/>
+      <path d="M0 105L13 136" transform="rotate(337.5)"/>
+    </g>
+
+    <!-- Тормозной суппорт в фирменном медном оранжевом -->
+    <g stroke="#14171C" stroke-width="3.5" stroke-linejoin="round">
+      <path d="M118-124L174-99Q198-24 182 88L125 114L95 82Q132 16 98-80Z" fill="#B8431B"/>
+      <path d="M153-96L181-83L194-38L191 56L167 91L128 73L110 34L111-36Z" fill="#E05A2B"/>
+      <path d="M157-56H177M147-43H181M143-30H183M143 26H183M147 39H181M157 52H177" stroke="#16181C" stroke-width="2.6"/>
+      <circle cx="152" cy="-6" r="8" fill="#1E222A" stroke="#F3F4F6" stroke-width="2"/>
+    </g>
+  </g>
+
+  <!-- Размерные стрелки диаметра -->
+  <g fill="none" stroke="#E05A2B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 195H124L112 183M124 195L112 207"/>
+    <path d="M600 195H532L544 183M532 195L544 207"/>
+  </g>
+
+  <!-- Технические подписи -->
+  <g font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="11" letter-spacing="1.2">
+    <text x="28" y="34" fill="#9CA3AF">POST 02 // PARTS DESK</text>
+    <text x="612" y="34" fill="#E05A2B" text-anchor="end">OEM / ANALOG</text>
+    <text x="48" y="64" fill="#E5E7EB">ROTOR · SPEC MATCH</text>
+    <text x="48" y="336" fill="#9CA3AF">PCD 5-BOLT · FIT CHECK</text>
+    <text x="612" y="368" fill="#6B7280" text-anchor="end">MODEL · YEAR · PART NO.</text>
+  </g>
+</svg>

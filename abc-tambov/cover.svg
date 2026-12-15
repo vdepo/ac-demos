@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460">
+<defs>
+  <pattern id="ruled" width="730" height="40" patternUnits="userSpaceOnUse"><path d="M0 39H730" fill="none" stroke="#b8c2f0" stroke-width="1.7"/></pattern>
+  <pattern id="holes" width="36" height="66" patternUnits="userSpaceOnUse">
+    <circle cx="18" cy="33" r="8" fill="#e8e4ff" stroke="#cbc5e4" stroke-width="1.6"/>
+    <path d="M0 33h11" stroke="#d4cbdd" stroke-width="2"/>
+  </pattern>
+</defs>
+<!-- A loose sheet from a language notebook. -->
+<g transform="rotate(-2 380 230)">
+ <path d="M24 28H696L737 68V438H24Z" fill="#292059" opacity=".16" transform="translate(4 7)"/>
+ <path d="M24 28H696L737 68V438H24Z" fill="#fffdf3"/>
+ <path d="M24 28H696L737 68V438H24Z" fill="url(#ruled)"/>
+ <path d="M696 28V68H737" fill="#e5debd"/>
+ <path d="M84 28V438" stroke="#f98986" stroke-width="2.5"/>
+ <path d="M24 51H60V404H24Z" fill="url(#holes)" transform="translate(-2)"/>
+ <path d="M542 136l13-53m8 61 48-49m-27 68 64-15" stroke="#282780" stroke-linecap="round" stroke-width="8"/>
+ <path d="M127 383q33-52 108-46m-25-18 25 18-25 16" stroke="#282780" stroke-linejoin="round" stroke-linecap="round" stroke-width="6" fill="none"/>
+</g>
+<g transform="translate(66 0) rotate(-6 261 172)">
+ <path d="M52 56 458 52 464 227 178 232 84 288 103 232 46 236Z" fill="#252665"/>
+ <path d="M44 50 450 46 456 221 170 226 76 282 95 226 38 230Z" fill="#ffe43e" stroke="#252665" stroke-width="4" stroke-linejoin="round"/>
+ <text x="74" y="185" font-family="Georgia,serif" font-size="149" fill="#212158" letter-spacing="-8" font-style="italic">Hello!</text>
+</g>
+<g transform="rotate(5 527 326)">
+ <path d="M302 221 709 215 718 375 653 379 668 427 578 378 297 381Z" fill="#252665"/>
+ <path d="M296 215 703 209 712 369 647 373 662 421 572 372 291 375Z" fill="#fc7d62" stroke="#252665" stroke-width="4" stroke-linejoin="round"/>
+ <text x="334" y="329" font-family="Arial,sans-serif" font-size="113" font-weight="700" fill="#1d214a" letter-spacing="-7">Hi, Jo!</text>
+ <path d="M515 349q57-13 129-5" fill="none" stroke="#252665" stroke-width="5" stroke-linecap="round"/>
+</g>
+</svg>

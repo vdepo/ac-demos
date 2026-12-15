@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>Фактуры и сравнение серий · ТБС · Демо</title>
+  <meta name="description" content="Размеры плоских элементов, характер швов и площадь в упаковке для серий «Старый кирпич» и «Сланец» по каталогу ТБС.">
+  
+  <meta property="og:title" content="Фактуры и сравнение серий · ТБС · Демо">
+  <meta property="og:description" content="Размеры плоских элементов, характер швов и площадь в упаковке для серий «Старый кирпич» и «Сланец» по каталогу ТБС.">
+  <meta property="og:image" content="https://vdepo.github.io/ac-demos/tbs-kamen/assets/brick.svg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231E2426'/%3E%3Crect y='26' width='32' height='6' fill='%23A85334'/%3E%3Ctext x='16' y='21' font-family='Georgia,serif' font-weight='bold' text-anchor='middle' fill='%23F5F1EA' font-size='18'%3E%D0%A2%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:opsz,wght@7..72,500;7..72,600;7..72,700&display=swap">
+  <link rel="stylesheet" href="../_shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="../_shared/core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-archetype="stonework-cut-list">
+  <a class="skip-link" href="#main-content">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="frame bar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">Т</span>
+        <span>ТБС Камень</span>
+        <span class="brand-demo">Демо</span>
+      </a>
+      <nav class="main-nav" aria-label="Основное меню">
+        <a href="index.html">Камень</a>
+        <a href="catalog.html" aria-current="page">Фактуры</a>
+        <a href="tool.html">Расчёт</a>
+      </nav>
+      <a class="header-phone" href="tel:+74752739370">+7 4752 73-93-70</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="frame page-intro">
+      <div class="page-intro-inner">
+        <p class="eyebrow">Каталог серий ТБС</p>
+        <h1>Две фактуры кладки</h1>
+        <p class="lead">Выберите фактуру ниже — она сразу передастся в калькулятор упаковок вместе с вашей площадью и отметкой запаса 10%.</p>
+      </div>
+    </section>
+
+    <section class="frame" aria-label="Сравнение серий">
+      <div class="catalog-estimator" id="catalog-estimator" hidden>
+        <div class="catalog-estimator-title">
+          <strong>Примерить площадь прямо в каталоге</strong>
+          <span>Обе карточки пересчитают пачки и передадут параметры в расчёт</span>
+        </div>
+        <div class="catalog-estimator-controls">
+          <label class="catalog-area-field">
+            Площадь:
+            <input id="cat-area" inputmode="decimal" value="5,1" autocomplete="off" aria-label="Площадь стены в квадратных метрах">
+            <span>м²</span>
+          </label>
+          <label class="catalog-reserve-toggle">
+            <input type="checkbox" id="cat-reserve">
+            <span>+10% запас</span>
+          </label>
+        </div>
+      </div>
+
+      <noscript>
+        <div class="noscript-box">
+          <p>Для стены 5,1 м² без запаса: «Старый кирпич» (0,25 м²/пачка) — <strong>21 пачка</strong>, «Сланец» (0,5 м²/пачка) — <strong>11 пачек</strong>. С запасом 10% (5,61 м²): <strong>23 пачки</strong> и <strong>12 пачек</strong>.</p>
+        </div>
+      </noscript>
+
+      <div class="samples-grid">
+        <article class="series-card" data-series-card="brick">
+          <div class="series-visual">
+            <img src="assets/brick.svg" alt="Схема укладки серии «Старый кирпич» со смещением ряда и растворным швом" width="640" height="420">
+          </div>
+          <div class="series-content">
+            <div class="series-head">
+              <h2>Старый кирпич</h2>
+              <span class="series-pack-pill">0,25 м² в упаковке</span>
+            </div>
+            <p class="lead">Плоский элемент 290 × 60 × 10 мм. Ряды одинаковой высоты со смещением в полкирпича, между рядами и торцами виден чёткий растворный шов.</p>
+
+            <dl class="spec-list">
+              <div>
+                <dt>Размер элемента</dt>
+                <dd>290 × 60 × 10 мм</dd>
+              </div>
+              <div>
+                <dt>Упаковка</dt>
+                <dd>0,25 м²</dd>
+              </div>
+              <div>
+                <dt>Ритм кладки</dt>
+                <dd>Ровные ряды со швом</dd>
+              </div>
+              <div>
+                <dt>На 5,1 м² (+10%)</dt>
+                <dd>21 пачка (23 с запасом)</dd>
+              </div>
+            </dl>
+
+            <div class="series-live-calc">
+              <span data-live-label>На 5,1 м² без запаса:</span>
+              <strong data-live-value>21 пачка (5,25 м²)</strong>
+            </div>
+
+            <div class="series-actions">
+              <a href="tool.html?series=brick&amp;area=5.1" class="action" data-calc-link>Передать в расчёт →</a>
+              <a href="https://tbskamen.ru/katalog/dekorativnyij-kamen/seriya-staryij-kirpich/" class="text-link">Карточка производителя ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="series-card" data-series-card="slate">
+          <div class="series-visual">
+            <img src="assets/slate.svg" alt="Схема укладки серии «Сланец» с плитами разной длины и высоты" width="640" height="420">
+          </div>
+          <div class="series-content">
+            <div class="series-head">
+              <h2>Сланец</h2>
+              <span class="series-pack-pill">0,5 м² в упаковке</span>
+            </div>
+            <p class="lead">Элементы разных форматов — от 100 × 100 × 30 до 500 × 200 × 35 мм. Плотная слоистая раскладка с выраженным рельефом и минимальным швом.</p>
+
+            <dl class="spec-list">
+              <div>
+                <dt>Размер элементов</dt>
+                <dd>от 100×100×30 до 500×200×35 мм</dd>
+              </div>
+              <div>
+                <dt>Упаковка</dt>
+                <dd>0,5 м²</dd>
+              </div>
+              <div>
+                <dt>Ритм кладки</dt>
+                <dd>Разная длина и высота плит</dd>
+              </div>
+              <div>
+                <dt>На 5,1 м² (+10%)</dt>
+                <dd>11 пачек (12 с запасом)</dd>
+              </div>
+            </dl>
+
+            <div class="series-live-calc">
+              <span data-live-label>На 5,1 м² без запаса:</span>
+              <strong data-live-value>11 пачек (5,5 м²)</strong>
+            </div>
+
+            <div class="series-actions">
+              <a href="tool.html?series=slate&amp;area=5.1" class="action" data-calc-link>Передать в расчёт →</a>
+              <a href="https://tbskamen.ru/katalog/dekorativnyij-kamen/seriya-slanecz.html" class="text-link">Карточка производителя ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="compare-spec-heading">
+      <div class="frame">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Геометрия и масштаб</p>
+            <h2 id="compare-spec-heading">Сравнение форматов и пропорций</h2>
+          </div>
+          <a class="action-ghost" href="tool.html">Сравнить расход на своей стене →</a>
+        </div>
+
+        <div class="diagram-card">
+          <div>
+            <svg class="blueprint-svg" viewBox="0 0 520 310" role="img" aria-label="Сравнительная схема пропорций элемента Старый кирпич 290 на 60 мм и плит Сланца от 100 на 100 до 500 на 200 мм">
+              <rect width="520" height="310" fill="#F5F1EA"/>
+              <!-- Тонкая масштабная сетка -->
+              <g stroke="#1E2426" stroke-opacity="0.07" stroke-width="1">
+                <line x1="20" y1="50" x2="500" y2="50"/>
+                <line x1="20" y1="100" x2="500" y2="100"/>
+                <line x1="20" y1="150" x2="500" y2="150"/>
+                <line x1="20" y1="200" x2="500" y2="200"/>
+                <line x1="20" y1="250" x2="500" y2="250"/>
+              </g>
+              <!-- Старый кирпич 290x60x10 (масштаб 0.8px = 1мм → 232x48) -->
+              <text x="28" y="34" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#A85334">СТАРЫЙ КИРПИЧ · 290 × 60 × 10 мм</text>
+              <rect x="28" y="48" width="232" height="48" rx="3" fill="#A85334" fill-opacity="0.16" stroke="#A85334" stroke-width="2"/>
+              <line x1="28" y1="112" x2="260" y2="112" stroke="#1E2426" stroke-width="1"/>
+              <line x1="28" y1="107" x2="28" y2="117" stroke="#1E2426" stroke-width="1"/>
+              <line x1="260" y1="107" x2="260" y2="117" stroke="#1E2426" stroke-width="1"/>
+              <text x="144" y="127" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#535A5C">290 мм</text>
+              <!-- Профиль толщины 10 мм -->
+              <rect x="292" y="48" width="8" height="48" rx="1" fill="#A85334"/>
+              <text x="312" y="76" font-family="Inter,sans-serif" font-size="11" fill="#535A5C">толщина 10 мм</text>
+
+              <!-- Сланец 100x100 до 500x200 (масштаб 0.65px = 1мм → малый 65x65, крупный 325x100 условно с подписью) -->
+              <text x="28" y="168" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#1E2426">СЛАНЕЦ · от 100 × 100 × 30 до 500 × 200 × 35 мм</text>
+              <rect x="28" y="182" width="66" height="66" rx="2" fill="#1E2426" fill-opacity="0.12" stroke="#1E2426" stroke-width="2"/>
+              <text x="61" y="219" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#1E2426">100×100</text>
+              <rect x="106" y="182" width="320" height="86" rx="2" fill="#1E2426" fill-opacity="0.16" stroke="#1E2426" stroke-width="2"/>
+              <text x="266" y="229" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="600" fill="#1E2426">до 500 × 200 мм (разноформатный набор)</text>
+              <!-- Профиль толщины 30-35 мм -->
+              <rect x="444" y="182" width="24" height="86" rx="1" fill="#1E2426"/>
+              <text x="456" y="286" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#535A5C">30–35 мм</text>
+            </svg>
+          </div>
+
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th scope="col">Параметр</th>
+                  <th scope="col">Старый кирпич</th>
+                  <th scope="col">Сланец</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Формат элемента</th>
+                  <td>290 × 60 × 10 мм</td>
+                  <td>100×100×30 — 500×200×35 мм</td>
+                </tr>
+                <tr>
+                  <th scope="row">Площадь упаковки</th>
+                  <td>0,25 м²</td>
+                  <td>0,5 м²</td>
+                </tr>
+                <tr>
+                  <th scope="row">Характер кладки</th>
+                  <td>Ровные ряды с видимым швом</td>
+                  <td>Разная длина плит, плотный стык</td>
+                </tr>
+                <tr>
+                  <th scope="row">Стена 5,1 м² без запаса</th>
+                  <td>21 пачка (5,25 м²)</td>
+                  <td>11 пачек (5,5 м²)</td>
+                </tr>
+                <tr>
+                  <th scope="row">Стена 5,1 м² + 10% запаса</th>
+                  <td>23 пачки (5,75 м²)</td>
+                  <td>12 пачек (6 м²)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="calc-footer-bar">
+          <p class="disclaimer">Рисунки и схемы передают характер кладки, а не точный размер или оттенок партии. Наличие цвета и кратность продажи уточняйте у поставщика. Ничего не отправлено — это демонстрационный каталог.</p>
+          <a class="action" href="tool.html">Перейти к расчёту →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="frame end">
+      <div class="end-col">
+        <strong>ТБС · ТамбовБизнесСтрой</strong>
+        <p>Тамбов, Волжская, 69</p>
+        <a href="tel:+74752739370">+7 4752 73-93-70</a>
+      </div>
+      <div class="end-col">
+        <p>Каталог и карточки серий</p>
+        <a href="https://tbskamen.ru/katalog/dekorativnyij-kamen/">Каталог производителя ↗</a>
+        <a href="https://tbskamen.ru/">Официальный сайт tbskamen.ru ↗</a>
+      </div>
+      <div class="end-col">
+        <p>Демонстрационная версия сайта. Ничего не отправлено — расчёт носит ориентировочный характер и не является заказом.</p>
+        <a href="tool.html">Калькулятор упаковок →</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

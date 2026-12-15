@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
+  
+  <meta name="format-detection" content="telephone=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>До замера двери · Булат (Тамбов)</title>
+  <meta name="description" content="Сравните три оттенка межкомнатной двери, подготовьтесь к замеру и выберите один из двух салонов в Тамбове.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="До замера двери · Булат (Тамбов)">
+  <meta property="og:description" content="Сравните три оттенка межкомнатной двери, подготовьтесь к замеру и выберите один из двух салонов в Тамбове.">
+  
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%232A1F1A'/%3E%3Ctext x='17' y='47' fill='%23F2ECE4' font-family='Georgia,serif' font-size='44'%3EБ%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
+  <link rel="stylesheet" href="../_shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="../_shared/core.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-archetype="door-material-study">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand-group">
+        <a class="brand" href="index.html">Булат</a>
+        <span class="demo-pill">Демо</span>
+      </div>
+      <nav class="site-nav" aria-label="Разделы">
+        <a href="index.html">Примерка</a>
+        <a href="measure.html" aria-current="page">Замер</a>
+        <a href="stores.html">Салоны</a>
+      </nav>
+      <a class="header-phone" href="tel:+79106526041">+7 910 652-60-41</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <span class="kicker">Инструкция перед визитом</span>
+        <h1>Подготовка <em>к&nbsp;замеру</em></h1>
+        <p class="lead">Запишите примерные габариты проёма и сделайте пару фото — этого достаточно для предметного разговора в салоне. Окончательные размеры для заказа всегда снимает замерщик.</p>
+      </div>
+    </section>
+
+    <section class="diagram-section" aria-labelledby="scheme-title">
+      <div class="wrap">
+        <div class="swatch-slip" hidden>
+          <span class="finish" aria-hidden="true"></span>
+          <div class="swatch-slip-info">
+            <small>Оттенок из примерки</small>
+            <b id="chosen"></b>
+            <span id="chosen-meta" class="swatch-slip-meta"></span>
+          </div>
+          <a href="index.html">Сменить цвет ↗</a>
+        </div>
+
+        <div class="diagram-grid">
+          <div class="blueprint-card">
+            <div class="blueprint-head">
+              <span id="scheme-title">Схема замера проёма</span>
+              <small>Три ключевых размера: A, B и C</small>
+            </div>
+
+            <svg class="blueprint-svg" viewBox="0 0 640 430" role="img" aria-label="Чертёж дверного проёма: ширина A в трёх точках по высоте, высота B слева и справа от чистового пола, толщина стены C в разрезе">
+              <defs>
+                <pattern id="wallHatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <line x1="0" y1="0" x2="0" y2="10" stroke="#9C6B3B" stroke-opacity="0.22" stroke-width="1.2"/>
+                </pattern>
+                <marker id="arrowStart" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M9 1 L1 5 L9 9" fill="none" stroke="#85572C" stroke-width="1.6"/>
+                </marker>
+                <marker id="arrowEnd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M1 1 L9 5 L1 9" fill="none" stroke="#85572C" stroke-width="1.6"/>
+                </marker>
+              </defs>
+
+              <!-- Фон чертежа -->
+              <rect x="0" y="0" width="640" height="430" rx="10" fill="#F2ECE4"/>
+
+              <!-- Левая часть: фронтальный вид проёма -->
+              <text x="26" y="34" fill="#5E4E45" font-family="Inter, sans-serif" font-size="12" font-weight="600" letter-spacing="1.2">1. ФРОНТАЛЬНЫЙ ВИД ПРОЁМА</text>
+
+              <!-- Стена вокруг проёма -->
+              <path d="M40 58 H366 V362 H292 V112 H114 V362 H40 Z" fill="url(#wallHatch)" stroke="#2A1F1A" stroke-width="1.8"/>
+              <!-- Внутренняя область проёма -->
+              <rect x="114" y="112" width="178" height="250" fill="#FAF6F0" stroke="#2A1F1A" stroke-width="1.8"/>
+
+              <!-- Линия чистового пола -->
+              <line x1="24" y1="362" x2="384" y2="362" stroke="#2A1F1A" stroke-width="2.2"/>
+              <text x="203" y="384" text-anchor="middle" fill="#2A1F1A" font-family="Inter, sans-serif" font-size="12" font-weight="600">Уровень чистового пола</text>
+
+              <!-- Выключатель на стене справа -->
+              <rect x="318" y="216" width="22" height="22" rx="3" fill="#FAF6F0" stroke="#5E4E45" stroke-width="1.4"/>
+              <rect x="324" y="222" width="10" height="10" rx="1" fill="none" stroke="#5E4E45" stroke-width="1"/>
+              <text x="329" y="254" text-anchor="middle" fill="#5E4E45" font-family="Inter, sans-serif" font-size="10.5">Выключатель</text>
+
+              <!-- Размер A: Ширина в 3 точках -->
+              <line x1="118" y1="148" x2="288" y2="148" stroke="#85572C" stroke-width="1.6" stroke-dasharray="4 3" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)"/>
+              <line x1="118" y1="234" x2="288" y2="234" stroke="#85572C" stroke-width="2" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)"/>
+              <line x1="118" y1="322" x2="288" y2="322" stroke="#85572C" stroke-width="1.6" stroke-dasharray="4 3" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)"/>
+
+              <rect x="160" y="217" width="86" height="34" rx="6" fill="#2A1F1A"/>
+              <text x="203" y="233" text-anchor="middle" fill="#FAF6F0" font-family="Lora, Georgia, serif" font-size="13" font-weight="600">A · Ширина</text>
+              <text x="203" y="245" text-anchor="middle" fill="#E6DACB" font-family="Inter, sans-serif" font-size="9.5">в 3 точках</text>
+
+              <!-- Размер B: Высота слева и справа -->
+              <line x1="78" y1="112" x2="114" y2="112" stroke="#85572C" stroke-width="1" stroke-dasharray="3 3"/>
+              <line x1="86" y1="116" x2="86" y2="358" stroke="#85572C" stroke-width="2" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)"/>
+              <rect x="44" y="186" width="84" height="36" rx="6" fill="#FAF6F0" stroke="#85572C" stroke-width="1.4"/>
+              <text x="86" y="202" text-anchor="middle" fill="#2A1F1A" font-family="Lora, Georgia, serif" font-size="12.5" font-weight="600">B · Высота</text>
+              <text x="86" y="215" text-anchor="middle" fill="#5E4E45" font-family="Inter, sans-serif" font-size="9.5">слева и справа</text>
+
+              <!-- Вторая контрольная линия высоты справа внутри -->
+              <line x1="274" y1="116" x2="274" y2="358" stroke="#85572C" stroke-width="1.3" stroke-dasharray="4 4"/>
+
+              <!-- Разделитель между проекциями -->
+              <line x1="410" y1="26" x2="410" y2="404" stroke="#2A1F1A" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="5 5"/>
+
+              <!-- Правая часть: горизонтальный разрез стены (C) -->
+              <text x="434" y="34" fill="#5E4E45" font-family="Inter, sans-serif" font-size="12" font-weight="600" letter-spacing="1.2">2. РАЗРЕЗ СТЕНЫ</text>
+
+              <!-- Стена сверху и снизу в плане -->
+              <rect x="466" y="76" width="112" height="58" fill="url(#wallHatch)" stroke="#2A1F1A" stroke-width="1.8"/>
+              <rect x="466" y="240" width="112" height="58" fill="url(#wallHatch)" stroke="#2A1F1A" stroke-width="1.8"/>
+
+              <!-- Условная дуга открывания полотна -->
+              <line x1="466" y1="134" x2="466" y2="240" stroke="#9C6B3B" stroke-width="2.4"/>
+              <path d="M466 240 A106 106 0 0 0 572 134" fill="none" stroke="#9C6B3B" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <text x="536" y="218" text-anchor="middle" fill="#5E4E45" font-family="Inter, sans-serif" font-size="10.5">Сектор</text>
+              <text x="536" y="231" text-anchor="middle" fill="#5E4E45" font-family="Inter, sans-serif" font-size="10.5">открывания</text>
+
+              <!-- Размер C: Толщина стены -->
+              <line x1="466" y1="298" x2="466" y2="334" stroke="#85572C" stroke-width="1" stroke-dasharray="3 3"/>
+              <line x1="578" y1="298" x2="578" y2="334" stroke="#85572C" stroke-width="1" stroke-dasharray="3 3"/>
+              <line x1="470" y1="322" x2="574" y2="322" stroke="#85572C" stroke-width="2" marker-start="url(#arrowStart)" marker-end="url(#arrowEnd)"/>
+
+              <rect x="454" y="340" width="136" height="44" rx="6" fill="#2A1F1A"/>
+              <text x="522" y="359" text-anchor="middle" fill="#FAF6F0" font-family="Lora, Georgia, serif" font-size="13" font-weight="600">C · Толщина стены</text>
+              <text x="522" y="374" text-anchor="middle" fill="#E6DACB" font-family="Inter, sans-serif" font-size="9.5">для коробки и доборов</text>
+            </svg>
+
+            <div class="blueprint-legend">
+              <div class="legend-item">
+                <strong>A · Ширина</strong>
+                Измерьте сверху, в середине и внизу — запишите меньшее число.
+              </div>
+              <div class="legend-item">
+                <strong>B · Высота</strong>
+                Замеряйте от чистового покрытия пола с обеих сторон проёма.
+              </div>
+              <div class="legend-item">
+                <strong>C · Толщина стены</strong>
+                Проверьте глубину проёма в 2–3 точках, чтобы понять, нужен ли добор.
+              </div>
+            </div>
+          </div>
+
+          <div class="measure-steps">
+            <article class="guide-card">
+              <div class="guide-card-head">
+                <span class="step-badge" aria-hidden="true">1</span>
+                <h2>Проём и окружение</h2>
+              </div>
+              <p>Сфотографируйте проход с обеих сторон. Включите в кадр выключатель, плинтус и соседнюю мебель.</p>
+              <p>Для первого разговора запишите примерную ширину и высоту проёма, а также толщину стены.</p>
+            </article>
+
+            <article class="guide-card">
+              <div class="guide-card-head">
+                <span class="step-badge" aria-hidden="true">2</span>
+                <h2>Сторона открывания</h2>
+              </div>
+              <p>Покажите на фото, куда должна открываться дверь. Останется ли удобный проход к шкафу или тумбе?</p>
+              <p>Если двери соседних комнат расположены близко, проверьте, не заденут ли они друг друга ручками.</p>
+            </article>
+
+            <article class="guide-card">
+              <div class="guide-card-head">
+                <span class="step-badge" aria-hidden="true">3</span>
+                <h2>Пол и комплектация</h2>
+              </div>
+              <p>Скажите мастеру, уложено ли уже напольное покрытие и будут ли меняться уровни пола между комнатами.</p>
+              <p>Размеры для заказа согласуйте с замерщиком. Отдельно уточните стоимость коробки, ручек и монтажа.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="kit-section" aria-labelledby="kit-title">
+      <div class="wrap kit-layout">
+        <div>
+          <fieldset class="kit" hidden>
+            <legend id="kit-title">Чек-лист: уже под рукой</legend>
+            <p class="kit-sub">Отмечайте пункты по мере готовности — отметки сохраняются в адресе страницы и передаются на страницу салонов.</p>
+            <div class="kit-progress" aria-hidden="true">
+              <div class="kit-progress-bar"></div>
+            </div>
+            <label><input type="checkbox">Фото проёма с двух сторон (с выключателем и мебелью)</label>
+            <label><input type="checkbox">Примерная ширина, высота и толщина стены</label>
+            <label><input type="checkbox">Понимание, в какую сторону открывается дверь</label>
+            <label><input type="checkbox">Фото или образец напольного покрытия и обоев</label>
+            <div class="kit-footer">
+              <output role="status" aria-live="polite">Собрано: 0 из 4</output>
+              <button type="button" id="copy-checklist" class="copy-btn">Скопировать памятку</button>
+            </div>
+            <p id="copy-status" class="copy-status" aria-live="polite"></p>
+          </fieldset>
+          <noscript>
+            <div class="noscript-box">
+              <strong>Что подготовить перед визитом в салон:</strong> фото проёма с двух сторон, примерную ширину/высоту/толщину стены, план открывания двери и фото или фрагмент пола.
+            </div>
+          </noscript>
+        </div>
+
+        <aside class="kit-aside">
+          <span class="kicker">Следующий шаг</span>
+          <h3>Приложите материалы в&nbsp;салоне</h3>
+          <p>Когда фото и примерные размеры под рукой, в салоне можно сразу сравнить полотно, коробку, наличники и фурнитуру вживую.</p>
+          <p class="micro-disclaimer">Заявки с этой демо-страницы не отправляются — выберите удобный салон в Тамбове и позвоните напрямую.</p>
+          <a class="cta-primary" href="stores.html">Адреса двух салонов <span aria-hidden="true">↗</span></a>
+          <a class="cta-secondary" href="index.html">Вернуться к примерке цвета</a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>Тамбов · Неофициальное демо · Ничего не отправляется</span>
+      <a href="index.html">На главную ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

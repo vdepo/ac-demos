@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <meta name="format-detection" content="telephone=no">
+  <title>План выходных и вопросы к звонку · Парк-отель «Берёзка» · Демо</title>
+  <meta name="description" content="Сравните дом и номер, добавьте SPA Balneo, баню или ужин в «Охотнике» и получите конкретный список вопросов администратору парк-отеля «Берёзка». Ничего не отправляется.">
+  <meta property="og:title" content="План выходных и вопросы к звонку · Парк-отель «Берёзка» · Демо">
+  <meta property="og:description" content="Интерактивный план выходных для парк-отеля «Берёзка»: дом или номер, SPA Balneo и список вопросов к звонку.">
+  <meta property="og:image" content="https://vdepo.github.io/ac-demos/berezka-park/cover.svg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../_shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="../_shared/core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-archetype="woodcut-lodge-night">
+  <a class="skip-main" href="#main">К содержанию</a>
+
+  <header class="site-header">
+    <div class="wrap mast">
+      <a class="brand" href="index.html">
+        <img src="favicon.svg" width="30" height="30" alt="Эмблема парк-отеля «Берёзка»">
+        <span>Берёзка</span>
+      </a>
+      <span class="demo-pill">Демо · неофициальный сайт</span>
+      <nav aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="stay.html">Проживание</a>
+        <a href="tool.html" aria-current="page">План выходных</a>
+      </nav>
+      <a class="header-phone" href="tel:+74752559664">+7 (4752) 559-664</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="subhero" id="house" aria-labelledby="tool-title">
+      <div class="wrap">
+        <p class="kicker-amber">Подготовка до звонка</p>
+        <h1 id="tool-title">План выходных и вопросы к звонку</h1>
+        <p class="subhero-lede">Переключите размещение между домом и номером, добавьте SPA Balneo или баню — справа сразу обновится список того, что уточнить у администратора. Даты и свободные места здесь не проверяются.</p>
+      </div>
+    </section>
+
+    <section class="section-birch planner-section">
+      <div class="wrap">
+        <noscript>
+          <div class="noscript-panel">
+            <h2>Памятка к звонку (без JavaScript)</h2>
+            <p>Сравните заранее: в парк-отеле 22 гостиничных номера и 6 гостевых домов (от 4 до 10 гостей). При звонке по номеру <a href="tel:+74752559664">+7 (4752) 559-664</a> или <a href="tel:+79606667120">+7 (960) 666-71-20</a> уточните:</p>
+            <ul class="fact-list">
+              <li><strong>Если выбираете гостиничный номер (22 в корпусе):</strong> какие категории свободны на ваши даты, тип кровати, этаж, возможность дополнительного места и что входит в стоимость.</li>
+              <li><strong>Если выбираете гостевой дом (6 домов, 4–10 гостей):</strong> какой из домов свободен, точное распределение спальных мест (1–4 спальни), условия для детей и заезда.</li>
+              <li><strong>Если добавляете SPA Balneo:</strong> график работы, какие процедуры доступны на ваши даты, нужна ли предварительная запись и как удобнее совместить с заездом/выездом.</li>
+              <li><strong>Баня и ресторан «Охотник»:</strong> условия посещения банного комплекса и нужно ли заранее бронировать стол на ужин.</li>
+            </ul>
+            <p class="stamp-noscript">Ничего не отправлено. В демо нет бронирования и проверки свободных дат.</p>
+          </div>
+        </noscript>
+
+        <div id="sheet" class="planner-grid" hidden>
+          <div class="planner-controls">
+            <div class="preset-bar" aria-label="Готовые сценарии для быстрой проверки">
+              <span class="preset-bar__label">Быстрая проверка:</span>
+              <div class="preset-bar__pills">
+                <button type="button" class="preset-chip" data-preset="room-spa">Номер + SPA Balneo</button>
+                <button type="button" class="preset-chip" data-preset="house-spa">Дом + SPA Balneo</button>
+                <button type="button" class="preset-chip" data-preset="house-banya">Дом для компании + баня</button>
+              </div>
+            </div>
+
+            <fieldset class="control-block">
+              <legend>1. Формат размещения: номер или дом</legend>
+              <div class="choice-pair" role="group" aria-label="Выбор между номером и гостевым домом">
+                <button type="button" class="choice-card is-active" data-stay="room" aria-pressed="true">
+                  <span class="choice-card__badge">Корпус · 22 номера</span>
+                  <span class="choice-card__title">Гостиничный номер</span>
+                  <span class="choice-card__meta">Спальня на 1–2 гостей и опция доп. места</span>
+                </button>
+                <button type="button" class="choice-card" data-stay="house" aria-pressed="false">
+                  <span class="choice-card__badge">Отдельно · 6 домов</span>
+                  <span class="choice-card__title">Гостевой дом</span>
+                  <span class="choice-card__meta">От 4 до 10 гостей · от 1 до 4 спален</span>
+                </button>
+              </div>
+              <p class="control-diff" id="stay-diff" aria-live="polite"></p>
+            </fieldset>
+
+            <div class="control-block" id="house-picker-wrap" hidden>
+              <label class="field-label" for="house-select">Уточнить конкретный дом (необязательно)</label>
+              <select id="house-select" class="birch-select">
+                <option value="any">Пока не выбран — подобрать из 6 домов по числу гостей</option>
+                <option value="ohotnik">Дом Охотника · до 4 гостей (спальная зона + диван)</option>
+                <option value="terem">Терем · до 7 гостей (2 спальни + печь с подогревом)</option>
+                <option value="ivan">Иван да Марья · до 8 гостей (4 спальни с двуспальными кроватями)</option>
+                <option value="les">К лесу передом · до 8 гостей (2 спальни, стол, веранда, балкон)</option>
+                <option value="sadovnik">Дом Садовника · до 8 гостей (3 спальни на 2 этажах, веранда, балкон)</option>
+                <option value="melnik">Дом Мельника · до 10 гостей (3 спальни, балкон с видом на лес)</option>
+              </select>
+            </div>
+
+            <fieldset class="control-block">
+              <legend>2. Кто едет</legend>
+              <div class="pill-row" role="group" aria-label="Состав гостей">
+                <button type="button" class="pill-btn is-active" data-group="couple" aria-pressed="true">Вдвоём</button>
+                <button type="button" class="pill-btn" data-group="family" aria-pressed="false">Семья с детьми</button>
+                <button type="button" class="pill-btn" data-group="friends" aria-pressed="false">Компания друзей</button>
+              </div>
+              <p class="group-hint" id="group-hint" hidden></p>
+            </fieldset>
+
+            <fieldset class="control-block">
+              <legend>3. Досуг и SPA Balneo (можно совмещать)</legend>
+              <div class="toggle-stack">
+                <button type="button" class="addon-toggle addon-toggle--spa" data-addon="spa" id="toggle-spa" aria-pressed="false">
+                  <span class="addon-toggle__body">
+                    <span class="addon-toggle__title">SPA Balneo</span>
+                    <span class="addon-toggle__desc">Отдельный день отдыха и процедур — добавит вопросы о расписании, процедурах и записи</span>
+                  </span>
+                  <span class="addon-state" aria-hidden="true">Выкл</span>
+                </button>
+
+                <button type="button" class="addon-toggle" data-addon="banya" id="toggle-banya" aria-pressed="false">
+                  <span class="addon-toggle__body">
+                    <span class="addon-toggle__title">Банный комплекс</span>
+                    <span class="addon-toggle__desc">Уточнить условия посещения, продолжительность и предварительную запись</span>
+                  </span>
+                  <span class="addon-state" aria-hidden="true">Выкл</span>
+                </button>
+
+                <button type="button" class="addon-toggle is-active" data-addon="dinner" id="toggle-dinner" aria-pressed="true">
+                  <span class="addon-toggle__body">
+                    <span class="addon-toggle__title">Прогулка и ужин в «Охотнике»</span>
+                    <span class="addon-toggle__desc">Уточнить режим работы ресторана и нужно ли бронировать стол заранее</span>
+                  </span>
+                  <span class="addon-state" aria-hidden="true">Вкл</span>
+                </button>
+              </div>
+            </fieldset>
+
+            <div class="mini-compare-note">
+              <p>Нужно подробнее сравнить все 6 домов по спальням? <a class="link-arrow" href="stay.html#houses">Открыть список домов →</a></p>
+            </div>
+          </div>
+
+          <aside class="planner-summary" aria-label="Собранный план и список вопросов к звонку">
+            <div class="summary-top">
+              <p class="kicker-amber">Ваш сценарий</p>
+              <h2>Что уточнить при звонке</h2>
+              <div class="summary-badges" id="summary-badges"></div>
+              <p class="itinerary" id="itinerary" aria-live="polite"></p>
+            </div>
+
+            <div class="checklist-block">
+              <div class="checklist-head">
+                <h3>Чек-лист вопросов администратору</h3>
+                <span class="checklist-counter" id="checklist-counter">0 отмечено</span>
+              </div>
+              <ul class="call-checklist" id="call-checklist" aria-live="polite"></ul>
+            </div>
+
+            <div class="brief-block">
+              <h3>Короткий текст для звонка или письма</h3>
+              <p class="brief-text" id="brief" aria-live="polite"></p>
+            </div>
+
+            <div class="summary-actions">
+              <button id="copy" class="btn-amber" type="button">Скопировать план и вопросы</button>
+              <button id="reset" class="btn-ghost-light" type="button">Сбросить</button>
+            </div>
+
+            <div class="summary-phones">
+              <a href="tel:+74752559664">Позвонить: +7 (4752) 559-664</a>
+              <a href="tel:+79606667120">SPA и досуг: +7 (960) 666-71-20</a>
+            </div>
+
+            <p id="notice" class="stamp" role="status" aria-live="polite">Ничего не отправлено. В демо нет бронирования и проверки свободных дат.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot">
+      <div class="foot-brand">
+        <h2>Берёзка</h2>
+        <p>Демонстрация AC+ Team · неофициальный сайт. Без онлайн-бронирования и отправки заявок.</p>
+      </div>
+      <div class="foot-nav">
+        <a href="index.html">Главная</a>
+        <a href="stay.html">Проживание: дом или номер</a>
+        <a href="tool.html">План выходных</a>
+        <a href="https://bazaberezka.ru/houses" rel="noopener noreferrer" target="_blank">Фото домов на сайте отеля ↗</a>
+      </div>
+      <div class="foot-contacts">
+        <a href="tel:+74752559664">+7 (4752) 559-664</a>
+        <a href="tel:+79606667120">+7 (960) 666-71-20</a>
+        <a href="mailto:tambov-berezka@mail.ru">tambov-berezka@mail.ru</a>
+        <p>Тамбовская область, пос. Берёзка, 13А</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

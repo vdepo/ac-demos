@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Смета ремонта · Стройметрика · Демо</title>
+  <meta name="description" content="Интерактивная смета ремонта квартир в Тамбове: новостройка и вторичка, расчёт по площади, сравнение видов работ и вопросы о 3D-проекте.">
+  
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:title" content="Смета ремонта · Стройметрика · Демо">
+  <meta property="og:description" content="Интерактивная смета ремонта квартир в Тамбове: новостройка и вторичка, расчёт по площади, сравнение видов работ и вопросы о 3D-проекте.">
+  <meta property="og:image" content="https://vdepo.github.io/ac-demos/stroymetrika/assets/art.svg">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../_shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="../_shared/core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body id="top" data-archetype="construction-takeoff">
+  <a class="skip-main" href="#main">К содержанию</a>
+
+  <header class="site-header">
+    <div class="bound mast">
+      <a class="word" href="index.html">
+        <img width="34" height="34" src="assets/mark.svg" alt="Стройметрика — архитектурный уголок">
+        <span>Стройметрика</span>
+        <small class="demo-tag">Демо</small>
+      </a>
+      <nav class="site-nav" aria-label="Основное меню">
+        <a href="index.html">Главная</a>
+        <a href="works.html">Этапы и работы</a>
+        <a href="tool.html" aria-current="page">Смета</a>
+      </nav>
+      <a class="header-phone" href="tel:+78002018394">8 800 201-83-94</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hooks" aria-hidden="true">
+      <span id="new"></span>
+      <span id="secondary"></span>
+      <span id="type0"></span>
+      <span id="type1"></span>
+      <span id="type2"></span>
+    </div>
+
+    <!-- Blueprint Sub-Hero -->
+    <section class="blueprint-band sub-hero">
+      <div class="bound sub-hero-row">
+        <div>
+          <div class="sheet-stamp">Лист 02 · Калькулятор и памятка</div>
+          <h1 class="page-title">Расчёт сметы по площади</h1>
+          <p class="lead muted-text">Площадь × ставка за квадратный метр. В сравнении ниже — одна и та же квартира, но разный состав работ, плюс персональная памятка по типу жилья и 3D-проекту.</p>
+        </div>
+        <a class="btn-blueprint" href="works.html">← Состав и этапы работ</a>
+      </div>
+    </section>
+
+    <!-- Light Concrete Paper: Full Estimator -->
+    <section class="paper-section" data-estimator data-sync-url="true">
+      <div class="bound">
+        <noscript>
+          <p class="noscript-note">JavaScript отключён: показан базовый ориентир для квартиры 54&nbsp;м² по всем трём ставкам (косметический — от 378 000 ₽, капитальный — от 540 000 ₽, дизайнерский — от 810 000 ₽). Для интерактивного пересчёта включите JavaScript.</p>
+        </noscript>
+
+        <div class="takeoff-layout">
+          <div class="controls-panel">
+            <div class="control-group">
+              <span class="control-label">1. Тип квартиры</span>
+              <div class="seg-group" role="group" aria-label="Тип квартиры">
+                <button type="button" class="seg-btn" data-housing="new" aria-pressed="true">
+                  <span>Новостройка</span>
+                  <small>Приёмка и черновая база</small>
+                </button>
+                <button type="button" class="seg-btn" data-housing="secondary" aria-pressed="false">
+                  <span>Вторичка</span>
+                  <small>Демонтаж, вывоз, перепады</small>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="area-range">
+                <span>2. Площадь квартиры</span>
+                <strong><span id="area-display">54</span> м²</strong>
+              </label>
+              <div class="area-inputs">
+                <input class="area-range" type="range" id="area-range" min="15" max="220" step="1" value="54" aria-valuetext="54 м²">
+                <input class="area-number" type="number" id="area-number" min="15" max="220" step="1" value="54" aria-label="Площадь квартиры в квадратных метрах">
+              </div>
+              <div class="preset-row" aria-label="Быстрый выбор площади">
+                <button type="button" class="preset-chip" data-area-preset="36" aria-pressed="false">36 м²</button>
+                <button type="button" class="preset-chip" data-area-preset="54" aria-pressed="true">54 м²</button>
+                <button type="button" class="preset-chip" data-area-preset="72" aria-pressed="false">72 м²</button>
+                <button type="button" class="preset-chip" data-area-preset="95" aria-pressed="false">95 м²</button>
+                <button type="button" class="preset-chip" data-area-preset="120" aria-pressed="false">120 м²</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">3. Вид ремонта</span>
+              <div class="seg-group seg-group-3" role="group" aria-label="Вид ремонта">
+                <button type="button" class="seg-btn" data-type="0" aria-pressed="false">
+                  <span>Косметический</span>
+                  <small>от 7 000 ₽/м²</small>
+                </button>
+                <button type="button" class="seg-btn" data-type="1" aria-pressed="true">
+                  <span>Капитальный</span>
+                  <small>от 10 000 ₽/м²</small>
+                </button>
+                <button type="button" class="seg-btn" data-type="2" aria-pressed="false">
+                  <span>Дизайнерский</span>
+                  <small>от 15 000 ₽/м²</small>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">4. 3D-проект и чертежи</span>
+              <div class="seg-group seg-group-3" role="group" aria-label="Наличие 3D-проекта">
+                <button type="button" class="seg-btn" data-project="0" aria-pressed="true">
+                  <span>Пока нет</span>
+                  <small>Нужна консультация</small>
+                </button>
+                <button type="button" class="seg-btn" data-project="1" aria-pressed="false">
+                  <span>Есть чертежи</span>
+                  <small>Сверка с объектом</small>
+                </button>
+                <button type="button" class="seg-btn" data-project="2" aria-pressed="false">
+                  <span>Нужен 3D-проект</span>
+                  <small>Отдельный расчёт</small>
+                </button>
+              </div>
+            </div>
+
+            <div class="controls-footer">
+              <button type="button" class="btn-paper-outline" data-copy-link>Скопировать ссылку на расчёт</button>
+              <button type="button" class="btn-paper-outline" data-reset>Сбросить к 54 м²</button>
+            </div>
+          </div>
+
+          <section class="estimate-sheet" aria-live="polite">
+            <div class="sheet-head">
+              <span class="sheet-code">Сметный лист · Ориентир</span>
+              <span class="housing-badge" id="housing-badge">Новостройка</span>
+            </div>
+
+            <p class="estimate-formula" id="unit">Капитальный · 54 м² × 10 000 ₽/м²</p>
+            <h2 class="estimate-total" id="calc-budget">от 540 000 ₽</h2>
+
+            <div class="rates-ledger">
+              <div class="rates-ledger-title">Сравнение трёх видов ремонта для этой площади</div>
+              <dl class="rates-list">
+                <div class="rates-row" data-rate-row="0"><dt>Косметический (от 7 000 ₽/м²)</dt><dd>от 378 000 ₽</dd></div>
+                <div class="rates-row" data-rate-row="1" data-current><dt>Капитальный (от 10 000 ₽/м²)</dt><dd>от 540 000 ₽</dd></div>
+                <div class="rates-row" data-rate-row="2"><dt>Дизайнерский (от 15 000 ₽/м²)</dt><dd>от 810 000 ₽</dd></div>
+              </dl>
+            </div>
+
+            <div class="memo-stack">
+              <div class="memo-item is-gold">
+                <strong>Памятка по типу жилья</strong>
+                <p id="calc-note">Новостройка: уточните, какую отделку передаёт застройщик (черновая, white box), проверьте стяжку, геометрию стен и ввод коммуникаций.</p>
+              </div>
+              <div class="memo-item">
+                <strong>Состав работ и контроль</strong>
+                <p id="work">Согласуйте план розеток до черновой отделки и проверьте разводку труб до закрытия плиткой.</p>
+              </div>
+              <div class="memo-item">
+                <strong>Статус 3D-проекта и чертежей</strong>
+                <p id="project">Уточните на замере, какие базовые схемы (розетки, свет, сантехника) понадобятся до начала работ.</p>
+              </div>
+            </div>
+
+            <small class="sheet-disclaimer">Ориентир, не предложение компании. Тип жилья и наличие 3D-проекта меняют памятку, а не базовую ставку. Цены на материалы, вывоз мусора и разработку проекта уточните отдельно. Ничего не отправлено.</small>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blueprint Section: 3D Project Questions -->
+    <section class="blueprint-band qa-section" id="project-questions">
+      <div class="bound qa-grid">
+        <div class="qa-intro">
+          <div class="sheet-stamp">Блок вопросов · 3D-проект</div>
+          <h2 class="section-title">Что спросить о 3D-проекте до начала ремонта</h2>
+          <p class="lead muted-text">Хороший проект экономит время на переделках: до старта черновых работ понятно, где стоят розетки, как стыкуются плитка и ламинат и какая мебель встанет в ниши.</p>
+          <div class="qa-note-box">
+            <strong>Отдельные строки сметы</strong>
+            Попросите разделить стоимость работ, черновых и чистовых материалов, разработки 3D-проекта и вывоза строительного мусора.
+          </div>
+        </div>
+
+        <div class="qa-list">
+          <details open>
+            <summary>Какие чертежи входят в 3D-проект, кроме картинок?</summary>
+            <p>Уточните перечень листов: обмерный план, план демонтажа и возведения перегородок, расстановка мебели с габаритами, план розеток и выключателей, привязка сантехники, раскладка плитки и ведомость отделочных материалов.</p>
+          </details>
+          <details>
+            <summary>Кто обновляет чертежи, если размеры стен изменятся после штукатурки?</summary>
+            <p>После выравнивания стен реальные проёмы и ниши могут уменьшиться на несколько сантиметров. Заранее договоритесь, кто пересчитывает привязки под кухню, шкафы и сантехнику.</p>
+          </details>
+          <details>
+            <summary>Можно ли начать капитальный ремонт без 3D-визуализации?</summary>
+            <p>Да, если планировка и стиль понятны, но технические схемы (розетки, свет, раскладка плитки и выводы труб) всё равно нужно согласовать до начала черновых работ.</p>
+          </details>
+          <details>
+            <summary>Как согласуются изменения сметы во время ремонта?</summary>
+            <p>Обсудите до подписания договора, как фиксируются дополнительные работы (например, выравнивание пола после демонтажа во вторичке) и в какой момент подтверждается их стоимость.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="bound">
+      <div class="footer-grid">
+        <span>Тамбов, пр-д Энергетиков, 30, офис 11</span>
+        <div class="footer-links">
+          <a href="tel:+78002018394">8 800 201-83-94</a>
+          <a href="tel:+79029354545">+7 902 935-45-45</a>
+          <a href="mailto:hello@stroymetrika.ru">hello@stroymetrika.ru</a>
+          <a href="https://www.stroymetrika.ru/" target="_blank" rel="noopener noreferrer">stroymetrika.ru</a>
+        </div>
+      </div>
+      <div class="caveat">Неофициальное демо · без отправки заявок · ориентировочные ставки требуют подтверждения после осмотра</div>
+    </div>
+  </footer>
+</body>
+</html>

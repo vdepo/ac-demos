@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Поиск по прайсу · МЦ Хабаровой · Демо</title>
+  <meta name="description" content="Девять позиций из официального прайса: приём, УЗИ и анализы. Название услуги ищется локально на этом устройстве.">
+  
+  <meta property="og:title" content="Поиск по прайсу · МЦ Хабаровой · Демо">
+  <meta property="og:description" content="Девять позиций из официального прайса: приём, УЗИ и анализы. Название услуги ищется локально на этом устройстве.">
+  <meta property="og:image" content="https://vdepo.github.io/ac-demos/khabarova-mc/assets/mark.svg">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="../_shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="../_shared/core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-archetype="schedule-and-fee-lookup">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header">
+    <div class="utility-bar">
+      <div class="frame utility-inner">
+        <div class="utility-items">
+          <span class="utility-item"><span class="utility-dot" aria-hidden="true"></span>Тамбов, ул. Энгельса, д. 5</span>
+          <span class="utility-item utility-hours"><span class="utility-dot" aria-hidden="true"></span>Вт–Пт 11:00–18:00 · Сб 09:00–16:00</span>
+          <span class="utility-item utility-hours"><span class="utility-dot utility-dot--coral" aria-hidden="true"></span>Вс, Пн — выходные</span>
+        </div>
+        <span class="utility-demo">Демо-справочник</span>
+      </div>
+    </div>
+    <div class="frame bar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <rect x="9.5" y="3" width="5" height="18" rx="1.5" fill="#293B8E"/>
+            <rect x="3" y="9.5" width="18" height="5" rx="1.5" fill="#293B8E"/>
+            <circle cx="12" cy="12" r="1.6" fill="#FFFFFF"/>
+          </svg>
+        </span>
+        <span class="brand-text">МЦ Хабаровой <span class="brand-badge">Демо</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Основное меню">
+        <a href="index.html">Центр</a>
+        <a href="services.html" aria-current="page">Цены</a>
+        <a href="tool.html">Часы работы</a>
+      </nav>
+      <a class="header-phone" href="tel:+74752724537">+7 4752 724-537</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="frame">
+        <p class="kicker">Справочник цен · 9 позиций из прайса</p>
+        <h1 class="page-title">Услуги и цены</h1>
+        <p class="lead">Девять примеров из официального прайса центра: приём, УЗИ и анализы. Фильтрация работает мгновенно на вашем устройстве — перед визитом уточните стоимость в регистратуре.</p>
+      </div>
+    </section>
+
+    <section class="directory-section">
+      <div class="frame">
+        <noscript>
+          <div class="noscript-box">
+            <strong>Показан полный список из 9 позиций.</strong> Для живого поиска и фильтрации по разделам включите JavaScript или воспользуйтесь <a class="text-link" href="https://doktorhabarova.ru/services">полным прайсом на официальном сайте ↗</a>.
+          </div>
+        </noscript>
+
+        <div id="search" class="search-panel" hidden>
+          <label class="search-label" for="q">Живой поиск по названию услуги</label>
+          <div class="query">
+            <input id="q" type="search" placeholder="Например: УЗИ, ТТГ, мазок, гинеколог" maxlength="60" autocomplete="off" spellcheck="false">
+            <button type="button" id="clear" class="clear-btn" hidden>Сбросить</button>
+          </div>
+          <div class="filters-bar">
+            <div class="filters" role="group" aria-label="Раздел прайса">
+              <button type="button" data-choice="all" aria-pressed="true">Все (9)</button>
+              <button type="button" data-choice="consult" aria-pressed="false">Приём (1)</button>
+              <button type="button" data-choice="uzi" aria-pressed="false">УЗИ (2)</button>
+              <button type="button" data-choice="test" aria-pressed="false">Анализы (6)</button>
+            </div>
+            <p id="count" class="filter-meta" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="price-table-wrap">
+          <div class="price-table-head" aria-hidden="true">
+            <span>Раздел</span>
+            <span>Наименование услуги</span>
+            <span>Стоимость</span>
+          </div>
+          <ul class="price-list">
+            <li data-type="consult" data-price="1300" data-alias="гинеколог консультация прием">
+              <span class="cat-tag cat-tag--consult">Приём</span>
+              <span class="service-name">Гинекологический приём</span>
+              <b class="service-price">1 300 ₽</b>
+            </li>
+            <li data-type="uzi" data-price="800" data-alias="ультразвук ультразвуковое исследование омт">
+              <span class="cat-tag cat-tag--uzi">УЗИ</span>
+              <span class="service-name">УЗИ органов малого таза</span>
+              <b class="service-price">800 ₽</b>
+            </li>
+            <li data-type="uzi" data-price="500" data-alias="ультразвук ультразвуковое исследование">
+              <span class="cat-tag cat-tag--uzi">УЗИ</span>
+              <span class="service-name">УЗИ молочных желёз</span>
+              <b class="service-price">500 ₽</b>
+            </li>
+            <li data-type="test" data-price="500" data-alias="мазок анализы">
+              <span class="cat-tag">Анализы</span>
+              <span class="service-name">Анализ мазка на патогенную флору и цитологию</span>
+              <b class="service-price">500 ₽</b>
+            </li>
+            <li data-type="test" data-price="400" data-alias="мазок анализы">
+              <span class="cat-tag">Анализы</span>
+              <span class="service-name">Анализ мазка из молочной железы</span>
+              <b class="service-price">400 ₽</b>
+            </li>
+            <li data-type="test" data-price="350" data-alias="анализы антитела">
+              <span class="cat-tag">Анализы</span>
+              <span class="service-name">Антитела к краснухе (Ig G, Ig M)</span>
+              <b class="service-price">350 ₽</b>
+            </li>
+            <li data-type="test" data-price="300" data-alias="анализы гормоны тиреотропный гормон">
+              <span class="cat-tag">Анализы</span>
+              <span class="service-name">ТТГ</span>
+              <b class="service-price">300 ₽</b>
+            </li>
+            <li data-type="test" data-price="300" data-alias="анализы гормоны тироксин">
+              <span class="cat-tag">Анализы</span>
+              <span class="service-name">Т4</span>
+              <b class="service-price">300 ₽</b>
+            </li>
+            <li data-type="test" data-price="300" data-alias="анализы гормоны">
+              <span class="cat-tag">Анализы</span>
+              <span class="service-name">Эстрадиол</span>
+              <b class="service-price">300 ₽</b>
+            </li>
+          </ul>
+          <div id="empty-state" class="empty-state" hidden>
+            <p>По вашему запросу совпадений в демонстрационной выборке нет.</p>
+            <button type="button" id="empty-reset" class="btn-ghost">Сбросить фильтр</button>
+          </div>
+        </div>
+
+        <div class="demo-footnote">
+          <span>Демо. Ничего не отправлено. Поиск работает локально, это не форма записи к врачу.</span>
+          <a class="text-link" href="tel:+74752724537">Уточнить по телефону: +7 4752 724-537</a>
+        </div>
+
+        <div class="page-actions">
+          <a class="text-link" href="https://doktorhabarova.ru/services">Полный прайс центра на doktorhabarova.ru ↗</a>
+          <a class="btn-cobalt" href="tool.html">Проверить часы работы регистратуры →</a>
+        </div>
+      </div>
+    </section>
+
+    <p class="advisory">Имеются противопоказания. Необходима консультация специалиста.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="frame footer-grid">
+      <div class="footer-col">
+        <strong class="footer-brand">МЦ М. В. Хабаровой</strong>
+        <p>Тамбов, ул. Энгельса, д. 5</p>
+        <a href="tel:+74752724537">+7 4752 724-537</a>
+      </div>
+      <div class="footer-col">
+        <p>Второй номер регистратуры</p>
+        <a href="tel:+79806759607">+7 980 675-96-07</a>
+        <p>Вт–Пт 11:00–18:00 · Сб 09:00–16:00 · Вс, Пн — вых.</p>
+      </div>
+      <div class="footer-col">
+        <p>Демонстрационная версия. Ничего не отправлено.</p>
+        <a href="https://doktorhabarova.ru/contacts">Официальный сайт ↗</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

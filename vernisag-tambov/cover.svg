@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 570" role="img" aria-label="Открытка с поездом среди холмов на закате">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f2bd6d"/>
+      <stop offset="55%" stop-color="#f8d89c"/>
+      <stop offset="100%" stop-color="#fbe9c3"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fffbe6"/>
+      <stop offset="65%" stop-color="#fff1ba"/>
+      <stop offset="100%" stop-color="#f8d89c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d87f47"/>
+      <stop offset="100%" stop-color="#bd5a35"/>
+    </linearGradient>
+    <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#35665e"/>
+      <stop offset="100%" stop-color="#1a4743"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e7ad62"/>
+      <stop offset="100%" stop-color="#cf8241"/>
+    </linearGradient>
+    <linearGradient id="coachBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbf5e9"/>
+      <stop offset="100%" stop-color="#efe0be"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fff6cf" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#fff6cf" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky & Sun -->
+  <rect width="820" height="570" fill="url(#sky)"/>
+  <circle cx="592" cy="158" r="158" fill="url(#sunGlow)"/>
+  <circle cx="592" cy="158" r="96" fill="#fff7d4"/>
+
+  <!-- Soft distant clouds -->
+  <g fill="#fff5d8" opacity="0.55">
+    <rect x="64" y="88" width="154" height="10" rx="5"/>
+    <rect x="108" y="104" width="96" height="7" rx="3.5"/>
+    <rect x="448" y="68" width="130" height="8" rx="4"/>
+    <rect x="652" y="108" width="112" height="7" rx="3.5"/>
+  </g>
+
+  <!-- Layered Sunset Hills -->
+  <path d="M0 198 Q145 104 348 198 T820 174 V420 H0 Z" fill="url(#hillFar)"/>
+  <path d="M0 326 Q204 128 492 246 T820 206 V424 H0 Z" fill="#b4492e" opacity="0.88"/>
+
+  <!-- Lake glint in valley -->
+  <path d="M460 278 Q585 266 710 278 Q610 294 460 278 Z" fill="#f7dba0" opacity="0.62"/>
+
+  <!-- Deep Emerald Forest Hills -->
+  <path d="M0 256 Q128 202 368 304 T820 272 V432 H0 Z" fill="url(#hillMid)"/>
+  <path d="M0 284 Q142 238 358 342 T820 318 V440 H0 Z" fill="#124542"/>
+
+  <!-- Subtle Pine Silhouettes along ridge -->
+  <g fill="#0e3835">
+    <path d="M36 284 l8-28 8 28Z M52 288 l7-24 7 24Z M72 282 l9-32 9 32Z M94 289 l6-20 6 20Z"/>
+    <path d="M188 296 l7-22 7 22Z M204 300 l8-27 8 27Z M222 304 l6-19 6 19Z"/>
+    <path d="M680 316 l8-26 8 26Z M698 312 l9-30 9 30Z M718 314 l7-24 7 24Z M736 310 l8-28 8 28Z"/>
+  </g>
+
+  <!-- Telegraph Wires & Poles -->
+  <path d="M-24 134 Q165 190 364 146 T864 118 M-24 156 Q165 212 364 168 T864 140" stroke="#6d3e24" stroke-width="2.5" fill="none" opacity="0.85"/>
+  <g fill="#5b311b">
+    <rect x="132" y="132" width="9" height="196"/>
+    <rect x="760" y="78" width="10" height="352"/>
+  </g>
+  <path d="M114 152 h84 l-62 42 M744 106 h68 l-48 44" stroke="#6b371f" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+  <!-- Embankment & Rails -->
+  <rect x="0" y="420" width="820" height="150" fill="url(#ground)"/>
+  <path d="M0 438 H820 M0 452 H820" stroke="#124542" stroke-width="5"/>
+  <g fill="#124542" opacity="0.92">
+    <path d="M-8 454 l-13 38 h-10 l13-38Z"/><path d="M30 454 l-13 38 h-10 l13-38Z"/>
+    <path d="M68 454 l-13 38 h-10 l13-38Z"/><path d="M106 454 l-13 38 h-10 l13-38Z"/>
+    <path d="M144 454 l-13 38 h-10 l13-38Z"/><path d="M182 454 l-13 38 h-10 l13-38Z"/>
+    <path d="M220 454 l-13 38 h-10 l13-38Z"/><path d="M258 454 l-13 38 h-10 l13-38Z"/>
+    <path d="M296 454 l-13 38 h-10 l13-38Z"/><path d="M334 454 l-13 38 h-10 l13-38Z"/>
+    <path d="M372 454 l-13 38 h-10 l13-38Z"/><path d="M410 454 l-13 38 h-10 l13-38Z"/>
+    <path d="M448 454 l-13 38 h-10 l13-38Z"/><path d="M486 454 l-13 38 h-10 l13-38Z"/>
+    <path d="M524 454 l-13 38 h-10 l13-38Z"/><path d="M562 454 l-13 38 h-10 l13-38Z"/>
+    <path d="M600 454 l-13 38 h-10 l13-38Z"/><path d="M638 454 l-13 38 h-10 l13-38Z"/>
+    <path d="M676 454 l-13 38 h-10 l13-38Z"/><path d="M714 454 l-13 38 h-10 l13-38Z"/>
+    <path d="M752 454 l-13 38 h-10 l13-38Z"/><path d="M790 454 l-13 38 h-10 l13-38Z"/>
+    <path d="M828 454 l-13 38 h-10 l13-38Z"/>
+  </g>
+
+  <!-- Train Pantograph -->
+  <path d="M380 325 l-58-42 78-62 40-56 M408 165 h54 M326 283 l98 38 M396 218 l28 103" stroke="#183a38" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Headlight Beam -->
+  <polygon points="718,392 820,372 820,428 714,412" fill="url(#beam)"/>
+
+  <!-- Train Undercarriage & Shadow -->
+  <path d="M0 404 h712 l-10 26 H0 Z" fill="#0d2c2b"/>
+  <g fill="#1b4744">
+    <circle cx="88" cy="426" r="10"/><circle cx="128" cy="426" r="10"/>
+    <circle cx="332" cy="426" r="10"/><circle cx="372" cy="426" r="10"/>
+    <circle cx="576" cy="426" r="10"/><circle cx="616" cy="426" r="10"/>
+  </g>
+
+  <!-- Train Body -->
+  <path fill="url(#coachBody)" d="M0 320 h586 q34 0 65 21 l78 55 q16 18 -9 24 H0 Z"/>
+  <!-- Roof Stripe -->
+  <path d="M0 318 h590 q34 1 62 22 l12 10 H0 Z" fill="#a8361c"/>
+  <!-- Signal Terracotta Belt -->
+  <path d="M0 388 h712 l14 11 H0 Z" fill="#c94a29"/>
+  <!-- Thin Gold Trim -->
+  <path d="M0 383 h702" stroke="#c88b36" stroke-width="2.5"/>
+
+  <!-- Cab Window -->
+  <path d="M602 350 h58 l38 28 h-57 Z" fill="#124542"/>
+  <path d="M618 353 h18 l14 22 h-15 Z" fill="#f6d591" opacity="0.5"/>
+  <!-- Headlight -->
+  <ellipse cx="712" cy="402" rx="7" ry="5" fill="#fff7d0"/>
+
+  <!-- Passenger Windows -->
+  <g fill="#124542">
+    <rect x="12" y="352" width="36" height="24" rx="4"/><rect x="65" y="352" width="36" height="24" rx="4"/>
+    <rect x="118" y="352" width="36" height="24" rx="4"/><rect x="171" y="352" width="36" height="24" rx="4"/>
+    <rect x="252" y="352" width="36" height="24" rx="4"/><rect x="305" y="352" width="36" height="24" rx="4"/>
+    <rect x="358" y="352" width="36" height="24" rx="4"/><rect x="411" y="352" width="36" height="24" rx="4"/>
+    <rect x="464" y="352" width="36" height="24" rx="4"/><rect x="528" y="352" width="36" height="24" rx="4"/>
+  </g>
+  <!-- Warm Sunset Reflections in Windows -->
+  <g fill="#f5ca7a" opacity="0.72">
+    <path d="M22 354 h16 l-13 20 h-10 Z"/><path d="M128 354 h14 l-12 20 h-9 Z"/>
+    <path d="M262 354 h16 l-13 20 h-10 Z"/><path d="M368 354 h14 l-12 20 h-9 Z"/>
+    <path d="M474 354 h15 l-13 20 h-9 Z"/><path d="M538 354 h15 l-13 20 h-9 Z"/>
+  </g>
+  <!-- Carriage Joints -->
+  <path d="M232 318 v102 M512 318 v102" stroke="#124542" stroke-width="5.5"/>
+
+  <!-- Birds -->
+  <g stroke="#29403c" stroke-width="3.6" fill="none" stroke-linecap="round">
+    <path d="M226 82 q12-9 25-1 7-13 20-15"/>
+    <path d="M278 106 q11-8 19-1 6-11 16-10"/>
+    <path d="M336 122 q12-8 24-1 7-12 19-14"/>
+  </g>
+
+  <!-- Foreground Terracotta Slope -->
+  <path d="M0 482 L820 538 V570 H0 Z" fill="#c94a29"/>
+  <path d="M0 482 L820 538" stroke="#993218" stroke-width="2" opacity="0.65"/>
+
+  <!-- Subtle Vintage Postcard Inner Frame -->
+  <rect x="12" y="12" width="796" height="546" fill="none" stroke="#fbf5e9" stroke-width="2" opacity="0.5"/>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 298" width="560" height="298">
+  <defs>
+    <pattern id="hatch-classic" patternUnits="userSpaceOnUse" width="12" height="12">
+      <path d="M0 12L12 0" stroke="#3D3832" stroke-width="1.2"/>
+    </pattern>
+    <radialGradient id="lamp-glow" cx="50%" cy="20%" r="70%">
+      <stop offset="0%" stop-color="#FFF2CC" stop-opacity="0.45"/>
+      <stop offset="60%" stop-color="#D8B98A" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#D8B98A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Dark gallery canvas -->
+  <rect width="560" height="298" fill="#171614"/>
+
+  <!-- Structural wall & ceiling slab -->
+  <path d="M0 0H560V38H102V298H0Z" fill="#24221F"/>
+  <path d="M0 0H560V38H102V298H0Z" fill="url(#hatch-classic)"/>
+  <path d="M102 38H560M102 38V298" fill="none" stroke="#5A534A" stroke-width="1.5"/>
+
+  <!-- Wall finish plaster layer -->
+  <rect x="94" y="38" width="8" height="260" fill="#CFC6B8"/>
+
+  <!-- Standard flush wall profile + neat masking insert -->
+  <path d="M102 84H122V148H102Z" fill="#7D766D" stroke="#A69D90" stroke-width="1"/>
+  <path d="M102 142H124V151H102Z" fill="#E3DDD4"/>
+
+  <!-- Stretched matte ceiling canvas flush to the wall -->
+  <path d="M114 146H560" fill="none" stroke="#F4EFE7" stroke-width="6"/>
+
+  <!-- Pendant luminaire (focal point of classic ceiling) -->
+  <g>
+    <path d="M352 214L448 298H256Z" fill="url(#lamp-glow)"/>
+    <rect x="326" y="143" width="52" height="10" rx="2" fill="#9E8B70"/>
+    <line x1="352" y1="153" x2="352" y2="196" stroke="#CFC6B8" stroke-width="2.5"/>
+    <path d="M332 196H372L414 232H290Z" fill="#B8976B" stroke="#D8B98A" stroke-width="1.2"/>
+    <ellipse cx="352" cy="232" rx="18" ry="6" fill="#FFF4D1"/>
+  </g>
+
+  <!-- Architectural annotations -->
+  <g font-family="system-ui, -apple-system, sans-serif">
+    <text x="20" y="276" fill="#7E766B" font-size="12" letter-spacing="0.1em">СТЕНА</text>
+
+    <!-- Flush seam callout -->
+    <path d="M112 150L158 226H216" fill="none" stroke="#D8B98A" stroke-width="1.8"/>
+    <circle cx="112" cy="150" r="4.5" fill="#D8B98A"/>
+    <text x="122" y="260" fill="#D8B98A" font-size="15" font-weight="500">Плотное примыкание</text>
+    <text x="122" y="279" fill="#9E968B" font-size="13">Без зазора и подсветки</text>
+
+    <!-- Canvas label -->
+    <text x="352" y="106" text-anchor="middle" fill="#F4EFE7" font-size="16" font-weight="500">Гладкое полотно</text>
+    <path d="M352 116V138" stroke="#AEA69B" stroke-width="1.2"/>
+    <circle cx="352" cy="140" r="3" fill="#F4EFE7"/>
+  </g>
+</svg>

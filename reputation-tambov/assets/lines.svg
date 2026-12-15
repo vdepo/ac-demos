@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 456" width="640" height="456">
+  <defs>
+    <pattern id="grid-lg" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0V64" fill="none" stroke="#252320" stroke-width="1"/>
+    </pattern>
+    <pattern id="grid-sm" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M16 0H0V16" fill="none" stroke="#1D1B19" stroke-width="0.6"/>
+    </pattern>
+    <filter id="glow" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <g id="chair">
+      <path d="M0 0V-24Q0-36 12-36H44Q56-36 56-24V0" fill="#23211E" stroke="#6E665C" stroke-width="1.4"/>
+      <path d="M6-18Q6-30 16-30H40Q50-30 50-18" fill="none" stroke="#4D4740" stroke-width="1.2"/>
+    </g>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="640" height="456" fill="#171614"/>
+  <rect x="28" y="28" width="584" height="400" fill="url(#grid-sm)"/>
+  <rect x="28" y="28" width="584" height="400" fill="url(#grid-lg)"/>
+
+  <!-- Architectural perimeter walls -->
+  <g fill="none" stroke="#B7ADA0" stroke-linecap="square">
+    <!-- Main walls -->
+    <path d="M40 330V42H600V414H40V402" stroke-width="6"/>
+    <!-- Door swing -->
+    <path d="M40 402H112M40 330A72 72 0 0 1 112 402" stroke="#7A7267" stroke-dasharray="5 4" stroke-width="1.5"/>
+    <!-- Window opening on right wall -->
+    <path d="M600 132V318" stroke="#171614" stroke-width="10"/>
+    <path d="M595 132V318M605 132V318M594 225H606" stroke="#D8B98A" stroke-width="1.6"/>
+  </g>
+
+  <!-- Kitchen cabinetry (L-shape) -->
+  <g fill="#211F1C" stroke="#5A534B" stroke-width="1.5">
+    <path d="M46 48H568V120H118V292H46Z"/>
+    <path d="M118 48V120M208 48V120M338 48V120M442 48V120M46 202H118" fill="none"/>
+    <!-- Sink -->
+    <rect x="226" y="59" width="92" height="50" rx="5" fill="#181715"/>
+    <path d="M272 52V74" fill="none" stroke="#8F8578" stroke-width="2"/>
+    <circle cx="272" cy="84" r="3.5" fill="#8F8578" stroke="none"/>
+    <!-- Hob -->
+    <rect x="460" y="56" width="94" height="56" rx="4" fill="#181715"/>
+    <circle cx="486" cy="84" r="15" fill="none" stroke="#7D7469"/>
+    <circle cx="524" cy="72" r="10" fill="none" stroke="#7D7469"/>
+    <circle cx="534" cy="96" r="8" fill="none" stroke="#7D7469"/>
+  </g>
+
+  <!-- Dining area -->
+  <g>
+    <use href="#chair" transform="translate(264 264)"/>
+    <use href="#chair" transform="translate(384 264)"/>
+    <use href="#chair" transform="translate(320 352) rotate(180)"/>
+    <use href="#chair" transform="translate(440 352) rotate(180)"/>
+    <rect x="228" y="262" width="248" height="92" rx="16" fill="#26231F" stroke="#786F63" stroke-width="1.6"/>
+  </g>
+
+  <!-- Ceiling Light Lines (Hero architectural focus) -->
+  <g fill="none" stroke-linecap="round">
+    <!-- Soft architectural aura -->
+    <path d="M134 134H546M262 308H442" stroke="#D8B98A" opacity="0.14" stroke-width="34"/>
+    <path d="M134 134H546M262 308H442" stroke="#E8C996" opacity="0.28" stroke-width="16"/>
+    <!-- Core light profile -->
+    <path d="M134 134H546M262 308H442" stroke="#D8B98A" stroke-width="9" filter="url(#glow)"/>
+    <path d="M134 134H546M262 308H442" stroke="#FFF6E2" stroke-width="4.5"/>
+  </g>
+
+  <!-- Architectural callouts & axis marks -->
+  <g fill="#D8B98A" font-family="system-ui, -apple-system, sans-serif">
+    <!-- Line 1 callout -->
+    <line x1="134" y1="146" x2="134" y2="178" stroke="#D8B98A" stroke-width="1" stroke-dasharray="2 2"/>
+    <circle cx="134" cy="134" r="3" fill="#FFF6E2"/>
+    <text x="144" y="176" font-size="15" font-weight="500" letter-spacing="0.03em">ЛИНИЯ 01 · РАБОЧАЯ ЗОНА</text>
+    <text x="144" y="195" font-size="13" fill="#9E968B">Свет вдоль столешницы без теней от корпуса</text>
+
+    <!-- Line 2 callout -->
+    <line x1="442" y1="308" x2="496" y2="308" stroke="#D8B98A" stroke-width="1" stroke-dasharray="2 2"/>
+    <circle cx="442" cy="308" r="3" fill="#FFF6E2"/>
+    <text x="496" y="302" font-size="15" font-weight="500" letter-spacing="0.03em">ЛИНИЯ 02</text>
+    <text x="496" y="320" font-size="13" fill="#9E968B">Над столом</text>
+  </g>
+
+  <!-- Subtle corner scale/plate mark -->
+  <g fill="#6E665C" font-family="system-ui, -apple-system, sans-serif" font-size="11" letter-spacing="0.12em">
+    <text x="48" y="394">ПЛАН ПОТОЛКА · КУХНЯ</text>
+    <text x="456" y="394" text-anchor="end">СХЕМА ЗОНИРОВАНИЯ</text>
+  </g>
+</svg>

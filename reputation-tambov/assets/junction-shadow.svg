@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 298" width="560" height="298">
+  <defs>
+    <pattern id="hatch-shadow" patternUnits="userSpaceOnUse" width="12" height="12">
+      <path d="M0 12L12 0" stroke="#3D3832" stroke-width="1.2"/>
+    </pattern>
+  </defs>
+
+  <!-- Dark gallery canvas -->
+  <rect width="560" height="298" fill="#171614"/>
+
+  <!-- Structural wall (left) & concrete ceiling slab (top) -->
+  <path d="M0 0H560V38H102V298H0Z" fill="#24221F"/>
+  <path d="M0 0H560V38H102V298H0Z" fill="url(#hatch-shadow)"/>
+  <path d="M102 38H560M102 38V298" fill="none" stroke="#5A534A" stroke-width="1.5"/>
+
+  <!-- Wall finish plaster layer -->
+  <rect x="94" y="38" width="8" height="260" fill="#CFC6B8"/>
+
+  <!-- Black anodized shadow profile -->
+  <path d="M102 68H238V80H194V142H180V80H114V116H102Z" fill="#7D766D"/>
+  <path d="M102 68H238V80H194V142H180V80H114V116H102Z" fill="none" stroke="#A69D90" stroke-width="1"/>
+
+  <!-- Deep shadow gap (key visual feature) -->
+  <rect x="102" y="116" width="78" height="32" fill="#0A0908"/>
+  <!-- Dimension ticks showing the crisp gap -->
+  <path d="M102 158H180M102 153V163M180 153V163" stroke="#D8B98A" stroke-width="1.2"/>
+
+  <!-- Stretched matte ceiling canvas -->
+  <path d="M187 132V148H560" fill="none" stroke="#F4EFE7" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Architectural annotations -->
+  <g font-family="system-ui, -apple-system, sans-serif">
+    <!-- Wall label -->
+    <text x="20" y="276" fill="#7E766B" font-size="12" letter-spacing="0.1em">СТЕНА</text>
+
+    <!-- Canvas label -->
+    <text x="314" y="106" fill="#F4EFE7" font-size="16" font-weight="500">Полотно</text>
+    <path d="M346 116V142" stroke="#AEA69B" stroke-width="1.2"/>
+    <circle cx="346" cy="144" r="3" fill="#F4EFE7"/>
+
+    <!-- Shadow gap callout -->
+    <path d="M141 136L194 226H258" fill="none" stroke="#D8B98A" stroke-width="1.8"/>
+    <circle cx="141" cy="136" r="4.5" fill="#D8B98A"/>
+    <text x="270" y="222" fill="#D8B98A" font-size="17" font-weight="500">Теневой зазор</text>
+    <text x="270" y="244" fill="#9E968B" font-size="13">Чёткая тёмная линия без плинтуса</text>
+  </g>
+</svg>

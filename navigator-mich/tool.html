@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Что спросить у мастера | Навигатор · Демо</title>
+  
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="Конструктор памятки перед визитом в шиномонтаж «Навигатор» в Мичуринске: выбор задачи, числа колёс и диаметра, вопросы для сервиса. Демо.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Что спросить у мастера | Навигатор">
+  <meta property="og:description" content="Подготовка к шиномонтажу в Мичуринске. Как найти размер шины и что уточнить перед визитом в «Навигатор». Демо.">
+  <meta property="og:image" content="https://vdepo.github.io/ac-demos/navigator-mich/assets/cover.svg">
+  <link rel="icon" href="assets/cover.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../_shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="../_shared/core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-archetype="navigator-sidewall">
+  <a class="skip-local" href="#content">К содержанию</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="ident" href="index.html">
+        <span class="ident-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9"/>
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 3v6M12 15v6M3 12h6M15 12h6"/>
+          </svg>
+        </span>
+        <span class="ident-title">НАВИГАТОР</span>
+        <span class="demo-pill">Демо</span>
+      </a>
+      <nav class="site-nav" aria-label="Разделы">
+        <a href="index.html">Главная</a>
+        <a href="size.html">Маркировка</a>
+        <a href="tool.html" aria-current="page">Перед визитом</a>
+      </nav>
+      <a href="tel:+79158838985" class="header-phone">+7 915 883-89-85</a>
+    </div>
+  </header>
+
+  <main id="content">
+    <div id="change"></div>
+    <div id="choose"></div>
+    <div id="inspect"></div>
+
+    <section class="hero-manual">
+      <div class="wrap">
+        <span class="spec-tag">CHECKLIST // ПЕРЕД ВИЗИТОМ</span>
+        <h1 class="page-title" style="margin-top:10px;">Памятка для разговора <span>с мастером</span></h1>
+        <p class="lead-copy" style="margin-top:10px;">Выберите задачу, количество колёс и диаметр обода — справа сразу соберутся вопросы для сервиса. При переходе на расшифровку боковины ваши настройки сохранятся.</p>
+
+        <div class="tool-layout">
+          <div class="manual-panel config-stack">
+            <div id="fields" class="config-stack" hidden>
+              <div class="field-group">
+                <div class="field-label">
+                  <span>01 · Что нужно сделать?</span>
+                </div>
+                <div class="choice-grid-3" role="group" aria-label="Выбор задачи">
+                  <button type="button" class="chip-btn" data-task-btn="change" aria-pressed="true">
+                    <span>Поменять шины</span>
+                    <small>сезон / монтаж</small>
+                  </button>
+                  <button type="button" class="chip-btn" data-task-btn="choose" aria-pressed="false">
+                    <span>Подобрать комплект</span>
+                    <small>новые шины</small>
+                  </button>
+                  <button type="button" class="chip-btn" data-task-btn="inspect" aria-pressed="false">
+                    <span>Осмотр шины</span>
+                    <small>прокол / грыжа / износ</small>
+                  </button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <div class="field-label">
+                  <span>02 · Сколько колёс?</span>
+                </div>
+                <div class="choice-grid-4" role="group" aria-label="Количество колёс">
+                  <button type="button" class="chip-btn" data-count-btn="0" aria-pressed="true">
+                    <span>4 колеса</span>
+                    <small>комплект</small>
+                  </button>
+                  <button type="button" class="chip-btn" data-count-btn="1" aria-pressed="false">
+                    <span>1 колесо</span>
+                    <small>точечно</small>
+                  </button>
+                  <button type="button" class="chip-btn" data-count-btn="2" aria-pressed="false">
+                    <span>2 колеса</span>
+                    <small>одна ось</small>
+                  </button>
+                  <button type="button" class="chip-btn" data-count-btn="3" aria-pressed="false">
+                    <span>3 колеса</span>
+                    <small>нестандарт</small>
+                  </button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <div class="field-label">
+                  <span>03 · Диаметр обода</span>
+                  <a id="sizeHelpInline" href="size.html">Где посмотреть размер? →</a>
+                </div>
+                <div class="rim-chips" role="group" aria-label="Диаметр обода">
+                  <button type="button" class="chip-btn rim-chip" data-rim-btn="" aria-pressed="true">Не знаю</button>
+                  <button type="button" class="chip-btn rim-chip" data-rim-btn="R13" aria-pressed="false">R13</button>
+                  <button type="button" class="chip-btn rim-chip" data-rim-btn="R14" aria-pressed="false">R14</button>
+                  <button type="button" class="chip-btn rim-chip" data-rim-btn="R15" aria-pressed="false">R15</button>
+                  <button type="button" class="chip-btn rim-chip" data-rim-btn="R16" aria-pressed="false">R16</button>
+                  <button type="button" class="chip-btn rim-chip" data-rim-btn="R17" aria-pressed="false">R17</button>
+                  <button type="button" class="chip-btn rim-chip" data-rim-btn="R18" aria-pressed="false">R18</button>
+                  <button type="button" class="chip-btn rim-chip" data-rim-btn="R19" aria-pressed="false">R19</button>
+                  <button type="button" class="chip-btn rim-chip" data-rim-btn="R20" aria-pressed="false">R20</button>
+                  <button type="button" class="chip-btn rim-chip" data-rim-btn="R21" aria-pressed="false">R21</button>
+                  <button type="button" class="chip-btn rim-chip" data-rim-btn="R22" aria-pressed="false">R22</button>
+                </div>
+              </div>
+
+              <div class="tool-helper-row">
+                <a class="link-chalk" id="sizeHelp" href="size.html">Открыть схему боковины с моими параметрами →</a>
+                <button type="button" class="reset-btn" id="reset">Сбросить выбор</button>
+              </div>
+            </div>
+
+            <noscript>
+              <div class="noscript-box">
+                Без JavaScript показан базовый пример памятки для смены четырёх шин. Чтобы уточнить диаметр, откройте <a class="link-chalk" href="size.html">разбор маркировки</a>.
+              </div>
+            </noscript>
+          </div>
+
+          <aside class="memo-sheet" aria-live="polite">
+            <div class="memo-head">
+              <span class="memo-stamp">ПАМЯТКА · ДЕМО</span>
+              <span class="mono" style="font-size:12px;color:var(--paper-muted);">НАВИГАТОР · УЛ. ЛАВРОВА, 161</span>
+            </div>
+
+            <h2 id="answer">Поменять шины</h2>
+            <p class="memo-config" id="config">Диаметр пока не знаю · Четыре колеса</p>
+
+            <ol class="memo-list">
+              <li id="q1">Сколько стоит работа с моим комплектом?</li>
+              <li id="q2">Входит ли балансировка и нужно ли менять вентили?</li>
+              <li id="q3">Могу ли я показать фотографию маркировки мастеру на месте?</li>
+              <li id="q4">На какое время лучше подъехать и сколько примерно займёт работа?</li>
+            </ol>
+
+            <div class="memo-prep">
+              <strong>Что подготовить до звонка</strong>
+              <p id="prepTip">Запишите или сфотографируйте маркировку на боковине (например, 205/55 R16) и уточните, собраны ли шины на отдельных дисках.</p>
+            </div>
+
+            <div class="memo-actions">
+              <button type="button" class="btn-copy-memo" id="copyMemoBtn">Скопировать памятку</button>
+              <a class="btn-call-memo" href="tel:+79158838985">+7 915 883-89-85</a>
+            </div>
+            <div class="copy-status" id="copyStatus" aria-live="polite"></div>
+
+            <small class="memo-disclaimer">Ничего не отправлено. Это личная памятка для разговора с мастером, а не онлайн-запись в сервис.</small>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span>Навигатор · Мичуринск</span>
+          <span class="demo-pill">Демо</span>
+        </div>
+        <div class="footer-links">
+          <span>ул. Лаврова, 161</span>
+          <a class="mono" href="tel:+79158838985">+7 915 883-89-85</a>
+          <a class="mono" href="tel:+79092313125">+7 909 231-31-25</a>
+          <a href="https://t.me/navigator_mich">Telegram ↗</a>
+        </div>
+      </div>
+      <div class="footer-notes">
+        <p>Адрес и телефоны по данным <a href="https://michurinsk.spravker.ru/shinomontazh/">справочника</a>. Перед поездкой уточните часы работы.</p>
+        <p>Неофициальный демонстрационный макет. Данные не отправляются.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

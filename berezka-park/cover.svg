@@ -1,0 +1,237 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 696">
+<defs>
+  <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#081614"/>
+    <stop offset=".28" stop-color="#0F2320"/>
+    <stop offset=".58" stop-color="#1D3A36"/>
+    <stop offset="1" stop-color="#3C5954"/>
+  </linearGradient>
+  <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#E7EFE9" stop-opacity=".35"/>
+    <stop offset=".55" stop-color="#9BB5AE" stop-opacity=".12"/>
+    <stop offset="1" stop-color="#9BB5AE" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="mistBand" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3D5A55" stop-opacity="0"/>
+    <stop offset=".55" stop-color="#607C76" stop-opacity=".28"/>
+    <stop offset="1" stop-color="#203D38" stop-opacity=".1"/>
+  </linearGradient>
+  <linearGradient id="trail" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#CFD8D3"/>
+    <stop offset=".45" stop-color="#E8E3D7"/>
+    <stop offset="1" stop-color="#F4EFE6"/>
+  </linearGradient>
+  <radialGradient id="warm" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#FFF0BC" stop-opacity=".95"/>
+    <stop offset=".35" stop-color="#E8B15A" stop-opacity=".48"/>
+    <stop offset=".75" stop-color="#E8B15A" stop-opacity=".12"/>
+    <stop offset="1" stop-color="#E8B15A" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="frost" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#F5C97B" stop-opacity=".72"/>
+    <stop offset=".5" stop-color="#E8B15A" stop-opacity=".28"/>
+    <stop offset="1" stop-color="#E8B15A" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="lodgeGlow" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#E8B15A" stop-opacity=".5"/>
+    <stop offset="1" stop-color="#E8B15A" stop-opacity="0"/>
+  </radialGradient>
+
+  <path id="tree" d="M0-104l7 21-4-1 10 19-6-2 13 24-8-3 13 21-9-2 14 29H-30l14-29-9 2 14-23-7 3 11-22-5 1 9-19-3 2Z"/>
+  <path id="treeSnow" d="M0-104l6 17-5-2 7 15-7-2 9 18-7-2c-4-4-8-4-12 0l-4 1 8-17-6 2 8-16-4 1Z" fill="#DCE4DF" opacity=".28"/>
+
+  <g id="lamp">
+    <path d="M-20 0h40l-6-11H-14ZM-6-9V-146h12v137Z" fill="#0B1A18"/>
+    <path d="M-9-145h18v7H-9Z" fill="#162E2B"/>
+    <circle cy="-174" r="148" fill="url(#warm)"/>
+    <path d="M-24-208H24L16-144h-32Z" fill="#F6CA78" stroke="#302112" stroke-width="4.5"/>
+    <path d="M-8-206H8L5-150H-5Z" fill="#FFF7DA"/>
+    <path d="M-31-209 0-235 31-209ZM-21-145H21L7-134H-7Z" fill="#102220"/>
+    <circle cy="-236" r="4.5" fill="#102220"/>
+    <path d="M-30-210Q-8-235 0-235L23-215Q0-222-30-210Z" fill="#EDEAE0"/>
+    <path d="M-15-3q15-8 31-3L23 0H-23Z" fill="#EDEAE0"/>
+  </g>
+
+  <g id="birch">
+    <path d="M-10 0Q-4-96-20-185T-16-352Q-12-215-3-185T8 0Z" fill="#E3DFD4"/>
+    <path d="M-10 0Q-5-96-17-185T-15-348Q-13-214-8-185T-2 0Z" fill="#C9C7BC"/>
+    <path d="M-14-175-72-298-21-204-33-332-12-209 53-320-3-186-4-164ZM0-118 68-248 21-136-1-101ZM-9-68-60-150-10-89" fill="#8A9C96"/>
+    <path d="M-14-178-69-294-22-208M-12-210 51-316-5-190M1-118 65-244" stroke="#E7E5DC" stroke-width="2" fill="none" opacity=".45"/>
+    <path d="M-9-32h11m-6-22h9M-11-94h12m-14-18h10m-19-56h12m-13-28h11m-8-46h9m-6-36h7" stroke="#182C29" stroke-width="5.5" stroke-linecap="round"/>
+  </g>
+</defs>
+
+<!-- Ночное небо -->
+<rect width="1400" height="600" fill="url(#dusk)"/>
+
+<!-- Луна и звёзды -->
+<circle cx="888" cy="96" r="95" fill="url(#moonGlow)"/>
+<g fill="#E6E4CD">
+  <circle cx="833" cy="158" r="1.6"/><circle cx="1054" cy="136" r="1.1"/><circle cx="1089" cy="153" r="1.1"/>
+  <circle cx="1225" cy="24" r="1.7"/><circle cx="1239" cy="117" r="1"/><circle cx="1259" cy="63" r="1.3"/>
+  <circle cx="570" cy="119" r="1"/><circle cx="674" cy="61" r="1.7"/><circle cx="937" cy="46" r="1.3"/>
+  <circle cx="499" cy="78" r="1.1"/><circle cx="1165" cy="108" r="1.3"/><circle cx="1058" cy="61" r="1.3"/>
+  <circle cx="598" cy="157" r="1.3"/><circle cx="720" cy="192" r="1"/><circle cx="737" cy="140" r="1.7"/>
+  <circle cx="1137" cy="34" r="1.7"/><circle cx="1318" cy="135" r="1.7"/><circle cx="683" cy="170" r="1.6"/>
+  <circle cx="959" cy="53" r="1"/><circle cx="1069" cy="25" r="1"/><circle cx="465" cy="72" r="1.5"/>
+  <circle cx="1200" cy="148" r="1.3"/><circle cx="1242" cy="105" r="1.3"/><circle cx="1084" cy="94" r="1"/>
+  <circle cx="1194" cy="103" r="1"/><circle cx="886" cy="46" r="1.3"/><circle cx="767" cy="53" r="1.6"/>
+  <circle cx="1313" cy="187" r="1.3"/><circle cx="1210" cy="151" r="1"/><circle cx="1252" cy="185" r="1.3"/>
+  <circle cx="865" cy="56" r="1.3"/><circle cx="805" cy="44" r="1"/><circle cx="892" cy="59" r="1.6"/>
+  <circle cx="1045" cy="154" r="1.6"/><circle cx="933" cy="157" r="1.3"/><circle cx="1012" cy="62" r="1"/>
+  <circle cx="1016" cy="74" r="1.3"/><circle cx="1384" cy="67" r="1.3"/><circle cx="1316" cy="180" r="1.6"/>
+  <circle cx="961" cy="19" r="1.3"/><circle cx="318" cy="116" r="1.1"/><circle cx="250" cy="18" r="1.5"/>
+  <path d="M873 72a29 29 0 1 0 34 31q-37 14-34-31" fill="#DDE6E3"/>
+</g>
+
+<!-- Дальний хвойный горизонт -->
+<path d="M0 308q620-124 1400-18v300H0Z" fill="#18322E"/>
+<g fill="#4D6662">
+  <use href="#tree" transform="translate(-8 258) scale(.82)"/><use href="#tree" transform="translate(22 268) scale(.98)"/>
+  <use href="#tree" transform="translate(55 262) scale(.68)"/><use href="#tree" transform="translate(88 272) scale(.92)"/>
+  <use href="#tree" transform="translate(124 274) scale(.78)"/><use href="#tree" transform="translate(162 288) scale(.96)"/>
+  <use href="#tree" transform="translate(202 284) scale(.66)"/><use href="#tree" transform="translate(240 290) scale(.82)"/>
+  <use href="#tree" transform="translate(280 294) scale(.74)"/><use href="#tree" transform="translate(320 298) scale(.88)"/>
+  <use href="#tree" transform="translate(362 300) scale(.72)"/><use href="#tree" transform="translate(402 308) scale(.94)"/>
+  <use href="#tree" transform="translate(445 308) scale(.78)"/><use href="#tree" transform="translate(486 314) scale(.98)"/>
+  <use href="#tree" transform="translate(528 310) scale(.82)"/><use href="#tree" transform="translate(570 318) scale(.72)"/>
+  <use href="#tree" transform="translate(610 315) scale(.94)"/><use href="#tree" transform="translate(652 316) scale(.78)"/>
+  <use href="#tree" transform="translate(694 320) scale(.88)"/><use href="#tree" transform="translate(736 318) scale(.74)"/>
+  <use href="#tree" transform="translate(778 320) scale(.86)"/><use href="#tree" transform="translate(820 312) scale(.72)"/>
+  <use href="#tree" transform="translate(862 312) scale(.92)"/><use href="#tree" transform="translate(906 318) scale(.88)"/>
+  <use href="#tree" transform="translate(948 314) scale(.72)"/><use href="#tree" transform="translate(990 304) scale(.94)"/>
+  <use href="#tree" transform="translate(1034 306) scale(.76)"/><use href="#tree" transform="translate(1076 310) scale(.92)"/>
+  <use href="#tree" transform="translate(1120 296) scale(.86)"/><use href="#tree" transform="translate(1164 302) scale(.82)"/>
+  <use href="#tree" transform="translate(1208 298) scale(.72)"/><use href="#tree" transform="translate(1252 290) scale(.94)"/>
+  <use href="#tree" transform="translate(1296 286) scale(.86)"/><use href="#tree" transform="translate(1340 278) scale(.82)"/>
+  <use href="#tree" transform="translate(1386 268) scale(.96)"/>
+</g>
+
+<!-- Средний слой елей -->
+<g fill="#2B4B49">
+  <use href="#tree" transform="translate(4 296) scale(1.22)"/><use href="#tree" transform="translate(48 308) scale(1.06)"/>
+  <use href="#tree" transform="translate(96 314) scale(1.18)"/><use href="#tree" transform="translate(146 318) scale(1.26)"/>
+  <use href="#tree" transform="translate(196 324) scale(.94)"/><use href="#tree" transform="translate(246 320) scale(1.24)"/>
+  <use href="#tree" transform="translate(296 330) scale(1.14)"/><use href="#tree" transform="translate(346 334) scale(1.26)"/>
+  <use href="#tree" transform="translate(398 340) scale(.98)"/><use href="#tree" transform="translate(448 346) scale(1.16)"/>
+  <use href="#tree" transform="translate(500 344) scale(1.28)"/><use href="#tree" transform="translate(552 348) scale(1.06)"/>
+  <use href="#tree" transform="translate(604 346) scale(1.22)"/><use href="#tree" transform="translate(656 352) scale(1.28)"/>
+  <use href="#tree" transform="translate(708 348) scale(1.08)"/><use href="#tree" transform="translate(760 346) scale(1.12)"/>
+  <use href="#tree" transform="translate(812 352) scale(1.24)"/><use href="#tree" transform="translate(864 344) scale(1.32)"/>
+  <use href="#tree" transform="translate(916 346) scale(1.12)"/><use href="#tree" transform="translate(968 348) scale(1.26)"/>
+  <use href="#tree" transform="translate(1020 338) scale(1.18)"/><use href="#tree" transform="translate(1072 336) scale(1.24)"/>
+  <use href="#tree" transform="translate(1124 334) scale(1.08)"/><use href="#tree" transform="translate(1176 326) scale(1.14)"/>
+  <use href="#tree" transform="translate(1228 318) scale(.96)"/><use href="#tree" transform="translate(1280 310) scale(1.22)"/>
+  <use href="#tree" transform="translate(1332 308) scale(1.08)"/><use href="#tree" transform="translate(1384 304) scale(1.34)"/>
+</g>
+
+<!-- Утренняя / вечерняя дымка перед лесом -->
+<rect y="280" width="1400" height="145" fill="url(#mistBand)"/>
+
+<!-- Ближние тёмные ели -->
+<g fill="#173836">
+  <use href="#tree" transform="translate(18 332) scale(1.52)"/><use href="#tree" transform="translate(92 348) scale(1.86)"/>
+  <use href="#tree" transform="translate(168 346) scale(1.58)"/><use href="#tree" transform="translate(242 356) scale(1.42)"/>
+  <use href="#tree" transform="translate(316 362) scale(1.66)"/><use href="#tree" transform="translate(390 368) scale(1.92)"/>
+  <use href="#tree" transform="translate(466 378) scale(1.74)"/><use href="#tree" transform="translate(540 384) scale(1.52)"/>
+  <use href="#tree" transform="translate(616 388) scale(1.64)"/><use href="#tree" transform="translate(692 384) scale(1.88)"/>
+  <use href="#tree" transform="translate(768 378) scale(1.56)"/><use href="#tree" transform="translate(924 378) scale(1.66)"/>
+  <use href="#tree" transform="translate(1002 378) scale(1.74)"/><use href="#tree" transform="translate(1080 368) scale(1.88)"/>
+  <use href="#tree" transform="translate(1158 366) scale(1.94)"/><use href="#tree" transform="translate(1236 358) scale(1.78)"/>
+  <use href="#tree" transform="translate(1314 346) scale(1.46)"/><use href="#tree" transform="translate(1386 342) scale(1.64)"/>
+</g>
+
+<!-- Рельеф и дальние снежные склоны -->
+<path d="M0 302Q500 474 1400 318V600H0Z" fill="#0F2623"/>
+<path d="M0 404q777 44 1400-56v250H0Z" fill="#819893"/>
+<path d="M0 440q685 44 1400-24v182H0Z" fill="#5B7571"/>
+
+<!-- Художественный силуэт тёплого лесного дома/терема вдали за изгибом тропы -->
+<g transform="translate(778 368)">
+  <ellipse cx="48" cy="8" rx="76" ry="34" fill="url(#lodgeGlow)"/>
+  <path d="M8 22V-2l40-23 40 23v24Z" fill="#132B27"/>
+  <path d="M2 0l46-27L94 0l-6 4L48-19 8 4Z" fill="#E8E3D8"/>
+  <path d="M40-22h10v-10h-10Z" fill="#102220"/>
+  <!-- Тёплые окна -->
+  <rect x="24" y="-2" width="12" height="14" rx="1.5" fill="#F8C872"/>
+  <rect x="44" y="-2" width="12" height="14" rx="1.5" fill="#FFE7A6"/>
+  <rect x="64" y="0" width="10" height="12" rx="1.5" fill="#E8B15A"/>
+  <line x1="30" y1="-2" x2="30" y2="12" stroke="#18322E" stroke-width="1.3"/>
+  <line x1="50" y1="-2" x2="50" y2="12" stroke="#18322E" stroke-width="1.3"/>
+</g>
+
+<!-- Снежная тропа (петля от края до лесного домика) -->
+<path d="M0 590Q340 564 736 582C764 480 924 456 888 408Q862 376 838 377L874 374Q1032 406 966 474Q944 532 1152 592L1400 578V696H0Z" fill="url(#trail)"/>
+<path d="M0 586q286-64 613-10l119-9 37 39q-271-41-769 78ZM1024 538q139-41 376-68v181q-125-61-358-72Z" fill="#B5C3BD"/>
+
+<!-- Хвойные деревья у тропы + заснеженные берёзы -->
+<g fill="#112B27">
+  <use href="#tree" transform="translate(662 388) scale(2.65)"/>
+  <use href="#tree" transform="translate(736 376) scale(1.75)"/>
+  <use href="#tree" transform="translate(972 378) scale(1.72)"/>
+  <use href="#tree" transform="translate(1038 386) scale(2.58)"/>
+</g>
+<g>
+  <use href="#treeSnow" transform="translate(662 388) scale(2.65)"/>
+  <use href="#treeSnow" transform="translate(1038 386) scale(2.58)"/>
+</g>
+
+<use href="#birch" transform="translate(1078 408) scale(.96)"/>
+<use href="#birch" transform="translate(674 438) scale(.86)"/>
+<use href="#birch" transform="translate(556 458) scale(.62)" opacity=".8"/>
+
+<!-- Янтарные отблески фонарей на снегу -->
+<ellipse cx="868" cy="382" rx="48" ry="14" fill="url(#frost)"/>
+<ellipse cx="894" cy="408" rx="82" ry="24" fill="url(#frost)"/>
+<ellipse cx="922" cy="442" rx="108" ry="32" fill="url(#frost)"/>
+<ellipse cx="944" cy="502" rx="158" ry="54" fill="url(#frost)"/>
+
+<!-- 4 фонаря entlang тропы -->
+<use href="#lamp" transform="translate(844 382) scale(.22)"/>
+<use href="#lamp" transform="translate(866 404) scale(.39)"/>
+<use href="#lamp" transform="translate(918 432) scale(.62)"/>
+<use href="#lamp" transform="translate(1002 486) scale(1.08)"/>
+
+<!-- Передние хвойные силуэты -->
+<g fill="#091A18">
+  <use href="#tree" transform="translate(1312 418) scale(4.25)"/>
+  <use href="#tree" transform="translate(1176 448) scale(3.25)"/>
+  <use href="#tree" transform="translate(1384 590) scale(4.05)"/>
+  <use href="#tree" transform="translate(572 426) scale(2.42)"/>
+  <use href="#tree" transform="translate(412 452) scale(3.55)"/>
+  <use href="#tree" transform="translate(172 522) scale(5.35)"/>
+</g>
+
+<!-- Передние сугробы и теневой рельеф -->
+<path d="M0 446Q380 482 644 580Q308 548 0 589ZM1026 549Q1155 445 1400 440V574Q1238 522 1026 549Z" fill="#081614"/>
+<path d="M0 566Q211 538 644 584L670 604L0 613ZM997 561Q1222 479 1400 489V559Q1203 512 997 561" fill="#849B96"/>
+<path d="M0 576Q364 554 665 601L0 662ZM1089 575Q1216 516 1400 537V632Z" fill="#EDE8DD"/>
+
+<!-- Следы на снегу по тропе -->
+<g fill="#5B7178" opacity=".62">
+  <ellipse rx="2.6" ry="4.4" transform="translate(912 434) rotate(36)"/>
+  <ellipse rx="3.0" ry="5.0" transform="translate(894 446) rotate(34)"/>
+  <ellipse rx="3.4" ry="5.6" transform="translate(886 462) rotate(36)"/>
+  <ellipse rx="3.8" ry="6.2" transform="translate(866 474) rotate(24)"/>
+  <ellipse rx="4.2" ry="6.8" transform="translate(860 492) rotate(22)"/>
+  <ellipse rx="4.7" ry="7.4" transform="translate(840 510) rotate(12)"/>
+  <ellipse rx="5.1" ry="8.1" transform="translate(848 532) rotate(6)"/>
+  <ellipse rx="5.6" ry="8.8" transform="translate(838 556) rotate(-18)"/>
+  <ellipse rx="6.0" ry="9.5" transform="translate(866 572) rotate(-22)"/>
+  <ellipse rx="6.5" ry="10.2" transform="translate(882 602) rotate(-46)"/>
+  <ellipse rx="7.0" ry="10.9" transform="translate(920 614) rotate(-38)"/>
+  <ellipse rx="7.5" ry="11.6" transform="translate(948 646) rotate(-56)"/>
+  <ellipse rx="8.0" ry="12.2" transform="translate(996 658) rotate(-52)"/>
+</g>
+
+<!-- Лёгкий зимний снег в воздухе -->
+<g fill="#F4EFE6" opacity=".55">
+  <circle cx="712" cy="240" r="1.8"/><circle cx="786" cy="296" r="1.4"/><circle cx="842" cy="218" r="2"/>
+  <circle cx="914" cy="264" r="1.5"/><circle cx="964" cy="210" r="1.8"/><circle cx="1028" cy="284" r="1.3"/>
+  <circle cx="1116" cy="236" r="2.1"/><circle cx="1182" cy="312" r="1.4"/><circle cx="1244" cy="252" r="1.7"/>
+  <circle cx="1312" cy="298" r="1.9"/><circle cx="644" cy="314" r="1.5"/><circle cx="584" cy="268" r="1.3"/>
+  <circle cx="984" cy="352" r="2.1"/><circle cx="888" cy="330" r="1.6"/><circle cx="764" cy="356" r="1.5"/>
+  <circle cx="1062" cy="348" r="1.8"/><circle cx="1148" cy="382" r="1.5"/><circle cx="820" cy="436" r="1.9"/>
+  <circle cx="954" cy="462" r="1.7"/><circle cx="1048" cy="442" r="1.4"/>
+</g>
+</svg>

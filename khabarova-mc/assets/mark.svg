@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none" role="img" aria-label="Геометрическая медицинская эмблема МЦ М. В. Хабаровой">
+  <defs>
+    <clipPath id="card-clip">
+      <rect x="0" y="0" width="640" height="420" rx="20"/>
+    </clipPath>
+    <pattern id="swiss-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" stroke="#293B8E" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <g clip-path="url(#card-clip)">
+    <rect width="640" height="420" fill="#F9FAFD"/>
+    <rect width="640" height="420" fill="url(#swiss-grid)"/>
+    <!-- Concentric clinical rings -->
+    <circle cx="320" cy="210" r="168" fill="#EAEFFE" fill-opacity="0.72" stroke="#293B8E" stroke-opacity="0.16" stroke-width="1.25"/>
+    <circle cx="320" cy="210" r="124" fill="#FFFFFF" stroke="#293B8E" stroke-opacity="0.22" stroke-width="1.25"/>
+    <circle cx="320" cy="210" r="80" fill="#EAEFFE" fill-opacity="0.5" stroke="#293B8E" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="4 4"/>
+    <!-- Precision axis hairlines -->
+    <line x1="64" y1="210" x2="576" y2="210" stroke="#293B8E" stroke-opacity="0.18" stroke-width="1"/>
+    <line x1="320" y1="28" x2="320" y2="392" stroke="#293B8E" stroke-opacity="0.18" stroke-width="1"/>
+    <!-- Modular Swiss medical cross with rounded inner geometry -->
+    <rect x="292" y="130" width="56" height="160" rx="10" fill="#293B8E"/>
+    <rect x="240" y="182" width="160" height="56" rx="10" fill="#293B8E"/>
+    <!-- Four precision quadrant arcs -->
+    <path d="M236 126 A118 118 0 0 1 286 96" stroke="#293B8E" stroke-width="3" stroke-linecap="round"/>
+    <path d="M354 96 A118 118 0 0 1 404 126" stroke="#293B8E" stroke-width="3" stroke-linecap="round"/>
+    <path d="M404 294 A118 118 0 0 1 354 324" stroke="#293B8E" stroke-width="3" stroke-linecap="round"/>
+    <path d="M286 324 A118 118 0 0 1 236 294" stroke="#293B8E" stroke-width="3" stroke-linecap="round"/>
+    <!-- Inner center dial -->
+    <circle cx="320" cy="210" r="16" fill="#FFFFFF"/>
+    <circle cx="320" cy="210" r="6" fill="#293B8E"/>
+    <!-- Corner calibration marks -->
+    <path d="M36 52 V36 H52" stroke="#293B8E" stroke-opacity="0.45" stroke-width="1.5"/>
+    <path d="M604 52 V36 H588" stroke="#293B8E" stroke-opacity="0.45" stroke-width="1.5"/>
+    <path d="M36 368 V384 H52" stroke="#293B8E" stroke-opacity="0.45" stroke-width="1.5"/>
+    <path d="M604 368 V384 H588" stroke="#293B8E" stroke-opacity="0.45" stroke-width="1.5"/>
+    <!-- Coral status calibration dot (Swiss accent) -->
+    <circle cx="580" cy="56" r="5" fill="#D9534F"/>
+    <circle cx="562" cy="56" r="5" fill="#293B8E"/>
+    <circle cx="544" cy="56" r="5" fill="#293B8E" fill-opacity="0.25"/>
+  </g>
+</svg>

@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Когда звонить в центр · МЦ Хабаровой · Демо</title>
+  <meta name="description" content="Проверка часов работы регистратуры по дню недели и времени звонка, с учётом выходных и субботнего графика.">
+  
+  <meta property="og:title" content="Когда звонить в центр · МЦ Хабаровой · Демо">
+  <meta property="og:description" content="Проверка часов работы регистратуры по дню недели и времени звонка, с учётом выходных и субботнего графика.">
+  <meta property="og:image" content="https://vdepo.github.io/ac-demos/khabarova-mc/assets/mark.svg">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="../_shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="../_shared/core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-archetype="schedule-and-fee-lookup">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header">
+    <div class="utility-bar">
+      <div class="frame utility-inner">
+        <div class="utility-items">
+          <span class="utility-item"><span class="utility-dot" aria-hidden="true"></span>Тамбов, ул. Энгельса, д. 5</span>
+          <span class="utility-item utility-hours"><span class="utility-dot" aria-hidden="true"></span>Вт–Пт 11:00–18:00 · Сб 09:00–16:00</span>
+          <span class="utility-item utility-hours"><span class="utility-dot utility-dot--coral" aria-hidden="true"></span>Вс, Пн — выходные</span>
+        </div>
+        <span class="utility-demo">Демо-справочник</span>
+      </div>
+    </div>
+    <div class="frame bar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <rect x="9.5" y="3" width="5" height="18" rx="1.5" fill="#293B8E"/>
+            <rect x="3" y="9.5" width="18" height="5" rx="1.5" fill="#293B8E"/>
+            <circle cx="12" cy="12" r="1.6" fill="#FFFFFF"/>
+          </svg>
+        </span>
+        <span class="brand-text">МЦ Хабаровой <span class="brand-badge">Демо</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Основное меню">
+        <a href="index.html">Центр</a>
+        <a href="services.html">Цены</a>
+        <a href="tool.html" aria-current="page">Часы работы</a>
+      </nav>
+      <a class="header-phone" href="tel:+74752724537">+7 4752 724-537</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="frame">
+        <p class="kicker">Регистратура · время по Тамбову</p>
+        <h1 class="page-title">Часы работы регистратуры</h1>
+        <p class="lead">Выберите день недели и время звонка, чтобы проверить, открыта ли регистратура. Учитывается обычная рабочая неделя без праздничных переносов.</p>
+        <div class="honest-banner" role="note">
+          <strong>Важно:</strong> это расписание работы центра и регистратуры, а не свободные слоты записи к врачу.
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-section">
+      <div class="frame">
+        <noscript>
+          <div class="noscript-box">
+            <strong>График регистратуры (без JavaScript):</strong> вторник – пятница с 11:00 до 18:00, суббота с 09:00 до 16:00. Воскресенье и понедельник — выходные дни. Телефоны: <a class="text-link" href="tel:+74752724537">+7 4752 724-537</a>, <a class="text-link" href="tel:+79806759607">+7 980 675-96-07</a>.
+          </div>
+        </noscript>
+
+        <div class="hours" hidden>
+          <div class="presets-row" role="group" aria-label="Быстрое сравнение часов работы">
+            <span class="presets-label">Быстро сравнить:</span>
+            <button type="button" class="preset-btn" data-preset-day="0" data-preset-time="24" aria-pressed="false">
+              <span class="preset-dot preset-dot--coral" aria-hidden="true"></span>Воскресенье, 12:00
+            </button>
+            <button type="button" class="preset-btn" data-preset-day="6" data-preset-time="24" aria-pressed="false">
+              <span class="preset-dot" aria-hidden="true"></span>Суббота, 12:00
+            </button>
+            <button type="button" class="preset-btn" data-preset-day="2" data-preset-time="24" aria-pressed="false">
+              <span class="preset-dot" aria-hidden="true"></span>Вторник, 12:00
+            </button>
+            <button type="button" class="preset-btn" data-preset-day="5" data-preset-time="35" aria-pressed="false">
+              <span class="preset-dot" aria-hidden="true"></span>Пятница, 17:30
+            </button>
+          </div>
+
+          <div class="hours-grid">
+            <div class="hours-controls">
+              <div class="control-group">
+                <label for="day">День недели</label>
+                <select id="day">
+                  <option value="0">Воскресенье</option>
+                  <option value="1">Понедельник</option>
+                  <option value="2">Вторник</option>
+                  <option value="3">Среда</option>
+                  <option value="4">Четверг</option>
+                  <option value="5">Пятница</option>
+                  <option value="6">Суббота</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label for="time">Время звонка (Тамбов)</label>
+                <select id="time">
+                  <option value="14">07:00</option>
+                  <option value="15">07:30</option>
+                  <option value="16">08:00</option>
+                  <option value="17">08:30</option>
+                  <option value="18">09:00</option>
+                  <option value="19">09:30</option>
+                  <option value="20">10:00</option>
+                  <option value="21">10:30</option>
+                  <option value="22">11:00</option>
+                  <option value="23">11:30</option>
+                  <option value="24">12:00</option>
+                  <option value="25">12:30</option>
+                  <option value="26">13:00</option>
+                  <option value="27">13:30</option>
+                  <option value="28">14:00</option>
+                  <option value="29">14:30</option>
+                  <option value="30">15:00</option>
+                  <option value="31">15:30</option>
+                  <option value="32">16:00</option>
+                  <option value="33">16:30</option>
+                  <option value="34">17:00</option>
+                  <option value="35">17:30</option>
+                  <option value="36">18:00</option>
+                  <option value="37">18:30</option>
+                  <option value="38">19:00</option>
+                  <option value="39">19:30</option>
+                  <option value="40">20:00</option>
+                  <option value="41">20:30</option>
+                  <option value="42">21:00</option>
+                </select>
+              </div>
+              <p class="control-hint">Можно выбрать день и в таблице недели ниже — индикатор обновится автоматически.</p>
+            </div>
+
+            <div class="result-card" id="result-card" data-state="open" aria-live="polite">
+              <div class="result-top">
+                <span id="status-pill" class="status-pill status-pill--open">Открыто</span>
+                <span id="picked-label" class="result-picked"></span>
+              </div>
+
+              <div>
+                <h2 id="status">В рабочие часы</h2>
+                <p id="reason" class="result-reason"></p>
+              </div>
+
+              <div class="day-meter">
+                <div class="day-meter-head">
+                  <span>Шкала выбранного дня (07:00 – 21:00)</span>
+                  <span id="meter-window-label"></span>
+                </div>
+                <div id="day-meter-track" class="day-meter-track" data-off="false">
+                  <span id="day-window" class="day-meter-window"></span>
+                  <span id="day-marker" class="day-meter-marker"></span>
+                </div>
+                <div class="day-meter-ticks" aria-hidden="true">
+                  <span>07:00</span><span>09:00</span><span>11:00</span><span>14:00</span><span>16:00</span><span>18:00</span><span>21:00</span>
+                </div>
+              </div>
+
+              <div class="result-foot">
+                <small>Демо. Ничего не отправлено. Это расписание работы регистратуры, а не свободные слоты у врача.</small>
+                <a class="text-link" href="tel:+74752724537">+7 4752 724-537</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="week-compare-head">
+          <h2 class="section-title">Вся неделя на одной шкале</h2>
+          <p>Нажмите на любой день, чтобы сравнить его с выбранным временем звонка.</p>
+        </div>
+
+        <div class="schedule-board">
+          <div class="schedule-board-head">
+            <span>Сравнение дней недели · 09:00 – 18:00</span>
+            <div class="schedule-legend">
+              <span class="legend-item"><span class="legend-swatch" aria-hidden="true"></span>Рабочие часы</span>
+              <span class="legend-item"><span class="legend-swatch legend-swatch--coral" aria-hidden="true"></span>Выходной</span>
+            </div>
+          </div>
+          <div class="schedule-rows">
+            <button type="button" class="schedule-row" data-week-day="1" data-active="false">
+              <span class="schedule-day">Понедельник<small>Выходной день</small></span>
+              <span class="schedule-track-wrap">
+                <span class="schedule-track schedule-track--off" aria-hidden="true"></span>
+              </span>
+              <span class="schedule-hours schedule-hours--off">Выходной</span>
+            </button>
+
+            <button type="button" class="schedule-row" data-week-day="2" data-active="false">
+              <span class="schedule-day">Вторник<small>Будний график</small></span>
+              <span class="schedule-track-wrap">
+                <span class="schedule-track" aria-hidden="true"><span class="schedule-bar schedule-bar--weekday"></span></span>
+              </span>
+              <span class="schedule-hours">11:00–18:00</span>
+            </button>
+
+            <button type="button" class="schedule-row" data-week-day="3" data-active="false">
+              <span class="schedule-day">Среда<small>Будний график</small></span>
+              <span class="schedule-track-wrap">
+                <span class="schedule-track" aria-hidden="true"><span class="schedule-bar schedule-bar--weekday"></span></span>
+              </span>
+              <span class="schedule-hours">11:00–18:00</span>
+            </button>
+
+            <button type="button" class="schedule-row" data-week-day="4" data-active="false">
+              <span class="schedule-day">Четверг<small>Будний график</small></span>
+              <span class="schedule-track-wrap">
+                <span class="schedule-track" aria-hidden="true"><span class="schedule-bar schedule-bar--weekday"></span></span>
+              </span>
+              <span class="schedule-hours">11:00–18:00</span>
+            </button>
+
+            <button type="button" class="schedule-row" data-week-day="5" data-active="false">
+              <span class="schedule-day">Пятница<small>Будний график</small></span>
+              <span class="schedule-track-wrap">
+                <span class="schedule-track" aria-hidden="true"><span class="schedule-bar schedule-bar--weekday"></span></span>
+              </span>
+              <span class="schedule-hours">11:00–18:00</span>
+            </button>
+
+            <button type="button" class="schedule-row" data-week-day="6" data-active="false">
+              <span class="schedule-day">Суббота<small>Раннее открытие</small></span>
+              <span class="schedule-track-wrap">
+                <span class="schedule-track" aria-hidden="true"><span class="schedule-bar schedule-bar--saturday"></span></span>
+              </span>
+              <span class="schedule-hours">09:00–16:00</span>
+            </button>
+
+            <button type="button" class="schedule-row" data-week-day="0" data-active="false">
+              <span class="schedule-day">Воскресенье<small>Выходной день</small></span>
+              <span class="schedule-track-wrap">
+                <span class="schedule-track schedule-track--off" aria-hidden="true"></span>
+              </span>
+              <span class="schedule-hours schedule-hours--off">Выходной</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="page-actions">
+          <a class="text-link" href="index.html">← Вернуться на главную</a>
+          <a class="btn-cobalt" href="services.html">К услугам и ценам →</a>
+        </div>
+      </div>
+    </section>
+
+    <p class="advisory">Имеются противопоказания. Необходима консультация специалиста.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="frame footer-grid">
+      <div class="footer-col">
+        <strong class="footer-brand">МЦ М. В. Хабаровой</strong>
+        <p>Тамбов, ул. Энгельса, д. 5</p>
+        <a href="tel:+74752724537">+7 4752 724-537</a>
+      </div>
+      <div class="footer-col">
+        <p>Второй номер регистратуры</p>
+        <a href="tel:+79806759607">+7 980 675-96-07</a>
+        <p>Вт–Пт 11:00–18:00 · Сб 09:00–16:00 · Вс, Пн — вых.</p>
+      </div>
+      <div class="footer-col">
+        <p>Демонстрационная версия. Ничего не отправлено.</p>
+        <a href="https://doktorhabarova.ru/contacts">Официальный сайт ↗</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

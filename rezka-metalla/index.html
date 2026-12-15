@@ -1,301 +1,358 @@
 <!doctype html>
-<html lang="ru"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-v8BDCBwc8lRO6rbLMmJII0eVmU6mfy+B4bMkJgGA6VI='; img-src data:;style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; connect-src 'none'">
-<title>Резка металла в Тамбове / Черновик запроса</title>
-<style>
-*{box-sizing:border-box}
-:root{color-scheme:dark;--bg:#0e151a;--surface:#182127;--text:#f2f6f7;--muted:#a9bcc4;--rule:#374952;--accent:#cefa65;--accent2:#7ae1f6;--font-display:"Helvetica Neue",Arial,sans-serif;--font-body:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
-body{margin:0;color:var(--text);background:var(--bg);font:16px/1.4 var(--font-body)}
-main{max-width:1380px;margin:auto;padding:0 36px}
-h1,h2,h3,p,fieldset,legend{margin:0;padding:0}fieldset{min-width:0;border:0}h1,h2,h3{font-family:var(--font-display);letter-spacing:-.03em;line-height:1.13}h1{font-size:clamp(1.2rem,2.4vw,1.8rem)}h1 span{color:var(--muted);font-weight:500}h2{font-size:1.48rem}h3{font-size:1.05rem}
-header,footer,.line,.brand,.rack,.sample,.contacts,.guide h2,.contacts h2{display:flex;align-items:center;gap:14px}
-header{height:74px}.brand{min-width:0}.brand svg{color:var(--accent);flex:none}.flag,.step,.code,.rack,.sample small,.presets>span{font:600 .76rem/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase}
-.flag{color:var(--accent);border:1px solid #728649;padding:4px 8px;letter-spacing:.08em}
-header .header-phone{margin-left:auto}.header-phone,.secondary{font-size:.92rem;font-weight:600;display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;flex-shrink:0}
-.wrap{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(462px,1fr);border:1px solid var(--rule)}
-.hero{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-width:0;background:#111f26}
-.rack{padding:0 22px;min-height:54px;border-bottom:1px solid var(--rule);color:#c5d5db}
-.code{display:inline-grid;place-items:center;min-width:23px;min-height:23px;border:1px solid #627e89;color:#daf1f6}
-#method{margin-left:auto;color:var(--accent)}#method:before{content:"";display:inline-block;width:7px;height:7px;background:currentColor;margin-right:8px}
-.grid{position:relative;display:grid;align-items:center;background:linear-gradient(90deg,#709baa1c 1px,transparent 1px),linear-gradient(#709baa1c 1px,transparent 1px),linear-gradient(90deg,#709baa1a 1px,transparent 1px),linear-gradient(#709baa1a 1px,transparent 1px),radial-gradient(ellipse at center,#1c3740,#10232c 86%);background-size:96px 96px,96px 96px,24px 24px,24px 24px,cover}
-.grid:before,.grid:after{position:absolute;content:"";top:0;left:0;opacity:.72}
-.grid:before{width:100%;height:8px;background:repeating-linear-gradient(90deg,#79939c 0 1px,transparent 1px 12px)}
-.grid:after{height:100%;width:8px;background:repeating-linear-gradient(#79939c 0 1px,transparent 1px 12px)}
-.drawing{font-family:var(--mono);color:var(--accent);width:100%;display:block;padding:18px 12px 6px 20px;max-height:100%}
-.sample{border-top:1px solid var(--rule);gap:0;display:grid;grid-template-columns:1.65fr 1fr 1fr}
-.sample>div{padding:18px 20px;min-width:0}.sample>div+div{border-left:1px solid var(--rule)}.sample small{font-weight:480;color:var(--muted);display:block;margin-bottom:6px}.sample span{font-size:clamp(.86rem,1.3vw,1.05rem);font-weight:620;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
-.panel{padding:24px 26px;background:var(--surface);border-left:1px solid var(--rule);min-width:0}
-.line{justify-content:space-between}.step{color:var(--accent);white-space:nowrap;letter-spacing:0}
-.sub,.hint,.error,#notice,.tips{font-size:.86rem;line-height:1.38;color:var(--muted);margin-top:5px}
-button,input,select{font:inherit;color:inherit;border:0;background:none;min-width:0}
-button,summary{cursor:pointer;min-height:44px;padding:4px;font-weight:610}
-button:disabled{opacity:.54;cursor:default}
-.presets{margin-top:14px;justify-content:flex-start;gap:0}
-.presets>span{margin-right:14px;color:var(--muted);font-size:.71rem}
-.presets button{border:1px solid #4f6570;padding:4px 13px;color:var(--text);font-size:.84rem;font-weight:590}
-.presets button+button{margin-left:-1px}.presets [aria-pressed=true]{background:#293c43;box-shadow:inset 0 -2px var(--accent)}
-.presets button:hover{background:#374952}
-.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:16px}
-label,legend,.label{font-weight:600;font-size:.91rem;display:block}
-.method{position:relative}#howHelp{position:absolute;right:0;top:-32px;font-size:.82rem;text-decoration:underline;text-underline-offset:3px;color:var(--accent2);min-height:32px;padding:0 0 2px 6px}
-.hint,.tips{background:#21343d;padding:10px 12px;border-left:2px solid var(--accent2);color:#e2eef2}.hint{margin:8px 0}.error{color:#ffb39e}
-.options,.pair{display:flex;gap:0}.options,.stepper,input[type=text],select{margin-top:6px}
-.options label{flex:1;position:relative;display:flex;min-width:0}.options label+label{margin-left:-1px}.options label.wide{flex:1.65}.options input{position:absolute;width:1px;height:1px;opacity:0}
-.options span,select,input[type=text],.stepper{width:100%;border:1px solid #57707a;border-radius:2px;min-height:45px;background:#111b20}
-.options span{display:flex;align-items:center;justify-content:center;text-align:center;padding:6px 3px;cursor:pointer;font-size:.89rem;font-weight:510;line-height:1.2;color:#d4dfe3}
-.options input:checked+span{background:#304032;box-shadow:inset 0 0 0 1px var(--accent);border-color:#9bb859;font-weight:690;color:#d8ff88;z-index:1}
-.options input:not(:checked)+span:hover{background:#223341}.options input:focus-visible+span,:focus-visible{outline:3px solid #77dcff;outline-offset:3px;z-index:2}
-h2:focus,section:focus{outline:none}
-select,input[type=text]{font-weight:500;padding:8px 12px;font-size:1rem;display:block}input[type=text]{font-family:var(--mono)}input::placeholder{font: .84rem var(--font-body);color:#a7bac3}
-.pair{gap:12px}.pair>*{flex:1;min-width:0}.stepper{display:flex;align-items:center}
-.stepper button{background:#273840;flex:none;width:44px;font-size:1.24rem;font-weight:500}.stepper input[type=text]{border:0;text-align:center;padding:0;margin:0;min-height:42px}
-input[aria-invalid=true]{box-shadow:inset 0 0 0 2px #ff8765}
-.sizes{border-top:1px dashed var(--rule);padding-top:10px}.sizes .label{margin-bottom:8px}.sizes .label span{font-weight:450;color:var(--muted);font-size:.87rem}
-.primary{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;width:100%;border-radius:2px;min-height:52px;padding:12px 17px;font-size:1.03rem;font-weight:690;background:var(--accent);color:#102114}
-.primary:hover{background:#dfff94}.arrow{font-size:1.4rem;line-height:1}.secondary{padding:4px 0}
-#msg{border:1px solid #506670;border-left:3px solid var(--accent);background:#101a20;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;-webkit-user-select:text;user-select:text}
-.tips{margin:0;padding:14px}.tips h3{font-size:1rem;letter-spacing:-.018em}.tips ul{margin:7px 0 0;padding-left:17px}.tips li+li{margin-top:4px}
-.guide,.contacts{padding:24px 0;border-bottom:1px solid var(--rule)}
-.guide{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;align-items:start;gap:20px}
-.guide h2,.contacts h2{font-size:1.12rem;min-height:44px}.entry summary{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.95rem;list-style:none;padding-inline:0}.entry summary::-webkit-details-marker{display:none}.entry summary:after{content:"+";font:1.2rem var(--mono);color:var(--accent)}.entry[open] summary:after{content:"−"}
-.entry p,.contacts p{color:var(--muted);margin-top:5px;line-height:1.46;font-size:.9rem}.contacts{justify-content:space-between;align-items:flex-end}.contacts strong{font-size:1.18rem;display:block}.contacts p{overflow-wrap:anywhere}
-footer{padding:10px 0;color:var(--muted);font-size:.81rem;flex-wrap:wrap;justify-content:space-between}
-[hidden]{display:none!important}
-@media(max-width:1100px){main{padding:0 18px}.panel{padding:20px}.sample>div{padding:15px 10px}.rack{padding-inline:12px;font-size:.67rem}.guide{grid-template-columns:1fr 1fr;gap:0 24px}.presets button{padding-inline:9px}}
-@media(max-width:930px){main{padding:0 12px}.wrap{grid-template-columns:minmax(0,1fr) 420px}.panel{padding:18px 15px}.sample{grid-template-columns:1fr 1fr}.sample>div:first-child{grid-column:span 2;border-bottom:1px solid var(--rule)}.rack-name{display:none}.drawing{padding:8px}.sample>div{padding:10px}}
-@media(max-width:800px){
-main{padding:0;width:min(560px,100%)}header{gap:8px;height:46px;padding:0 14px}.brand{gap:7px}.brand svg{width:21px;height:21px}h1{font-size:1rem}h1 span{font-size:.87rem}.header-phone{font-size:.75rem}.flag{font-size:.61rem;padding:2px 4px;letter-spacing:.025em}
-.wrap{display:block;border:0;border-block:1px solid var(--rule)}.panel{border:0;padding:14px 15px}.rack{min-height:28px;gap:7px;border-top:0;font-size:.61rem;padding:0 14px}.code{min-width:17px;min-height:17px;font-size:.63rem}.rack-name{display:block}
-.grid{height:clamp(138px,39vw,188px);background-size:64px 64px,64px 64px,16px 16px,16px 16px,cover}.drawing{padding:1px;width:100%;height:100%;max-height:inherit}.grid{grid-template-rows:minmax(0,1fr)}
-.drawing .dims,.drawing #drawingThick{font-size:24px}
-.sample{grid-template-columns:minmax(0,1.96fr) 1fr 1fr;border-bottom:1px solid var(--rule)}
-.sample>div,.sample>div:first-child{padding:7px 8px;grid-column:auto;border-bottom:0;font-size:.75rem}.sample small{font-size:.57rem;margin-bottom:1px;line-height:1.15}.sample span{font-size:.72rem;display:block}.sample>div:first-child{padding-left:14px}
-h2{font-size:1.28rem}.step{font-size:.72rem}
-.sub{font-size:.81rem;margin-top:4px}.presets{font-size:.75rem;margin-top:9px}.presets>span{margin-right:9px;font-size:.64rem}.presets button{font-size:.76rem;padding:3px 9px}
-.stack{margin-top:10px;gap:10px}.options span{font-size:.83rem;letter-spacing:-.025em}.options label.wide{flex:1.85}
-.pair{gap:10px}.pair>div{flex:1.16}label,legend,.label{font-size:.85rem}
-.options,.stepper,input[type=text],select{margin-top:4px}.primary{min-height:48px}
-.guide,.contacts{padding:12px 15px;margin-top:0;display:block}.guide h2,.contacts h2{min-height:38px;gap:9px}.entry{border-bottom:1px solid var(--rule)}.entry:last-child{border-bottom:0}.entry p,.contacts p{font-size:.86rem}.entry p{margin:0 0 9px}.contacts>div+div{margin-top:12px}
-footer{gap:4px;padding:8px 15px 18px;font-size:.74rem}
-}
-@media(max-width:376px){.brand svg{display:none}.sample span{font-size:.68rem}.presets button{font-size:.74rem;padding-inline:6px}.rack-name{font-size:.58rem}}
-@media(max-width:348px){.panel,header{padding-inline:11px}h1{font-size:.87rem}h1 span{font-size:.73rem}.options span{font-size:.75rem;padding-inline:1px}.presets button{font-size:.73rem;padding:3px 5px}.stepper button{width:36px}.stepper input[type=text]{font-size:.875rem}.sample span{font-size:.66rem}.sample>div:first-child{padding-left:9px}.presets>span{font-size:.6rem}}
-@media print{body,main,.wrap,.hero,.panel,#msg{background:white;color:black;display:block;margin:0;box-shadow:none;padding:0;border:none}.grid,.rack,button,.primary,#notice,#spec,.guide,.header-phone,.contacts,.step,.tips,.arrow,.presets{display:none}.panel{padding:16px 0}#msg{padding:0}.brand svg{display:none}header,h1 span,.flag,.sub,footer{color:black}}
-.zoom{display:none}
-@media(max-width:800px){.grid{height:clamp(138px,39vw,158px)}.zoom{display:grid;place-items:center;position:absolute;inset:6px 1px auto auto;min-width:44px;background:transparent;color:var(--accent);padding:0}.grid.enlarged{height:min(68vw,370px)}.grid.enlarged .vertical{display:none}.grid.enlarged .drawing{padding-top:12px}.grid.enlarged .zoom{inset:0 0 auto auto;color:#fff}.drawing text{font-weight:550}}
-@media print{.zoom{display:none}}
-</style></head>
-<body data-archetype="cad-workstation"><main id="top">
-<header>
-<div class="brand"><svg aria-hidden="true" viewBox="0 0 34 32" width="32" height="32"><path fill="currentColor" d="M1 30V2H29L22 9H8V23H22V18L29 11V30ZM12 13H19L12 20Z"/></svg>
-<h1>Резка металла <span>/ Тамбов</span></h1></div>
-<span class="flag">Демо</span><a class="header-phone" href="#contacts">Контакты ↓</a></header>
-<div class="wrap">
-<section class="hero" aria-label="Условная схема детали, не чертёж">
-<div class="rack"><span class="code">A</span><span class="rack-name">Вид сверху</span><span id="method">Лазерная резка</span></div>
-<div class="grid" id="board">
-<svg class="drawing" aria-hidden="true" viewBox="0 0 600 360" fill="none">
-<defs>
-<pattern id="metalHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(42)"><path d="M0 0V8" stroke="#adf3ef" stroke-opacity=".22"/></pattern>
-<path id="part" d="M114 81H269L289 101H364L384 81H443L484 122V249L449 284H358V252H236V284H144L114 254Z"/>
-<g id="tap"><circle r="24" fill="#112227" stroke="currentColor" stroke-width="2"/><path d="M-35 0H35M0-35V35" stroke="#a9c1cb" stroke-dasharray="14 3 2 3"/></g>
-<marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse"><path fill="#9eb5bf" d="M1 1L7 4L1 7Z"/></marker>
-</defs>
-<path d="M18 335H75M18 335V278" stroke="#9eb5bf" marker-end="url(#arrow)"/><path d="M18 335H75" stroke="#9eb5bf" marker-end="url(#arrow)"/>
-<g font-size="16" fill="#b5cbd2"><text x="84" y="340">X</text><text x="12" y="270">Y</text></g>
-<path stroke="#4b6a75" d="M114 71V26M484 110V26M102 81H49M132 284H49M300 10V350M31 183H571" stroke-dasharray="13 4 2 4"/>
-<g stroke="#9eb5bf" stroke-width="1.3" marker-end="url(#arrow)" marker-start="url(#arrow)">
-<path d="M118 39H222M377 39H480M63 84V114M63 250V282"/></g>
-<g fill="#d4e4e9" font-size="21" text-anchor="middle" class="dims">
-<text id="drawingLength" x="300" y="46">ДЛИНА</text>
-<text id="drawingWidth" transform="translate(70 182) rotate(-90)">ШИРИНА</text>
-</g>
-<use id="edge" href="#part" y="8" stroke="#557785" fill="#11262d" stroke-width="1.5"/>
-<use id="surface" href="#part" fill="#2a5155" stroke="currentColor" stroke-width="3"/><use href="#part" fill="url(#metalHatch)"/>
-<g id="holes"><use href="#tap" x="167" y="133"/><use href="#tap" x="422" y="133"/><use href="#tap" x="167" y="229"/><use href="#tap" x="422" y="229"/><circle cx="298" cy="177" r="52" stroke="currentColor" stroke-width="2.4" fill="#102329"/>
-<circle cx="298" cy="177" r="66" stroke="#86a4b0" stroke-dasharray="4 5"/><path d="M298 99V255M220 177H376" stroke="#94adb6" stroke-dasharray="13 5 2 5"/></g>
-<g id="head" stroke="currentColor"><path d="M484 183H574M484 183V101" stroke-dasharray="4 4"/><circle cx="484" cy="183" r="15"/><circle id="glow" cx="484" cy="183" r="6" fill="currentColor"/>
-<path id="laser" d="M473 172L459 158M495 172L509 158M473 194L459 208M495 194L509 208" stroke-width="2.5"/><path id="water" visibility="hidden" d="M467 177Q448 153 438 168M467 189Q448 213 438 198M500 180H558M500 186H558" stroke-width="2.5"/></g>
-<path d="M411 263L467 320H578" stroke="#bad1d7" stroke-width="1.4"/><circle cx="411" cy="263" r="3" fill="#d6e1e4"/>
-<text id="drawingThick" text-anchor="end" fill="#fff" x="577" y="310" font-size="22">S 3 мм</text>
-<text x="142" y="335" font-size="16" fill="#9bb7c1">СХЕМА БЕЗ МАСШТАБА</text>
-</svg><button type="button" class="zoom" id="zoom" aria-label="Увеличить схему" aria-pressed="false" aria-controls="board"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22M6 10H14"/><path class="vertical" d="M10 6V14"/></svg></button></div>
-<div class="sample" id="spec"><div><small>Материал</small><span id="materialLabel">Углеродистая сталь</span></div><div><small>Толщина</small><span id="thickLabel">3 мм</span></div><div><small>Тираж</small><span id="countLabel">10 шт.</span></div></div>
-</section>
-<section class="panel" aria-label="Подготовка запроса">
-<noscript>Для подготовки черновика включите JavaScript. Это демонстрация, данные никуда не отправляются.</noscript>
-<div id="editor" hidden>
-<div class="line"><h2 tabindex="-1" id="start">Параметры детали</h2><span class="step" aria-label="Шаг 1 из 2">01 / 02</span></div>
-<p class="sub">Демо без отправки и загрузки файлов.</p>
-<div class="line presets" role="group" aria-label="Готовые примеры">
-<span>Образцы</span><button type="button" aria-pressed="true" id="steelExample">Сталь, 10 шт.</button><button type="button" aria-pressed="false" id="aluExample">Алюминий, 42 шт.</button></div>
-<div class="stack">
-<fieldset class="method"><legend>Способ резки</legend>
-<button id="howHelp" type="button" aria-controls="help" aria-expanded="false">Как выбрать?</button><div id="help" class="hint" hidden>Листовой металл можно резать обоими способами. Для плитки и керамогранита цех предлагает гидроабразивную резку. Если сомневаетесь, нажмите «Не знаю»: в тексте появится вопрос мастеру.</div>
-<div class="options">
-<label><input name="how" type="radio" value="лазерная" checked><span>Лазерная</span></label>
-<label class="wide"><input name="how" type="radio" value="гидроабразивная"><span>Гидроабразивная</span></label>
-<label><input name="how" type="radio" value="совет"><span>Не знаю</span></label>
-</div></fieldset>
-<label>Материал<select id="metal"><option>Углеродистая сталь</option><option>Нержавеющая сталь</option><option>Оцинкованная сталь</option><option>Алюминий</option><option>Медь</option><option>Латунь</option><option>Титан</option><option>Бронза</option><option>Другой материал</option></select></label>
-<div><div class="pair">
-<label>Толщина, мм<input type="text" inputmode="decimal" autocomplete="off" id="mm" value="3" aria-describedby="mmError"></label>
-<div><label for="qty">Количество, шт.</label><div class="stepper"><button id="minus" type="button" aria-label="Уменьшить количество">−</button><input type="text" inputmode="numeric" autocomplete="off" id="qty" value="10" aria-describedby="qtyError"><button id="plus" type="button" aria-label="Увеличить количество">+</button></div></div>
-</div><p class="error" role="alert" id="mmError" hidden></p><p class="error" role="alert" id="qtyError" hidden></p><p class="hint" id="limit" role="status" hidden></p></div>
-<fieldset><legend>Есть отверстия?</legend><div class="options">
-<label><input name="holes" type="radio" value="есть" checked><span>Да</span></label>
-<label><input name="holes" type="radio" value="нет"><span>Нет</span></label>
-<label><input name="holes" type="radio" value="уточню"><span>Уточню</span></label>
-</div></fieldset>
-<fieldset><legend>Чертёж</legend><div class="options">
-<label><input name="plan" type="radio" value="есть" checked><span>Есть чертёж</span></label>
-<label><input name="plan" type="radio" value="эскиз"><span>Есть эскиз</span></label>
-<label><input name="plan" type="radio" value="нет"><span>Пока нет</span></label>
-</div></fieldset>
-<div class="sizes" id="sizes" hidden><div class="label">Габариты детали <span>(если известны)</span></div>
-<div class="pair"><label>Длина, мм<input id="length" type="text" inputmode="decimal" autocomplete="off" aria-describedby="sizeError" placeholder="Например, 120"></label>
-<label>Ширина, мм<input id="width" type="text" inputmode="decimal" autocomplete="off" aria-describedby="sizeError" placeholder="Например, 80"></label></div>
-<p class="error" role="alert" id="sizeError" hidden></p></div>
-<div>
-<button type="button" class="primary" id="generate">Показать черновик <span aria-hidden="true" class="arrow">→</span></button>
-<p class="sub">Цену и возможность резки подтверждает мастер.</p></div>
-</div></div>
-<div id="result" hidden><div class="line"><h2 tabindex="-1" id="ready">Черновик запроса</h2><span class="step">02 / 02</span></div>
-<p class="sub">Локальный черновик. Ничего не отправлено.</p>
-<div class="stack">
-<div id="msg" tabindex="0"></div>
-<aside class="tips"><h3>Перед отправкой</h3><ul id="tip"></ul></aside>
-<div><button class="primary" id="select" type="button">Выделить текст <svg width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 20 20"><path d="M3 6V3H6M14 3H17V6M17 14V17H14M6 17H3V14M4 10H16"/></svg></button><p id="notice" role="status"></p></div>
-<div class="line"><button class="secondary" id="back" type="button">← Изменить</button><button class="secondary" id="reset" type="button">Вернуть пример</button></div>
-</div></div>
-</section></div>
-<section class="guide" aria-labelledby="process">
-<h2 id="process"><span class="code">B</span>Что учтут при расчёте</h2>
-<details class="entry"><summary>Лазерная резка</summary><p>Для листового металла. Укажите вид металла и толщину листа: от них зависит стоимость метра реза.</p></details>
-<details class="entry"><summary>Гидроабразивная резка</summary><p>Помимо металла, цех работает с плиткой и керамогранитом. Размер рабочего поля по данным цеха — 2 000 × 4 000 мм.</p></details>
-<details class="entry"><summary>Контур детали</summary><p>Отверстия и врезки влияют на цену. Если чертежа нет, можно уточнить у цеха условия его разработки.</p></details>
-</section>
-<section class="contacts" id="contacts" tabindex="-1" aria-labelledby="shop">
-<div><h2 id="shop"><span class="code">C</span>Контакты цеха</h2><strong>Кавалерийская, 17</strong><p>Тамбов. Ежедневно с 9:00 до 18:00.</p></div>
-<div><strong>+7 909 233-44-55</strong><p>lazer-tmb@mail.ru</p><p class="sub">Справочно. Звонки и отправка отключены.</p></div>
-</section>
-<footer><a class="header-phone" href="#top">К началу ↑</a><span>Неофициальный макет для цеха</span><span>Источник: rezka-metalla-68.ru</span></footer>
-</main>
-<script>
-(()=>{
-'use strict';
-const el=id=>document.getElementById(id);
-const choice=name=>document.querySelector('input[name="'+name+'"]:checked').value;
-const mm=el('mm'), qty=el('qty'), metal=el('metal'), len=el('length'), wid=el('width');
-const radio=(name,value)=>document.querySelector('input[name="'+name+'"][value="'+value+'"]').checked=true;
-const exampleA=['лазерная','Углеродистая сталь','3','10','есть','есть'];
-const exampleB=['гидроабразивная','Алюминий','1,5','42','нет','нет'];
-const numeric=(s,n)=>new RegExp('^\\d{1,'+n+'}([.,]\\d{1,3})?$').test(s.trim())?Number(s.trim().replace(',','.')):0;
-const fmt=n=>n?String(n).replace('.',','):'—';
-const state=()=>{
-  const how=choice('how'), plan=choice('plan'), holes=choice('holes'), material=metal.value;
-  const thickness=numeric(mm.value,3), count=/^[1-9]\d{0,5}$/.test(qty.value.trim())?Number(qty.value):0;
-  const dimensions=plan!=='есть'&&!!(len.value.trim()||wid.value.trim());
-  const a=dimensions?numeric(len.value,5):0, b=dimensions?numeric(wid.value,5):0;
-  const outside=(how==='лазерная'&&thickness>36)||(how==='гидроабразивная'&&thickness>200);
-  return {how,plan,holes,material,thickness,count,dimensions,a,b,outside};
-};
-function issue(field,name,message){
-  const alert=el(name);
-  alert.hidden=!message;alert.textContent=message;
-  field.forEach(node=>{if(message)node.setAttribute('aria-invalid','true');else node.removeAttribute('aria-invalid')});
-}
-let tried=false;
-function refresh(){
-  const {how,plan,holes,material,thickness,count,dimensions,a,b,outside}=state();
-  const values=[how,material,fmt(thickness),String(count),holes,plan];
-  ['steelExample','aluExample'].forEach((id,i)=>el(id).setAttribute('aria-pressed',String(!dimensions&&values.every((v,k)=>v===[exampleA,exampleB][i][k]))));
-  el('materialLabel').textContent=material;
-  el('thickLabel').textContent=fmt(thickness)+' мм';
-  el('countLabel').textContent=(count||'—')+' шт.';
-  el('sizes').hidden=plan==='есть';
-  el('method').textContent=how==='совет'?'Выбор за мастером':how+' резка';
-  el('holes').style.display=holes==='нет'?'none':'';
-  el('holes').setAttribute('opacity',holes==='уточню'?'.33':'1');
-  const wet=how==='гидроабразивная', unsure=how==='совет', tone=wet?'#70e1ff':'#cefa65';
-  el('method').style.color=unsure?'#fff':tone;
-  el('laser').setAttribute('visibility',!wet&&!unsure?'visible':'hidden');
-  el('water').setAttribute('visibility',wet?'visible':'hidden');
-  el('head').setAttribute('visibility',unsure?'hidden':'visible');
-  document.querySelector('.drawing').style.color=unsure?'#bfd5dc':tone;
-  el('drawingThick').textContent='S '+fmt(thickness)+' мм';
-  el('edge').setAttribute('y',String(3+Math.min(16,Math.sqrt(thickness)*3)));
-  el('surface').setAttribute('fill',({'Медь':'#8c5441','Латунь':'#786337','Алюминий':'#4a697a','Бронза':'#66483c','Титан':'#4b5369'})[material]||'#2a5155');
-  el('drawingLength').textContent=a&&b?fmt(a)+' мм':'ДЛИНА';
-  el('drawingWidth').textContent=a&&b?fmt(b)+' мм':'ШИРИНА';
-  el('limit').hidden=!outside;
-  el('limit').textContent=outside?'В описании услуги указан предел '+(wet?'200':'36')+' мм. В черновике попросим мастера проверить эту толщину.':'';
-  el('minus').disabled=count<=1;el('plus').disabled=!count||count>=999999;
-  issue([mm],'mmError',tried&&!thickness?'Нужна толщина больше нуля. Например, 1,5 мм. До трёх цифр до и после запятой.':'');
-  issue([qty],'qtyError',tried&&!count?'Количество должно быть целым числом от 1 до 999 999.':'');
-  issue([len,wid],'sizeError',tried&&dimensions&&(!a||!b)?'Укажите оба размера больше нуля или оставьте оба поля пустыми. Например, 120 и 80.':'');
-  if(a)len.removeAttribute('aria-invalid'); if(b)wid.removeAttribute('aria-invalid');
-}
-function sample([h,m,t,q,o,p]){
-  radio('how',h);radio('holes',o);radio('plan',p);metal.value=m;mm.value=t;qty.value=q;
-  len.value='';wid.value='';tried=false;refresh();
-}
-function show(done){
-  el('editor').hidden=done;el('result').hidden=!done;
-  const heading=el(done?'ready':'start');
-  heading.focus({preventScroll:true});
-  if(heading.getBoundingClientRect().top<0||innerWidth<=800)heading.scrollIntoView({block:'start'});
-}
-el('zoom').onclick=()=>{
-  const large=el('board').classList.toggle('enlarged');
-  el('zoom').setAttribute('aria-pressed',String(large));
-  el('zoom').setAttribute('aria-label',large?'Уменьшить схему':'Увеличить схему');
-};
-el('steelExample').onclick=()=>sample(exampleA);
-el('aluExample').onclick=()=>sample(exampleB);
-el('howHelp').onclick=()=>{
-  el('help').hidden=!el('help').hidden;
-  el('howHelp').setAttribute('aria-expanded',String(!el('help').hidden));
-};
-for(const [id,diff] of [['plus',1],['minus',-1]]){
-  el(id).onclick=()=>{qty.value=String(state().count+diff);refresh();if(el(id).disabled)qty.focus()};
-}
-el('editor').addEventListener('input',refresh);
-el('editor').addEventListener('change',refresh);
-el('generate').onclick=()=>{
-  tried=true;refresh();
-  const invalid=el('editor').querySelector('[aria-invalid="true"]');
-  if(invalid){invalid.focus();return}
-  const {how,plan,holes,material,thickness,count,dimensions,a,b,outside}=state();
-  const other=material==='Другой материал';
-  const lines=['Здравствуйте! Подскажите, пожалуйста, стоимость и срок резки деталей.','',
-    how==='совет'?'Помогите выбрать способ резки.':'Способ резки: '+how+'.',
-    'Материал: '+(other?'уточню отдельно':material.toLowerCase())+'.',
-    'Толщина: '+fmt(thickness)+' мм.','Количество: '+count+' шт.'];
-  if(dimensions)lines.push('Габариты: '+fmt(a)+' × '+fmt(b)+' мм.');
-  lines.push('Отверстия: '+holes+'.','');
-  if(outside)lines.push('Возможна ли резка такой толщины?');
-  lines.push(plan==='нет'?'Чертежа пока нет. Сможете помочь с разработкой?':plan==='эскиз'?'Есть эскиз. Подойдёт ли он для расчёта?':'Есть чертёж. В каком формате его лучше передать?');
-  el('msg').textContent=lines.join('\n');
-  const tips=[];
-  if(other)tips.push('Уточните материал у мастера.');
-  if(outside)tips.push('Подтвердите с мастером допустимую толщину.');
-  if(holes==='есть')tips.push('Проверьте диаметр и расположение отверстий.');
-  if(holes==='уточню')tips.push('Уточните, нужны ли отверстия.');
-  if(plan==='нет')tips.push(dimensions?'Проверьте габариты. Схема в демо условная.':'Если возможно, добавьте длину и ширину детали.');
-  else tips.push(plan==='эскиз'?'Проверьте размеры на эскизе. Его нужно приложить отдельно.':'Чертёж не загружен. Согласуйте формат и приложите файл отдельно.');
-  el('tip').textContent='';
-  tips.forEach(s=>{const li=document.createElement('li');li.textContent=s;el('tip').appendChild(li)});
-  el('notice').textContent='';show(true);
-};
-el('select').onclick=()=>{
-  const range=document.createRange(),selection=window.getSelection();
-  range.selectNodeContents(el('msg'));selection.removeAllRanges();selection.addRange(range);
-  el('notice').textContent='Выделен только текст запроса. Для копирования используйте меню устройства или Ctrl / ⌘ + C.';
-};
-el('back').onclick=()=>show(false);
-el('reset').onclick=()=>{sample(exampleA);el('help').hidden=true;el('howHelp').setAttribute('aria-expanded','false');show(false)};
-refresh();el('editor').hidden=false;
-})();
-</script></body></html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Резка металла в Тамбове · Черновик запроса</title>
+  <meta name="description" content="Сравните лазерную и гидроабразивную резку, укажите параметры детали и подготовьте текст для запроса цены.">
+  <meta property="og:title" content="Резка металла в Тамбове · Черновик запроса">
+  <meta property="og:description" content="Схема детали, сравнение способов резки и подготовка запроса без загрузки файлов.">
+  <meta property="og:image" content="https://vdepo.github.io/ac-demos/rezka-metalla/assets/detail.svg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M1 30V2H29L22 9H8V23H22V18L29 11V30Z' fill='%2338BDF8'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../_shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-archetype="cad-workstation">
+  <main class="cad-shell" id="top">
+    <header class="cad-header">
+      <a class="cad-brand" href="index.html">
+        <span class="cad-brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 34 32" width="20" height="20">
+            <path fill="currentColor" d="M1 30V2H29L22 9H8V23H22V18L29 11V30ZM12 13H19L12 20Z"/>
+          </svg>
+        </span>
+        <span class="cad-brand-title">Резка металла <span>/ Тамбов</span></span>
+      </a>
+      <span class="demo-badge">Демо</span>
+      <a class="header-phone" href="tel:+79092334455">+7 909 233-44-55</a>
+    </header>
+
+    <nav class="cad-nav" aria-label="Разделы">
+      <a href="index.html" aria-current="page"><span class="nav-idx">01</span>Черновик</a>
+      <a href="methods.html"><span class="nav-idx">02</span>Способы</a>
+      <a href="drawing.html"><span class="nav-idx">03</span>Чертёж</a>
+      <span class="cad-nav-meta">КАВАЛЕРИЙСКАЯ, 17 · 09:00–18:00</span>
+    </nav>
+
+    <div class="cad-workspace">
+      <section class="cad-viewport" aria-label="Условная схема детали, не чертёж">
+        <div class="cad-topbar">
+          <span class="sec-code">A-01</span>
+          <span>Вид сверху · условная схема</span>
+          <span class="cad-topbar-status" id="method">Лазерная резка</span>
+        </div>
+
+        <div class="cad-canvas" id="board">
+          <div class="cad-alert-pill" id="cadAlertPill" hidden>Нестандартная длина / габарит</div>
+          <svg class="cad-drawing" aria-hidden="true" viewBox="0 0 600 360" fill="none">
+            <defs>
+              <pattern id="metalHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+                <path d="M0 0V8" stroke="#38BDF8" stroke-opacity="0.22"/>
+              </pattern>
+              <pattern id="cutFace" width="6" height="11" patternUnits="userSpaceOnUse">
+                <rect width="6" height="11" fill="#183247"/>
+                <path d="M1 0V11" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="1.1"/>
+                <path d="M4 0V11" stroke="#0B1622"/>
+              </pattern>
+              <path id="part" d="M114 81H269L289 101H364L384 81H443L484 122V249L449 284H358V252H236V284H144L114 254Z"/>
+              <g id="tap">
+                <circle r="24" fill="#0B1520" stroke="currentColor" stroke-width="2"/>
+                <path d="M-35 0H35M0-35V35" stroke="#38BDF8" stroke-opacity="0.65" stroke-dasharray="14 3 2 3"/>
+              </g>
+              <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse">
+                <path fill="#38BDF8" d="M1 1L7 4L1 7Z"/>
+              </marker>
+            </defs>
+
+            <path d="M18 335H75M18 335V278" stroke="#38BDF8" stroke-width="1.2" marker-end="url(#arrow)"/>
+            <g font-size="14" fill="#93ACC0">
+              <text x="84" y="340">X</text>
+              <text x="12" y="270">Y</text>
+            </g>
+
+            <path stroke="#29445C" d="M114 71V26M484 110V26M102 81H49M132 284H49M300 10V350M31 183H571" stroke-dasharray="13 4 2 4"/>
+            <g stroke="#38BDF8" stroke-width="1.3" marker-end="url(#arrow)" marker-start="url(#arrow)">
+              <path d="M118 39H220M380 39H480M63 84V116M63 248V281"/>
+            </g>
+
+            <g fill="#ECF4FA" font-size="19" font-weight="600" text-anchor="middle" class="dims">
+              <text id="drawingLength" x="300" y="45">ДЛИНА</text>
+              <text id="drawingWidth" transform="translate(69 182) rotate(-90)">ШИРИНА</text>
+            </g>
+
+            <use id="edge" href="#part" y="8" stroke="#38BDF8" stroke-opacity="0.65" fill="url(#cutFace)" stroke-width="1.4"/>
+            <use id="surface" href="#part" fill="#173042" stroke="currentColor" stroke-width="2.8"/>
+            <use href="#part" fill="url(#metalHatch)"/>
+
+            <g id="holes">
+              <use href="#tap" x="167" y="133"/>
+              <use href="#tap" x="422" y="133"/>
+              <use href="#tap" x="167" y="229"/>
+              <use href="#tap" x="422" y="229"/>
+              <circle cx="298" cy="177" r="52" stroke="currentColor" stroke-width="2.3" fill="#0B1520"/>
+              <path d="M247 178a51 51 0 0 1 102 0Q339 139 298 139T247 178Z" fill="url(#cutFace)"/>
+              <circle cx="298" cy="177" r="66" stroke="#38BDF8" stroke-opacity="0.55" stroke-dasharray="4 5"/>
+              <path d="M298 99V255M220 177H376" stroke="#38BDF8" stroke-opacity="0.65" stroke-dasharray="13 5 2 5"/>
+            </g>
+
+            <g id="head" stroke="currentColor">
+              <path d="M484 183H574M484 183V101" stroke-dasharray="4 4"/>
+              <circle cx="484" cy="183" r="15"/>
+              <circle id="glow" cx="484" cy="183" r="6" fill="currentColor"/>
+              <path id="laser" d="M473 172L459 158M495 172L509 158M473 194L459 208M495 194L509 208" stroke-width="2.4"/>
+              <path id="water" visibility="hidden" d="M467 177Q448 153 438 168M467 189Q448 213 438 198M500 180H558M500 186H558" stroke-width="2.4"/>
+            </g>
+
+            <path d="M411 263L467 318H576" stroke="#38BDF8" stroke-width="1.4"/>
+            <circle cx="411" cy="263" r="3" fill="#ECF4FA"/>
+            <text id="drawingThick" text-anchor="end" fill="#ECF4FA" x="576" y="309" font-size="20" font-weight="600">S 3 мм</text>
+            <text x="142" y="336" font-size="14" fill="#93ACC0">СХЕМА БЕЗ МАСШТАБА · ЕДИНИЦЫ В ММ</text>
+          </svg>
+
+          <button hidden type="button" class="cad-zoom-btn" id="zoom" aria-label="Увеличить схему" aria-pressed="false" aria-controls="board">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="10" cy="10" r="7"/>
+              <path d="M15 15L22 22M6 10H14M10 6V14"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="cad-specbar" id="spec">
+          <div class="cad-spec-cell">
+            <small>Материал</small>
+            <strong id="materialLabel">Углеродистая сталь</strong>
+          </div>
+          <div class="cad-spec-cell" id="thickCell">
+            <small>Толщина</small>
+            <strong id="thickLabel">3 мм</strong>
+          </div>
+          <div class="cad-spec-cell">
+            <small>Тираж</small>
+            <strong id="countLabel">10 шт.</strong>
+          </div>
+          <div class="cad-spec-cell" id="tableCell">
+            <small>Стол станка</small>
+            <strong id="tableLabel">до 3 000 × 1 500 мм</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="cad-panel" aria-label="Подготовка запроса">
+        <noscript>
+          <div class="noscript-box">
+            <h1 style="font-size:1.35rem;margin-bottom:8px;">Параметры детали · Резка металла в Тамбове</h1>
+            <strong>Для интерактивного черновика включите JavaScript.</strong><br>
+            Это демонстрация — данные никуда не отправляются. Вы можете изучить <a href="methods.html">сравнение способов резки</a>, <a href="drawing.html">памятку по чертежам</a> или позвонить в цех: <a href="tel:+79092334455">+7 909 233-44-55</a>.
+          </div>
+        </noscript>
+
+        <div id="editor" hidden>
+          <div class="panel-head">
+            <h1 tabindex="-1" id="start">Параметры детали</h1>
+            <span class="step-tag" aria-label="Шаг 1 из 2">01 / 02</span>
+          </div>
+          <p class="panel-sub">Демо-черновик для расчёта. Загрузка файлов и отправка отключены.</p>
+
+          <div class="presets-row" role="group" aria-label="Готовые примеры">
+            <span class="presets-label">Образцы</span>
+            <button type="button" class="preset-btn" aria-pressed="true" id="steelExample">Сталь, 10 шт.</button>
+            <button type="button" class="preset-btn" aria-pressed="false" id="aluExample">Алюминий, 42 шт.</button>
+          </div>
+
+          <div class="form-stack">
+            <fieldset>
+              <div class="field-head">
+                <legend>Способ резки</legend>
+                <button id="howHelp" type="button" class="inline-link-btn" aria-controls="help" aria-expanded="false">Как выбрать?</button>
+              </div>
+              <div id="help" class="info-box" hidden>
+                Листовой металл можно резать обоими способами. Для плитки и керамогранита цех предлагает гидроабразивную резку. Если сомневаетесь, выберите «Не знаю» — в черновике появится вопрос мастеру.
+              </div>
+              <div class="seg-group">
+                <label><input name="how" type="radio" value="лазерная" checked><span>Лазерная</span></label>
+                <label class="is-wide"><input name="how" type="radio" value="гидроабразивная"><span>Гидроабразивная</span></label>
+                <label><input name="how" type="radio" value="совет"><span>Не знаю</span></label>
+              </div>
+            </fieldset>
+
+            <div>
+              <label class="field-label" for="metal">Материал</label>
+              <select class="cad-select" id="metal">
+                <option>Углеродистая сталь</option>
+                <option>Нержавеющая сталь</option>
+                <option>Оцинкованная сталь</option>
+                <option>Алюминий</option>
+                <option>Медь</option>
+                <option>Латунь</option>
+                <option>Титан</option>
+                <option>Бронза</option>
+                <option>Другой материал</option>
+              </select>
+            </div>
+
+            <div>
+              <div class="pair-grid">
+                <div>
+                  <label class="field-label" for="mm">Толщина, мм</label>
+                  <input class="cad-input" type="text" inputmode="decimal" autocomplete="off" id="mm" value="3" aria-describedby="mmError">
+                </div>
+                <div>
+                  <label class="field-label" for="qty">Количество, шт.</label>
+                  <div class="stepper">
+                    <button id="minus" type="button" aria-label="Уменьшить количество">−</button>
+                    <input type="text" inputmode="numeric" autocomplete="off" id="qty" value="10" aria-describedby="qtyError">
+                    <button id="plus" type="button" aria-label="Увеличить количество">+</button>
+                  </div>
+                </div>
+              </div>
+              <p class="error-msg" role="alert" id="mmError" hidden></p>
+              <p class="error-msg" role="alert" id="qtyError" hidden></p>
+            </div>
+
+            <div class="dims-box" id="sizes">
+              <div class="dims-meta">
+                <span class="field-label" style="margin-bottom:0">Габариты детали (если известны)</span>
+                <span class="dims-limit-hint" id="dimsLimitHint">Стол: до 3 000 × 1 500 мм</span>
+              </div>
+              <div class="pair-grid">
+                <div>
+                  <label class="field-label" for="length">Длина, мм</label>
+                  <input class="cad-input" id="length" type="text" inputmode="decimal" autocomplete="off" aria-describedby="sizeError" placeholder="Например, 120">
+                </div>
+                <div>
+                  <label class="field-label" for="width">Ширина, мм</label>
+                  <input class="cad-input" id="width" type="text" inputmode="decimal" autocomplete="off" aria-describedby="sizeError" placeholder="Например, 80">
+                </div>
+              </div>
+              <p class="error-msg" role="alert" id="sizeError" hidden></p>
+            </div>
+
+            <div class="warn-banner" id="limitBanner" role="status" aria-live="polite" hidden>
+              <span class="warn-banner-icon" aria-hidden="true">!</span>
+              <span id="limitText"></span>
+            </div>
+
+            <fieldset>
+              <legend>Есть отверстия?</legend>
+              <div class="seg-group">
+                <label><input name="holes" type="radio" value="есть" checked><span>Да</span></label>
+                <label><input name="holes" type="radio" value="нет"><span>Нет</span></label>
+                <label><input name="holes" type="radio" value="уточню"><span>Уточню</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Чертёж</legend>
+              <div class="seg-group">
+                <label><input name="plan" type="radio" value="есть" checked><span>Есть чертёж</span></label>
+                <label><input name="plan" type="radio" value="эскиз"><span>Есть эскиз</span></label>
+                <label><input name="plan" type="radio" value="нет"><span>Пока нет</span></label>
+              </div>
+            </fieldset>
+
+            <div>
+              <button type="button" class="cad-primary-btn" id="generate">
+                <span>Сформировать черновик</span>
+                <span aria-hidden="true">→</span>
+              </button>
+              <p class="panel-sub">Ничего не отправляется. Цену и возможность резки подтверждает мастер.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="result" hidden>
+          <div class="panel-head">
+            <h2 tabindex="-1" id="ready">Черновик запроса</h2>
+            <span class="step-tag">02 / 02</span>
+          </div>
+          <p class="panel-sub">Локальный черновик готов. Ничего не отправлено.</p>
+
+          <div class="form-stack">
+            <div class="warn-banner" id="resultWarn" role="status" hidden>
+              <span class="warn-banner-icon" aria-hidden="true">!</span>
+              <span id="resultWarnText"></span>
+            </div>
+
+            <div class="draft-output" id="msg" tabindex="0"></div>
+
+            <div>
+              <button class="cad-primary-btn" id="select" type="button">
+                <span>Скопировать текст запроса</span>
+                <svg width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 20 20">
+                  <path d="M3 6V3H6M14 3H17V6M17 14V17H14M6 17H3V14M4 10H16"/>
+                </svg>
+              </button>
+              <p class="status-note" id="notice" role="status" aria-live="polite"></p>
+            </div>
+
+            <aside class="draft-tips">
+              <h3>Перед отправкой мастеру</h3>
+              <ul id="tip"></ul>
+            </aside>
+
+            <div class="action-row">
+              <button class="cad-secondary-btn" id="back" type="button">← Изменить параметры</button>
+              <button class="cad-secondary-btn" id="reset" type="button">Сбросить к примеру</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="cad-section" aria-labelledby="process">
+      <div class="cad-section-head">
+        <h2 class="cad-section-title" id="process"><span class="sec-code">B</span>Вопросы к смете</h2>
+        <a class="cad-secondary-btn" href="methods.html">Сравнить лазер и гидроабразив →</a>
+      </div>
+      <div class="guide-grid">
+        <details class="guide-item" open>
+          <summary>Материал</summary>
+          <p>Лист ваш или цеха? Спросите, входит ли металл в итоговую сумму и кому останутся обрезки.</p>
+        </details>
+        <details class="guide-item">
+          <summary>Тираж</summary>
+          <p>Если детали разные, укажите количество для каждого чертежа. Попросите цену за одну деталь и всю партию.</p>
+        </details>
+        <details class="guide-item">
+          <summary>Контур детали</summary>
+          <p>На эскизе отметьте все отверстия. Уточните, как в смете считают врезки и подготовку чертежа.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="cad-section" id="contacts" tabindex="-1" aria-labelledby="shop">
+      <div class="cad-section-head">
+        <h2 class="cad-section-title" id="shop"><span class="sec-code">C</span>Контакты цеха</h2>
+        <a class="cad-secondary-btn" href="drawing.html">Требования к чертежу и DXF →</a>
+      </div>
+      <div class="contacts-grid">
+        <div class="contact-card">
+          <strong>Кавалерийская, 17</strong>
+          <p>Тамбов. Ежедневно с 9:00 до 18:00.</p>
+        </div>
+        <div class="contact-card">
+          <strong><a class="contact-link" href="tel:+79092334455">+7 909 233-44-55</a></strong>
+          <p><a class="contact-link" href="mailto:lazer-tmb@mail.ru">lazer-tmb@mail.ru</a></p>
+          <p class="panel-sub">Демо. Текст и файлы никуда не отправляются.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="cad-footer">
+      <div class="cad-footer-links">
+        <a href="#top">К началу ↑</a>
+        <a href="methods.html">Способы резки</a>
+        <a href="drawing.html">Памятка по чертежу</a>
+      </div>
+      <span>Неофициальный макет для цеха · Источник: rezka-metalla-68.ru</span>
+    </footer>
+  </main>
+
+  <script src="../_shared/core.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

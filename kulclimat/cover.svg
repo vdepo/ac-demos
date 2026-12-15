@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" role="img" aria-labelledby="hv-title hv-desc">
+  <title id="hv-title">Условный разрез спальни: поток воздуха от кондиционера направлен вдоль потолка в сторону от кровати</title>
+  <desc id="hv-desc">Инженерная схема: внутренний блок сплит-системы на левой стене направляет поток воздуха горизонтально вдоль потолка мимо спального места; вертикальный прямой обдув на кровать перечёркнут.</desc>
+  <defs>
+    <pattern id="wall-hatch" patternUnits="userSpaceOnUse" width="12" height="12">
+      <path d="M0 12 12 0" stroke="#9BB7CE" stroke-width="1.4"/>
+    </pattern>
+    <pattern id="eng-grid" patternUnits="userSpaceOnUse" width="32" height="32">
+      <path d="M0 32V0h32" fill="none" stroke="#CFE3F2" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="air-wash" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#0EA5E9" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#0EA5E9" stop-opacity="0.01"/>
+    </linearGradient>
+    <linearGradient id="unit-body" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E5F1FA"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Canvas & engineering grid -->
+  <rect width="720" height="520" fill="#F2F7FB"/>
+  <rect x="64" y="48" width="618" height="392" fill="url(#eng-grid)"/>
+
+  <!-- Airflow soft thermal plume along ceiling -->
+  <path d="M158 144 C260 124, 430 126, 650 138 L650 228 C445 236, 260 226, 158 192 Z" fill="url(#air-wash)"/>
+
+  <!-- Wall, ceiling & floor architectural section -->
+  <g fill="none" stroke="#0D3B66" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M38 24 H682 V48 H64 V440 H682 V464 H38 Z" fill="url(#wall-hatch)"/>
+    <line x1="64" y1="48" x2="682" y2="48" stroke-width="3"/>
+    <line x1="64" y1="440" x2="682" y2="440" stroke-width="3"/>
+    <line x1="64" y1="48" x2="64" y2="440" stroke-width="3"/>
+  </g>
+
+  <!-- Indoor split unit -->
+  <g stroke="#0D3B66" stroke-linejoin="round">
+    <path d="M64 82 h62 q24 0 24 23 v49 l-16 17 H64 Z" fill="url(#unit-body)" stroke-width="2.6"/>
+    <path d="M78 82 v89" fill="none" stroke="#7FA0BC" stroke-width="1.5"/>
+    <path d="M86 96 h42 M86 105 h42" fill="none" stroke="#9BB7CE" stroke-width="2" stroke-linecap="round"/>
+    <path d="M88 140 h60 M88 150 h54" fill="none" stroke="#0D3B66" stroke-width="1.8"/>
+    <path d="M90 155 h56 l-15 16 H90 Z" fill="#0D3B66" stroke-width="1.5"/>
+    <!-- Louver vane angled horizontally -->
+    <path d="M106 163 l46 6" stroke="#0EA5E9" stroke-width="5" stroke-linecap="round"/>
+    <!-- Status LED -->
+    <circle cx="136" cy="126" r="3" fill="#0EA5E9" stroke="none"/>
+  </g>
+
+  <!-- Bed silhouette -->
+  <g stroke="#0D3B66" stroke-width="2.4" stroke-linejoin="round">
+    <!-- Headboard & frame -->
+    <path d="M64 440 V318 h18 v84 h316 v38 h-16 v-20 H82 v20 Z" fill="#FFFFFF"/>
+    <!-- Mattress -->
+    <rect x="82" y="372" width="316" height="30" rx="7" fill="#DCECF7"/>
+    <!-- Blanket -->
+    <path d="M164 374 q0-24 22-24 h196 q16 0 16 14 v18 H164 Z" fill="#FFFFFF"/>
+    <path d="M196 350 v32" fill="none" stroke="#7FA0BC" stroke-width="1.8"/>
+    <!-- Pillow -->
+    <path d="M94 372 c-12-20 44-36 66-2 Z" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Floor plant for spatial scale -->
+  <g stroke="#0D3B66" stroke-width="2.2" stroke-linejoin="round">
+    <path d="M518 440 l-7-10 m29 10 l7-10" fill="none"/>
+    <path d="M504 408 h48 l-6 22 h-36 Z" fill="#DCECF7"/>
+    <path d="M528 408 q-22-30-38-30 6 24 38 30 -4-38 8-58 8 36-8 58 24-40 45-38 -10 32-45 38" fill="#BAE6FD"/>
+  </g>
+
+  <!-- Primary ceiling airflow streamlines (Turquoise #0EA5E9) -->
+  <g fill="none" stroke="#0EA5E9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M166 154 q54-12 134-12 H618" stroke-width="4.5"/>
+    <path d="M600 132 l18 10 -18 10" stroke-width="4.5"/>
+
+    <path d="M168 175 q84 8 176 8 H648" stroke-width="4.5"/>
+    <path d="M630 173 l18 10 -18 10" stroke-width="4.5"/>
+
+    <path d="M166 196 q74 26 196 26 H572" stroke-width="3.6" stroke-dasharray="10 7"/>
+    <path d="M556 213 l16 9 -16 9" stroke-width="3.6"/>
+  </g>
+
+  <!-- Forbidden direct downward draft onto bed -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M128 194 v92" stroke="#D95D39" stroke-width="2.6" stroke-dasharray="6 6"/>
+    <path d="M120 276 l8 10 8-10" stroke="#D95D39" stroke-width="2.6"/>
+    <circle cx="128" cy="308" r="18" fill="#FFF3EE" stroke="#D95D39" stroke-width="2.4"/>
+    <path d="M119 299 l18 18 m0-18 l-18 18" stroke="#D95D39" stroke-width="3.5"/>
+  </g>
+
+  <!-- Technical callouts & annotations -->
+  <g font-family="Manrope, system-ui, -apple-system, sans-serif" fill="#0D3B66">
+    <!-- Indoor unit callout -->
+    <path d="M158 102 h38" stroke="#0D3B66" stroke-width="1.6"/>
+    <circle cx="158" cy="102" r="3" fill="#0D3B66"/>
+    <text x="204" y="108" font-size="20" font-weight="700">Внутренний блок</text>
+
+    <!-- Airflow label -->
+    <text x="244" y="274" font-size="22" font-weight="700" fill="#0284C7">Поток вдоль потолка</text>
+    <text x="244" y="300" font-size="17" font-weight="500" fill="#45627A">в сторону от спального места</text>
+
+    <!-- Bottom technical bar -->
+    <text x="38" y="498" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="500" fill="#45627A">РАЗРЕЗ СПАЛЬНИ · УСЛОВНАЯ СХЕМА ДЛЯ ОБСУЖДЕНИЯ С МАСТЕРОМ</text>
+  </g>
+</svg>

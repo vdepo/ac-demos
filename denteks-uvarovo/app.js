@@ -1,221 +1,187 @@
 (() => {
-  const state = {
-    service: 'Лечение зубов (кариес)',
-    day: 'Пн–Вт',
-    isSaturday: false,
-    time: '11:30',
-  };
+  const panel = document.querySelector('.builder');
+  if (!panel) return;
 
-  const serviceChips = document.querySelectorAll('#serviceChips .option-btn');
-  const serviceHint = document.getElementById('serviceHint');
-  const dayChips = document.querySelectorAll('#dayChips .day-chip');
-  const timeChips = document.querySelectorAll('#timeChips .time-chip');
-  const widgetSummaryText = document.getElementById('widgetSummaryText');
-  const serviceBookBtns = document.querySelectorAll('.service-book-btn');
+  const subject = document.getElementById('subject');
+  const dayButtons = [...panel.querySelectorAll('.days button')];
+  const topicChips = [...panel.querySelectorAll('[data-select-topic]')];
+  const nameEl = document.getElementById('name');
+  const timeEl = document.getElementById('time');
+  const statusEl = document.getElementById('day-status');
+  const questionEl = document.getElementById('question');
+  const copyBtn = document.getElementById('copy-memo');
+  const STORAGE_KEY = 'denteks_uvarovo_memo_v1';
 
-  // Visit preview
-  const heroBookingForm = document.getElementById('heroBookingForm');
+  let copyTimer = null;
 
-  // Modal elements
-  const modal = document.getElementById('bookingModal');
-  const modalFormView = document.getElementById('modalFormView');
-  const modalSuccessView = document.getElementById('modalSuccessView');
-  const modalSelectedDetails = document.getElementById('modalSelectedDetails');
-  const bookingForm = document.getElementById('bookingForm');
-  const successMessageText = document.getElementById('successMessageText');
-
-  // Mobile menu
-  const menuToggleBtn = document.getElementById('menuToggleBtn');
-  const mobileDrawer = document.getElementById('mobileDrawer');
-  const drawerLinks = document.querySelectorAll('.drawer-link');
-
-  // FAQ accordion
-  const faqItems = document.querySelectorAll('#faqAccordion .faq-item');
-
-  const openButtons = [
-    document.getElementById('headerBookBtn'),
-    document.getElementById('drawerBookBtn'),
-    document.getElementById('contactsBookBtn'),
-    document.getElementById('mobileBarBookBtn'),
-  ];
-
-  const closeButtons = [
-    document.getElementById('modalCloseBtn'),
-    document.getElementById('successCloseBtn'),
-  ];
-
-  function updateSummary() {
-    const text = `${state.service} · ${state.day}, ${state.time}`;
-    if (widgetSummaryText) widgetSummaryText.textContent = text;
-    if (modalSelectedDetails) modalSelectedDetails.textContent = text;
+  function getActiveDay() {
+    return dayButtons.find(btn => btn.getAttribute('aria-pressed') === 'true') || dayButtons[0];
   }
 
-  function selectService(serviceName) {
-    serviceChips.forEach((chip) => {
-      const isMatch = chip.dataset.service === serviceName;
-      chip.classList.toggle('active', isMatch);
-      if (isMatch) {
-        state.service = chip.dataset.service;
-        if (serviceHint) serviceHint.textContent = chip.dataset.note || '';
+  function findOptionByTopic(topicId) {
+    if (!topicId) return -1;
+    return [...subject.options].findIndex(
+      opt => opt.id === topicId || opt.dataset.topic === topicId
+    );
+  }
+
+  function findDayByKey(dayKey) {
+    if (!dayKey) return null;
+    return dayButtons.find(btn => btn.dataset.day === dayKey) || null;
+  }
+
+  function syncUrlAndStorage(topicId, dayKey) {
+    try {
+      const url = new URL(window.location.href);
+      if (topicId) {
+        url.searchParams.set('topic', topicId);
+        url.hash = topicId;
       }
-    });
-    updateSummary();
-  }
-
-  function syncWeekdaySlots() {
-    timeChips.forEach((chip) => {
-      const weekdayOnly = chip.dataset.weekdayOnly === 'true';
-      if (state.isSaturday && weekdayOnly) {
-        chip.disabled = true;
-        if (chip.classList.contains('active')) {
-          chip.classList.remove('active');
-          const fallback = document.querySelector('#timeChips .time-chip:not(:disabled)');
-          if (fallback) {
-            fallback.classList.add('active');
-            state.time = fallback.dataset.time;
-          }
-        }
-      } else {
-        chip.disabled = false;
+      if (dayKey) {
+        url.searchParams.set('day', dayKey);
       }
+      window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+    } catch (_) {
+      // Игнорируем ограничения history API в file:// или песочнице
+    }
+
+    try {
+      window.localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({ topic: topicId, day: dayKey })
+      );
+    } catch (_) {
+      // Приватный режим или отключённый localStorage
+    }
+  }
+
+  function update(dayBtn, persist = true) {
+    const activeDay = dayBtn || getActiveDay();
+    const selectedOption = subject.selectedOptions[0] || subject.options[0];
+    const topicId = selectedOption.dataset.topic || selectedOption.id || 'first';
+    const dayKey = activeDay.dataset.day || 'weekday';
+
+    dayButtons.forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn === activeDay));
     });
+
+    topicChips.forEach(chip => {
+      chip.setAttribute('aria-pressed', String(chip.dataset.selectTopic === topicId));
+    });
+
+    nameEl.textContent = selectedOption.value;
+    timeEl.textContent = activeDay.dataset.time || '';
+    if (statusEl) {
+      statusEl.textContent = activeDay.dataset.status || '';
+    }
+    questionEl.textContent = selectedOption.dataset.note || '';
+
+    if (persist) {
+      syncUrlAndStorage(topicId, dayKey);
+    }
   }
 
-  function showPreview() {
-    successMessageText.textContent = `${state.service} · ${state.day}, ${state.time}. Визит не забронирован.`;
-    modalFormView.hidden = true;
-    modalSuccessView.hidden = false;
-    modal.hidden = false;
-    document.body.style.overflow = 'hidden';
-    modalSuccessView.querySelector('button').focus();
-  }
-  function openModal() {
-    closeDrawer();
-    updateSummary();
-    if (!modal) return;
-    modalFormView.hidden = false;
-    modalSuccessView.hidden = true;
-    modal.hidden = false;
-    document.body.style.overflow = 'hidden';
-    bookingForm.querySelector('button').focus();
+  function restoreState() {
+    const params = new URLSearchParams(window.location.search);
+    const hashTopic = window.location.hash.replace(/^#/, '').trim();
+    const paramTopic = (params.get('topic') || '').trim();
+    const paramDay = (params.get('day') || '').trim();
+
+    let saved = null;
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw) saved = JSON.parse(raw);
+    } catch (_) {
+      saved = null;
+    }
+
+    const chosenTopic = hashTopic || paramTopic || (saved && saved.topic) || '';
+    const idx = findOptionByTopic(chosenTopic);
+    if (idx >= 0) {
+      subject.selectedIndex = idx;
+    }
+
+    const chosenDay =
+      findDayByKey(paramDay) ||
+      findDayByKey(saved && saved.day) ||
+      dayButtons[0];
+
+    update(chosenDay, false);
   }
 
-  function closeModal() {
-    if (!modal) return;
-    modal.hidden = true;
-    document.body.style.overflow = '';
-  }
+  dayButtons.forEach(btn => {
+    btn.addEventListener('click', () => update(btn, true));
+  });
 
-  function openDrawer() {
-    if (!menuToggleBtn || !mobileDrawer) return;
-    menuToggleBtn.setAttribute('aria-expanded', 'true');
-    mobileDrawer.hidden = false;
-  }
-
-  function closeDrawer() {
-    if (!menuToggleBtn || !mobileDrawer) return;
-    menuToggleBtn.setAttribute('aria-expanded', 'false');
-    mobileDrawer.hidden = true;
-  }
-
-  serviceChips.forEach((chip) => {
+  topicChips.forEach(chip => {
     chip.addEventListener('click', () => {
-      selectService(chip.dataset.service);
-    });
-  });
-
-  serviceBookBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const targetService = btn.dataset.serviceSelect;
-      if (targetService) {
-        selectService(targetService);
-      }
-      openModal();
-    });
-  });
-
-  dayChips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      dayChips.forEach((c) => c.classList.remove('active'));
-      chip.classList.add('active');
-      state.day = chip.dataset.day;
-      state.isSaturday = chip.dataset.saturday === 'true';
-      syncWeekdaySlots();
-      updateSummary();
-    });
-  });
-
-  timeChips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      if (chip.disabled) return;
-      timeChips.forEach((c) => c.classList.remove('active'));
-      chip.classList.add('active');
-      state.time = chip.dataset.time;
-      updateSummary();
-    });
-  });
-
-  [heroBookingForm, bookingForm].forEach((panel) => {
-    panel.querySelector('[data-demo-result]').addEventListener('click', showPreview);
-  });
-  openButtons.forEach((btn) => {
-    if (btn) btn.addEventListener('click', openModal);
-  });
-
-  closeButtons.forEach((btn) => {
-    if (btn) btn.addEventListener('click', closeModal);
-  });
-
-  if (modal) {
-    modal.addEventListener('click', (event) => {
-      if (event.target === modal) closeModal();
-    });
-  }
-
-  if (menuToggleBtn && mobileDrawer) {
-    menuToggleBtn.addEventListener('click', () => {
-      const isExpanded = menuToggleBtn.getAttribute('aria-expanded') === 'true';
-      if (isExpanded) {
-        closeDrawer();
-      } else {
-        openDrawer();
-      }
-    });
-  }
-
-  drawerLinks.forEach((link) => {
-    link.addEventListener('click', closeDrawer);
-  });
-
-  faqItems.forEach((item) => {
-    const questionBtn = item.querySelector('.faq-question');
-    const answerEl = item.querySelector('.faq-answer');
-    if (!questionBtn || !answerEl) return;
-
-    questionBtn.addEventListener('click', () => {
-      const willOpen = !item.classList.contains('is-open');
-      faqItems.forEach((other) => {
-        const otherBtn = other.querySelector('.faq-question');
-        const otherAnswer = other.querySelector('.faq-answer');
-        other.classList.remove('is-open');
-        if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
-        if (otherAnswer) otherAnswer.hidden = true;
-      });
-
-      if (willOpen) {
-        item.classList.add('is-open');
-        questionBtn.setAttribute('aria-expanded', 'true');
-        answerEl.hidden = false;
+      const idx = findOptionByTopic(chip.dataset.selectTopic);
+      if (idx >= 0) {
+        subject.selectedIndex = idx;
+        update(getActiveDay(), true);
       }
     });
   });
 
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-      if (modal && !modal.hidden) closeModal();
-      if (mobileDrawer && !mobileDrawer.hidden) closeDrawer();
+  subject.addEventListener('change', () => {
+    update(getActiveDay(), true);
+  });
+
+  window.addEventListener('hashchange', () => {
+    const hashTopic = window.location.hash.replace(/^#/, '').trim();
+    const idx = findOptionByTopic(hashTopic);
+    if (idx >= 0) {
+      subject.selectedIndex = idx;
+      update(getActiveDay(), false);
     }
   });
 
-  updateSummary();
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      const text = [
+        'Дентекс (Уварово, 2-й микрорайон, д. 8, кв. 51)',
+        'Телефон: +7 980 675-75-95',
+        `Тема: ${nameEl.textContent}`,
+        `Часы работы: ${timeEl.textContent}`,
+        `Вопрос: ${questionEl.textContent}`,
+        'Дополнительно: уточнить свободное время и длительность визита.'
+      ].join('\n');
+
+      let copied = false;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        } catch (_) {
+          copied = false;
+        }
+      }
+
+      if (!copied) {
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        try {
+          copied = document.execCommand('copy');
+        } catch (_) {
+          copied = false;
+        }
+        document.body.removeChild(area);
+      }
+
+      const defaultLabel = 'Скопировать памятку';
+      copyBtn.textContent = copied ? 'Памятка скопирована' : 'Не удалось скопировать';
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => {
+        copyBtn.textContent = defaultLabel;
+      }, 2200);
+    });
+  }
+
+  restoreState();
+  panel.hidden = false;
 })();

@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 456" width="720" height="456" role="img" aria-label="Чертёж-фасад трёхсекционного окна: средняя створка поворотно-откидная, боковые глухие, по краям подоконника растения">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1A4E8A" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="bgSky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5F9FC"/>
+      <stop offset="100%" stop-color="#E6F0F8"/>
+    </linearGradient>
+    <linearGradient id="glassFixed" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E4F0FA"/>
+      <stop offset="55%" stop-color="#CFE4F4"/>
+      <stop offset="100%" stop-color="#DDECF7"/>
+    </linearGradient>
+    <linearGradient id="glassActive" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF5E1"/>
+      <stop offset="52%" stop-color="#FCE3B4"/>
+      <stop offset="100%" stop-color="#F8D490"/>
+    </linearGradient>
+    <g id="leaf">
+      <path d="M0 0 C-14 -28 -36 -30 -44 -20 C-30 -6 -12 -2 0 0 Z" fill="#2F6B68"/>
+      <path d="M0 0 C-8 -36 4 -58 14 -64 C18 -40 12 -18 0 0 Z" fill="#235453"/>
+      <path d="M0 0 C16 -28 34 -24 42 -12 C28 -2 12 0 0 0 Z" fill="#3B7E79"/>
+    </g>
+  </defs>
+
+  <!-- Blueprint background -->
+  <rect width="720" height="456" rx="14" fill="url(#bgSky)"/>
+  <rect width="720" height="456" rx="14" fill="url(#grid)"/>
+
+  <!-- Dimension guide top -->
+  <g stroke="#1A4E8A" stroke-opacity="0.45" stroke-width="1.2">
+    <line x1="52" y1="20" x2="668" y2="20"/>
+    <line x1="52" y1="14" x2="52" y2="26"/>
+    <line x1="257" y1="15" x2="257" y2="25"/>
+    <line x1="463" y1="15" x2="463" y2="25"/>
+    <line x1="668" y1="14" x2="668" y2="26"/>
+  </g>
+  <g fill="#1A4E8A" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" text-anchor="middle">
+    <text x="155" y="15" fill-opacity="0.72">1 · Глухая</text>
+    <text x="360" y="15" fill="#995B12">2 · Активная створка</text>
+    <text x="565" y="15" fill-opacity="0.72">3 · Глухая</text>
+  </g>
+
+  <!-- Wall shadow under frame -->
+  <rect x="48" y="34" width="628" height="366" rx="4" fill="#1A4E8A" fill-opacity="0.10"/>
+
+  <!-- Outer PVC frame -->
+  <rect x="52" y="30" width="616" height="364" rx="3" fill="#FFFFFF" stroke="#1A4E8A" stroke-width="2.5"/>
+
+  <!-- Imposts (vertical mullions) -->
+  <rect x="251" y="32" width="12" height="360" fill="#FFFFFF" stroke="#1A4E8A" stroke-width="1.5"/>
+  <rect x="457" y="32" width="12" height="360" fill="#FFFFFF" stroke="#1A4E8A" stroke-width="1.5"/>
+
+  <!-- Left fixed glass -->
+  <rect x="68" y="46" width="177" height="332" fill="url(#glassFixed)" stroke="#1A4E8A" stroke-width="1.8"/>
+  <path d="M70 184 L174 48 H206 L70 226 Z M70 250 L224 48 H236 L70 266 Z" fill="#FFFFFF" fill-opacity="0.52"/>
+
+  <!-- Right fixed glass -->
+  <rect x="475" y="46" width="177" height="332" fill="url(#glassFixed)" stroke="#1A4E8A" stroke-width="1.8"/>
+  <path d="M477 204 L594 48 H626 L477 246 Z M477 272 L644 48 H650 L477 288 Z" fill="#FFFFFF" fill-opacity="0.52"/>
+
+  <!-- Center active sash (outer sash frame + warm amber highlight) -->
+  <rect x="267" y="40" width="186" height="344" rx="2" fill="#FFF8EA" stroke="#E5983B" stroke-width="3"/>
+  <rect x="281" y="54" width="158" height="316" fill="url(#glassActive)" stroke="#1A4E8A" stroke-width="1.8"/>
+
+  <!-- Sunbeam reflection on active sash -->
+  <path d="M283 182 L386 56 H414 L283 216 Z" fill="#FFFFFF" fill-opacity="0.45"/>
+
+  <!-- Opening convention lines: Turn (to right handle) + Tilt (to top center) -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Turn lines -->
+    <polyline points="281,54 439,212 281,370" stroke="#1A4E8A" stroke-width="2.4" stroke-dasharray="8 6"/>
+    <!-- Tilt lines -->
+    <polyline points="281,370 360,54 439,370" stroke="#995B12" stroke-width="2" stroke-dasharray="5 6" stroke-opacity="0.8"/>
+  </g>
+
+  <!-- Hinges (left side of center sash) -->
+  <rect x="264" y="84" width="6" height="24" rx="3" fill="#1A4E8A"/>
+  <rect x="264" y="314" width="6" height="24" rx="3" fill="#1A4E8A"/>
+
+  <!-- Handle (right side of center sash) -->
+  <rect x="442" y="198" width="9" height="28" rx="4" fill="#1A4E8A"/>
+  <rect x="427" y="208" width="22" height="7" rx="3.5" fill="#1A4E8A"/>
+
+  <!-- Windowsill -->
+  <rect x="30" y="394" width="660" height="16" rx="3" fill="#FFFFFF" stroke="#1A4E8A" stroke-width="2.2"/>
+  <rect x="36" y="410" width="648" height="6" rx="2" fill="#1A4E8A" fill-opacity="0.14"/>
+
+  <!-- Left plant on sill -->
+  <g transform="translate(154, 336)">
+    <path d="M0 0 V-52 M0 -16 L-26 -42 M0 -26 L26 -48" stroke="#235453" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    <use href="#leaf" transform="translate(0, -44) scale(0.75)"/>
+    <use href="#leaf" transform="translate(-24, -40) rotate(-32) scale(0.56)"/>
+    <use href="#leaf" transform="translate(24, -46) rotate(26) scale(0.54)"/>
+    <path d="M-38 0 H38 L30 57 H-30 Z" fill="#C97343" stroke="#1A4E8A" stroke-width="1.6"/>
+    <rect x="-42" y="-7" width="84" height="11" rx="3" fill="#B55D30" stroke="#1A4E8A" stroke-width="1.6"/>
+  </g>
+
+  <!-- Right plant on sill -->
+  <g transform="translate(566, 336)">
+    <path d="M0 0 V-56 M0 -22 L-22 -48" stroke="#235453" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    <use href="#leaf" transform="translate(0, -48) scale(0.84)"/>
+    <use href="#leaf" transform="translate(-20, -46) rotate(-28) scale(0.6)"/>
+    <path d="M-34 0 H34 L27 57 H-27 Z" fill="#C97343" stroke="#1A4E8A" stroke-width="1.6"/>
+    <rect x="-38" y="-7" width="76" height="11" rx="3" fill="#B55D30" stroke="#1A4E8A" stroke-width="1.6"/>
+  </g>
+
+  <!-- Subtle legend pill bottom -->
+  <text x="360" y="440" text-anchor="middle" fill="#47607A" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="500">Вид со стороны комнаты · пунктир показывает направление поворота и откидывания</text>
+</svg>

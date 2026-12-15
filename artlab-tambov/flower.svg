@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 610">
+<title>Маки и синие листья. Бумажная аппликация.</title>
+<defs>
+<pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M56 0H0V56" stroke="#fff1d8" stroke-width="2" fill="none"/></pattern>
+<path id="petals" d="M-28 5C-113 8-169-39-149-59L-107-99L-96-90L-67-116Q-30-128-7-43Q8-158 39-145L64-140 70-128 100-121Q137-106 52-14Q158-35 161-3L148 38 132 34 116 71Q97 101 26 40Q70 146 32 148L-15 152-26 139-71 144Q-101 123-42 41Q-124 105-146 72L-149 37-139 12Z"/>
+<g id="bloom">
+<use href="#petals" x="5" y="-3" fill="#ffda50"/>
+<use href="#petals" fill="#f54227"/>
+<use href="#petals" fill="none" stroke="#ad281c" stroke-opacity=".7" stroke-width="2.3" x="-3" y="1"/>
+<path d="M3 5L-81-67M-13 9L-104-32M10 19L-14 112M1 22L-43 110M4 5L48-88M14 7L77-78M12 19L99 30M29 9L109 4" stroke="#ffac74" stroke-width="4" fill="none"/>
+<path fill="#142027" d="M-36 11L-44-13-31-12-34-23-23-19-15-35-9-24 2-36 8-25 23-38 27-22 39-22 36-4 52 3 37 10 38 22 21 24 18 42 2 32-6 39-13 23-28 28Z"/>
+<g fill="#ffc538"><circle r="13"/><circle cx="-24" cy="-7" r="4"/><circle cx="23" cy="12" r="5"/><circle cx="8" cy="-23" r="4"/><circle cx="-6" cy="22" r="4"/></g>
+</g>
+</defs>
+<path fill="#ffc69e" d="M0 0H640V610H0Z"/><path fill="url(#grid)" d="M0 0H640V610H0Z"/>
+<style>@media(max-width:425px){#bouquet{transform:translate(16px,5px) scale(.95)}}</style>
+<path fill="#244899" d="M0 494L640 455V610H0Z"/>
+<g id="bouquet">
+<ellipse cx="371" cy="545" rx="211" ry="33" fill="#122659"/>
+<path d="M312 456Q253 278 148 228M339 465Q374 235 472 217M330 456Q284 222 324 89" fill="none" stroke="#11392d" stroke-width="10"/>
+<path fill="#005241" d="M315 398Q128 304 141 31Q249 130 315 398M347 392Q520 344 575 58Q399 168 347 392M316 397Q280 269 11 360Q147 464 316 397M331 430Q529 281 639 319Q554 395 331 430M319 305Q298 170 436 8Q461 107 319 305"/>
+<path d="M315 391L159 83M363 367L544 131M304 394L73 364M346 420L591 332M327 259L420 52" stroke="#71b578" stroke-width="3" fill="none"/>
+<path fill="#fff5da" d="M218 355L416 344L396 398Q446 449 421 542Q315 572 215 543Q188 464 241 395Z"/>
+<path d="M255 406Q226 475 249 547M290 405L283 551M332 404L335 551M370 402Q398 468 378 546" fill="none" stroke="#1645a1" stroke-width="18"/>
+<path d="M228 375L404 365" stroke="#1645a1" stroke-width="9"/>
+<use href="#bloom" transform="translate(137 231) rotate(-17) scale(.8)"/>
+<use href="#bloom" transform="translate(447 243) rotate(26) scale(.98)"/>
+<use href="#bloom" transform="translate(305 115) rotate(-10) scale(.71)"/>
+<path d="M54 506Q95 455 137 505L160 501Q157 570 67 547Z" fill="#ffb310"/><path d="M72 518Q99 537 144 516" fill="none" stroke="#ffdf69" stroke-width="6"/>
+</g>
+</svg>

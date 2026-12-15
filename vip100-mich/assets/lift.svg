@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 390" role="img" aria-label="Техническая схема бокса: автомобиль на двухстоечном подъёмнике">
+  <defs>
+    <pattern id="grid-sm" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#252A33" stroke-width="1"/>
+    </pattern>
+    <pattern id="grid-lg" width="128" height="128" patternUnits="userSpaceOnUse">
+      <path d="M128 0H0V128" fill="none" stroke="#2E3540" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="safety" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <rect width="16" height="16" fill="#1C2026"/>
+      <path d="M0 0V16" stroke="#E05A2B" stroke-width="8"/>
+    </pattern>
+    <linearGradient id="bay-floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E232B"/>
+      <stop offset="100%" stop-color="#121418"/>
+    </linearGradient>
+    <linearGradient id="car-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DCE1E8"/>
+      <stop offset="100%" stop-color="#9CA6B2"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="640" height="390" fill="#16181C"/>
+  <rect width="640" height="390" fill="url(#grid-sm)"/>
+  <rect width="640" height="390" fill="url(#grid-lg)"/>
+
+  <!-- Рамка чертежа и осевые линии -->
+  <rect x="14" y="14" width="612" height="362" fill="none" stroke="#2F3640" stroke-width="1.2"/>
+  <path d="M24 352H616M320 26V334" stroke="#475160" stroke-dasharray="12 6 3 6" stroke-width="1.4"/>
+  <path d="M142 352L196 286H444L498 352Z" fill="url(#bay-floor)" stroke="#2C323D" stroke-width="1.5"/>
+
+  <!-- Симметричная группа: стойка подъёмника + половина автомобиля -->
+  <g id="half" stroke-linejoin="round" stroke-width="2.6">
+    <!-- Стойка подъёмника -->
+    <path d="M64 340V42H94V340M48 340H110V352H48Z" fill="#252A33" stroke="#9CA6B2"/>
+    <path d="M79 52V326" stroke="#626D7D" stroke-width="1.6"/>
+    <path d="M66 282H92V334H66Z" fill="url(#safety)"/>
+    <!-- Каретка и лапа -->
+    <path d="M97 204H118V229L246 242V252H93Z" fill="#E05A2B" stroke="#111317"/>
+    <path d="M206 241V226H236V241Z" fill="#F29B7B" stroke="#111317" stroke-width="2"/>
+    <path d="M82 186H105V260H82Z" fill="#C94A20" stroke="#16181C"/>
+
+    <!-- Колесо -->
+    <path d="M143 198H201V258Q201 268 192 268H151Q143 268 143 258Z" fill="#111317" stroke="#7B8594"/>
+    <path d="M153 240V264M165 240V265M178 240V265M190 240V264" stroke="#363E4A" stroke-width="2"/>
+
+    <!-- Зеркало -->
+    <path d="M180 122L154 106Q125 103 125 117Q125 126 165 130" fill="#8A94A3" stroke="#16181C"/>
+
+    <!-- Кузов -->
+    <path d="M320 50Q225 50 213 63L176 122Q141 139 140 165L135 205L145 231L320 231" fill="url(#car-body)" stroke="#16181C"/>
+    <!-- Лобовое стекло -->
+    <path d="M320 65Q242 65 224 71L193 119Q249 114 320 114" fill="#1C222B" stroke="#111317"/>
+    <path d="M221 108L245 77M236 108L260 77" stroke="#4D5B6E" stroke-width="2"/>
+    <!-- Капот и бампер -->
+    <path d="M320 128Q206 121 173 132L236 160H320" fill="#7D8896" stroke="none"/>
+    <path d="M320 165L239 157L153 142L143 166L154 193L174 211H222L238 224H320" fill="#2A303A" stroke="#111317"/>
+    <!-- Фара -->
+    <path d="M153 148L240 166L220 180L151 168Z" fill="#E5E7EB" stroke="#16181C"/>
+    <path d="M158 156L185 162L197 173" stroke="#E05A2B" fill="none" stroke-width="4"/>
+    <!-- Решётка -->
+    <path d="M320 172H261L237 189L250 213H320" fill="#12151A" stroke="none"/>
+    <path d="M264 183H320M255 193H320M262 203H320" stroke="#3D4654" stroke-width="2"/>
+    <path d="M160 199H189V204H160Z" fill="#E05A2B" stroke="none"/>
+  </g>
+  <use href="#half" transform="translate(640 0) scale(-1 1)"/>
+
+  <!-- Центральный шильд капота -->
+  <path d="M320 126L348 143H292Z" fill="#8C96A5"/>
+
+  <!-- Векторы подъёма и выноска зоны осмотра колеса/подвески -->
+  <g stroke="#E05A2B" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 246V134L20 147M32 134L44 147M608 246V134L596 147M608 134L620 147"/>
+    <circle cx="468" cy="248" r="42" stroke-dasharray="8 5"/>
+    <circle cx="468" cy="248" r="4" fill="#E05A2B"/>
+    <path d="M498 278L540 314H604"/>
+  </g>
+
+  <!-- Технические подписи -->
+  <g font-family="ui-monospace, 'JetBrains Mono', monospace" font-size="11" letter-spacing="1.2">
+    <text x="28" y="34" fill="#9CA3AF">POST 01 // 2-POST LIFT</text>
+    <text x="612" y="34" fill="#E05A2B" text-anchor="end">SERVICE BAY</text>
+    <text x="602" y="307" fill="#E5E7EB" text-anchor="end">SUSPENSION / WHEEL</text>
+    <text x="28" y="368" fill="#6B7280">DIAGNOSTICS · MAINTENANCE · INSTALL</text>
+  </g>
+</svg>

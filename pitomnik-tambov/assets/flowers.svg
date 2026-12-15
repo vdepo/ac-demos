@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 320" fill="none">
+  <rect x="10" y="10" width="400" height="300" rx="6" fill="#FCFBF5" stroke="#1F442E" stroke-opacity="0.18" stroke-width="1.2"/>
+  <rect x="18" y="18" width="384" height="284" rx="4" stroke="#1F442E" stroke-opacity="0.1" stroke-dasharray="3 4"/>
+  <!-- Iris sword leaves -->
+  <path d="M132 276C122 220 116 168 128 102C138 160 144 218 146 276Z" fill="#6F9471" stroke="#1F442E" stroke-width="1.3"/>
+  <path d="M150 276C156 222 172 170 194 124C178 180 168 228 164 276Z" fill="#4E7A56" stroke="#1F442E" stroke-width="1.3"/>
+  <!-- Iris stem -->
+  <path d="M142 276C144 220 146 174 152 124" stroke="#2F593D" stroke-width="4" stroke-linecap="round"/>
+  <!-- Iris flower -->
+  <g transform="translate(152 120)">
+    <!-- Standards (upper petals) -->
+    <path d="M0 0C-18-16-24-44-6-52C8-42 10-16 0 0Z" fill="#7D6FA3" stroke="#453A66" stroke-width="1.3"/>
+    <path d="M0 0C18-16 24-44 6-52C-8-42-10-16 0 0Z" fill="#9586BA" stroke="#453A66" stroke-width="1.3"/>
+    <!-- Falls (lower drooping petals) -->
+    <path d="M-2 2C-28 2-46 20-34 38C-18 42-4 22-2 2Z" fill="#63558C" stroke="#3D325E" stroke-width="1.3"/>
+    <path d="M2 2C28 2 46 20 34 38C18 42 4 22 2 2Z" fill="#63558C" stroke="#3D325E" stroke-width="1.3"/>
+    <path d="M0 6C-14 22-14 48 0 54C14 48 14 22 0 6Z" fill="#7668A1" stroke="#3D325E" stroke-width="1.3"/>
+    <!-- Golden beard -->
+    <path d="M0 10V28" stroke="#E4B84D" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- Peony stem & leaves -->
+  <path d="M270 274C276 226 286 184 294 142" stroke="#3A6345" stroke-width="3.6" stroke-linecap="round"/>
+  <g fill="#5B8562" stroke="#1F442E" stroke-width="1.2">
+    <path d="M274 228C246 222 228 204 226 186C248 190 268 206 274 228Z"/>
+    <path d="M282 204C308 194 330 202 340 220C316 226 294 220 282 204Z"/>
+    <path d="M288 176C266 164 256 146 262 130C278 140 288 158 288 176Z"/>
+  </g>
+  <!-- Peony bloom -->
+  <g transform="translate(294 128)">
+    <circle cx="-18" cy="2" r="20" fill="#D96E58" stroke="#8C3625" stroke-width="1.2"/>
+    <circle cx="18" cy="2" r="20" fill="#D96E58" stroke="#8C3625" stroke-width="1.2"/>
+    <circle cx="0" cy="-16" r="20" fill="#E3846F" stroke="#8C3625" stroke-width="1.2"/>
+    <circle cx="0" cy="14" r="19" fill="#C8553D" stroke="#8C3625" stroke-width="1.2"/>
+    <circle cx="-10" cy="-6" r="14" fill="#EDA18E" stroke="#8C3625" stroke-width="1"/>
+    <circle cx="10" cy="-6" r="14" fill="#EDA18E" stroke="#8C3625" stroke-width="1"/>
+    <circle cx="0" cy="2" r="11" fill="#F4C1B2" stroke="#8C3625" stroke-width="0.9"/>
+    <circle cx="0" cy="2" r="5" fill="#E5B74C"/>
+  </g>
+  <!-- Herbarium masking tape -->
+  <path d="M114 236L170 232L171 248L115 252Z" fill="#DFC99B" fill-opacity="0.72" stroke="#B79E6A" stroke-width="0.8"/>
+  <path d="M248 242L302 230L305 245L251 257Z" fill="#DFC99B" fill-opacity="0.72" stroke="#B79E6A" stroke-width="0.8"/>
+  <!-- Botanical label -->
+  <text x="34" y="50" fill="#1F442E" font-family="Georgia, serif" font-size="13" letter-spacing="1.4">ЛИСТ 02 · ЦВЕТНИК</text>
+  <text x="34" y="286" fill="#4B5E4E" font-family="Georgia, serif" font-style="italic" font-size="14">Iris germanica · Paeonia lactiflora</text>
+</svg>

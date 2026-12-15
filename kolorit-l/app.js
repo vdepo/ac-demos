@@ -1,252 +1,221 @@
 (() => {
-  const state = {
-    area: 18,
-    type: 'Матовый ПВХ',
-    rate: 450,
-    node: 'Базовый профиль',
-    nodeExtra: 0,
-    city: 'Тамбов',
+  const q = (id) => document.getElementById(id);
+
+  // 1. Hero contour light switch (index.html)
+  const lampBtn = q('lamp');
+  if (lampBtn) {
+    const label = q('lampLabel');
+    const sub = q('lampSub');
+    const mode = q('mode');
+    const modeHint = q('modeHint');
+    const calcLink = q('calcWidget');
+    const svgDesc = q('svgDesc');
+
+    const applyLightState = (off) => {
+      document.body.classList.toggle('off', off);
+      lampBtn.setAttribute('aria-pressed', String(!off));
+      if (label) label.textContent = off ? 'Включить свет' : 'Выключить свет';
+      if (sub) sub.textContent = off ? 'Контурный свет выключен' : 'Контурный свет активен';
+      if (mode) mode.textContent = off ? 'Без подсветки' : 'Контурный свет';
+      if (modeHint) modeHint.textContent = off ? 'Свечение вдоль стены: выкл' : 'Свечение вдоль стены: активно';
+      if (svgDesc) {
+        svgDesc.textContent = off
+          ? 'Стык стены и натяжного потолка при выключенной контурной подсветке: виден аккуратный матовый рассеиватель в алюминиевом профиле.'
+          : 'Техническая схема: стена, перекрытие, алюминиевый профиль, гарпунный замок полотна, светодиодная лента и рассеиватель с мягким контурным свечением вдоль стены.';
+      }
+      if (calcLink) {
+        calcLink.href = off ? 'tool.html?light=off' : 'tool.html#glow';
+        if (calcLink.firstChild) {
+          calcLink.firstChild.textContent = off ? 'Расчёт без подсветки ' : 'Расчёт с подсветкой ';
+        }
+      }
+    };
+
+    lampBtn.addEventListener('click', () => {
+      const nextOff = !document.body.classList.contains('off');
+      applyLightState(nextOff);
+    });
+  }
+
+  // 2. Ceiling calculator (tool.html)
+  const area = q('areaInput');
+  if (!area) return;
+
+  const range = q('areaRange');
+  const canvas = q('canvasChips');
+  const node = q('nodeChips');
+  const city = q('cityToggle');
+  const areaError = q('areaError');
+  const resultPrice = q('resultPrice');
+  const summary = q('summary');
+  const cost = q('cost');
+  const resultCard = document.querySelector('.result-card');
+  const miniPreview = q('miniPreview');
+  const officeAddress = q('officeAddress');
+  const officePhone = q('officePhone');
+  const resetBtn = q('resetCalc');
+  const presetBtns = Array.from(document.querySelectorAll('.preset-btn'));
+
+  const CANVAS_RATES = [450, 490, 520, 1150];
+  const NODE_RATES = [0, 280, 420];
+  const NODE_KEYS = ['plain', 'shadow', 'glow'];
+  const OFFICES = {
+    'Тамбов': {
+      address: 'Тамбов, ул. Чичерина, 9',
+      phone: '+7 (4752) 58-27-40',
+      tel: 'tel:+74752582740',
+    },
+    'Мичуринск': {
+      address: 'Мичуринск, ул. Коммунистическая, 72',
+      phone: '+7 (4754) 55-31-08',
+      tel: 'tel:+74754553108',
+    },
   };
 
-  const areaRange = document.getElementById('areaRange');
-  const areaInput = document.getElementById('areaInput');
-  const canvasChips = document.querySelectorAll('#canvasChips .option-btn');
-  const nodeChips = document.querySelectorAll('#nodeChips .node-btn');
-  const canvasHint = document.getElementById('canvasHint');
+  const PRESETS = {
+    plain: { area: '22', canvas: 1, node: 0 },
+    shadow: { area: '18', canvas: 2, node: 1 },
+    glow: { area: '24', canvas: 0, node: 2 },
+  };
 
-  const resultMeta = document.getElementById('resultMeta');
-  const specCanvasLabel = document.getElementById('specCanvasLabel');
-  const specCanvasCost = document.getElementById('specCanvasCost');
-  const specNodeLabel = document.getElementById('specNodeLabel');
-  const specNodeCost = document.getElementById('specNodeCost');
-  const resultPrice = document.getElementById('resultPrice');
+  const money = (x) =>
+    x.toLocaleString('ru-RU', { maximumFractionDigits: 2 }) + ' ₽';
 
-  const calcWidget = document.getElementById('calcWidget');
-  const projectCalcBtns = document.querySelectorAll('.project-calc-btn');
+  const applyPreset = (key) => {
+    const p = PRESETS[key];
+    if (!p) return;
+    area.value = p.area;
+    canvas.selectedIndex = p.canvas;
+    node.selectedIndex = p.node;
+    render();
+  };
 
-  const modal = document.getElementById('measureModal');
-  const modalFormView = document.getElementById('modalFormView');
-  const modalSuccessView = document.getElementById('modalSuccessView');
-  const modalCalcDetails = document.getElementById('modalCalcDetails');
-  const cityBtns = document.querySelectorAll('#cityToggle .city-btn');
-  const previewButton = modal.querySelector('[data-demo-result]');
-  const shell = document.querySelector('.blueprint-shell');
-  const error = document.getElementById('areaError');
-  let opener;
-  let previousOverflow;
-  const successMessageText = document.getElementById('successMessageText');
-
-  const openButtons = [
-    document.getElementById('headerMeasureBtn'),
-    document.getElementById('widgetMeasureBtn'),
-  ];
-  const closeButtons = [
-    document.getElementById('modalCloseBtn'),
-    document.getElementById('successCloseBtn'),
-  ];
-
-  function formatRub(amount) {
-    return `${amount.toLocaleString('ru-RU')} ₽`;
+  // Initialize from hash, URL params, or sessionStorage
+  const params = new URLSearchParams(location.search);
+  const hashKey = location.hash.replace('#', '');
+  if (PRESETS[hashKey]) {
+    const p = PRESETS[hashKey];
+    area.value = p.area;
+    canvas.selectedIndex = p.canvas;
+    node.selectedIndex = p.node;
+  } else {
+    if (params.get('light') === 'off') {
+      area.value = '24';
+      node.selectedIndex = 0;
+    }
+    const qArea = params.get('area');
+    if (qArea) area.value = qArea;
+    const qCanvas = Number(params.get('canvas'));
+    if (!Number.isNaN(qCanvas) && qCanvas >= 0 && qCanvas < canvas.options.length) {
+      canvas.selectedIndex = qCanvas;
+    }
+    const qNode = Number(params.get('node'));
+    if (!Number.isNaN(qNode) && qNode >= 0 && qNode < node.options.length) {
+      node.selectedIndex = qNode;
+    }
   }
 
-  function parseArea(raw) {
-    if (!/^\d{1,3}([.,]\d{1,2})?$/.test(raw)) return null;
-    const value = Number(raw.replace(',', '.'));
-    return value >= 4 && value <= 120 ? value : null;
+  const qCity = (params.get('city') || '').toLowerCase();
+  if (qCity === 'michurinsk' || qCity === 'мичуринск') {
+    city.value = 'Мичуринск';
+  } else if (qCity === 'tambov' || qCity === 'тамбов') {
+    city.value = 'Тамбов';
   }
 
-  function goToCalc() {
-    const header = document.querySelector('.site-header');
-    const offset = getComputedStyle(header).position === 'sticky' ? header.offsetHeight : 0;
-    calcWidget.style.scrollMarginTop = (offset + 12) + 'px';
-    calcWidget.focus({ preventScroll: true });
-    calcWidget.scrollIntoView({ block: 'start' });
+  function updateOffice() {
+    const info = OFFICES[city.value] || OFFICES['Тамбов'];
+    if (officeAddress) officeAddress.textContent = info.address;
+    if (officePhone) {
+      officePhone.textContent = info.phone;
+      officePhone.href = info.tel;
+    }
   }
 
-  document.getElementById('heroMeasureBtn').addEventListener('click', goToCalc);
-
-  function getTotals() {
-    const canvasCost = Math.round(state.area * 100) * state.rate / 100;
-    const nodeCost = Math.round(state.area * 100) * state.nodeExtra / 100;
-    return {
-      canvasCost,
-      nodeCost,
-      total: canvasCost + nodeCost,
-    };
+  function updatePresetHighlight() {
+    presetBtns.forEach((btn) => {
+      const p = PRESETS[btn.dataset.preset];
+      const active =
+        p &&
+        area.value.trim().replace(',', '.') === p.area &&
+        canvas.selectedIndex === p.canvas &&
+        node.selectedIndex === p.node;
+      btn.setAttribute('aria-pressed', String(Boolean(active)));
+    });
   }
 
-  function updateCalculation() {
-    specCanvasLabel.textContent = state.type;
-    specNodeLabel.textContent = state.node;
-    if (state.area === null) {
-      resultMeta.textContent = 'Проверьте площадь';
-      specCanvasCost.textContent = specNodeCost.textContent = resultPrice.textContent = '—';
-      modalCalcDetails.textContent = '';
+  function render() {
+    updateOffice();
+
+    const nodeKey = NODE_KEYS[node.selectedIndex] || 'plain';
+    if (miniPreview) miniPreview.setAttribute('data-node', nodeKey);
+    if (resultCard) resultCard.classList.toggle('is-amber', nodeKey === 'glow');
+
+    const raw = area.value.trim();
+    const n = Number(raw.replace(',', '.'));
+    const ok = /^\d{1,3}(?:[.,]\d{1,2})?$/.test(raw) && n >= 4 && n <= 120;
+
+    area.setAttribute('aria-invalid', String(!ok));
+    if (areaError) {
+      areaError.classList.toggle('is-error', !ok);
+      areaError.textContent = ok
+        ? 'От 4 до 120 м², до двух знаков после запятой.'
+        : 'Введите число от 4 до 120, например 18,5. Единицы измерения не нужны.';
+    }
+
+    if (resultCard) resultCard.classList.toggle('is-invalid', !ok);
+    updatePresetHighlight();
+
+    if (!ok) {
+      resultPrice.textContent = 'Уточните площадь';
+      summary.textContent = 'Допустимый диапазон: от 4 до 120 м²';
+      cost.textContent = 'Исправьте значение площади слева для пересчёта.';
       return;
     }
-    const { canvasCost, nodeCost, total } = getTotals();
-    const areaLabel = state.area.toLocaleString('ru-RU');
-    const totalStr = formatRub(total);
 
-    resultMeta.textContent = `${areaLabel} м² · ${state.type}`;
-    specCanvasCost.textContent = formatRub(canvasCost);
-    specNodeCost.textContent = formatRub(nodeCost);
-    resultPrice.textContent = totalStr;
+    range.value = String(n);
 
-    modalCalcDetails.textContent = `${areaLabel} м² · ${state.type} · ${state.node} · ~${totalStr}`;
+    const m = CANVAS_RATES[canvas.selectedIndex] ?? 450;
+    const p = NODE_RATES[node.selectedIndex] ?? 0;
+    const total = n * (m + p);
+
+    resultPrice.textContent = money(total);
+    summary.textContent = [
+      city.value,
+      n.toLocaleString('ru-RU') + ' м²',
+      canvas.value,
+      node.value,
+    ].join(' · ');
+
+    cost.textContent =
+      p === 0
+        ? `Полотно: ${money(n * m)} (${money(m)}/м²). Профиль: без доплаты.`
+        : `Полотно: ${money(n * m)} (${money(m)}/м²). Профиль: ${money(n * p)} (${money(p)}/м²).`;
   }
 
-  function selectCanvasType(canvasType) {
-    canvasChips.forEach((chip) => {
-      const isMatch = chip.dataset.type === canvasType;
-      chip.classList.toggle('active', isMatch);
-      chip.setAttribute('aria-pressed', String(isMatch));
-      if (isMatch) {
-        state.type = chip.dataset.type;
-        state.rate = Number(chip.dataset.rate) || 450;
-        canvasHint.textContent = chip.dataset.desc || '';
-      }
+  range.addEventListener('input', () => {
+    const val = Number(range.value);
+    area.value = Number.isInteger(val) ? String(val) : range.value.replace('.', ',');
+    render();
+  });
+
+  area.addEventListener('input', render);
+  canvas.addEventListener('change', render);
+  node.addEventListener('change', render);
+  city.addEventListener('change', render);
+
+  presetBtns.forEach((btn) => {
+    btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
+  });
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      area.value = '18';
+      canvas.selectedIndex = 0;
+      node.selectedIndex = 0;
+      city.value = 'Тамбов';
+      render();
     });
-    updateCalculation();
   }
 
-  function selectNodeType(nodeType) {
-    nodeChips.forEach((chip) => {
-      const isMatch = chip.dataset.node === nodeType;
-      chip.classList.toggle('active', isMatch);
-      chip.setAttribute('aria-pressed', String(isMatch));
-      if (isMatch) {
-        state.node = chip.dataset.node;
-        state.nodeExtra = Number(chip.dataset.extra) || 0;
-      }
-    });
-    updateCalculation();
-  }
-
-  function setArea(raw, fromInput = false) {
-    const value = parseArea(String(raw).trim());
-    state.area = value;
-    error.hidden = value !== null;
-    error.textContent = value === null ? 'Введите площадь от 4 до 120 м². Например, 18,5.' : '';
-    areaInput.setAttribute('aria-invalid', String(value === null));
-    if (value !== null) {
-      areaRange.value = value;
-      areaRange.setAttribute('aria-valuetext', String(value).replace('.', ',') + ' м²');
-      if (!fromInput) areaInput.value = String(value).replace('.', ',');
-    }
-    updateCalculation();
-  }
-
-  areaRange.addEventListener('input', () => setArea(areaRange.value));
-  areaInput.addEventListener('input', () => setArea(areaInput.value, true));
-  areaInput.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter' && state.area !== null) areaInput.blur();
-  });
-
-  canvasChips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      selectCanvasType(chip.dataset.type);
-    });
-  });
-
-  nodeChips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      selectNodeType(chip.dataset.node);
-    });
-  });
-
-  projectCalcBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const targetType = btn.dataset.canvasSelect;
-      const targetNode = btn.dataset.nodeSelect;
-      const targetArea = btn.dataset.areaSelect;
-
-      if (targetArea) setArea(targetArea);
-      if (targetType) selectCanvasType(targetType);
-      if (targetNode) selectNodeType(targetNode);
-
-      goToCalc();
-    });
-  });
-
-  cityBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      cityBtns.forEach((b) => {
-        b.classList.toggle('active', b === btn);
-        b.setAttribute('aria-pressed', String(b === btn));
-      });
-      state.city = btn.dataset.city;
-    });
-  });
-
-  function openModal(event) {
-    if (state.area === null) {
-      goToCalc();
-      areaInput.focus({ preventScroll: true });
-      return;
-    }
-    opener = event.currentTarget;
-    previousOverflow = document.body.style.overflow;
-    modal.setAttribute('aria-labelledby', 'modalTitle');
-    shell.inert = true;
-    updateCalculation();
-    modalFormView.hidden = false;
-    modalSuccessView.hidden = true;
-    modal.hidden = false;
-    document.body.style.overflow = 'hidden';
-    modal.querySelector('.city-btn.active').focus();
-  }
-
-  function closeModal() {
-    modal.hidden = true;
-    shell.inert = false;
-    document.body.style.overflow = previousOverflow;
-    opener?.focus({ preventScroll: true });
-  }
-
-  openButtons.forEach((btn) => {
-    if (btn) btn.addEventListener('click', openModal);
-  });
-
-  closeButtons.forEach((btn) => {
-    if (btn) btn.addEventListener('click', closeModal);
-  });
-
-  modal.addEventListener('click', (event) => {
-    if (event.target === modal) closeModal();
-  });
-
-  document.addEventListener('keydown', (event) => {
-    if (modal.hidden) return;
-    if (event.key === 'Tab') {
-      const buttons = Array.from(modal.querySelectorAll('button')).filter(b => b.getClientRects().length);
-      const first = buttons[0], last = buttons[buttons.length - 1];
-      if (!buttons.includes(document.activeElement) ||
-          document.activeElement === (event.shiftKey ? first : last)) {
-        event.preventDefault();
-        (event.shiftKey ? last : first).focus();
-      }
-    }
-    if (event.key === 'Escape') {
-      closeModal();
-    }
-  });
-
-  previewButton.addEventListener('click', () => {
-    successMessageText.textContent = `${state.city} · ${modalCalcDetails.textContent}`;
-    modalFormView.hidden = true;
-    modalSuccessView.hidden = false;
-    modal.setAttribute('aria-labelledby', 'summaryTitle');
-    modalSuccessView.querySelector('h2').focus();
-  });
-
-  document.getElementById('editEstimate').addEventListener('click', () => {
-    closeModal();
-    goToCalc();
-  });
-
-  selectCanvasType(state.type);
-  selectNodeType(state.node);
-  setArea(areaInput.value, true);
-  document.documentElement.classList.add('interactive');
+  render();
 })();

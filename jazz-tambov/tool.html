@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Подобрать зал по числу гостей · Кафе «Джаз» · Демо</title>
+  <meta name="description" content="Кафе «Джаз», Тамбов, Мичуринская, 140Б. Локальный подбор малого (до 25 гостей) или большого зала со сценой (до 80 гостей) без отправки заявок.">
+  
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:title" content="Подобрать зал по числу гостей · Кафе «Джаз» · Демо">
+  <meta property="og:description" content="Кафе «Джаз», Тамбов, Мичуринская, 140Б. Сравните малый и большой залы и подберите вариант для своей компании.">
+  <meta property="og:image" content="https://vdepo.github.io/ac-demos/jazz-tambov/assets/art.svg">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap">
+  <link rel="stylesheet" href="../_shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="../_shared/core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-archetype="jazz-vinyl-bill">
+  <a class="skip-main" href="#main">К содержанию</a>
+
+  <header class="site-header">
+    <div class="bound mast">
+      <a class="word" href="index.html">
+        <img src="assets/mark.svg" width="36" height="36" alt="Эмблема кафе Джаз в виде виниловой пластинки">
+        <span class="word-name">ДЖАЗ</span>
+        <span class="demo-pill">Демо</span>
+      </a>
+      <nav class="site-nav" aria-label="Меню">
+        <a href="index.html">Главная</a>
+        <a href="halls.html">Залы и меню</a>
+        <a href="tool.html" aria-current="page">Подбор зала</a>
+      </nav>
+      <a class="header-phone" href="tel:+74752525697">+7 (4752) 52-56-97</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-banner">
+      <div class="bound">
+        <p class="kicker">Локальный подбор · без бронирования</p>
+        <h1>Сколько <em>гостей?</em></h1>
+        <p class="intro">Посчитайте всех, кто будет за столом, включая организаторов. Выбор сцены сохраняется, пока вы сравниваете разные размеры компании. Даты и бронь уточняйте у кафе.</p>
+      </div>
+    </section>
+
+    <section class="tool-section" aria-label="Инструмент подбора зала">
+      <div class="bound">
+        <div class="choices">
+          <div>
+            <div id="options" class="controls-card" hidden>
+              <div class="control-group">
+                <label class="control-label" for="guests">Гости, включая организаторов</label>
+                <p class="control-hint">Граница залов проходит между 25 и 26 гостями. Максимум — 80 мест.</p>
+                <div class="stepper">
+                  <button type="button" id="step-down" class="step-btn" aria-label="Уменьшить число гостей на 1">−</button>
+                  <input id="guests" class="guest-input" type="number" inputmode="numeric" min="1" max="999" step="1" required value="20" aria-describedby="guest-error">
+                  <button type="button" id="step-up" class="step-btn" aria-label="Увеличить число гостей на 1">+</button>
+                </div>
+                <p id="guest-error" role="alert" hidden></p>
+
+                <div class="preset-row" role="group" aria-label="Быстрый выбор числа гостей">
+                  <button type="button" class="preset-btn" data-preset-guests="20" aria-pressed="false">20</button>
+                  <button type="button" class="preset-btn" data-preset-guests="25" aria-pressed="false">25 · порог малого</button>
+                  <button type="button" class="preset-btn" data-preset-guests="26" aria-pressed="false">26 · большой</button>
+                  <button type="button" class="preset-btn" data-preset-guests="50" aria-pressed="false">50</button>
+                  <button type="button" class="preset-btn" data-preset-guests="80" aria-pressed="false">80 · максимум</button>
+                  <button type="button" class="preset-btn preset-btn-warn" data-preset-guests="81" aria-pressed="false">81 · свыше</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <span class="control-label" id="stage-group-label">Нужна сцена?</span>
+                <p class="control-hint">Сцена есть только в Большом зале. Ваш выбор не сбрасывается при изменении числа гостей.</p>
+                <div class="stage-toggle" role="group" aria-labelledby="stage-group-label">
+                  <button type="button" id="stage-no" class="toggle-btn" data-stage-choice="no" aria-pressed="true">
+                    <strong>Без сцены</strong>
+                    <span>До 25 — Малый зал, от 26 — Большой</span>
+                  </button>
+                  <button type="button" id="stage-yes" class="toggle-btn" data-stage-choice="yes" aria-pressed="false">
+                    <strong>Нужна сцена</strong>
+                    <span>Только Большой зал (до 80 гостей)</span>
+                  </button>
+                </div>
+                <p class="stage-lock-note">Параметры сохраняются в адресе страницы и не теряются при переключении гостей.</p>
+              </div>
+            </div>
+
+            <noscript>
+              <div class="noscript-box">
+                <strong>Работа без JavaScript:</strong> показан пример для 20 гостей без сцены (Малый зал). Малый зал вмещает до 25 гостей без сцены; Большой зал — до 80 гостей и оснащён сценой; при 81 госте и более мест в указанных залах не хватит. Подробности — на странице <a class="back" href="halls.html">Залы и меню</a> или по телефону <a class="back" href="tel:+74752525697">+7 (4752) 52-56-97</a>.
+              </div>
+            </noscript>
+          </div>
+
+          <div>
+            <section id="result-card" class="result" data-state="small" aria-live="polite">
+              <div class="result-top">
+                <span class="result-kicker">Подбор без бронирования</span>
+                <span id="result-badge" class="result-badge">Камерный зал · до 25 гостей</span>
+              </div>
+
+              <h2 id="room">Малый зал</h2>
+              <p id="seats" class="result-seats">Гостей: 20 из 25. Запас мест: 5.</p>
+
+              <div id="meter-wrap" class="meter-wrap">
+                <div class="meter-head">
+                  <span id="meter-label">Заполненность: 20 из 25</span>
+                  <span id="meter-percent">80%</span>
+                </div>
+                <div id="meter" aria-hidden="true">
+                  <div id="meter-fill" style="--taken: 80%;"></div>
+                </div>
+              </div>
+
+              <p id="stage-status" class="result-reason">Сцена не выбрана и компания укладывается в лимит 25 гостей — подойдёт камерный Малый зал.</p>
+              <p id="tip" class="result-tip">Обсудите с кафе расстановку столов и сколько останется места для танцев при такой посадке.</p>
+
+              <div class="result-foot">
+                <span>Ничего не отправлено</span>
+                <a href="tel:+74752525697">Уточнить даты: +7 (4752) 52-56-97</a>
+              </div>
+            </section>
+
+            <div class="hall-compare" aria-label="Статус обоих залов">
+              <div id="cmp-small" class="cmp-card" data-active="true">
+                <div class="cmp-title">
+                  <strong>Малый зал</strong>
+                  <span>до 25</span>
+                </div>
+                <p id="cmp-small-text" class="cmp-status">Выбран: вмещает 20 из 25 гостей.</p>
+              </div>
+              <div id="cmp-large" class="cmp-card" data-active="false">
+                <div class="cmp-title">
+                  <strong>Большой зал</strong>
+                  <span>до 80 · сцена</span>
+                </div>
+                <p id="cmp-large-text" class="cmp-status">Доступен как запасной вариант или если понадобится сцена.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tool-footer-nav">
+          <a class="back" href="halls.html">← Вернуться к залам и меню</a>
+          <a class="back" href="index.html">На главную афишу →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="bound contacts">
+      <small>Неофициальное демо<br>без отправки заявок</small>
+      <span>Тамбов<br>Мичуринская, 140Б</span>
+      <a href="mailto:kafejazz@yandex.ru">kafejazz@yandex.ru</a>
+      <a href="tel:+79156612821">+7 (915) 661-28-21</a>
+      <a href="tel:+74752525697">+7 (4752) 52-56-97</a>
+    </div>
+  </footer>
+</body>
+</html>

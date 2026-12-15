@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <meta name="format-detection" content="telephone=no">
+  <title>Направления · Вернисаж · Демо</title>
+  <meta name="description" content="Четыре направления из каталога «Вернисажа»: Москва, Казань, Золотое кольцо и Карелия. Практические ориентиры для семейных и школьных поездок из Тамбова.">
+  <meta property="og:title" content="Направления · Вернисаж · Демо">
+  <meta property="og:description" content="Четыре направления из каталога «Вернисажа» и памятка вопросов для разговора с агентством.">
+  <meta property="og:image" content="https://vdepo.github.io/ac-demos/vernisag-tambov/cover.svg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap">
+  <link rel="stylesheet" href="../_shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="../_shared/core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-archetype="railway-postcard-diary">
+  <a class="skip-main" href="#main">К содержанию</a>
+
+  <header class="site-header">
+    <div class="wrap mast">
+      <a class="brand" href="index.html">
+        <img alt="Эмблема турагентства Вернисаж" width="30" height="30" src="favicon.svg">
+        <span>Вернисаж</span>
+      </a>
+      <nav aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="routes.html" aria-current="page">Направления</a>
+        <a href="tool.html">Дневник поездки</a>
+      </nav>
+      <a class="header-phone" href="tel:+74752474647">+7 (4752) 47-46-47</a>
+      <small class="demo-pill">Демо · неофициальный сайт</small>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="sheet">
+      <div class="wrap">
+        <span class="dispatch-eyebrow">Путевой каталог · Из Тамбова</span>
+        <h1>Куда поехать</h1>
+        <p class="lede">
+          Четыре идеи из каталога «Вернисажа». Это ориентиры для планирования: точный маршрут, способ проезда и доступные даты уточните у менеджера.
+        </p>
+
+        <div class="filter-bar" data-route-filters role="group" aria-label="Фильтр направлений по формату">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">Все направления (4)</button>
+          <button class="filter-btn" type="button" data-filter="museums" aria-pressed="false">Музеи и города</button>
+          <button class="filter-btn" type="button" data-filter="nature" aria-pressed="false">Природа и озёра</button>
+          <button class="filter-btn" type="button" data-filter="school" aria-pressed="false">Популярно у классов</button>
+        </div>
+        <p id="routes-count" class="stamp-status" aria-live="polite" style="margin-top: 12px;">Показаны все 4 направления из каталога</p>
+
+        <div class="routes-journal">
+          <!-- 01 Москва -->
+          <article class="route-spread" data-route-card data-tags="museums school" id="moscow">
+            <div class="route-stamp-col">
+              <div>
+                <div class="route-stamp-head">
+                  <span class="route-num">01</span>
+                  <svg class="route-emblem" viewBox="0 0 52 52" aria-hidden="true">
+                    <circle cx="26" cy="26" r="24" fill="#FBF5E9" stroke="#124542" stroke-width="1.8"/>
+                    <path d="M14 36h24M18 36V23h16v13M26 12l8 11H18l8-11Z" fill="none" stroke="#C94A29" stroke-width="2" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <h2 style="margin-top: 10px;">Москва</h2>
+              </div>
+              <div class="route-facts">
+                <span><strong>Обычно берут:</strong> выходные</span>
+                <span><strong>Тема:</strong> музеи, выставки, театры</span>
+                <span><strong>Подходит:</strong> семье, паре и классу</span>
+              </div>
+            </div>
+            <div class="route-body-col">
+              <p>
+                Удобный формат короткой поездки из Тамбова, когда хочется успеть на конкретную выставку или показать школьникам главные музеи столицы без долгой акклиматизации.
+              </p>
+              <div class="route-checklist">
+                <strong>Что уточнить у менеджера заранее</strong>
+                <span>Если хотите попасть в конкретный музей, сначала проверьте время входа. Сколько свободного времени останется на прогулку и спокойный обед между точками?</span>
+              </div>
+              <div class="route-actions">
+                <a class="act" href="tool.html?dest=moscow&amp;days=weekend&amp;aim=museums&amp;group=family">Вопросы для семьи</a>
+                <a class="act-outline" href="tool.html?dest=moscow&amp;days=weekend&amp;aim=museums&amp;group=class">Памятка для класса →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02 Казань -->
+          <article class="route-spread" data-route-card data-tags="museums school" id="kazan">
+            <div class="route-stamp-col">
+              <div>
+                <div class="route-stamp-head">
+                  <span class="route-num">02</span>
+                  <svg class="route-emblem" viewBox="0 0 52 52" aria-hidden="true">
+                    <circle cx="26" cy="26" r="24" fill="#FBF5E9" stroke="#124542" stroke-width="1.8"/>
+                    <path d="M15 36h22M19 36V25c0-4 7-9 7-9s7 5 7 9v11M26 11v5" fill="none" stroke="#C94A29" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <h2 style="margin-top: 10px;">Казань</h2>
+              </div>
+              <div class="route-facts">
+                <span><strong>Обычно берут:</strong> 4–7 дней</span>
+                <span><strong>Тема:</strong> старинный город и прогулки</span>
+                <span><strong>Подходит:</strong> семье, паре и классу</span>
+              </div>
+            </div>
+            <div class="route-body-col">
+              <p>
+                Поездка с выразительной архитектурой, набережными и вечерним городом. Хорошо ложится на каникулы или небольшой отпуск, когда хочется сменить обстановку без перелётов.
+              </p>
+              <div class="route-checklist">
+                <strong>Что уточнить у менеджера заранее</strong>
+                <span>Если планируете самостоятельные прогулки по центру, спросите, где заканчивается экскурсионный день и будет ли вечер в вашем распоряжении.</span>
+              </div>
+              <div class="route-actions">
+                <a class="act" href="tool.html?dest=kazan&amp;days=week&amp;aim=cities&amp;group=family">Вопросы для семьи</a>
+                <a class="act-outline" href="tool.html?dest=kazan&amp;days=week&amp;aim=cities&amp;group=class">Памятка для класса →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03 Золотое кольцо -->
+          <article class="route-spread" data-route-card data-tags="museums school" id="ring">
+            <div class="route-stamp-col">
+              <div>
+                <div class="route-stamp-head">
+                  <span class="route-num">03</span>
+                  <svg class="route-emblem" viewBox="0 0 52 52" aria-hidden="true">
+                    <circle cx="26" cy="26" r="24" fill="#FBF5E9" stroke="#124542" stroke-width="1.8"/>
+                    <circle cx="26" cy="26" r="11" fill="none" stroke="#C94A29" stroke-width="2" stroke-dasharray="4 3"/>
+                    <circle cx="26" cy="15" r="2.5" fill="#124542"/>
+                    <circle cx="35" cy="31" r="2.5" fill="#124542"/>
+                    <circle cx="17" cy="31" r="2.5" fill="#124542"/>
+                  </svg>
+                </div>
+                <h2 style="margin-top: 10px;">Золотое кольцо</h2>
+              </div>
+              <div class="route-facts">
+                <span><strong>Обычно берут:</strong> выходные или неделя</span>
+                <span><strong>Тема:</strong> старинные города и история</span>
+                <span><strong>Подходит:</strong> семье и школьному классу</span>
+              </div>
+            </div>
+            <div class="route-body-col">
+              <p>
+                Классический маршрут по историческим городам России. Главное решение перед выбором программы — темп поездки и соотношение времени в пути и на прогулках.
+              </p>
+              <div class="route-checklist">
+                <strong>Что уточнить у менеджера заранее</strong>
+                <span>Сравните число городов и время переездов между ними. Иногда один город с ночёвкой оказывается гораздо комфортнее нескольких коротких остановок за день.</span>
+              </div>
+              <div class="route-actions">
+                <a class="act" href="tool.html?dest=ring&amp;days=weekend&amp;aim=cities&amp;group=family">Вопросы для семьи</a>
+                <a class="act-outline" href="tool.html?dest=ring&amp;days=weekend&amp;aim=cities&amp;group=class">Памятка для класса →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04 Карелия -->
+          <article class="route-spread" data-route-card data-tags="nature school" id="karelia">
+            <div class="route-stamp-col">
+              <div>
+                <div class="route-stamp-head">
+                  <span class="route-num">04</span>
+                  <svg class="route-emblem" viewBox="0 0 52 52" aria-hidden="true">
+                    <circle cx="26" cy="26" r="24" fill="#FBF5E9" stroke="#124542" stroke-width="1.8"/>
+                    <path d="M18 32l8-16 8 16H18Z" fill="none" stroke="#124542" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M13 37q6-3 13 0t13 0" fill="none" stroke="#C94A29" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <h2 style="margin-top: 10px;">Карелия</h2>
+              </div>
+              <div class="route-facts">
+                <span><strong>Обычно берут:</strong> неделя</span>
+                <span><strong>Тема:</strong> леса, озёра и природа</span>
+                <span><strong>Подходит:</strong> семье, паре и классу</span>
+              </div>
+            </div>
+            <div class="route-body-col">
+              <p>
+                Полноценная недельная поездка к северным озёрам, хвойным лесам и природным паркам. Особенно важно заранее соотнести погоду, экипировку и пешую нагрузку с возрастом участников.
+              </p>
+              <div class="route-checklist">
+                <strong>Что уточнить у менеджера заранее</strong>
+                <span>Спросите, какая часть пути проходит пешком, какую одежду и обувь взять с собой и чем можно заменить уличную прогулку в дождливый день.</span>
+              </div>
+              <div class="route-actions">
+                <a class="act" href="tool.html?dest=karelia&amp;days=week&amp;aim=lakes&amp;group=family">Вопросы для семьи</a>
+                <a class="act-outline" href="tool.html?dest=karelia&amp;days=week&amp;aim=lakes&amp;group=class">Памятка для класса →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Однодневные поездки по Тамбову и области -->
+        <aside class="local-day-card">
+          <div>
+            <span class="dispatch-eyebrow" style="margin-bottom: 6px;">Если свободен только один день</span>
+            <h3>Экскурсии по Тамбову и Тамбовской области</h3>
+            <p>Для одного дня не обязательно уезжать далеко: в дневнике можно собрать вопросы по городской прогулке или загородной поездке по области.</p>
+          </div>
+          <a class="act-outline" href="tool.html?days=day&amp;aim=cities&amp;group=family&amp;dest=auto">Подобрать на один день →</a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot">
+      <div>
+        <h2>Вернисаж</h2>
+        <p>Турагентство в Тамбове. Поездки по России для семей, пар и школьных групп.</p>
+        <p class="foot-disclaimer">Демонстрация AC+ Team · неофициальный демонстрационный сайт. Даты, наличие мест и стоимость уточняются в агентстве.</p>
+      </div>
+      <div>
+        <h3>Разделы</h3>
+        <div class="foot-links">
+          <a href="index.html">Главная</a>
+          <a href="routes.html">Направления</a>
+          <a href="tool.html">Дневник поездки</a>
+        </div>
+      </div>
+      <div>
+        <h3>Контакты агентства</h3>
+        <div class="foot-links">
+          <a href="tel:+74752474647">+7 (4752) 47-46-47</a>
+          <a href="mailto:agent@vernisag-tambov.ru">agent@vernisag-tambov.ru</a>
+        </div>
+        <p style="margin-top: 8px;">Тамбов, ул. Карла Маркса, 183а/68, оф. 25</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Калькулятор потолка · Колорит Эль · Демо</title>
+  <meta name="description" content="Пример расчёта потолка в Тамбове и Мичуринске. Сравните полотно, профиль и подсветку.">
+  
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:title" content="Калькулятор потолка · Колорит Эль · Демо">
+  <meta property="og:description" content="Пример расчёта потолка в Тамбове и Мичуринске. Сравните полотно, профиль и подсветку.">
+  <meta property="og:image" content="https://vdepo.github.io/ac-demos/kolorit-l/assets/art.svg">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../_shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="../_shared/core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body id="top" data-archetype="ceiling-light-study">
+  <a class="skip-main" href="#main">К содержанию</a>
+
+  <header class="site-header">
+    <div class="bound mast">
+      <a class="word" href="index.html">
+        <img width="32" height="32" alt="Логотип Колорит Эль: разрез угла потолка" src="assets/mark.svg">
+        <span class="word-name">Колорит Эль</span>
+        <small class="demo-pill">Демо</small>
+      </a>
+      <nav aria-label="Меню">
+        <a href="index.html">Главная</a>
+        <a href="profiles.html">Профили</a>
+        <a href="tool.html" aria-current="page">Расчёт</a>
+      </nav>
+      <a class="header-phone" href="tel:+74752582740">+7 (4752) 58-27-40</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="bound pad">
+      <span id="plain" aria-hidden="true"></span>
+      <span id="shadow" aria-hidden="true"></span>
+      <span id="glow" aria-hidden="true"></span>
+
+      <div class="page-head">
+        <p class="spec-tag">ДЕМО-КАЛЬКУЛЯТОР · УСЛОВНЫЕ СТАВКИ</p>
+        <h1>Пример расчёта</h1>
+        <p class="intro">Демо на условных ставках, не прайс компании. Здесь и полотно, и профиль считаем по площади. На замере длину профиля считают по периметру.</p>
+      </div>
+
+      <noscript>
+        <div class="noscript-banner">
+          Для интерактивного пересчёта включите JavaScript. Условные ставки демо: Матовый ПВХ — 450 ₽/м², Глянцевый ПВХ — 490 ₽/м², Сатиновый ПВХ — 520 ₽/м², Тканевое — 1 150 ₽/м²; профиль: Базовый — 0 ₽/м², Теневой зазор — +280 ₽/м², Контурный свет — +420 ₽/м².
+        </div>
+      </noscript>
+
+      <div class="presets-bar" aria-label="Быстрые пресеты">
+        <span class="mono-meta">ПРЕСЕТЫ:</span>
+        <button type="button" class="preset-btn" data-preset="plain">Глянец + вставка · 22 м²</button>
+        <button type="button" class="preset-btn" data-preset="shadow">Сатин + теневой · 18 м²</button>
+        <button type="button" class="preset-btn" data-preset="glow">Мат + контурный свет · 24 м²</button>
+      </div>
+
+      <div class="choices" id="calcWidget">
+        <div class="controls">
+          <div class="control-group">
+            <label for="cityToggle">Город</label>
+            <select id="cityToggle">
+              <option value="Тамбов">Тамбов</option>
+              <option value="Мичуринск">Мичуринск</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <div class="label-row">
+              <label for="areaInput">Площадь помещения, м²</label>
+              <span class="mono-meta">4 – 120 м²</span>
+            </div>
+            <div class="input-unit-wrap">
+              <input id="areaInput" inputmode="decimal" value="18" aria-describedby="areaError" autocomplete="off">
+              <span class="unit-suffix" aria-hidden="true">м²</span>
+            </div>
+            <p id="areaError" class="field-hint" role="status" aria-live="polite">От 4 до 120 м², до двух знаков после запятой.</p>
+            <input aria-label="Ползунок площади" type="range" min="4" max="120" value="18" step="0.5" id="areaRange">
+            <div class="range-scale" aria-hidden="true">
+              <span>4 м²</span>
+              <span>30 м²</span>
+              <span>60 м²</span>
+              <span>120 м²</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="canvasChips">Полотно</label>
+            <select id="canvasChips">
+              <option value="Матовый ПВХ">Матовый ПВХ · 450 ₽/м² усл.</option>
+              <option value="Глянцевый ПВХ">Глянцевый ПВХ · 490 ₽/м² усл.</option>
+              <option value="Сатиновый ПВХ">Сатиновый ПВХ · 520 ₽/м² усл.</option>
+              <option value="Тканевое">Тканевое · 1 150 ₽/м² усл.</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="nodeChips">Профиль примыкания</label>
+            <select id="nodeChips">
+              <option value="Базовый профиль">Базовый профиль · 0 ₽/м²</option>
+              <option value="Теневой зазор">Теневой зазор · +280 ₽/м² усл.</option>
+              <option value="Контурный свет">Контурный свет · +420 ₽/м² усл.</option>
+            </select>
+          </div>
+
+          <div class="controls-footer">
+            <button type="button" class="reset-btn" id="resetCalc">Сбросить параметры</button>
+          </div>
+        </div>
+
+        <section class="result-card" aria-live="polite">
+          <div class="result-top">
+            <div>
+              <span class="mono-meta mono-meta--light">ОРИЕНТИР ПО УСЛОВНЫМ СТАВКАМ</span>
+              <h2 id="resultPrice">8 100 ₽</h2>
+            </div>
+            <div class="mini-preview" id="miniPreview" data-node="plain" aria-hidden="true">
+              <svg viewBox="0 0 120 84" fill="none">
+                <path d="M0 0H120V14H22V84H0Z" fill="#2A3038"/>
+                <path d="M120 14H22V84" stroke="#64748B" stroke-width="1.2"/>
+                <path class="mini-glow" d="M26 48H52L76 84H22V50Z" fill="#F59E0B" opacity="0.45"/>
+                <path d="M22 28H56V34H48V48H42V34H28V48H22Z" fill="#94A3B8"/>
+                <rect class="mini-insert" x="22" y="44" width="20" height="5" fill="#CBD5E1"/>
+                <rect class="mini-shadow" x="22" y="44" width="20" height="6" fill="#090C10"/>
+                <rect class="mini-diffuser" x="26" y="44" width="18" height="5" fill="#FDE68A"/>
+                <path d="M48 47H120" stroke="#FAFAFA" stroke-width="2.5"/>
+              </svg>
+            </div>
+          </div>
+
+          <p class="result-summary" id="summary">Тамбов · 18 м² · Матовый ПВХ · Базовый профиль</p>
+          <p class="result-cost" id="cost">Полотно: 8 100 ₽ (450 ₽/м²). Профиль: 0 ₽ (0 ₽/м²).</p>
+
+          <div class="result-office" id="cityOffice">
+            <span class="mono-meta mono-meta--light">ВЫБРАННЫЙ ОФИС</span>
+            <p id="officeAddress">Тамбов, ул. Чичерина, 9</p>
+            <a id="officePhone" href="tel:+74752582740">+7 (4752) 58-27-40</a>
+          </div>
+
+          <small class="result-caveat">Без учёта светильников, обхода труб и монтажа. Расчёт выполняется локально в браузере — ничего не отправлено.</small>
+        </section>
+      </div>
+
+      <div class="band-foot">
+        <a class="back-link" href="profiles.html">← Сравнить профили в разрезе</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="bound contacts">
+      <span>Тамбов, ул. Чичерина, 9</span>
+      <span>Мичуринск, ул. Коммунистическая, 72</span>
+      <a href="mailto:klchicherina9@mail.ru">klchicherina9@mail.ru</a>
+      <a href="tel:+74752582740">+7 (4752) 58-27-40</a>
+    </div>
+    <div class="bound caveat">Демо · неофициальный прототип · без отправки заявок и сбора данных</div>
+  </footer>
+</body>
+</html>

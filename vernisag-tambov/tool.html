@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <meta name="format-detection" content="telephone=no">
+  <title>Дневник поездки · Вернисаж · Демо</title>
+  <meta name="description" content="Конструктор памятки для разговора с турагентством «Вернисаж» в Тамбове: выберите срок, интерес и состав группы — получите точные вопросы о маршруте или сопровождении класса.">
+  <meta property="og:title" content="Дневник поездки · Вернисаж · Демо">
+  <meta property="og:description" content="Конструктор вопросов менеджеру по поездкам из Тамбова для семьи и школьного класса.">
+  <meta property="og:image" content="https://vdepo.github.io/ac-demos/vernisag-tambov/cover.svg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap">
+  <link rel="stylesheet" href="../_shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="../_shared/core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-archetype="railway-postcard-diary">
+  <a class="skip-main" href="#main">К содержанию</a>
+  <span id="moscow" aria-hidden="true"></span>
+  <span id="kazan" aria-hidden="true"></span>
+  <span id="ring" aria-hidden="true"></span>
+  <span id="karelia" aria-hidden="true"></span>
+
+  <header class="site-header">
+    <div class="wrap mast">
+      <a class="brand" href="index.html">
+        <img alt="Эмблема турагентства Вернисаж" width="30" height="30" src="favicon.svg">
+        <span>Вернисаж</span>
+      </a>
+      <nav aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="routes.html">Направления</a>
+        <a href="tool.html" aria-current="page">Дневник поездки</a>
+      </nav>
+      <a class="header-phone" href="tel:+74752474647">+7 (4752) 47-46-47</a>
+      <small class="demo-pill">Демо · неофициальный сайт</small>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="class" class="sheet">
+      <div class="wrap">
+        <span class="dispatch-eyebrow">Конструктор памятки · Без отправки данных</span>
+        <h1>Дневник поездки из Тамбова</h1>
+        <p class="lede">
+          Отметьте срок, интерес и состав группы — справа сразу соберётся список вопросов для разговора с менеджером «Вернисажа». Итог дневника отражает ваши пожелания; даты и наличие мест проверяются в агентстве.
+        </p>
+
+        <noscript>
+          <div class="noscript-fallback">
+            <h2>Памятка без JavaScript</h2>
+            <p>Вы можете воспользоваться готовыми вопросами перед звонком в «Вернисаж» (+7 (4752) 47-46-47):</p>
+            <ul class="question-list">
+              <li><strong>Для семьи (например, неделя к озёрам Карелии):</strong> сколько времени займёт дорога из Тамбова, какая часть маршрута проходит пешком, есть ли семейные номера и замена прогулки в дождь?</li>
+              <li><strong>Для школьного класса:</strong> сколько взрослых сопровождающих нужно на группу, какие документы требуются от школы и родителей, как устроены горячее питание, остановки и требования к перевозке детей?</li>
+            </ul>
+            <p class="stamp-status">Ничего не отправлено.</p>
+          </div>
+        </noscript>
+
+        <div id="sheet" class="worksheet" hidden>
+          <!-- Левая колонка: выбор параметров -->
+          <div class="builder-panel">
+            <div class="control-group">
+              <div class="control-label">
+                <span>Сколько есть времени</span>
+                <span class="control-step">01</span>
+              </div>
+              <div class="seg-list" role="group" aria-label="Длительность поездки">
+                <button class="seg-btn" type="button" data-days-val="day" aria-pressed="false">Один день</button>
+                <button class="seg-btn" type="button" data-days-val="weekend" aria-pressed="true">Выходные</button>
+                <button class="seg-btn" type="button" data-days-val="week" aria-pressed="false">Неделя</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>Что хочется увидеть</span>
+                <span class="control-step">02</span>
+              </div>
+              <div class="seg-list" role="group" aria-label="Интерес поездки">
+                <button class="seg-btn" type="button" data-aim-val="museums" aria-pressed="true">Музеи и выставки</button>
+                <button class="seg-btn" type="button" data-aim-val="cities" aria-pressed="false">Старинные города</button>
+                <button class="seg-btn" type="button" data-aim-val="lakes" aria-pressed="false">Леса и озёра</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span>С кем едем</span>
+                <span class="control-step">03</span>
+              </div>
+              <div class="seg-list" role="group" aria-label="Состав группы">
+                <button class="seg-btn" type="button" data-group-val="pair" aria-pressed="false">Вдвоём</button>
+                <button class="seg-btn" type="button" data-group-val="family" aria-pressed="true">С семьёй</button>
+                <button class="seg-btn" type="button" data-group-val="class" aria-pressed="false">Со школьным классом</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="dest">
+                <span>Конкретное направление (необязательно)</span>
+                <span class="control-step">04</span>
+              </label>
+              <select id="dest" class="builder-select">
+                <option value="auto">Подобрать по сроку и интересу</option>
+                <option value="moscow">Москва</option>
+                <option value="kazan">Казань</option>
+                <option value="ring">Золотое кольцо</option>
+                <option value="karelia">Карелия</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Правая колонка: живая запись в дневнике -->
+          <section class="diary-sheet" aria-live="polite">
+            <div class="diary-head">
+              <div>
+                <span class="diary-block-title" style="margin-bottom: 4px; display: block;">Идея в дневнике</span>
+                <h2 id="diary-route-title" style="font-size: clamp(1.45rem, 2.5vw, 2rem);">Москва · музеи и выставки</h2>
+              </div>
+              <div id="diary-tags" class="diary-summary-tags"></div>
+            </div>
+
+            <!-- Специальный блок для школьной группы (появляется мгновенно при выборе класса) -->
+            <div id="school-callout" class="school-callout" hidden>
+              <div class="school-callout-title">Сопровождение и документы для школьной группы</div>
+              <ul id="school-questions" class="question-list"></ul>
+            </div>
+
+            <div>
+              <div class="diary-block-title">Что уточнить по маршруту и дороге</div>
+              <ul id="route-questions" class="question-list"></ul>
+            </div>
+
+            <div>
+              <div class="diary-block-title">Готовый текст для звонка или письма</div>
+              <div id="brief" class="brief-box"></div>
+            </div>
+
+            <div class="diary-actions">
+              <button id="copy" class="act" type="button">Скопировать вопросы</button>
+              <button id="reset-tool" class="act-outline" type="button">Сбросить выбор</button>
+            </div>
+
+            <small id="notice" class="stamp-status" role="status">Ничего не отправлено. Это личная памятка для звонка или визита в офис.</small>
+
+            <div class="diary-contact-note">
+              <span>Обсудить с менеджером:</span>
+              <a href="tel:+74752474647">+7 (4752) 47-46-47</a>
+              <a href="mailto:agent@vernisag-tambov.ru">agent@vernisag-tambov.ru</a>
+              <span>Тамбов, ул. Карла Маркса, 183а/68, оф. 25</span>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot">
+      <div>
+        <h2>Вернисаж</h2>
+        <p>Турагентство в Тамбове. Поездки по России для семей, пар и школьных групп.</p>
+        <p class="foot-disclaimer">Демонстрация AC+ Team · неофициальный демонстрационный сайт. Даты, наличие мест и стоимость уточняются в агентстве.</p>
+      </div>
+      <div>
+        <h3>Разделы</h3>
+        <div class="foot-links">
+          <a href="index.html">Главная</a>
+          <a href="routes.html">Направления</a>
+          <a href="tool.html">Дневник поездки</a>
+        </div>
+      </div>
+      <div>
+        <h3>Контакты агентства</h3>
+        <div class="foot-links">
+          <a href="tel:+74752474647">+7 (4752) 47-46-47</a>
+          <a href="mailto:agent@vernisag-tambov.ru">agent@vernisag-tambov.ru</a>
+        </div>
+        <p style="margin-top: 8px;">Тамбов, ул. Карла Маркса, 183а/68, оф. 25</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Чертёж, эскиз или образец? · Резка металла в Тамбове</title>
+  <meta name="description" content="Памятка по подготовке чертежа DXF, эскиза или образца детали для расчёта лазерной и гидроабразивной резки в Тамбове.">
+  <meta property="og:title" content="Резка металла в Тамбове · Памятка по чертежу и DXF">
+  <meta property="og:description" content="Что проверить на чертеже, эскизе или образце перед отправкой запроса на расчёт резки металла.">
+  <meta property="og:image" content="https://vdepo.github.io/ac-demos/rezka-metalla/assets/detail.svg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M1 30V2H29L22 9H8V23H22V18L29 11V30Z' fill='%2338BDF8'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../_shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-archetype="cad-workstation">
+  <main class="cad-shell" id="top">
+    <header class="cad-header">
+      <a class="cad-brand" href="index.html">
+        <span class="cad-brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 34 32" width="20" height="20">
+            <path fill="currentColor" d="M1 30V2H29L22 9H8V23H22V18L29 11V30ZM12 13H19L12 20Z"/>
+          </svg>
+        </span>
+        <span class="cad-brand-title">Резка металла <span>/ Тамбов</span></span>
+      </a>
+      <span class="demo-badge">Демо</span>
+      <a class="header-phone" href="tel:+79092334455">+7 909 233-44-55</a>
+    </header>
+
+    <nav class="cad-nav" aria-label="Разделы">
+      <a href="index.html"><span class="nav-idx">01</span>Черновик</a>
+      <a href="methods.html"><span class="nav-idx">02</span>Способы</a>
+      <a href="drawing.html" aria-current="page"><span class="nav-idx">03</span>Чертёж</a>
+      <span class="cad-nav-meta">КАВАЛЕРИЙСКАЯ, 17 · 09:00–18:00</span>
+    </nav>
+
+    <section class="page-hero">
+      <span class="page-hero-kicker"><span class="sec-code">03</span>Памятка по DXF и эскизам</span>
+      <h1>Чертёж, эскиз или образец?</h1>
+      <p>В этом демо файлы никуда не загружаются — памятка помогает заранее проверить геометрию, единицы и параметры, чтобы мастер смог быстрее рассчитать стоимость резки.</p>
+    </section>
+
+    <section class="blueprint-preview" aria-labelledby="checklist-heading">
+      <div class="blueprint-img-frame">
+        <img src="assets/detail.svg" width="600" height="360" alt="Условная схема листовой детали с выносками длины 120 мм, ширины 80 мм, толщины S 3 мм и четырьмя отверстиями">
+      </div>
+      <div class="blueprint-legend">
+        <h2 id="checklist-heading">Что проверить перед передачей файла</h2>
+        <ol class="check-list">
+          <li><span class="chk-num">01</span><span><strong>Единицы измерения в миллиметрах:</strong> сверьте габариты L × W и масштаб 1:1, если отправляете DXF/CAD-файл.</span></li>
+          <li><span class="chk-num">02</span><span><strong>Контур и отверстия:</strong> отметьте все внутренние вырезы, диаметры отверстий и расстояния от края до их центров.</span></li>
+          <li><span class="chk-num">03</span><span><strong>Материал и толщина S:</strong> укажите марку металла, толщину листа и чей материал используется — ваш или цеха.</span></li>
+          <li><span class="chk-num">04</span><span><strong>Тираж по каждой позиции:</strong> если деталей несколько видов, проставьте количество для каждого отдельного чертежа.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section aria-labelledby="scenarios-heading">
+      <div class="cad-section-head">
+        <h2 class="cad-section-title" id="scenarios-heading"><span class="sec-code">A</span>Три варианта исходных данных</h2>
+      </div>
+      <div class="scenarios-grid">
+        <article class="scenario-card">
+          <span class="sec-code">01</span>
+          <h2>Есть чертёж (DXF / CAD)</h2>
+          <p>Проверьте единицы, толщину листа и число одинаковых деталей. Согласуйте с цехом формат файла до передачи, чтобы не терять время на пересохранение.</p>
+          <div class="scenario-example">Пример: 10 шт. / сталь / 3 мм</div>
+          <a class="cad-secondary-btn" href="index.html?plan=%D0%B5%D1%81%D1%82%D1%8C">Черновик с чертежом →</a>
+        </article>
+
+        <article class="scenario-card">
+          <span class="sec-code">02</span>
+          <h2>Есть эскиз</h2>
+          <p>Добавьте общие габариты, диаметры отверстий и расстояния от края до их центров. В черновике укажите длину и ширину, чтобы сразу проверить лимит стола.</p>
+          <div class="scenario-example">Пример: 120 × 80 мм / 4 отверстия Ø 8 мм</div>
+          <a class="cad-secondary-btn" href="index.html?plan=%D1%8D%D1%81%D0%BA%D0%B8%D0%B7">Черновик с эскизом →</a>
+        </article>
+
+        <article class="scenario-card">
+          <span class="sec-code">03</span>
+          <h2>Только образец</h2>
+          <p>Цех занимается разработкой чертежей. Спросите, можно ли привезти готовую деталь и сколько будет стоить подготовка файла для резки.</p>
+          <div class="scenario-example">В черновике выберите «Пока нет».</div>
+          <a class="cad-secondary-btn" href="index.html?plan=%D0%BD%D0%B5%D1%82">Черновик без чертежа →</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="callout-band" aria-labelledby="ready-draft-head">
+      <div>
+        <h2 id="ready-draft-head">Готовы собрать текст запроса?</h2>
+        <p>Заполните параметры детали, проверьте, укладываются ли габариты в рабочий стол станка, и скопируйте готовый черновик. Ничего не отправляется автоматически.</p>
+      </div>
+      <div class="action-row">
+        <a class="cad-secondary-btn" href="index.html">Составить черновик →</a>
+        <a class="cad-secondary-btn" href="methods.html">Сравнить способы резки →</a>
+      </div>
+    </section>
+
+    <section class="cad-section" id="contacts" tabindex="-1" aria-labelledby="shop">
+      <div class="cad-section-head">
+        <h2 class="cad-section-title" id="shop"><span class="sec-code">C</span>Контакты цеха</h2>
+      </div>
+      <div class="contacts-grid">
+        <div class="contact-card">
+          <strong>Кавалерийская, 17</strong>
+          <p>Тамбов. Ежедневно с 9:00 до 18:00.</p>
+        </div>
+        <div class="contact-card">
+          <strong><a class="contact-link" href="tel:+79092334455">+7 909 233-44-55</a></strong>
+          <p><a class="contact-link" href="mailto:lazer-tmb@mail.ru">lazer-tmb@mail.ru</a></p>
+          <p class="panel-sub">Демо. Текст и файлы никуда не отправляются.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="cad-footer">
+      <div class="cad-footer-links">
+        <a href="#top">К началу ↑</a>
+        <a href="index.html">Черновик запроса</a>
+        <a href="methods.html">Способы резки</a>
+      </div>
+      <span>Неофициальный макет для цеха · Источник: rezka-metalla-68.ru</span>
+    </footer>
+  </main>
+
+  <script src="../_shared/core.js" defer></script>
+</body>
+</html>

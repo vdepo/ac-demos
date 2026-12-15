@@ -1,314 +1,262 @@
 (() => {
-  const HOUSING_TYPES = {
+  const RATES = [
+    { id: 0, name: "Косметический", rate: 7000, workNote: "Проверьте основание под напольным покрытием и состояние стен: при ровной базе можно обойтись без выравнивания." },
+    { id: 1, name: "Капитальный", rate: 10000, workNote: "Согласуйте план розеток до черновой отделки и проверьте разводку труб до закрытия плиткой." },
+    { id: 2, name: "Дизайнерский", rate: 15000, workNote: "Уточните размеры ниш, раскладку плитки, встроенный свет и привязку мебели к выводам электрики." }
+  ];
+
+  const HOUSING = {
     new: {
-      label: 'Новостройка',
-      rateMultiplier: 1.0,
-      extraDays: 0,
+      label: "Новостройка",
+      note: "Новостройка: уточните, какую отделку передаёт застройщик (черновая, white box), проверьте стяжку, геометрию стен и ввод коммуникаций."
     },
     secondary: {
-      label: 'Вторичка',
-      rateMultiplier: 1.14,
-      extraDays: 6,
-    },
+      label: "Вторичка",
+      note: "Вторичка: заложите отдельной строкой демонтаж старых покрытий, вывоз мусора и проверку состояния проводки, стояков и основания пола."
+    }
   };
 
-  const FORMATS = {
-    cosmetic: {
-      label: 'Косметический',
-      minRate: 5500,
-      maxRate: 7000,
-      baseDays: 14,
-      daysPerSqm: 0.25,
-      note: 'Обновление отделки: шпаклёвка, покраска или обои, напольное покрытие, замена розеток и светильников.',
+  const PROJECTS = [
+    {
+      label: "Пока нет проекта",
+      note: (typeIdx) =>
+        typeIdx === 2
+          ? "Для дизайнерского ремонта нужны рабочие чертежи: обсудите подготовку проекта и сроки до старта отделки."
+          : "Уточните на замере, какие базовые схемы (розетки, свет, сантехника) понадобятся до начала работ."
     },
-    capital: {
-      label: 'Капитальный',
-      minRate: 9500,
-      maxRate: 11500,
-      baseDays: 22,
-      daysPerSqm: 0.38,
-      note: 'Полный ремонт под ключ: выравнивание стен, разводка электрики и сантехники, плитка и чистовая отделка.',
+    {
+      label: "Есть чертежи",
+      note: () => "Возьмите на встречу обмерный план и рабочие чертежи с размерами — проверьте, кто вносит правки при расхождении факта со стенами."
     },
-    designer: {
-      label: 'Дизайнерский',
-      minRate: 13500,
-      maxRate: 16500,
-      baseDays: 30,
-      daysPerSqm: 0.48,
-      note: 'Сложные инженерные узлы, теневые профили, скрытые двери, многоуровневый свет и авторский контроль.',
-    },
-  };
+    {
+      label: "Хочу 3D-проект",
+      note: () => "Запросите отдельную оценку стоимости и сроков 3D-проекта: уточните, входят ли в него рабочие чертежи (электрика, сантехника, раскладка плитки)."
+    }
+  ];
 
-  const DESIGN_PROJECT = {
-    no: {
-      label: 'Без дизайн-проекта',
-      rateAdd: 0,
-      extraDays: 0,
-    },
-    yes: {
-      label: 'С 3D-проектом',
-      rateAdd: 1800,
-      extraDays: 10,
-    },
-  };
+  const root = document.querySelector("[data-estimator]");
+  if (!root) return;
 
   const state = {
-    housing: 'new',
+    housing: "new",
     area: 54,
-    format: 'capital',
-    design: 'no',
+    type: 1,
+    project: 0
   };
 
-  const areaRange = document.getElementById('area-range');
-  const areaDisplay = document.getElementById('area-display');
-  const housingButtons = document.querySelectorAll('[data-housing]');
-  const presetButtons = document.querySelectorAll('[data-area]');
-  const formatButtons = document.querySelectorAll('[data-format]');
-  const designButtons = document.querySelectorAll('[data-design]');
-
-  const calcBudget = document.getElementById('calc-budget');
-  const calcTimeline = document.getElementById('calc-timeline');
-  const calcNote = document.getElementById('calc-note');
-  const calcCtaBtn = document.getElementById('calc-cta-btn');
-
-  const filterTabs = document.querySelectorAll('[data-filter]');
-  const caseCards = document.querySelectorAll('.case-card');
-  const presetCaseButtons = document.querySelectorAll('[data-preset-area]');
-
-  const burgerBtn = document.getElementById('burger-btn');
-  const mobileMenu = document.getElementById('mobile-menu');
-  const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
-
-  const faqTriggers = document.querySelectorAll('.faq-trigger');
-
-  const modalBackdrop = document.getElementById('estimate-modal');
-  const modalCloseBtn = document.getElementById('modal-close-btn');
-  const successCloseBtn = document.getElementById('success-close-btn');
-  const modalFormView = document.getElementById('modal-form-view');
-  const modalSuccessView = document.getElementById('modal-success-view');
-  const modalEstimateSummary = document.getElementById('modal-estimate-summary');
-  const previewButton = modalBackdrop.querySelector('[data-demo-result]');
-  let opener;
-  const successSummary = document.getElementById('success-summary');
-
-  function roundToThousand(num) {
-    return Math.round(num / 1000) * 1000;
+  function clampArea(val) {
+    const num = Math.round(Number(val));
+    if (!Number.isFinite(num)) return 54;
+    return Math.min(220, Math.max(15, num));
   }
 
-  function formatNumber(num) {
-    return num.toLocaleString('ru-RU');
-  }
-
-  function getEstimate() {
-    const housing = HOUSING_TYPES[state.housing];
-    const format = FORMATS[state.format];
-    const design = DESIGN_PROJECT[state.design];
-
-    const minRate = format.minRate * housing.rateMultiplier + design.rateAdd;
-    const maxRate = format.maxRate * housing.rateMultiplier + design.rateAdd;
-
-    const minBudget = roundToThousand(state.area * minRate);
-    const maxBudget = roundToThousand(state.area * maxRate);
-    const days = Math.round(
-      format.baseDays + state.area * format.daysPerSqm + housing.extraDays + design.extraDays
-    );
-
-    return {
-      housingLabel: housing.label,
-      formatLabel: format.label,
-      designLabel: design.label,
-      budgetText: `${formatNumber(minBudget)} – ${formatNumber(maxBudget)} ₽`,
-      timelineText: `от ${days} дней`,
-      note: format.note,
-    };
-  }
-
-  function renderCalculator() {
-    const est = getEstimate();
-
-    areaDisplay.textContent = String(state.area);
-    areaRange.value = String(state.area);
-
-    housingButtons.forEach((btn) => {
-      const active = btn.dataset.housing === state.housing;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-checked', String(active));
-    });
-
-    presetButtons.forEach((btn) => {
-      btn.classList.toggle('is-active', Number(btn.dataset.area) === state.area);
-    });
-
-    formatButtons.forEach((btn) => {
-      const active = btn.dataset.format === state.format;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-checked', String(active));
-    });
-
-    designButtons.forEach((btn) => {
-      const active = btn.dataset.design === state.design;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-checked', String(active));
-    });
-
-    calcBudget.textContent = est.budgetText;
-    calcTimeline.textContent = est.timelineText;
-    calcNote.textContent = `${est.housingLabel} · ${est.note} Предоплата 0 ₽.`;
-    calcCtaBtn.textContent = `Пример сметы (${state.area} м²)`;
-  }
-
-  function setMobileMenuOpen(isOpen) {
-    burgerBtn.setAttribute('aria-expanded', String(isOpen));
-    mobileMenu.hidden = !isOpen;
-  }
-
-  function openModal(event) {
-    opener = event.currentTarget;
-    const est = getEstimate();
-    const designText = state.design === 'yes' ? ' · 3D-проект' : '';
-    modalEstimateSummary.textContent = `${est.housingLabel} · ${state.area} м² · ${est.formatLabel}${designText} · ${est.budgetText}`;
-    modalFormView.hidden = false;
-    modalSuccessView.hidden = true;
-
-    setMobileMenuOpen(false);
-    modalBackdrop.hidden = false;
-    document.body.style.overflow = 'hidden';
-    previewButton.focus();
-  }
-
-  function closeModal() {
-    modalBackdrop.hidden = true;
-    document.body.style.overflow = '';
-    (opener?.offsetWidth ? opener : burgerBtn).focus({ preventScroll: true });
-  }
-
-  // Calculator listeners
-  areaRange.addEventListener('input', (event) => {
-    state.area = Number(event.target.value);
-    renderCalculator();
-  });
-
-  housingButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.housing = btn.dataset.housing;
-      renderCalculator();
-    });
-  });
-
-  presetButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.area = Number(btn.dataset.area);
-      renderCalculator();
-    });
-  });
-
-  formatButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.format = btn.dataset.format;
-      renderCalculator();
-    });
-  });
-
-  designButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.design = btn.dataset.design;
-      renderCalculator();
-    });
-  });
-
-  // Portfolio filter tabs
-  filterTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const filter = tab.dataset.filter;
-      filterTabs.forEach((item) => {
-        const active = item === tab;
-        item.classList.toggle('is-active', active);
-        item.setAttribute('aria-selected', String(active));
-      });
-
-      caseCards.forEach((card) => {
-        const categories = (card.dataset.category || '').split(' ');
-        const visible = filter === 'all' || categories.includes(filter);
-        card.hidden = !visible;
-      });
-    });
-  });
-
-  // Portfolio preset triggers
-  presetCaseButtons.forEach((btn) => {
-    btn.addEventListener('click', (event) => {
-      const nextHousing = btn.dataset.presetHousing;
-      const nextArea = Number(btn.dataset.presetArea);
-      const nextFormat = btn.dataset.presetFormat;
-      const nextDesign = btn.dataset.presetDesign;
-
-      if (HOUSING_TYPES[nextHousing]) state.housing = nextHousing;
-      if (Number.isFinite(nextArea) && nextArea >= 15 && nextArea <= 220) state.area = nextArea;
-      if (FORMATS[nextFormat]) state.format = nextFormat;
-      if (DESIGN_PROJECT[nextDesign]) state.design = nextDesign;
-
-      renderCalculator();
-      openModal(event);
-    });
-  });
-
-  // Mobile menu
-  burgerBtn.addEventListener('click', () => {
-    const currentlyOpen = burgerBtn.getAttribute('aria-expanded') === 'true';
-    setMobileMenuOpen(!currentlyOpen);
-  });
-
-  mobileNavLinks.forEach((link) => {
-    link.addEventListener('click', () => setMobileMenuOpen(false));
-  });
-
-  // FAQ accordion
-  faqTriggers.forEach((trigger) => {
-    trigger.addEventListener('click', () => {
-      const expanded = trigger.getAttribute('aria-expanded') === 'true';
-      const panel = trigger.nextElementSibling;
-      trigger.setAttribute('aria-expanded', String(!expanded));
-      if (panel) {
-        panel.hidden = expanded;
+  function loadInitialState() {
+    // 1. Session storage (lowest priority)
+    try {
+      const saved = JSON.parse(sessionStorage.getItem("stroymetrika_est") || "null");
+      if (saved && typeof saved === "object") {
+        if (saved.housing === "new" || saved.housing === "secondary") state.housing = saved.housing;
+        if (saved.area != null) state.area = clampArea(saved.area);
+        if ([0, 1, 2].includes(Number(saved.type))) state.type = Number(saved.type);
+        if ([0, 1, 2].includes(Number(saved.project))) state.project = Number(saved.project);
       }
-    });
-  });
+    } catch (_) {}
 
-  // Modal triggers
-  document.querySelectorAll('[data-open-modal]').forEach((trigger) => {
-    trigger.addEventListener('click', openModal);
-  });
+    // 2. Hash compatibility (#new, #secondary, #type0..2)
+    const hash = location.hash;
+    if (hash === "#secondary") state.housing = "secondary";
+    if (hash === "#new") state.housing = "new";
+    if (/^#type[0-2]$/.test(hash)) state.type = Number(hash.slice(-1));
 
-  modalCloseBtn.addEventListener('click', closeModal);
-  if (successCloseBtn) {
-    successCloseBtn.addEventListener('click', closeModal);
+    // 3. URL query params (highest priority)
+    const params = new URLSearchParams(location.search);
+    const h = params.get("housing");
+    if (h === "new" || h === "secondary") state.housing = h;
+    if (params.has("area")) state.area = clampArea(params.get("area"));
+    const t = params.get("type");
+    if (t !== null && [0, 1, 2].includes(Number(t))) state.type = Number(t);
+    const p = params.get("project");
+    if (p !== null && [0, 1, 2].includes(Number(p))) state.project = Number(p);
   }
 
-  modalBackdrop.addEventListener('click', (event) => {
-    if (event.target === modalBackdrop) {
-      closeModal();
+  function saveState(syncUrl) {
+    try {
+      sessionStorage.setItem("stroymetrika_est", JSON.stringify(state));
+    } catch (_) {}
+
+    if (syncUrl && root.getAttribute("data-sync-url") === "true" && history.replaceState) {
+      const params = new URLSearchParams();
+      params.set("housing", state.housing);
+      params.set("area", String(state.area));
+      params.set("type", String(state.type));
+      params.set("project", String(state.project));
+      const nextUrl = `${location.pathname}?${params.toString()}`;
+      history.replaceState(null, "", nextUrl);
     }
-  });
+  }
 
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-      if (!modalBackdrop.hidden) {
-        closeModal();
-      }
-      if (burgerBtn.getAttribute('aria-expanded') === 'true') {
-        setMobileMenuOpen(false);
-      }
+  function fmtRub(n) {
+    return "от " + n.toLocaleString("ru-RU") + " ₽";
+  }
+
+  const areaRange = root.querySelector("#area-range");
+  const areaNumber = root.querySelector("#area-number");
+  const areaDisplay = root.querySelector("#area-display");
+  const housingBtns = root.querySelectorAll("[data-housing]");
+  const typeBtns = root.querySelectorAll("[data-type]");
+  const projectBtns = root.querySelectorAll("[data-project]");
+  const presetBtns = root.querySelectorAll("[data-area-preset]");
+  const resetBtn = root.querySelector("[data-reset]");
+  const copyBtn = root.querySelector("[data-copy-link]");
+  const handoffLink = root.querySelector("[data-tool-link]");
+
+  const unitEl = root.querySelector("#unit");
+  const budgetEl = root.querySelector("#calc-budget");
+  const housingBadgeEl = root.querySelector("#housing-badge");
+  const housingNoteEl = root.querySelector("#calc-note");
+  const workNoteEl = root.querySelector("#work");
+  const projectNoteEl = root.querySelector("#project");
+  const rateRows = root.querySelectorAll("[data-rate-row]");
+
+  function render(syncUrl = false) {
+    const tier = RATES[state.type];
+    const hInfo = HOUSING[state.housing];
+    const pInfo = PROJECTS[state.project];
+    const total = state.area * tier.rate;
+
+    if (areaRange) {
+      areaRange.value = String(state.area);
+      areaRange.setAttribute("aria-valuetext", `${state.area} м²`);
     }
+    if (areaNumber && document.activeElement !== areaNumber) {
+      areaNumber.value = String(state.area);
+    }
+    if (areaDisplay) areaDisplay.textContent = String(state.area);
+
+    housingBtns.forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.getAttribute("data-housing") === state.housing));
+    });
+    typeBtns.forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(Number(btn.getAttribute("data-type")) === state.type));
+    });
+    projectBtns.forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(Number(btn.getAttribute("data-project")) === state.project));
+    });
+    presetBtns.forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(Number(btn.getAttribute("data-area-preset")) === state.area));
+    });
+
+    if (housingBadgeEl) housingBadgeEl.textContent = hInfo.label;
+    if (unitEl) {
+      unitEl.textContent = `${tier.name} · ${state.area} м² × ${tier.rate.toLocaleString("ru-RU")} ₽/м²`;
+    }
+    if (budgetEl) budgetEl.textContent = fmtRub(total);
+
+    rateRows.forEach((row) => {
+      const idx = Number(row.getAttribute("data-rate-row"));
+      const dd = row.querySelector("dd");
+      if (dd && RATES[idx]) {
+        dd.textContent = fmtRub(state.area * RATES[idx].rate);
+      }
+      row.toggleAttribute("data-current", idx === state.type);
+    });
+
+    if (housingNoteEl) housingNoteEl.textContent = hInfo.note;
+    if (workNoteEl) workNoteEl.textContent = tier.workNote;
+    if (projectNoteEl) projectNoteEl.textContent = pInfo.note(state.type);
+
+    if (handoffLink) {
+      const params = new URLSearchParams({
+        housing: state.housing,
+        area: String(state.area),
+        type: String(state.type),
+        project: String(state.project)
+      });
+      handoffLink.setAttribute("href", `tool.html?${params.toString()}`);
+    }
+
+    saveState(syncUrl);
+  }
+
+  housingBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.housing = btn.getAttribute("data-housing") === "secondary" ? "secondary" : "new";
+      render(true);
+    });
   });
 
-  previewButton.addEventListener('click', () => {
-    const est = getEstimate();
-    successSummary.textContent = `${modalEstimateSummary.textContent} · ${est.timelineText}`;
-    document.getElementById('work-details').textContent = est.note;
-    modalFormView.hidden = true;
-    modalSuccessView.hidden = false;
-    modalSuccessView.querySelector('h2').focus();
+  typeBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.type = Number(btn.getAttribute("data-type")) || 0;
+      render(true);
+    });
   });
 
-  renderCalculator();
+  projectBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.project = Number(btn.getAttribute("data-project")) || 0;
+      render(true);
+    });
+  });
+
+  presetBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.area = clampArea(btn.getAttribute("data-area-preset"));
+      render(true);
+    });
+  });
+
+  if (areaRange) {
+    areaRange.addEventListener("input", () => {
+      state.area = clampArea(areaRange.value);
+      render(true);
+    });
+  }
+
+  if (areaNumber) {
+    areaNumber.addEventListener("input", () => {
+      const raw = areaNumber.value.trim();
+      if (!raw) return;
+      state.area = clampArea(raw);
+      render(true);
+    });
+    areaNumber.addEventListener("blur", () => {
+      state.area = clampArea(areaNumber.value);
+      areaNumber.value = String(state.area);
+      render(true);
+    });
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      state.housing = "new";
+      state.area = 54;
+      state.type = 1;
+      state.project = 0;
+      render(true);
+      if (window.acToast) window.acToast("Параметры сброшены к примеру 54 м². Ничего не отправлено.");
+    });
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener("click", () => {
+      saveState(true);
+      const url = location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(
+          () => {
+            if (window.acToast) window.acToast("Ссылка на расчёт скопирована. Ничего не отправлено.");
+          },
+          () => {
+            if (window.acToast) window.acToast("Параметры сохранены в адресе страницы. Ничего не отправлено.");
+          }
+        );
+      } else if (window.acToast) {
+        window.acToast("Параметры сохранены в адресе страницы. Ничего не отправлено.");
+      }
+    });
+  }
+
+  loadInitialState();
+  render(false);
 })();

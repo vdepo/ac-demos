@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="Фирменный текстильный ярлык химчистки Новинка на шерстяной ткани елового оттенка">
+  <defs>
+    <pattern id="herringbone" width="16" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 0L8 6L16 0M0 6L8 12L16 6" fill="none" stroke="#FAF9F6" stroke-opacity="0.11" stroke-width="1.3"/>
+      <path d="M8 0V12" stroke="#0C261E" stroke-opacity="0.22" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="linen" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 3H6M3 0V6" stroke="#C8A27A" stroke-opacity="0.18" stroke-width="0.8"/>
+    </pattern>
+    <linearGradient id="fabricBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E5847"/>
+      <stop offset="52%" stop-color="#1A4D3E"/>
+      <stop offset="100%" stop-color="#103228"/>
+    </linearGradient>
+    <linearGradient id="lapelGrad" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#276956"/>
+      <stop offset="55%" stop-color="#174538"/>
+      <stop offset="100%" stop-color="#0D2B22"/>
+    </linearGradient>
+    <linearGradient id="kraftGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D9B791"/>
+      <stop offset="100%" stop-color="#B98E62"/>
+    </linearGradient>
+    <linearGradient id="cottonTag" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#FAF9F6"/>
+      <stop offset="100%" stop-color="#EFEAE0"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#091D17" flood-opacity="0.34"/>
+    </filter>
+    <filter id="tagShadow" x="-20%" y="-20%" width="150%" height="150%">
+      <feDropShadow dx="-4" dy="18" stdDeviation="16" flood-color="#071712" flood-opacity="0.38"/>
+    </filter>
+  </defs>
+
+  <!-- Base emerald wool fabric -->
+  <rect width="640" height="560" rx="22" fill="url(#fabricBg)"/>
+  <rect width="640" height="560" rx="22" fill="url(#herringbone)"/>
+
+  <!-- Tailored lapel folds -->
+  <g filter="url(#softShadow)">
+    <path d="M-20 130L210 -20H415L145 215L220 228L-20 430Z" fill="url(#lapelGrad)"/>
+    <path d="M-20 130L210 -20H415L145 215L220 228L-20 430Z" fill="url(#herringbone)"/>
+    <path d="M362 -10L128 212L204 226L-10 402" fill="none" stroke="#C8A27A" stroke-width="1.8" stroke-dasharray="7 6" opacity="0.72"/>
+  </g>
+
+  <g filter="url(#softShadow)">
+    <path d="M435 -20L665 185V580H555L385 135L475 162L418 55Z" fill="url(#lapelGrad)"/>
+    <path d="M435 -20L665 185V580H555L385 135L475 162L418 55Z" fill="url(#herringbone)"/>
+    <path d="M436 56L490 172L404 148L572 565" fill="none" stroke="#C8A27A" stroke-width="1.8" stroke-dasharray="7 6" opacity="0.65"/>
+  </g>
+
+  <!-- Kraft cord & brass grommet loop -->
+  <path d="M214 142C195 92 246 58 296 74C334 86 346 116 322 146" fill="none" stroke="#0A221B" stroke-width="6" stroke-linecap="round" opacity="0.4"/>
+  <path d="M214 139C195 89 246 55 296 71C334 83 346 113 322 143" fill="none" stroke="#C8A27A" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- Secondary kraft hang-tag peeking behind -->
+  <g transform="translate(278 134) rotate(7)" filter="url(#tagShadow)">
+    <rect width="236" height="316" rx="12" fill="url(#kraftGrad)"/>
+    <rect x="12" y="12" width="212" height="292" rx="8" fill="none" stroke="#FAF9F6" stroke-opacity="0.42" stroke-width="1.4" stroke-dasharray="5 4"/>
+    <circle cx="118" cy="30" r="8" fill="#1A4D3E"/>
+    <circle cx="118" cy="30" r="11" fill="none" stroke="#8B623B" stroke-width="2"/>
+    <text x="118" y="84" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="3.5" fill="#1A4D3E">АТЕЛЬЕ УХОДА</text>
+    <line x1="42" y1="104" x2="194" y2="104" stroke="#1A4D3E" stroke-opacity="0.3" stroke-width="1"/>
+    <text x="118" y="256" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="2.2" fill="#1A4D3E">14 ПУНКТОВ</text>
+    <text x="118" y="275" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" letter-spacing="1.8" fill="#1A4D3E" opacity="0.82">ПО ОБЛАСТИ</text>
+  </g>
+
+  <!-- Main cotton woven garment care label -->
+  <g transform="translate(116 118) rotate(-5.5)" filter="url(#tagShadow)">
+    <rect width="318" height="354" rx="12" fill="url(#cottonTag)"/>
+    <rect width="318" height="354" rx="12" fill="url(#linen)"/>
+    <rect x="14" y="14" width="290" height="326" rx="8" fill="none" stroke="#C8A27A" stroke-width="1.6" stroke-dasharray="6 4"/>
+
+    <!-- Eyelet -->
+    <circle cx="159" cy="36" r="8.5" fill="#1A4D3E"/>
+    <circle cx="159" cy="36" r="12" fill="none" stroke="#C8A27A" stroke-width="2.2"/>
+
+    <!-- Top micro-label -->
+    <text x="159" y="76" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="4" fill="#8B623B">ЕВРОХИМЧИСТКА · ТАМБОВ</text>
+
+    <!-- Brand Title -->
+    <text x="159" y="136" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="58" fill="#1A4D3E">Новинка</text>
+
+    <line x1="42" y1="158" x2="276" y2="158" stroke="#1A4D3E" stroke-opacity="0.18" stroke-width="1.2"/>
+
+    <!-- Care symbols row -->
+    <g transform="translate(46 184)" fill="none" stroke="#1A4D3E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <!-- 1. Gentle wash tub -->
+      <g transform="translate(0 0)">
+        <path d="M2 10L7 32H37L42 10"/>
+        <path d="M5 16Q11 11 16 16T28 16T39 16"/>
+        <line x1="8" y1="38" x2="36" y2="38"/>
+      </g>
+      <!-- 2. Dry clean P -->
+      <g transform="translate(62 0)">
+        <circle cx="20" cy="20" r="17"/>
+        <text x="20" y="26" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#1A4D3E" stroke="none">P</text>
+      </g>
+      <!-- 3. Iron -->
+      <g transform="translate(122 4)">
+        <path d="M4 28H40L36 14H15C10 14 6 19 4 28Z"/>
+        <path d="M14 14L17 6H34"/>
+        <circle cx="19" cy="21" r="1.5" fill="#1A4D3E" stroke="none"/>
+        <circle cx="26" cy="21" r="1.5" fill="#1A4D3E" stroke="none"/>
+      </g>
+      <!-- 4. Flat dry -->
+      <g transform="translate(184 2)">
+        <rect x="4" y="4" width="32" height="32" rx="3"/>
+        <line x1="11" y1="20" x2="29" y2="20"/>
+      </g>
+    </g>
+
+    <line x1="42" y1="246" x2="276" y2="246" stroke="#1A4D3E" stroke-opacity="0.18" stroke-width="1.2"/>
+
+    <!-- Fabric care notes -->
+    <text x="159" y="276" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="600" letter-spacing="1.4" fill="#1A4D3E">ОДЕЖДА · КОВРЫ · ШТОРЫ · МЕХ</text>
+    <text x="159" y="300" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" fill="#4F635B">Приём в пунктах и курьер по Тамбову</text>
+    <text x="159" y="324" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10.5" letter-spacing="2" fill="#8B623B">АВИАЦИОННАЯ, 153</text>
+  </g>
+
+  <!-- Tailored horn button detail -->
+  <g transform="translate(534 452)" filter="url(#softShadow)">
+    <circle r="34" fill="#2A1D15" stroke="#C8A27A" stroke-width="2.2"/>
+    <circle r="24" fill="#3C2A1F" stroke="#C8A27A" stroke-opacity="0.45" stroke-width="1.2"/>
+    <circle cx="-6" cy="-6" r="2.8" fill="#120C08"/>
+    <circle cx="6" cy="-6" r="2.8" fill="#120C08"/>
+    <circle cx="-6" cy="6" r="2.8" fill="#120C08"/>
+    <circle cx="6" cy="6" r="2.8" fill="#120C08"/>
+    <path d="M-6 -6L6 6M6 -6L-6 6" stroke="#C8A27A" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

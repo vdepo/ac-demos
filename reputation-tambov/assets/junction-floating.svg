@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 298" width="560" height="298">
+  <defs>
+    <pattern id="hatch-float" patternUnits="userSpaceOnUse" width="12" height="12">
+      <path d="M0 12L12 0" stroke="#3D3832" stroke-width="1.2"/>
+    </pattern>
+    <linearGradient id="wall-glow" x1="0" y1="0" x2="0.22" y2="1">
+      <stop offset="0%" stop-color="#FFF2CC" stop-opacity="0.88"/>
+      <stop offset="40%" stop-color="#D8B98A" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#D8B98A" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Dark gallery canvas -->
+  <rect width="560" height="298" fill="#171614"/>
+
+  <!-- Structural wall & ceiling slab -->
+  <path d="M0 0H560V38H102V298H0Z" fill="#24221F"/>
+  <path d="M0 0H560V38H102V298H0Z" fill="url(#hatch-float)"/>
+  <path d="M102 38H560M102 38V298" fill="none" stroke="#5A534A" stroke-width="1.5"/>
+
+  <!-- Wall finish plaster layer -->
+  <rect x="94" y="38" width="8" height="260" fill="#CFC6B8"/>
+
+  <!-- Floating profile -->
+  <path d="M102 68H238V80H194V142H180V80H114V116H102Z" fill="#7D766D"/>
+  <path d="M102 68H238V80H194V142H180V80H114V116H102Z" fill="none" stroke="#A69D90" stroke-width="1"/>
+
+  <!-- Recessed LED channel & light wash down the wall -->
+  <rect x="102" y="116" width="78" height="32" fill="#0F0E0D"/>
+  <path d="M102 124H178L246 298H102Z" fill="url(#wall-glow)"/>
+  <rect x="114" y="117" width="52" height="9" rx="2" fill="#FFF6DC"/>
+
+  <!-- Directional light rays along the wall -->
+  <g stroke="#E8C996" stroke-width="1.6" fill="none" opacity="0.85">
+    <path d="M126 144L114 198"/>
+    <path d="M114 198L110 186M114 198L122 190"/>
+  </g>
+
+  <!-- Stretched matte ceiling canvas -->
+  <path d="M187 132V148H560" fill="none" stroke="#F4EFE7" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Architectural annotations -->
+  <g font-family="system-ui, -apple-system, sans-serif">
+    <text x="20" y="276" fill="#7E766B" font-size="12" letter-spacing="0.1em">СТЕНА</text>
+
+    <text x="314" y="106" fill="#F4EFE7" font-size="16" font-weight="500">Полотно</text>
+    <path d="M346 116V142" stroke="#AEA69B" stroke-width="1.2"/>
+    <circle cx="346" cy="144" r="3" fill="#F4EFE7"/>
+
+    <path d="M140 124L194 226H258" fill="none" stroke="#D8B98A" stroke-width="1.8"/>
+    <circle cx="140" cy="124" r="4.5" fill="#FFF6DC" stroke="#D8B98A" stroke-width="1.5"/>
+    <text x="270" y="222" fill="#D8B98A" font-size="17" font-weight="500">Скрытая подсветка</text>
+    <text x="270" y="244" fill="#9E968B" font-size="13">Мягкий свет скользит вниз по стене</text>
+  </g>
+</svg>

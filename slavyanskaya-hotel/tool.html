@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Стоимость поездки · Славянская, Тамбов · Демо</title>
+  <meta name="description" content="Счёт за проживание в «Славянской»: сравнение 1 и 2 гостей и расчёт суммы на срок от одной до тридцати ночей.">
+  
+  <meta property="og:title" content="Стоимость поездки · Славянская · Демо">
+  <meta property="og:description" content="Счёт за проживание в «Славянской»: сравнение 1 и 2 гостей и расчёт суммы на срок от одной до тридцати ночей.">
+  
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231A2B42'/%3E%3Ccircle cx='25' cy='7' r='3' fill='%23C85A32'/%3E%3Ctext x='15' y='23' font-family='Georgia,serif' text-anchor='middle' fill='%23FFFFFF' font-size='21'%3EС%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap">
+  <link rel="stylesheet" href="../_shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="../_shared/core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-archetype="slavic-postcard-ledger">
+  <header class="site-header">
+    <div class="frame bar">
+      <a class="brand" href="index.html">Славянская<span class="brand-demo">Демо</span></a>
+      <nav class="site-nav" aria-label="Основное меню">
+        <a href="index.html">Отель</a>
+        <a href="rooms.html">Тарифы</a>
+        <a href="tool.html" aria-current="page">Расчёт</a>
+      </nav>
+      <a class="header-phone" href="tel:+74752710298">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        +7 4752 71-02-98
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="frame page-hero-grid">
+        <div>
+          <span class="sec-eyebrow">Калькулятор проживания · Демо</span>
+          <h1>Счёт за проживание</h1>
+          <p class="sec-lead">Меняйте категорию, число гостей и количество ночей — счёт пересчитается мгновенно за весь срок поездки.</p>
+        </div>
+        <a class="text-link" href="rooms.html">← Вернуться к таблице тарифов</a>
+      </div>
+    </section>
+
+    <section class="sec-block sec-block--alt" data-folio-calc="full">
+      <div class="frame">
+        <div class="calc-layout">
+          <div class="calc-controls" id="choices">
+            <div class="control-group">
+              <label class="control-label" for="room">
+                <span>1. Выберите категорию</span>
+                <small>8 категорий номеров</small>
+              </label>
+              <select id="room" class="room-select">
+                <option id="room1" value="room1" data-single="5300" data-pair="5800">Эконом — 5 300 / 5 800 ₽</option>
+                <option id="room2" value="room2" data-single="5500" data-pair="6100">Одноместный стандарт — 5 500 / 6 100 ₽</option>
+                <option id="room3" value="room3" data-single="5700" data-pair="6700">Стандарт с доп. местом — 5 700 / 6 700 ₽</option>
+                <option id="room4" value="room4" data-single="5800" data-pair="6800">Стандарт с балконом — 5 800 / 6 800 ₽</option>
+                <option id="room5" value="room5" data-single="6200" data-pair="6200">Двухместный стандарт — 6 200 / 6 200 ₽</option>
+                <option id="room6" value="room6" data-single="6600" data-pair="6600">Трёхместный стандарт — 6 600 / 6 600 ₽</option>
+                <option id="room7" value="room7" data-single="6800" data-pair="7900">Стандарт с диваном — 6 800 / 7 900 ₽</option>
+                <option id="room8" value="room8" data-single="8500" data-pair="9500">Полулюкс — 8 500 / 9 500 ₽</option>
+              </select>
+
+              <div class="quick-rooms" role="group" aria-label="Быстрый выбор категории">
+                <button type="button" class="room-chip" data-room-pick="room1" aria-pressed="true">
+                  <span class="room-chip-name">Эконом</span>
+                  <span class="room-chip-rate">5 800 ₽ / ночь</span>
+                </button>
+                <button type="button" class="room-chip" data-room-pick="room2" aria-pressed="false">
+                  <span class="room-chip-name">Одноместный стандарт</span>
+                  <span class="room-chip-rate">6 100 ₽ / ночь</span>
+                </button>
+                <button type="button" class="room-chip" data-room-pick="room4" aria-pressed="false">
+                  <span class="room-chip-name">Стандарт с балконом</span>
+                  <span class="room-chip-rate">6 800 ₽ / ночь</span>
+                </button>
+                <button type="button" class="room-chip" data-room-pick="room5" aria-pressed="false">
+                  <span class="room-chip-name">Двухместный стандарт</span>
+                  <span class="room-chip-rate">6 200 ₽ / ночь</span>
+                </button>
+                <button type="button" class="room-chip" data-room-pick="room7" aria-pressed="false">
+                  <span class="room-chip-name">Стандарт с диваном</span>
+                  <span class="room-chip-rate">7 900 ₽ / ночь</span>
+                </button>
+                <button type="button" class="room-chip" data-room-pick="room8" aria-pressed="false">
+                  <span class="room-chip-name">Полулюкс</span>
+                  <span class="room-chip-rate">9 500 ₽ / ночь</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-group controls-split">
+              <div>
+                <span class="control-label">2. Гостей в номере</span>
+                <div class="seg-group" role="group" aria-label="Число гостей">
+                  <button type="button" class="seg-btn" data-guests-pick="1" aria-pressed="false">
+                    <span>1 гость</span>
+                    <small id="seg-price-1">5 300 ₽/сут</small>
+                  </button>
+                  <button type="button" class="seg-btn" data-guests-pick="2" aria-pressed="true">
+                    <span>2 гостя</span>
+                    <small id="seg-price-2">5 800 ₽/сут</small>
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <span class="control-label">
+                  <span>3. Число ночей</span>
+                  <small>1–30 ночей</small>
+                </span>
+                <div class="stepper">
+                  <button type="button" class="step-btn" data-nights-step="-1" aria-label="Уменьшить число ночей">−</button>
+                  <span class="step-value" id="nights-display" aria-live="polite">2 ночи</span>
+                  <button type="button" class="step-btn" data-nights-step="1" aria-label="Добавить ночь">+</button>
+                </div>
+                <div class="night-presets" role="group" aria-label="Быстрый выбор ночей">
+                  <button type="button" class="preset-btn" data-nights-set="1" aria-pressed="false">1</button>
+                  <button type="button" class="preset-btn" data-nights-set="2" aria-pressed="true">2</button>
+                  <button type="button" class="preset-btn" data-nights-set="3" aria-pressed="false">3</button>
+                  <button type="button" class="preset-btn" data-nights-set="5" aria-pressed="false">5</button>
+                  <button type="button" class="preset-btn" data-nights-set="7" aria-pressed="false">7</button>
+                  <button type="button" class="preset-btn" data-nights-set="14" aria-pressed="false">14</button>
+                </div>
+              </div>
+            </div>
+
+            <noscript>
+              <div class="noscript-box">
+                Для двух взрослых в «Экономе» две ночи с завтраком стоят 11 600 ₽ (для одного — 10 600 ₽). Все восемь тарифов доступны в таблице на странице <a class="text-link" href="rooms.html">Тарифы</a>.
+              </div>
+            </noscript>
+          </div>
+
+          <div class="folio-card" id="receipt" aria-live="polite" aria-atomic="true">
+            <div class="folio-top">
+              <div>
+                <span class="folio-label">Отель «Славянская» · Счёт</span>
+                <h2 class="folio-room" id="category">Эконом</h2>
+              </div>
+              <span class="folio-badge">Демо</span>
+            </div>
+
+            <div class="folio-lines">
+              <div class="folio-row"><span>Гостей</span><strong id="guests">2 гостя</strong></div>
+              <div class="folio-row"><span>Тариф за сутки</span><strong id="rate">5 800 ₽ / сутки</strong></div>
+              <div class="folio-row"><span>Проживание</span><strong id="length">5 800 ₽ × 2 ночи</strong></div>
+              <div class="folio-row"><span>Завтрак «шведский стол»</span><strong>Включён</strong></div>
+              <div class="folio-row"><span>Заезд / выезд</span><strong>14:00 / 12:00</strong></div>
+            </div>
+
+            <div class="folio-total-box">
+              <span class="folio-total-label" id="total-nights-label">Итого за 2 ночи</span>
+              <strong class="folio-total-sum" id="total">11 600 ₽</strong>
+            </div>
+
+            <div class="folio-compare">
+              <div class="folio-compare-title">Сравнение 1 и 2 гостей за выбранный срок</div>
+              <div class="folio-compare-grid">
+                <div class="folio-compare-pill" id="cmp-one-pill">
+                  <span>1 гость</span>
+                  <b id="cmp-one-sum">10 600 ₽</b>
+                </div>
+                <div class="folio-compare-pill is-active" id="cmp-two-pill">
+                  <span>2 гостя</span>
+                  <b id="cmp-two-sum">11 600 ₽</b>
+                </div>
+              </div>
+              <p class="folio-diff-note" id="cmp-diff-note">Разница между 1 и 2 гостями за 2 ночи — 1 000 ₽ (+500 ₽ за ночь).</p>
+            </div>
+
+            <div class="folio-actions">
+              <button type="button" class="cta-btn cta-primary" id="copy-folio">Скопировать расчёт</button>
+              <a class="cta-btn cta-secondary" href="tel:+74752710298">Позвонить на стойку</a>
+            </div>
+
+            <p class="folio-disclaimer">Демо расчёта. Ничего не отправлено. Это не бронь. Парковка (300 ₽) и доплаты за время заезда не учтены.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec-block">
+      <div class="frame">
+        <div class="sec-head-row">
+          <div>
+            <span class="sec-eyebrow">Все 8 категорий за выбранный срок</span>
+            <h2 class="sec-title">Быстрое сравнение по всему отелю</h2>
+            <p class="sec-lead" id="compare-context">2 гостя · 2 ночи · завтрак включён</p>
+          </div>
+        </div>
+
+        <div class="compare-strip-grid" id="compare-grid" aria-label="Сравнение всех категорий за выбранный срок">
+          <a class="compare-tile" href="tool.html?room=room1&guests=2&nights=2#room1"><span class="compare-tile-name">Эконом</span><div><div class="compare-tile-sum">11 600 ₽</div><div class="compare-tile-delta">2 гостя · 2 ночи</div></div></a>
+          <a class="compare-tile" href="tool.html?room=room2&guests=2&nights=2#room2"><span class="compare-tile-name">Одноместный стандарт</span><div><div class="compare-tile-sum">12 200 ₽</div><div class="compare-tile-delta">2 гостя · 2 ночи</div></div></a>
+          <a class="compare-tile" href="tool.html?room=room3&guests=2&nights=2#room3"><span class="compare-tile-name">Стандарт с доп. местом</span><div><div class="compare-tile-sum">13 400 ₽</div><div class="compare-tile-delta">2 гостя · 2 ночи</div></div></a>
+          <a class="compare-tile" href="tool.html?room=room4&guests=2&nights=2#room4"><span class="compare-tile-name">Стандарт с балконом</span><div><div class="compare-tile-sum">13 600 ₽</div><div class="compare-tile-delta">2 гостя · 2 ночи</div></div></a>
+          <a class="compare-tile" href="tool.html?room=room5&guests=2&nights=2#room5"><span class="compare-tile-name">Двухместный стандарт</span><div><div class="compare-tile-sum">12 400 ₽</div><div class="compare-tile-delta">2 гостя · 2 ночи</div></div></a>
+          <a class="compare-tile" href="tool.html?room=room6&guests=2&nights=2#room6"><span class="compare-tile-name">Трёхместный стандарт</span><div><div class="compare-tile-sum">13 200 ₽</div><div class="compare-tile-delta">2 гостя · 2 ночи</div></div></a>
+          <a class="compare-tile" href="tool.html?room=room7&guests=2&nights=2#room7"><span class="compare-tile-name">Стандарт с диваном</span><div><div class="compare-tile-sum">15 800 ₽</div><div class="compare-tile-delta">2 гостя · 2 ночи</div></div></a>
+          <a class="compare-tile" href="tool.html?room=room8&guests=2&nights=2#room8"><span class="compare-tile-name">Полулюкс</span><div><div class="compare-tile-sum">19 000 ₽</div><div class="compare-tile-delta">2 гостя · 2 ночи</div></div></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec-block sec-block--alt">
+      <div class="frame faq-grid">
+        <div>
+          <span class="sec-eyebrow">Как подтвердить поездку</span>
+          <h2 class="sec-title">Как уточнить цену и наличие</h2>
+          <p class="sec-lead">Назовите администратору даты поездки, число гостей и категорию номера. Если нужен ранний заезд (до 14:00) или место на охраняемой парковке (300 ₽), сообщите об этом заранее — стойка регистрации работает круглосуточно.</p>
+        </div>
+        <aside class="reception-card">
+          <h3>Стойка регистрации · 24/7</h3>
+          <div class="reception-phones">
+            <a class="reception-phone-link" href="tel:+74752710298">
+              <span>+7 4752 71-02-98</span>
+              <small>Основной</small>
+            </a>
+            <a class="reception-phone-link" href="tel:+74752714220">
+              <span>+7 4752 71-42-20</span>
+              <small>Стойка 24/7</small>
+            </a>
+          </div>
+          <p>Тамбов, ул. Кавалерийская, 18а</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="frame">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand">Славянская</div>
+          <p>Тамбов, ул. Кавалерийская, 18а</p>
+          <a href="tel:+74752710298">+7 4752 71-02-98</a>
+        </div>
+        <div class="footer-col">
+          <p>Стойка регистрации · круглосуточно</p>
+          <a href="tel:+74752714220">+7 4752 71-42-20</a>
+        </div>
+        <div class="footer-col">
+          <p>Демонстрационная версия сайта. Ничего не отправляется.</p>
+          <a href="https://slavianskaia.ru/price/" rel="noopener noreferrer">Официальный прайс-лист ↗</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Демо · Тарифы и условия приведены по открытому прайсу отеля</span>
+        <span>Заезд 14:00 · Выезд 12:00 · Завтрак включён</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

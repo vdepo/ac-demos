@@ -1,715 +1,391 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Автосервис «Навигатор» — Мичуринск | Демо выбора услуги</title>
-  <meta name="description" content="Автосервис «Навигатор» в Мичуринске: плановое ТО, компьютерная диагностика, ремонт ходовой и тормозов, шиномонтаж. Демо без бронирования." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://vdepo.github.io/ac-demos/navigator-mich/" />
-  <meta property="og:title" content="Автосервис «Навигатор» — Мичуринск | Демо выбора услуги" />
-  <meta property="og:description" content="Автосервис «Навигатор» в Мичуринске: плановое ТО, компьютерная диагностика, ремонт ходовой и тормозов, шиномонтаж. Демо без бронирования." />
-  <meta property="og:image" content="https://vdepo.github.io/ac-demos/navigator-mich/assets/hero.jpg" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F172A'/%3E%3Cpath d='M23 9L14.5 23L13 16.5L6.5 15L23 9Z' fill='%2338BDF8' stroke='%2338BDF8' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Шиномонтаж в Мичуринске | Навигатор · Демо</title>
+  
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="Техническая памятка перед визитом в шиномонтаж «Навигатор» в Мичуринске. Интерактивный разбор маркировки боковины шины и вопросы мастеру. Демо.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Шиномонтаж в Мичуринске | Навигатор">
+  <meta property="og:description" content="Техническая памятка перед визитом в шиномонтаж «Навигатор» в Мичуринске. Разбор маркировки шины и подготовка к разговору с мастером. Демо.">
+  <meta property="og:image" content="https://vdepo.github.io/ac-demos/navigator-mich/assets/cover.svg">
+  <link rel="icon" href="assets/cover.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../_shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="../_shared/core.js"></script>
+  <script defer src="app.js"></script>
 </head>
-<body>
-  <!-- Header -->
-  <header class="site-header" id="top-header">
-    <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="Автосервис Навигатор — на главную">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8" />
-            <path d="M12 4.5L15.8 14L12 11.8L8.2 14L12 4.5Z" fill="#EA580C" />
-            <circle cx="12" cy="17.2" r="1.4" fill="currentColor" />
+<body data-archetype="navigator-sidewall">
+  <a class="skip-local" href="#content">К содержанию</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="ident" href="index.html">
+        <span class="ident-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9"/>
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 3v6M12 15v6M3 12h6M15 12h6"/>
           </svg>
         </span>
-        <span class="brand-text">
-          <span class="brand-name">НАВИГАТОР</span>
-          <span class="brand-sub">АВТОСЕРВИС · МИЧУРИНСК</span>
-        </span>
+        <span class="ident-title">НАВИГАТОР</span>
+        <span class="demo-pill">Демо</span>
       </a>
-
-      <nav class="desktop-nav" aria-label="Основная навигация">
-        <a href="#services" class="nav-link">Услуги и цены</a>
-        <a href="#diagnostics" class="nav-link">Диагностика</a>
-        <a href="#process" class="nav-link">Как работаем</a>
-        <a href="#reviews" class="nav-link">Отзывы</a>
-        <a href="#location" class="nav-link">Контакты</a>
+      <nav class="site-nav" aria-label="Разделы">
+        <a href="index.html" aria-current="page">Главная</a>
+        <a href="size.html">Маркировка</a>
+        <a href="tool.html">Перед визитом</a>
       </nav>
-
-      <div class="header-actions">
-        <a href="tel:+79158838985" class="header-phone">+7 915 883-89-85</a>
-        <a href="#booking-widget" class="btn btn-primary btn-sm header-cta">Демо визита</a>
-        <button
-          type="button"
-          class="mobile-menu-btn"
-          id="mobile-menu-toggle"
-          aria-label="Открыть меню"
-          aria-expanded="false"
-          aria-controls="mobile-drawer"
-        >
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Navigation Drawer -->
-    <div class="mobile-drawer" id="mobile-drawer" hidden>
-      <div class="container mobile-drawer-inner">
-        <nav class="mobile-nav" aria-label="Мобильное меню">
-          <a href="#services" class="mobile-nav-link">Услуги и цены</a>
-          <a href="#diagnostics" class="mobile-nav-link">Диагностика</a>
-          <a href="#process" class="mobile-nav-link">Без навязанных допработ</a>
-          <a href="#reviews" class="mobile-nav-link">Отзывы водителей</a>
-          <a href="#location" class="mobile-nav-link">Адрес и маршрут</a>
-          <a href="#faq" class="mobile-nav-link">Частые вопросы</a>
-        </nav>
-        <div class="mobile-drawer-contacts">
-          <a href="tel:+79158838985" class="btn btn-dark btn-full">Позвонить: +7 915 883-89-85</a>
-          <div class="mobile-messengers">
-            <a href="https://t.me/navigator_mich" target="_blank" rel="noopener noreferrer" class="messenger-pill">Telegram</a>
-            <a href="https://wa.me/79092313125" target="_blank" rel="noopener noreferrer" class="messenger-pill">WhatsApp</a>
-            <a href="https://vk.ru/68navigator" target="_blank" rel="noopener noreferrer" class="messenger-pill">ВКонтакте</a>
-          </div>
-        </div>
-      </div>
+      <a href="tel:+79158838985" class="header-phone">+7 915 883-89-85</a>
     </div>
   </header>
 
-  <main id="top">
-    <!-- Driver-First Dark Graphite Hero -->
-    <section class="hero-section">
-      <div class="hero-bg-glow" aria-hidden="true"></div>
-      <div class="container hero-layout">
-        <div class="hero-content">
-          <div class="hero-badge-row">
-            <span class="live-pill">
-              <span class="live-dot" aria-hidden="true"></span>
-              г. Мичуринск · Демо
-            </span>
-            <span class="hero-meta-tag">На ходу · Без ожидания на линии</span>
+  <main id="content">
+    <section class="hero-manual">
+      <div class="wrap">
+        <div class="hero-top">
+          <div class="hero-copy">
+            <span class="spec-tag">MANUAL № 14 // МИЧУРИНСК</span>
+            <h1 class="page-title">Шиномонтаж <span>в Мичуринске</span></h1>
+            <p class="lead-copy">Соберите параметры колёс и расшифруйте цифры на боковине шины до звонка мастеру — без догадок и лишних перезвонов.</p>
           </div>
-
-          <h1 class="hero-title">
-            Честный автосервис в Мичуринске —
-            <span class="text-orange">выбор услуги и времени</span>
-          </h1>
-
-          <p class="hero-subtitle">
-            Плановое ТО, диагностика, ремонт ходовой и тормозов, шиномонтаж. В демо можно сравнить услуги и выбрать условное время без бронирования.
-          </p>
-
-          <!-- Trust Badges -->
-          <ul class="trust-badges" aria-label="Преимущества сервиса">
-            <li class="trust-badge">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                <path d="m9 12 2 2 4-4" />
-              </svg>
-              <span>Гарантия на работы</span>
-            </li>
-            <li class="trust-badge">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                <circle cx="12" cy="12" r="10" />
-                <path d="m9 12 2 2 4-4" />
-              </svg>
-              <span>Честная диагностика</span>
-            </li>
-            <li class="trust-badge">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="18" rx="2" />
-                <path d="M16 2v4M8 2v4M3 10h18" />
-              </svg>
-              <span>Демо без записи</span>
-            </li>
-          </ul>
-
-          <!-- Interactive Quick Service Selector / Calculator -->
-          <div class="hero-calculator" aria-label="Быстрый калькулятор услуги">
-            <div class="calc-header">
-              <span class="calc-kicker">Быстрый расчёт и выбор поста</span>
-              <span class="calc-note">0 ₽ предоплата</span>
+          <dl class="hero-meta-box">
+            <div class="meta-cell">
+              <dt>Адрес бокса</dt>
+              <dd>ул. Лаврова, 161</dd>
             </div>
-
-            <div class="calc-tabs" role="radiogroup" aria-label="Категория услуги">
-              <button type="button" class="calc-tab active" data-calc-service="Плановое ТО">Плановое ТО</button>
-              <button type="button" class="calc-tab" data-calc-service="Компьютерная диагностика">Диагностика</button>
-              <button type="button" class="calc-tab" data-calc-service="Ремонт ходовой и тормозов">Ходовая и тормоза</button>
-              <button type="button" class="calc-tab" data-calc-service="Шиномонтаж">Шиномонтаж</button>
+            <div class="meta-cell">
+              <dt>Основной номер</dt>
+              <dd><a class="mono" href="tel:+79158838985">+7 915 883-89-85</a></dd>
             </div>
-
-            <div class="calc-result-bar">
-              <div class="calc-metrics">
-                <div class="calc-metric">
-                  <span class="calc-metric-label">Ориентир по цене</span>
-                  <strong class="calc-metric-value" id="calc-price">от 1 500 ₽</strong>
-                </div>
-                <div class="calc-metric">
-                  <span class="calc-metric-label">Время в боксе</span>
-                  <strong class="calc-metric-value" id="calc-duration">45–60 мин</strong>
-                </div>
-              </div>
-              <div class="calc-actions">
-                <button type="button" class="btn btn-primary" id="calc-book-btn">
-                  <span>Выбрать время · демо</span>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
-                </button>
-                <button type="button" class="btn btn-ghost-light" data-open-modal="callback">
-                  Вопрос мастеру · демо
-                </button>
-              </div>
+            <div class="meta-cell">
+              <dt>Telegram</dt>
+              <dd><a href="https://t.me/navigator_mich">@navigator_mich ↗</a></dd>
             </div>
-            <p class="calc-summary-line" id="calc-includes">
-              Замена масла, масляного и воздушного фильтров + осмотр ходовой и уровней жидкостей.
-            </p>
-          </div>
-
-          <div class="hero-channels">
-            <span class="channels-label">Удобнее написать?</span>
-            <a href="https://t.me/navigator_mich" target="_blank" rel="noopener noreferrer" class="hero-channel-link">Telegram</a>
-            <a href="https://wa.me/79092313125" target="_blank" rel="noopener noreferrer" class="hero-channel-link">WhatsApp</a>
-            <a href="https://vk.ru/68navigator" target="_blank" rel="noopener noreferrer" class="hero-channel-link">ВКонтакте</a>
-          </div>
+            <div class="meta-cell">
+              <dt>Часы работы</dt>
+              <dd>Уточняйте перед поездкой</dd>
+            </div>
+          </dl>
         </div>
 
-        <div class="hero-visual">
-          <div class="hero-photo-card">
-            <picture>
-              <!-- 16:9 в портретной рамке 4:4.4: object-fit: cover растягивает фото почти до двух ширин. -->
-              <source type="image/webp" media="(max-width: 1024px)"
-                      srcset="assets/hero-896.webp 896w, assets/hero-1344.webp 1344w"
-                      sizes="200vw" />
-              <img
-                src="assets/hero.jpg"
-                alt="Чистый ремонтный бокс автосервиса Навигатор в Мичуринске"
-                class="hero-photo"
-                width="1344" height="756"
-                fetchpriority="high"
-                loading="eager"
-                decoding="async"
-              />
-            </picture>
-            <div class="hero-photo-overlay">
-              <div class="overlay-stat">
-                <span class="overlay-label">Свободные окна</span>
-                <strong class="overlay-val">Сегодня · 10:30, 13:00, 15:30</strong>
+        <div class="manual-panel">
+          <div class="service-bar" aria-label="Быстрый подбор параметров визита" hidden>
+            <div class="control-field">
+              <label for="task">01 · Задача</label>
+              <select id="task">
+                <option value="change">Поменять шины</option>
+                <option value="choose">Подобрать комплект</option>
+                <option value="inspect">Осмотр шины</option>
+              </select>
+            </div>
+            <div class="control-field">
+              <label for="rim">02 · Диаметр</label>
+              <select id="rim">
+                <option value="">Не знаю</option>
+                <option value="R13">R13</option>
+                <option value="R14">R14</option>
+                <option value="R15">R15</option>
+                <option value="R16">R16</option>
+                <option value="R17">R17</option>
+                <option value="R18">R18</option>
+                <option value="R19">R19</option>
+                <option value="R20">R20</option>
+                <option value="R21">R21</option>
+                <option value="R22">R22</option>
+              </select>
+            </div>
+            <div class="control-field">
+              <label for="qty">03 · Колёса</label>
+              <select id="qty">
+                <option value="0">4 колеса</option>
+                <option value="1">1 колесо</option>
+                <option value="2">2 колеса</option>
+                <option value="3">3 колеса</option>
+              </select>
+            </div>
+            <a class="btn-accent to-master" href="tool.html#change">Открыть памятку <span aria-hidden="true">→</span></a>
+          </div>
+          <noscript>
+            <div class="noscript-box">
+              JavaScript отключён — перейдите напрямую к <a class="link-chalk" href="tool.html#change">памятке с вопросами мастеру</a> или к <a class="link-chalk" href="size.html">расшифровке маркировки</a>.
+            </div>
+          </noscript>
+          <div class="service-bar-note">
+            <span>Параметры сохраняются при переходе в расшифровку маркировки и обратно. Ничего не отправляется.</span>
+            <a class="decode" href="size.html">Не знаю диаметр — разобрать боковину →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sidewall-section" aria-labelledby="sidewall-heading">
+      <div class="wrap">
+        <div class="manual-panel" data-sidewall-widget>
+          <div class="sidewall-grid">
+            <div class="diagram-frame">
+              <div class="diagram-header">
+                <span>FIG. 01 // ИНТЕРАКТИВНАЯ БОКОВИНА</span>
+                <span class="diagram-code-live" data-live-code>205/55 R16 91V</span>
               </div>
-              <span class="overlay-pill">Демо</span>
+              <svg class="tire-svg" viewBox="0 0 600 440" role="img" aria-label="Схема боковины шины с интерактивной расшифровкой 205/55 R16 91V">
+                <defs>
+                  <linearGradient id="homeTire" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#2c333c"/>
+                    <stop offset="60%" stop-color="#171b20"/>
+                    <stop offset="100%" stop-color="#0c0e11"/>
+                  </linearGradient>
+                  <linearGradient id="homeRim" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#dcd8cc"/>
+                    <stop offset="50%" stop-color="#7c828a"/>
+                    <stop offset="100%" stop-color="#3c424a"/>
+                  </linearGradient>
+                </defs>
+                <!-- Технические оси -->
+                <g stroke="#e8e4d9" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="4 5">
+                  <line x1="250" y1="20" x2="250" y2="420"/>
+                  <line x1="40" y1="230" x2="460" y2="230"/>
+                </g>
+
+                <!-- Колесо (вид сбоку) -->
+                <g transform="translate(250 230)">
+                  <circle r="176" fill="url(#homeTire)" stroke="#4c5560" stroke-width="2"/>
+                  <circle r="170" fill="none" stroke="#090b0d" stroke-width="9" stroke-dasharray="10 6"/>
+                  <circle r="158" fill="none" stroke="#e8e4d9" stroke-opacity="0.2" stroke-width="1"/>
+                  <circle r="118" fill="#121519" stroke="url(#homeRim)" stroke-width="9"/>
+                  <circle r="102" fill="none" stroke="#e8e4d9" stroke-opacity="0.22" stroke-width="1"/>
+                  <g fill="url(#homeRim)" stroke="#14171a" stroke-width="2">
+                    <path d="M-18 -18L-36 -102L-16 -107L0 -42L16 -107L36 -102L18 -18Z" transform="rotate(0)"/>
+                    <path d="M-18 -18L-36 -102L-16 -107L0 -42L16 -107L36 -102L18 -18Z" transform="rotate(72)"/>
+                    <path d="M-18 -18L-36 -102L-16 -107L0 -42L16 -107L36 -102L18 -18Z" transform="rotate(144)"/>
+                    <path d="M-18 -18L-36 -102L-16 -107L0 -42L16 -107L36 -102L18 -18Z" transform="rotate(216)"/>
+                    <path d="M-18 -18L-36 -102L-16 -107L0 -42L16 -107L36 -102L18 -18Z" transform="rotate(288)"/>
+                  </g>
+                  <circle r="36" fill="#232830" stroke="#e8e4d9" stroke-opacity="0.35" stroke-width="1.5"/>
+                  <circle r="17" fill="#14171a" stroke="#ff6b2b" stroke-width="2"/>
+                  <path d="M-5 5L0 -8L6 5L0 1Z" fill="#ff6b2b"/>
+                  <!-- Вентиль -->
+                  <rect x="-4" y="96" width="8" height="14" rx="2" fill="#e8e4d9" opacity="0.7"/>
+                </g>
+
+                <!-- Выноска: Высота профиля (55) -->
+                <g class="svg-callout" data-callout="profile">
+                  <line x1="250" y1="54" x2="250" y2="112" stroke="#ff6b2b" stroke-width="2.5"/>
+                  <line x1="240" y1="54" x2="260" y2="54" stroke="#ff6b2b" stroke-width="2"/>
+                  <line x1="240" y1="112" x2="260" y2="112" stroke="#ff6b2b" stroke-width="2"/>
+                  <line x1="250" y1="82" x2="430" y2="82" stroke="#ff6b2b" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <text x="438" y="86" fill="#ff6b2b" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">H ≈ 113 мм</text>
+                </g>
+
+                <!-- Выноска: Посадочный диаметр (R16) -->
+                <g class="svg-callout is-active" data-callout="rim">
+                  <line x1="132" y1="230" x2="368" y2="230" stroke="#ff6b2b" stroke-width="2.5"/>
+                  <circle cx="132" cy="230" r="4" fill="#ff6b2b"/>
+                  <circle cx="368" cy="230" r="4" fill="#ff6b2b"/>
+                  <rect x="206" y="216" width="88" height="26" rx="3" fill="#14171a" stroke="#ff6b2b" stroke-width="1.5"/>
+                  <text x="250" y="234" text-anchor="middle" fill="#ff6b2b" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" data-svg-rim-label>Ø 16"</text>
+                </g>
+
+                <!-- Выноска: Ширина протектора (205) — мини-разрез справа -->
+                <g class="svg-callout" data-callout="width">
+                  <rect x="478" y="138" width="90" height="176" rx="14" fill="#1b1f24" stroke="#ff6b2b" stroke-width="2"/>
+                  <path d="M498 140v172M523 140v172M548 140v172" stroke="#e8e4d9" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="10 8"/>
+                  <line x1="478" y1="122" x2="568" y2="122" stroke="#ff6b2b" stroke-width="2"/>
+                  <line x1="478" y1="115" x2="478" y2="129" stroke="#ff6b2b" stroke-width="2"/>
+                  <line x1="568" y1="115" x2="568" y2="129" stroke="#ff6b2b" stroke-width="2"/>
+                  <text x="523" y="108" text-anchor="middle" fill="#ff6b2b" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">205 мм</text>
+                </g>
+
+                <!-- Выноска: Радиальный корд (R) -->
+                <g class="svg-callout" data-callout="radial">
+                  <g transform="translate(250 230)" stroke="#ff6b2b" stroke-width="1.5" stroke-opacity="0.9">
+                    <line x1="0" y1="-122" x2="0" y2="-165"/>
+                    <line x1="42" y1="-114" x2="56" y2="-155"/>
+                    <line x1="-42" y1="-114" x2="-56" y2="-155"/>
+                    <line x1="78" y1="-93" x2="106" y2="-126"/>
+                    <line x1="-78" y1="-93" x2="-106" y2="-126"/>
+                  </g>
+                  <text x="438" y="176" fill="#ff6b2b" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">RADIAL CORD</text>
+                </g>
+
+                <!-- Выноска: Индекс нагрузки/скорости (91V) -->
+                <g class="svg-callout" data-callout="index">
+                  <path d="M352 340 L430 374 H572" fill="none" stroke="#ff6b2b" stroke-width="2"/>
+                  <circle cx="352" cy="340" r="5" fill="#ff6b2b"/>
+                  <text x="436" y="366" fill="#ff6b2b" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">615 кг · 240 км/ч</text>
+                </g>
+
+                <!-- Кликабельная строка маркировки в верхней части схемы -->
+                <g transform="translate(26 16)">
+                  <g class="svg-zone" data-token="width" role="button" tabindex="0" aria-label="205 — ширина шины в миллиметрах">
+                    <rect class="svg-token-pill" x="0" y="0" width="66" height="34" rx="4"/>
+                    <text class="svg-token-text" x="33" y="23" text-anchor="middle" font-size="17">205</text>
+                  </g>
+                  <text x="74" y="23" fill="#e8e4d9" fill-opacity="0.45" font-family="JetBrains Mono, monospace" font-size="18">/</text>
+                  <g class="svg-zone" data-token="profile" role="button" tabindex="0" aria-label="55 — высота профиля в процентах">
+                    <rect class="svg-token-pill" x="88" y="0" width="52" height="34" rx="4"/>
+                    <text class="svg-token-text" x="114" y="23" text-anchor="middle" font-size="17">55</text>
+                  </g>
+                  <g class="svg-zone" data-token="radial" role="button" tabindex="0" aria-label="R — радиальная конструкция">
+                    <rect class="svg-token-pill" x="150" y="0" width="38" height="34" rx="4"/>
+                    <text class="svg-token-text" x="169" y="23" text-anchor="middle" font-size="17">R</text>
+                  </g>
+                  <g class="svg-zone is-active" data-token="rim" role="button" tabindex="0" aria-label="16 — посадочный диаметр обода в дюймах">
+                    <rect class="svg-token-pill" x="196" y="0" width="52" height="34" rx="4"/>
+                    <text class="svg-token-text" x="222" y="23" text-anchor="middle" font-size="17" data-svg-rim-num>16</text>
+                  </g>
+                  <g class="svg-zone" data-token="index" role="button" tabindex="0" aria-label="91V — индекс нагрузки и скорости">
+                    <rect class="svg-token-pill" x="258" y="0" width="64" height="34" rx="4"/>
+                    <text class="svg-token-text" x="290" y="23" text-anchor="middle" font-size="17">91V</text>
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <div class="decoder-panel">
+              <div>
+                <span class="spec-tag">РАСШИФРОВКА БОКОВИНЫ</span>
+                <h2 id="sidewall-heading" class="section-title" style="margin-top:8px;">Нажмите на часть маркировки</h2>
+                <p class="lead-copy" style="margin-top:8px;font-size:15px;">На внешней боковине шины напечатан типоразмер. Для первичного разговора с мастером достаточно диаметра обода (например, <span class="mono" data-live-rim-text>R16</span>), а для подбора новой резины — всей строки целиком.</p>
+              </div>
+
+              <div class="token-buttons" role="group" aria-label="Части маркировки шины">
+                <button type="button" class="token-btn" data-token="width" aria-pressed="false">
+                  <strong>205</strong>
+                  <span>ширина</span>
+                </button>
+                <button type="button" class="token-btn" data-token="profile" aria-pressed="false">
+                  <strong>55</strong>
+                  <span>профиль</span>
+                </button>
+                <button type="button" class="token-btn" data-token="radial" aria-pressed="false">
+                  <strong>R</strong>
+                  <span>корд</span>
+                </button>
+                <button type="button" class="token-btn" data-token="rim" aria-pressed="true">
+                  <strong data-btn-rim-num>16</strong>
+                  <span>диаметр</span>
+                </button>
+                <button type="button" class="token-btn" data-token="index" aria-pressed="false">
+                  <strong>91V</strong>
+                  <span>индекс</span>
+                </button>
+              </div>
+
+              <div class="decoder-readout" aria-live="polite">
+                <div class="decoder-readout-head">
+                  <span class="decoder-readout-val" data-readout-val>R16</span>
+                  <span class="decoder-readout-unit" data-readout-unit>посадочный диаметр</span>
+                </div>
+                <h3 data-readout-title>Диаметр диска в дюймах</h3>
+                <p data-readout-desc>Число после буквы R — это внутренний диаметр шины и диаметр колёсного диска. Именно по нему в шиномонтаже обычно ориентируют по работам.</p>
+                <div class="decoder-formula" data-readout-formula>16″ × 25,4 мм ≈ 406 мм посадочный обод</div>
+              </div>
+
+              <div class="decoder-actions">
+                <a class="btn-chalk decode-full" href="size.html">Полный разбор маркировки →</a>
+                <a class="btn-accent" href="tool.html?rim=R16#change" data-try-r16>Подготовить памятку для R16 →</a>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Services Bento Grid -->
-    <section id="services" class="section section-light" aria-labelledby="services-heading">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="section-eyebrow">Услуги и прозрачные цены</span>
-            <h2 class="section-title" id="services-heading">Всё нужное для вашего авто в одном месте</h2>
-          </div>
-          <p class="section-subtitle">
-            Выберите услугу, чтобы посмотреть пример визита. Время условное, запись не создаётся.
-          </p>
-        </div>
-
-        <div class="bento-grid">
-          <article class="bento-card bento-card--featured">
-            <div class="bento-top">
-              <span class="bento-badge">01 · Регламент</span>
-              <span class="price-tag">от 1 500 ₽</span>
-            </div>
-            <h3 class="bento-title">Плановое ТО и замена жидкостей</h3>
-            <p class="bento-desc">
-              Замена моторного масла, фильтров (масляный, воздушный, салонный), свечей зажигания, ремней и технических жидкостей строго по регламенту пробега.
-            </p>
-            <ul class="bento-list">
-              <li>Проверка уровней и состояния тормозной/охлаждающей жидкости</li>
-              <li>Осмотр ремней, роликов и течей при каждом визите</li>
-              <li>Время в боксе: 45–60 минут</li>
-            </ul>
-            <button type="button" class="btn btn-slate btn-sm bento-cta" data-book-service="Плановое ТО">
-              Выбрать ТО · демо
-            </button>
+    <section class="steps-section" aria-labelledby="steps-heading">
+      <div class="wrap">
+        <span class="spec-tag">ПОРЯДОК ПОДГОТОВКИ</span>
+        <h2 id="steps-heading" class="section-title" style="margin-top:8px;">Три шага до звонка в шиномонтаж</h2>
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">STEP 01</span>
+            <h3>Сфотографируйте боковину</h3>
+            <p>Если нет желания переписывать цифры вручную, сделайте одно чёткое фото маркировки при хорошем свете — мастер прочитает размер и индекс нагрузки сам.</p>
           </article>
-
-          <article class="bento-card">
-            <div class="bento-top">
-              <span class="bento-badge">02 · Точность</span>
-              <span class="price-tag">от 1 000 ₽</span>
-            </div>
-            <h3 class="bento-title">Компьютерная диагностика</h3>
-            <p class="bento-desc">
-              Сканирование ЭБУ, чтение и расшифровка ошибок Check Engine, ABS, SRS, проверка датчиков и автоэлектрики с понятным отчётом.
-            </p>
-            <div class="bento-meta">Время: 30–40 мин · Лист осмотра на руки</div>
-            <button type="button" class="btn btn-outline-dark btn-sm bento-cta" data-book-service="Компьютерная диагностика">
-              Диагностика · демо
-            </button>
+          <article class="step-card">
+            <span class="step-num">STEP 02</span>
+            <h3>Определите объём задачи</h3>
+            <p>Сезонная переобувка комплекта, замена пары колёс на одной оси или осмотр прокола/грыжи требуют разного времени и уточнений по стоимости.</p>
           </article>
-
-          <article class="bento-card">
-            <div class="bento-top">
-              <span class="bento-badge">03 · Безопасность</span>
-              <span class="price-tag">от 1 200 ₽</span>
-            </div>
-            <h3 class="bento-title">Ходовая и тормозная система</h3>
-            <p class="bento-desc">
-              Поиск и устранение стуков подвески, замена тормозных колодок и дисков, амортизаторов, шаровых опор, ступичных подшипников и рулевых тяг.
-            </p>
-            <div class="bento-meta">Время: 60–90 мин · Проверка на подъёмнике</div>
-            <button type="button" class="btn btn-outline-dark btn-sm bento-cta" data-book-service="Ремонт ходовой и тормозов">
-              Ходовая · демо
-            </button>
-          </article>
-
-          <article class="bento-card bento-card--wide">
-            <div class="bento-wide-content">
-              <div>
-                <div class="bento-top">
-                  <span class="bento-badge">04 · Без очереди</span>
-                  <span class="price-tag">от 1 600 ₽</span>
-                </div>
-                <h3 class="bento-title">Шиномонтаж и балансировка колёс</h3>
-                <p class="bento-desc">
-                  Сезонная переобувка, точная балансировка, проверка геометрии дисков, герметизация бортов и аккуратный ремонт проколов по записи ко времени.
-                </p>
-              </div>
-              <div class="bento-wide-actions">
-                <div class="bento-meta">Время: 30–45 мин · Строго по времени</div>
-                <button type="button" class="btn btn-outline-dark btn-sm" data-book-service="Шиномонтаж">
-                  Шиномонтаж · демо
-                </button>
-              </div>
-            </div>
+          <article class="step-card">
+            <span class="step-num">STEP 03</span>
+            <h3>Сверьте вопросы в памятке</h3>
+            <p>На странице «Перед визитом» формируется короткий список вопросов под ваш случай: балансировка, вентили, согласование цены после осмотра.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Diagnostics Spotlight -->
-    <section id="diagnostics" class="section section-white" aria-labelledby="diagnostics-heading">
-      <div class="container spotlight-layout">
-        <div class="spotlight-media">
-          <img
-            src="assets/diagnostics.jpg"
-            alt="Компьютерная диагностика автомобиля в автосервисе Навигатор"
-            class="spotlight-img"
-            loading="lazy"
-            decoding="async"
-          />
-          <div class="spotlight-float-card">
-            <span class="float-label">Диагностика ЭБУ</span>
-            <strong class="float-value">от 1 000 ₽</strong>
-            <span class="float-sub">С расшифровкой причин, а не просто сбросом ошибок</span>
-          </div>
-        </div>
-
-        <div class="spotlight-content">
-          <span class="section-eyebrow">Фокус на точности</span>
-          <h2 class="section-title" id="diagnostics-heading">
-            Сначала точная причина, потом ремонт — не меняем детали наугад
-          </h2>
-          <p class="spotlight-text">
-            Если загорелся Check Engine, появился посторонний стук или вы готовите машину к дальней поездке — мы проводим инструментальную проверку и показываем реальное состояние узлов.
-          </p>
-
-          <div class="spotlight-points">
-            <div class="spotlight-point">
-              <span class="point-num">01</span>
-              <div>
-                <strong>Не просто «считываем коды»</strong>
-                <p>Проверяем параметры работы датчиков в реальном времени, цепи питания и утечки.</p>
-              </div>
-            </div>
-            <div class="spotlight-point">
-              <span class="point-num">02</span>
-              <div>
-                <strong>Показываем результат до ремонта</strong>
-                <p>Вы видите, что требует замены срочно, а что спокойно проездит ещё 10–15 тыс. км.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="spotlight-cta-row">
-            <button type="button" class="btn btn-primary" data-book-service="Компьютерная диагностика">
-              Диагностика · демо
-            </button>
-            <button type="button" class="btn btn-outline-dark" data-open-modal="callback">
-              Пример вопроса
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Service preview -->
-    <section id="booking-widget" class="section section-light" aria-labelledby="booking-heading">
-      <div class="container booking-layout">
-        <div class="booking-info">
-          <span class="section-eyebrow">Демо · без записи</span>
-          <h2 class="section-title" id="booking-heading">Пример визита в сервис</h2>
-          <p class="booking-desc">Выберите услугу и сравните варианты времени. Это не расписание мастеров. Сервис не получит ваши данные.</p>
-        </div>
-
-        <aside class="booking-card" aria-label="Демо выбора времени">
-          <div class="booking-card-head">
+    <section class="route-section" aria-labelledby="route-heading">
+      <div class="wrap">
+        <div class="route-grid">
+          <div class="manual-panel route-card">
             <div>
-              <span class="booking-card-kicker">Пример визита</span>
-              <h3 class="booking-card-title">Выберите услугу и время</h3>
+              <span class="spec-tag">КООРДИНАТЫ И СВЯЗЬ</span>
+              <h2 id="route-heading" class="section-title" style="margin-top:8px;">Улица Лаврова, 161 · Мичуринск</h2>
+              <p class="lead-copy" style="margin-top:8px;font-size:15px;">Перед поездкой позвоните или напишите в Telegram, чтобы уточнить актуальные часы работы и свободное время на посту.</p>
             </div>
-            <span class="yclients-pill">Демо</span>
-          </div>
-
-          <div id="quick-booking-form" class="booking-form">
-            <p>Демо: время условное, бронирования и отправки нет.</p>
-            <noscript>Для выбора нужен JavaScript.</noscript>
-            <div class="form-group">
-              <span class="group-label">1. Услуга</span>
-              <div class="option-grid" role="radiogroup" aria-label="Услуга">
-                <button type="button" class="option-btn active" data-service="Плановое ТО">
-                  <span class="opt-name">Плановое ТО</span>
-                  <span class="opt-price">от 1 500 ₽ · 45–60 мин</span>
-                </button>
-                <button type="button" class="option-btn" data-service="Компьютерная диагностика">
-                  <span class="opt-name">Комп. диагностика</span>
-                  <span class="opt-price">от 1 000 ₽ · 30–40 мин</span>
-                </button>
-                <button type="button" class="option-btn" data-service="Ремонт ходовой и тормозов">
-                  <span class="opt-name">Ходовая и тормоза</span>
-                  <span class="opt-price">от 1 200 ₽ · 60–90 мин</span>
-                </button>
-                <button type="button" class="option-btn" data-service="Шиномонтаж">
-                  <span class="opt-name">Шиномонтаж</span>
-                  <span class="opt-price">от 1 600 ₽ · 30–45 мин</span>
-                </button>
+            <div class="route-list">
+              <div class="route-item">
+                <span>Телефон 1</span>
+                <a class="mono" href="tel:+79158838985">+7 915 883-89-85</a>
+              </div>
+              <div class="route-item">
+                <span>Телефон 2</span>
+                <a class="mono" href="tel:+79092313125">+7 909 231-31-25</a>
+              </div>
+              <div class="route-item">
+                <span>Канал / связь</span>
+                <a href="https://t.me/navigator_mich">t.me/navigator_mich ↗</a>
+              </div>
+              <div class="route-item">
+                <span>Карта проезда</span>
+                <a href="https://yandex.ru/maps/?text=Мичуринск%2C%20улица%20Лаврова%2C%20161">Яндекс.Карты ↗</a>
               </div>
             </div>
-
-            <div class="form-group">
-              <div class="group-head">
-                <span class="group-label">2. День и время визита</span>
-                <div class="day-toggle" role="radiogroup" aria-label="День в примере">
-                  <button type="button" class="day-btn active" data-day="Сегодня">Сегодня</button>
-                  <button type="button" class="day-btn" data-day="Завтра">Завтра</button>
-                </div>
-              </div>
-              <div class="time-slots" role="radiogroup" aria-label="Пример времени">
-                <button type="button" class="slot-btn" data-time="10:30">10:30</button>
-                <button type="button" class="slot-btn active" data-time="13:00">13:00</button>
-                <button type="button" class="slot-btn" data-time="15:30">15:30</button>
-                <button type="button" class="slot-btn" data-time="18:00">18:00</button>
-              </div>
-            </div>
-
-            <div class="slot-preview">
-              <div class="slot-preview-row">
-                <span>Выбрано:</span>
-                <strong id="preview-service">Плановое ТО</strong>
-              </div>
-              <div class="slot-preview-row">
-                <span>Пример времени:</span>
-                <strong id="preview-datetime">Сегодня, 13:00</strong>
-              </div>
-            </div>
-
-            <button type="button" data-demo-result class="btn btn-primary btn-full">Показать пример визита</button>
-          </div>
-
-          <div id="booking-success" class="inline-success" role="status" hidden>
-            <span class="section-eyebrow">Демо · пример визита</span>
-            <h3 class="success-title">Ничего не отправлено</h3>
-            <p class="success-desc">Время не забронировано.</p>
-
-            <dl class="summary-list">
-              <div class="summary-row">
-                <dt>Услуга</dt>
-                <dd id="summary-service">—</dd>
-              </div>
-              <div class="summary-row">
-                <dt>Время</dt>
-                <dd id="summary-datetime">—</dd>
-              </div>
-            </dl>
-
-            <button type="button" id="reset-widget-btn" class="btn btn-outline-dark btn-full">
-              Изменить выбор
-            </button>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- Trust & Process Block -->
-    <section id="process" class="section section-white" aria-labelledby="process-heading">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="section-eyebrow">Прозрачный подход</span>
-            <h2 class="section-title" id="process-heading">Без навязанных допработ и скрытых доплат</h2>
-          </div>
-          <p class="section-subtitle">
-            Работаем так, чтобы вы понимали каждую строчку в заказ-наряде и возвращались на плановое обслуживание.
-          </p>
-        </div>
-
-        <div class="process-grid">
-          <div class="process-card">
-            <span class="process-step">Шаг 01</span>
-            <h3>Выбор времени</h3>
-            <p>В демо можно сравнить варианты визита. Реальное время уточняйте в сервисе.</p>
-          </div>
-          <div class="process-card">
-            <span class="process-step">Шаг 02</span>
-            <h3>Входной осмотр при вас</h3>
-            <p>Мастер проверяет узел, показывает реальную картину и объясняет, что требует внимания.</p>
-          </div>
-          <div class="process-card">
-            <span class="process-step">Шаг 03</span>
-            <h3>Согласование сметы до старта</h3>
-            <p>Называем точную стоимость работ и запчастей до начала ремонта. Без вашего «да» ничего не делаем.</p>
-          </div>
-          <div class="process-card">
-            <span class="process-step">Шаг 04</span>
-            <h3>Выдача авто с гарантией</h3>
-            <p>Проверяем результат, отдаём рекомендации по следующему ТО и даём гарантию на выполненные работы.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Reviews / Rating Summary -->
-    <section id="reviews" class="section section-light" aria-labelledby="reviews-heading">
-      <div class="container">
-        <div class="reviews-top">
-          <div>
-            <span class="section-eyebrow">Репутация в городе</span>
-            <h2 class="section-title" id="reviews-heading">Что говорят водители Мичуринска</h2>
-          </div>
-          <div class="rating-summary-card">
-            <div class="rating-score">4.9</div>
-            <div class="rating-details">
-              <div class="rating-stars" aria-label="Рейтинг 4.9 из 5">★★★★★</div>
-              <div class="rating-caption">Средняя оценка клиентов · г. Мичуринск</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="reviews-grid">
-          <article class="review-card">
-            <div class="review-head">
-              <strong>Алексей К.</strong>
-              <span class="review-car">Kia Rio · Плановое ТО</span>
-            </div>
-            <p class="review-text">
-              «Удобно, что не надо дозваниваться — выбрал время на 13:00 и приехал сразу на подъёмник. Масло и фильтры поменяли за 50 минут, заодно подсказали по состоянию колодок без навязывания.»
-            </p>
-            <div class="review-stars" aria-hidden="true">★★★★★</div>
-          </article>
-
-          <article class="review-card">
-            <div class="review-head">
-              <strong>Дмитрий М.</strong>
-              <span class="review-car">Hyundai Solaris · Ходовая</span>
-            </div>
-            <p class="review-text">
-              «Искал причину стука спереди. Загнали, всё показали наглядно под машиной, сразу назвали цену за работу. Поменяли стойки стабилизатора и шаровую — тишина, цена не изменилась.»
-            </p>
-            <div class="review-stars" aria-hidden="true">★★★★★</div>
-          </article>
-
-          <article class="review-card">
-            <div class="review-head">
-              <strong>Елена С.</strong>
-              <span class="review-car">Volkswagen Polo · Диагностика</span>
-            </div>
-            <p class="review-text">
-              «Загорелся чек перед поездкой. […] мастер нашёл проблему в датчике, всё объяснил понятным языком и быстро устранил.»
-            </p>
-            <div class="review-stars" aria-hidden="true">★★★★★</div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Location & FAQ -->
-    <section id="location" class="section section-white" aria-labelledby="location-heading">
-      <div class="container location-faq-grid">
-        <!-- Location / Map Card -->
-        <div class="location-card">
-          <span class="section-eyebrow">Как добраться и связаться</span>
-          <h2 class="location-title" id="location-heading">Автосервис «Навигатор» · г. Мичуринск</h2>
-          <p class="location-desc">
-            Уточняйте время визита напрямую в сервисе.
-          </p>
-
-          <div class="location-details">
-            <div class="location-row">
-              <span class="loc-label">Город</span>
-              <strong class="loc-val">г. Мичуринск (Тамбовская область)</strong>
-            </div>
-            <div class="location-row">
-              <span class="loc-label">График боксов</span>
-              <strong class="loc-val">График уточняйте в сервисе</strong>
-            </div>
-            <div class="location-row">
-              <span class="loc-label">Телефон</span>
-              <a href="tel:+79158838985" class="loc-link">+7 915 883-89-85</a>
-            </div>
-            <div class="location-row">
-              <span class="loc-label">Мессенджеры и ВК</span>
-              <div class="loc-socials">
-                <a href="https://t.me/navigator_mich" target="_blank" rel="noopener noreferrer" class="loc-pill">Telegram</a>
-                <a href="https://wa.me/79092313125" target="_blank" rel="noopener noreferrer" class="loc-pill">WhatsApp</a>
-                <a href="https://vk.ru/68navigator" target="_blank" rel="noopener noreferrer" class="loc-pill">ВКонтакте</a>
-              </div>
+            <div class="decoder-actions">
+              <a class="btn-accent" href="https://yandex.ru/maps/?text=Мичуринск%2C%20улица%20Лаврова%2C%20161">Открыть маршрут на карте ↗</a>
+              <a class="btn-chalk" href="tool.html#change">Перейти к памятке →</a>
             </div>
           </div>
 
-          <div class="location-actions">
-            <a
-              href="https://yandex.ru/maps/?text=%D0%90%D0%B2%D1%82%D0%BE%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%81%20%D0%9D%D0%B0%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%BE%D1%80%20%D0%9C%D0%B8%D1%87%D1%83%D1%80%D0%B8%D0%BD%D1%81%D0%BA"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-primary"
-            >
-              <span>Построить маршрут на Картах</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                <path d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10z" />
-                <circle cx="12" cy="11" r="2.2" />
-              </svg>
-            </a>
-            <button type="button" class="btn btn-outline-dark" data-open-modal="callback">
-              Вопрос мастеру · демо
-            </button>
-          </div>
-        </div>
-
-        <!-- FAQ Accordion -->
-        <div id="faq" class="faq-block">
-          <span class="section-eyebrow">Частые вопросы</span>
-          <h2 class="faq-heading">Ответы перед визитом</h2>
-
-          <div class="faq-list">
-            <div class="faq-item">
-              <button type="button" class="faq-question" aria-expanded="true">
-                <span>Можно ли забронировать время на этом сайте?</span>
-                <span class="faq-icon" aria-hidden="true">+</span>
-              </button>
-              <div class="faq-answer">
-                <p>Нет, это демонстрация. Для визита свяжитесь с сервисом напрямую.</p>
-              </div>
+          <aside class="cover-preview">
+            <img src="assets/cover.svg" width="640" height="560" alt="Технический чертёж колеса с маркировкой боковины 205/55 R16 для шиномонтажа Навигатор">
+            <div class="cover-preview-foot">
+              <span>SPEC // 205/55 R16</span>
+              <a href="size.html">К расшифровке →</a>
             </div>
-
-            <div class="faq-item">
-              <button type="button" class="faq-question" aria-expanded="false">
-                <span>Можно ли приехать со своими расходниками и запчастями?</span>
-                <span class="faq-icon" aria-hidden="true">+</span>
-              </button>
-              <div class="faq-answer" hidden>
-                <p>Да, можно привезти свои материалы или попросить нас подобрать и заказать нужные детали к вашему визиту.</p>
-              </div>
-            </div>
-
-            <div class="faq-item">
-              <button type="button" class="faq-question" aria-expanded="false">
-                <span>Сколько времени занимает компьютерная диагностика?</span>
-                <span class="faq-icon" aria-hidden="true">+</span>
-              </button>
-              <div class="faq-answer" hidden>
-                <p>Базовое сканирование ЭБУ и проверка ключевых параметров занимают 30–40 минут. Если нужна углублённая проверка проводки, мастер предупредит заранее.</p>
-              </div>
-            </div>
-
-            <div class="faq-item">
-              <button type="button" class="faq-question" aria-expanded="false">
-                <span>Как перенести или отменить запись?</span>
-                <span class="faq-icon" aria-hidden="true">+</span>
-              </button>
-              <div class="faq-answer" hidden>
-                <p>Достаточно написать в Telegram или WhatsApp или позвонить по номеру +7 915 883-89-85 — мы перенесём окно на удобное время.</p>
-              </div>
-            </div>
-          </div>
+          </aside>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand-block">
-        <strong class="footer-title">Автосервис «Навигатор» · г. Мичуринск</strong>
-        <p class="footer-demo-note">
-          Демо-прототип посадочной страницы с выбором услуги · Подготовлено командой AC+ Team
-        </p>
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span>Навигатор · Мичуринск</span>
+          <span class="demo-pill">Демо</span>
+        </div>
+        <div class="footer-links">
+          <span>ул. Лаврова, 161</span>
+          <a class="mono" href="tel:+79158838985">+7 915 883-89-85</a>
+          <a class="mono" href="tel:+79092313125">+7 909 231-31-25</a>
+          <a href="https://t.me/navigator_mich">Telegram ↗</a>
+        </div>
       </div>
-
-      <div class="footer-links">
-        <a href="tel:+79158838985">+7 915 883-89-85</a>
-        <a href="https://t.me/navigator_mich" target="_blank" rel="noopener noreferrer">Telegram</a>
-        <a href="https://wa.me/79092313125" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a href="https://vk.ru/68navigator" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+      <div class="footer-notes">
+        <p>Адрес и телефоны по данным <a href="https://michurinsk.spravker.ru/shinomontazh/">справочника</a>. Перед поездкой уточните часы работы.</p>
+        <p>Неофициальный демонстрационный макет. Данные не отправляются.</p>
       </div>
     </div>
   </footer>
-
-  <!-- Sticky Mobile Bottom Bar (<= 768px) -->
-  <div class="mobile-sticky-bar" aria-label="Быстрые действия">
-    <a href="tel:+79158838985" class="sticky-action sticky-call">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-      </svg>
-      <span>Позвонить</span>
-    </a>
-    <a href="#booking-widget" class="sticky-action sticky-book">
-      <span>Демо визита</span>
-    </a>
-    <a href="https://t.me/navigator_mich" target="_blank" rel="noopener noreferrer" class="sticky-action sticky-tg">
-      <span>Telegram</span>
-    </a>
-  </div>
-
-  <!-- Callback Modal -->
-  <div id="callback-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
-    <div class="modal-card">
-      <button type="button" class="modal-close" data-close-modal aria-label="Закрыть окно">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M18 6 6 18M6 6l12 12" />
-        </svg>
-      </button>
-
-      <div id="modal-form-view">
-        <span class="section-eyebrow">Демо · без звонка</span>
-        <h2 id="modal-title" class="modal-title">Пример вопроса мастеру</h2>
-        <p class="modal-subtitle">Сколько времени займёт выбранная услуга? Ответ из каталога, без обращения в сервис.</p>
-        <div id="modal-callback-form" class="modal-form">
-          <strong id="demo-service"></strong>
-          <button type="button" data-demo-result class="btn btn-primary btn-full">Посмотреть пример ответа</button>
-        </div>
-      </div>
-
-      <div id="modal-success-view" class="modal-success" hidden>
-        <h2 class="modal-title">Демо · Ничего не отправлено</h2>
-        <p id="demo-reply" class="modal-subtitle"></p>
-        <button type="button" class="btn btn-outline-dark btn-full" data-close-modal>
-          Вернуться на сайт
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <script src="app.js"></script>
 </body>
 </html>

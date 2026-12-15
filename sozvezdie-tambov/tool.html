@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>План света и эскиз потолка · Созвездие, Тамбов · Демо</title>
+  <meta name="description" content="Интерактивный план света: площадь, периметр, ориентир точек освещения, скрытый карниз и динамический список вопросов замерщику. Без заявки и расчёта цены.">
+  
+  <meta property="og:title" content="План света и эскиз потолка · Созвездие · Демо">
+  <meta property="og:description" content="Интерактивный план света: площадь, периметр, ориентир точек освещения, скрытый карниз и динамический список вопросов замерщику. Без заявки и расчёта цены.">
+  
+  <link rel="icon" href="assets/star.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../_shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="../_shared/core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-archetype="ceiling-light-drafting-table">
+  <header class="site-header">
+    <div class="frame bar">
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="assets/star.svg" alt="Логотип Созвездие" width="30" height="30">
+        <span>Созвездие</span>
+        <span class="demo-pill">Демо</span>
+      </a>
+      <nav class="main-nav" aria-label="Основное меню">
+        <a href="index.html">Студия</a>
+        <a href="solutions.html">Узлы и свет</a>
+        <a href="tool.html" aria-current="page">План света</a>
+      </nav>
+      <a class="header-phone" href="tel:+79537075858">+7 953 707-58-58</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="frame page-intro">
+      <p class="sheet-tag">Лист 03 · Чертёжный стол</p>
+      <h1>План света комнаты<span class="dot">.</span></h1>
+      <p class="lead">Задайте ширину и длину комнаты, выберите сценарий освещения и отметьте скрытый карниз — чертёж, периметр и вопросы замерщику обновятся сразу.</p>
+    </section>
+
+    <section class="frame tool-workspace" aria-label="Конструктор плана света">
+      <noscript>
+        <div class="noscript-fallback">
+          <h2>Базовый расчёт без JavaScript</h2>
+          <p>Для прямоугольной комнаты 4 × 3 м площадь равна 12 м², а периметр — 14 м. Для других размеров перемножьте стороны (площадь) и удвойте их сумму (периметр).</p>
+          <p>Вопросы замерщику: какой опуск потребуется под выбранный свет, ровные ли стены для теневого профиля и какая глубина ниши нужна под карниз с учётом вылета подоконника и радиатора.</p>
+          <p class="note">Ничего не отправлено. Эскиз условный: число светильников, точные размеры и стоимость определят после замера.</p>
+        </div>
+      </noscript>
+
+      <div class="preset-strip" id="presets" role="group" aria-label="Быстрые пресеты комнат" hidden>
+        <span class="preset-label">Типовые комнаты:</span>
+        <button type="button" class="preset-btn" data-w="4.5" data-l="3.4" data-light="track" data-edge="shadow" data-curtain="1" aria-pressed="false">Гостиная 4,5 × 3,4</button>
+        <button type="button" class="preset-btn" data-w="3.8" data-l="3.2" data-light="pendant" data-edge="shadow" data-curtain="1" aria-pressed="false">Спальня 3,8 × 3,2</button>
+        <button type="button" class="preset-btn" data-w="3.6" data-l="2.8" data-light="lines" data-edge="floating" data-curtain="0" aria-pressed="false">Кухня 3,6 × 2,8</button>
+        <button type="button" class="preset-btn" data-w="4.0" data-l="3.0" data-light="spot" data-edge="classic" data-curtain="0" aria-pressed="false">Детская 4,0 × 3,0</button>
+      </div>
+
+      <div id="sketch" hidden>
+        <div class="controls-panel" aria-label="Параметры комнаты и света">
+          <div class="control-group">
+            <label class="control-head" for="width">
+              <span>Ширина стены с окном</span>
+              <output id="out-width" for="width">4 м</output>
+            </label>
+            <input type="range" id="width" min="2" max="8" value="4" step="0.1">
+            <div class="range-scale" aria-hidden="true"><span>2 м</span><span>5 м</span><span>8 м</span></div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-head" for="length">
+              <span>Длина комнаты</span>
+              <output id="out-length" for="length">3 м</output>
+            </label>
+            <input type="range" id="length" min="2" max="8" value="3" step="0.1">
+            <div class="range-scale" aria-hidden="true"><span>2 м</span><span>5 м</span><span>8 м</span></div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-head" for="lighting">
+              <span>Сценарий освещения</span>
+            </label>
+            <select id="lighting" class="select-field">
+              <option value="track">Трековая система</option>
+              <option value="lines">Световые линии</option>
+              <option value="spot">Точечные светильники</option>
+              <option value="pendant">Люстра</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label class="control-head" for="edge-type">
+              <span>Примыкание к стене</span>
+            </label>
+            <select id="edge-type" class="select-field">
+              <option value="shadow">Теневой профиль</option>
+              <option value="floating">Парящий с подсветкой</option>
+              <option value="classic">Классический стык</option>
+            </select>
+          </div>
+
+          <label class="check-card" for="curtain">
+            <input type="checkbox" id="curtain">
+            <span>
+              <strong>Скрытый карниз у окна</strong>
+              <span>Добавляет нишу вдоль верхней стены на чертеже и вопросы по подоконнику</span>
+            </span>
+          </label>
+
+          <div class="panel-actions">
+            <button type="button" class="btn-mini" id="copy-link">Скопировать ссылку</button>
+            <button type="button" class="btn-mini" id="reset-plan">Сбросить</button>
+            <span class="copy-status" id="copy-status" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="board-column">
+          <div class="blueprint-frame">
+            <div class="blueprint-topbar">
+              <strong>ЧЕРТЁЖ ПОТОЛКА · ВИД СВЕРХУ</strong>
+              <span id="sheet-meta">4 × 3 м · ТРЕК · ТЕНЕВОЙ ПРОФИЛЬ</span>
+            </div>
+            <div class="blueprint">
+              <svg viewBox="0 0 460 320" role="img" aria-label="Интерактивный чертёж комнаты с расположением светильников и ниши для карниза">
+                <defs>
+                  <radialGradient id="amberHalo" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#D98A2B" stop-opacity="0.45"/>
+                    <stop offset="65%" stop-color="#D98A2B" stop-opacity="0.14"/>
+                    <stop offset="100%" stop-color="#D98A2B" stop-opacity="0"/>
+                  </radialGradient>
+                  <filter id="amberGlow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur stdDeviation="4" result="blur"/>
+                    <feMerge>
+                      <feMergeNode in="blur"/>
+                      <feMergeNode in="SourceGraphic"/>
+                    </feMerge>
+                  </filter>
+                </defs>
+                <!-- Dimension guides -->
+                <g id="guides-layer" fill="none" stroke="#585C60" stroke-width="1">
+                  <path id="guides" stroke-dasharray="3 3"></path>
+                  <path id="ticks" stroke="#1E2022" stroke-width="1.2"></path>
+                </g>
+                <!-- Room & perimeter -->
+                <g id="plan">
+                  <rect id="floating-glow" fill="none" stroke="#D98A2B" stroke-width="8" stroke-opacity="0" filter="url(#amberGlow)"></rect>
+                  <rect id="outline" fill="#FAF7F2" stroke="#1E2022" stroke-width="2.5"></rect>
+                  <rect id="shadow-inner" fill="none" stroke="#1E2022" stroke-width="0.9" stroke-opacity="0.45"></rect>
+                  <!-- Window bar on top wall -->
+                  <line id="window-bar" stroke="#8E520B" stroke-width="4" stroke-linecap="round"></line>
+                  <!-- Curtain niche zone -->
+                  <g id="niche-group">
+                    <rect id="niche-box" fill="#D98A2B" fill-opacity="0.18" stroke="#8E520B" stroke-width="1.2" stroke-dasharray="4 3"></rect>
+                    <path id="niche" fill="none" stroke="#8E520B" stroke-width="1.8"></path>
+                    <text id="niche-label" text-anchor="middle" fill="#8E520B" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600"></text>
+                  </g>
+                  <!-- Lighting layer -->
+                  <g id="lamps"></g>
+                </g>
+                <!-- Dimension labels -->
+                <g text-anchor="middle" fill="#1E2022" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="500">
+                  <text id="wide"></text>
+                  <text id="long"></text>
+                </g>
+              </svg>
+            </div>
+            <div class="blueprint-legend">
+              <span class="legend-item"><i class="legend-swatch wall" aria-hidden="true"></i>Стены и примыкание</span>
+              <span class="legend-item"><i class="legend-swatch" aria-hidden="true"></i>Сценарий света</span>
+              <span class="legend-item"><i class="legend-swatch niche" aria-hidden="true"></i>Ниша скрытого карниза</span>
+            </div>
+          </div>
+
+          <div class="metrics-grid" aria-live="polite" aria-atomic="true">
+            <div class="metric-card">
+              <span>Площадь</span>
+              <strong id="area">12 м²</strong>
+              <small>прямоугольник</small>
+            </div>
+            <div class="metric-card">
+              <span>Периметр</span>
+              <strong id="perimeter">14 м</strong>
+              <small id="edge-label">теневой профиль</small>
+            </div>
+            <div class="metric-card">
+              <span>Точки света</span>
+              <strong id="points">3 спота</strong>
+              <small id="points-sub">ориентир на треке</small>
+            </div>
+            <div class="metric-card">
+              <span>Карниз у окна</span>
+              <strong id="curtain-len">Без ниши</strong>
+              <small id="curtain-sub">можно включить слева</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="brief-card" aria-live="polite">
+          <div class="brief-head">
+            <h2>Список вопросов замерщику</h2>
+            <span class="brief-summary" id="brief-summary"></span>
+          </div>
+          <p id="question" class="sr-only"></p>
+          <ol class="questions-list" id="questions-list"></ol>
+          <div class="disclaimer-box">
+            <strong>Ничего не отправлено.</strong> Эскиз условный: точное число светильников, опуск потолка, габариты и стоимость определят после замера на объекте.
+          </div>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <a href="solutions.html" class="under">← Вернуться к сравнению узлов и разрезов</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="frame end">
+      <div>
+        <div class="end-brand">
+          <img src="assets/star.svg" alt="Логотип Созвездие" width="26" height="26">
+          <span>Созвездие</span>
+        </div>
+        <p>Натяжные потолки и световые сценарии. Тамбов и область.</p>
+      </div>
+      <div>
+        <h2>Офис 01</h2>
+        <p>Тамбов, ул. Маяковского, 14</p>
+        <a href="tel:+79537075858">+7 953 707-58-58</a>
+      </div>
+      <div>
+        <h2>Офис 02</h2>
+        <p>Тамбов, ул. Запрудная, 8</p>
+        <a href="tel:+79204945858">+7 920 494-58-58</a>
+      </div>
+      <div>
+        <h2>О проекте</h2>
+        <p>Демонстрационная версия. Ничего не отправляется.</p>
+        <a href="https://sozvezdie68.ru/" rel="noopener noreferrer">Официальный сайт ↗</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 500" fill="none">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" stroke="#E5E7EB" stroke-width="0.75"/>
+    </pattern>
+    <pattern id="concrete" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#CBD2D9" stroke-width="1.2"/>
+    </pattern>
+    <linearGradient id="alu" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#374151"/>
+      <stop offset="55%" stop-color="#1F2937"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="wallWash" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.58"/>
+      <stop offset="32%" stop-color="#FBBF24" stop-opacity="0.28"/>
+      <stop offset="72%" stop-color="#FDE68A" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#FDE68A" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="diffuserGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="100%" stop-color="#FCD34D"/>
+    </linearGradient>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+
+  <rect width="680" height="500" fill="#FFFFFF"/>
+  <rect width="680" height="500" fill="url(#grid)"/>
+
+  <!-- Structural concrete slab & wall -->
+  <path d="M0 0H680V54H104V500H0V0Z" fill="#F3F4F6"/>
+  <path d="M0 0H680V54H104V500H0V0Z" fill="url(#concrete)"/>
+  <path d="M680 54H104V500" stroke="#1A1D21" stroke-width="2.2"/>
+  <rect x="96" y="54" width="8" height="446" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="0.8"/>
+
+  <!-- Ambient warm contour glow along the wall -->
+  <path d="M120 264H252L398 500H104V286Z" fill="url(#wallWash)"/>
+  <ellipse cx="186" cy="264" rx="76" ry="22" fill="#F59E0B" opacity="0.28" filter="url(#softGlow)"/>
+  <path d="M104 264H132L188 500H104V264Z" fill="url(#wallWash)" opacity="0.7"/>
+
+  <!-- Extruded aluminum contour profile -->
+  <path d="M104 114H330V130H264V256H248V130H120V262H104V114Z" fill="url(#alu)"/>
+  <path d="M120 170H248V184H120Z" fill="#4B5563"/>
+  <path d="M120 238H142V250H120Z M226 238H248V250H226Z" fill="#6B7280"/>
+  <path d="M264 218H292V232H276V248H292V260H264V218Z" fill="#374151"/>
+
+  <!-- Wall dowel & screw -->
+  <path d="M58 148H104V156H58L50 152Z" fill="#9CA3AF" stroke="#4B5563" stroke-width="1"/>
+  <rect x="104" y="146" width="8" height="12" rx="1" fill="#1D4ED8"/>
+
+  <!-- Harpoon lock & tension ceiling membrane -->
+  <path d="M274 233H294C294 233 288 249 306 249H680" stroke="#1A1D21" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M276 234H290L285 246H276V234Z" fill="#1D4ED8"/>
+
+  <!-- LED strip & diodes -->
+  <rect x="142" y="184" width="84" height="10" rx="1.5" fill="#D97706"/>
+  <rect x="150" y="191" width="12" height="5" rx="1" fill="#FFFBEB"/>
+  <rect x="170" y="191" width="12" height="5" rx="1" fill="#FFFBEB"/>
+  <rect x="190" y="191" width="12" height="5" rx="1" fill="#FFFBEB"/>
+  <rect x="210" y="191" width="10" height="5" rx="1" fill="#FFFBEB"/>
+
+  <!-- Inner light chamber & polycarbonate diffuser -->
+  <path d="M142 196H226L244 250H124Z" fill="#FDE68A" opacity="0.55"/>
+  <rect x="120" y="250" width="128" height="14" rx="2" fill="url(#diffuserGlow)" stroke="#D97706" stroke-width="1.5"/>
+
+  <!-- Subtle directional light rays -->
+  <g stroke="#D97706" stroke-width="1.4" stroke-dasharray="4 5" opacity="0.72">
+    <line x1="146" y1="276" x2="122" y2="364"/>
+    <line x1="184" y1="276" x2="184" y2="386"/>
+    <line x1="222" y1="276" x2="254" y2="364"/>
+  </g>
+
+  <!-- Technical callouts -->
+  <g stroke="#1A1D21" stroke-width="1.2">
+    <path d="M306 122L352 92H420"/>
+    <path d="M226 190L352 174H420"/>
+    <path d="M248 257L352 346H420"/>
+    <path d="M474 249V296H496"/>
+  </g>
+  <g fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2">
+    <circle cx="306" cy="122" r="4.5"/>
+    <circle cx="226" cy="190" r="4.5"/>
+    <circle cx="248" cy="257" r="4.5"/>
+    <circle cx="474" cy="249" r="4.5"/>
+  </g>
+  <g font-family="JetBrains Mono, ui-monospace, Menlo, monospace" font-size="13" fill="#1A1D21" font-weight="600">
+    <text x="430" y="96">01 · ПРОФИЛЬ</text>
+    <text x="430" y="178">02 · LED-ЛЕНТА</text>
+    <text x="504" y="300">03 · ПОЛОТНО</text>
+    <text x="430" y="350">04 · РАССЕИВАТЕЛЬ</text>
+  </g>
+  <g font-family="Manrope, system-ui, sans-serif" font-size="12" fill="#4B5563">
+    <text x="16" y="32">ПЕРЕКРЫТИЕ</text>
+    <text x="20" y="468" transform="rotate(-90 20 468)">СТЕНА</text>
+  </g>
+</svg>

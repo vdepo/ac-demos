@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" role="img" aria-label="Троя">
+  <rect x="2" y="2" width="36" height="36" rx="4" fill="#8C4327"/>
+  <path d="M2 15h36M19 15v23" stroke="#FAF5EE" stroke-width="2.6"/>
+  <rect x="24" y="20" width="10" height="14" rx="1" fill="#2E4234"/>
+  <circle cx="14.5" cy="25" r="1.5" fill="#FAF5EE"/>
+  <circle cx="27" cy="27" r="1.5" fill="#FAF5EE"/>
+</svg>

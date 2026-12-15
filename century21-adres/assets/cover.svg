@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 520" role="img" aria-label="Архитектурная конструктивистская иллюстрация жилого квартала в тёплом камне, туши и матовом золоте">
+  <defs>
+    <pattern id="grid-lines" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#161616" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <pattern id="facade-hatch" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 12L12 0" stroke="#161616" stroke-opacity="0.09" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="sky-stone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EFE7D8"/>
+      <stop offset="100%" stop-color="#E3D7C3"/>
+    </linearGradient>
+    <linearGradient id="gold-disc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D2AF6E"/>
+      <stop offset="100%" stop-color="#B89352"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Base stone sheet & architectural drafting grid -->
+  <rect width="1040" height="520" fill="url(#sky-stone)"/>
+  <rect width="1040" height="520" fill="url(#grid-lines)"/>
+
+  <!-- Drafting axis lines & registration marks -->
+  <g stroke="#161616" stroke-opacity="0.16" stroke-width="1">
+    <line x1="48" y1="36" x2="992" y2="36"/>
+    <line x1="48" y1="484" x2="992" y2="484"/>
+    <line x1="684" y1="24" x2="684" y2="496" stroke-dasharray="4 6"/>
+    <line x1="48" y1="158" x2="992" y2="158" stroke-dasharray="3 7"/>
+  </g>
+  <g fill="#161616" fill-opacity="0.45" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.5">
+    <text x="56" y="29">FIG. 01 · CONSTRUCTIVIST ELEVATION</text>
+    <text x="842" y="29">SCALE 1:200 · TAMBOV</text>
+  </g>
+
+  <!-- Matte gold architectural sun disc -->
+  <circle cx="684" cy="158" r="108" fill="url(#gold-disc)"/>
+  <circle cx="684" cy="158" r="126" fill="none" stroke="#B89352" stroke-width="1.5" stroke-dasharray="6 6"/>
+
+  <!-- Background city silhouette blocks -->
+  <g fill="#D7C9B2">
+    <path d="M0 392V198h88v56h92v34h76v104z"/>
+    <path d="M776 384V242h58v-54h68v64h46v-26h92v158z"/>
+  </g>
+  <g fill="url(#facade-hatch)">
+    <path d="M0 392V198h88v56h92v34h76v104z"/>
+    <path d="M776 384V242h58v-54h68v64h46v-26h92v158z"/>
+  </g>
+
+  <!-- Ground planes -->
+  <polygon points="0,378 1040,322 1040,520 0,520" fill="#CFC1A9"/>
+  <polygon points="0,418 1040,356 1040,520 0,520" fill="#C4B49A"/>
+  <!-- Architectural cast shadow -->
+  <polygon points="104,438 618,386 968,426 518,484" fill="#161616" fill-opacity="0.14"/>
+
+  <!-- Main constructivist building: left shadow wing -->
+  <polygon points="244,198 446,136 446,432 244,392" fill="#232220"/>
+  <!-- Main constructivist building: sunlit main facade -->
+  <polygon points="446,136 756,192 756,396 446,432" fill="#FAF6EE"/>
+  <!-- Roof parapet plane -->
+  <polygon points="244,198 548,116 756,192 446,136" fill="#E8DEC9"/>
+  <!-- Roofline bold architectural stroke -->
+  <polyline points="244,198 446,136 756,192" fill="none" stroke="#161616" stroke-width="6" stroke-linejoin="miter"/>
+  <!-- Corner vertical gold accent bar -->
+  <rect x="442" y="136" width="8" height="296" fill="#B89352"/>
+
+  <!-- Right facade: structured window grid (3 floors x 5 bays) -->
+  <g fill="#161616">
+    <!-- Floor 3 -->
+    <polygon points="474,174 510,180 510,232 474,228"/>
+    <polygon points="528,183 564,189 564,239 528,235"/>
+    <polygon points="582,192 618,198 618,246 582,242"/>
+    <polygon points="636,201 672,207 672,253 636,249"/>
+    <polygon points="690,210 726,216 726,260 690,256"/>
+    <!-- Floor 2 -->
+    <polygon points="474,262 510,264 510,314 474,313"/>
+    <polygon points="528,265 564,267 564,315 528,314"/>
+    <polygon points="582,268 618,270 618,316 582,315"/>
+    <polygon points="636,271 672,273 672,317 636,316"/>
+    <polygon points="690,274 726,276 726,318 690,317"/>
+    <!-- Floor 1 (flanking entrance) -->
+    <polygon points="474,348 510,345 510,396 474,400"/>
+    <polygon points="528,343 564,340 564,390 528,394"/>
+    <polygon points="636,334 672,331 672,379 636,383"/>
+    <polygon points="690,329 726,326 726,373 690,377"/>
+  </g>
+
+  <!-- Warm gold lit window accents -->
+  <g fill="#B89352">
+    <polygon points="481,182 503,186 503,222 481,219"/>
+    <polygon points="643,209 665,213 665,245 643,242"/>
+    <polygon points="535,272 557,274 557,306 535,305"/>
+    <polygon points="697,281 719,282 719,310 697,309"/>
+  </g>
+
+  <!-- Vertical mullions -->
+  <g stroke="#CFC1A9" stroke-width="2">
+    <line x1="492" y1="176" x2="492" y2="398"/>
+    <line x1="546" y1="185" x2="546" y2="392"/>
+    <line x1="600" y1="194" x2="600" y2="318"/>
+    <line x1="654" y1="203" x2="654" y2="381"/>
+    <line x1="708" y1="212" x2="708" y2="375"/>
+  </g>
+
+  <!-- Left wing: constructivist ribbon loggias & projecting balconies -->
+  <g fill="#121211">
+    <polygon points="264,218 418,180 418,224 264,250"/>
+    <polygon points="264,286 418,274 418,318 264,318"/>
+    <polygon points="264,354 418,366 418,408 264,384"/>
+  </g>
+  <!-- Gold horizontal cantilevered balcony slabs -->
+  <polygon points="232,256 432,222 432,236 232,266" fill="#B89352"/>
+  <polygon points="232,326 432,322 432,336 232,338" fill="#B89352"/>
+  <!-- Minimalist railing lines -->
+  <g stroke="#E8DEC9" stroke-width="1.8" stroke-opacity="0.7" fill="none">
+    <line x1="250" y1="242" x2="416" y2="208"/>
+    <line x1="250" y1="312" x2="416" y2="306"/>
+  </g>
+
+  <!-- Entrance portal & canopy -->
+  <polygon points="572,336 628,332 628,410 572,418" fill="#161616"/>
+  <polygon points="582,343 618,340 618,402 582,407" fill="#302E2B"/>
+  <polygon points="564,328 626,323 648,334 584,340" fill="#B89352"/>
+  <!-- Entrance steps & walkway -->
+  <polygon points="566,418 634,409 656,413 582,424" fill="#FAF6EE"/>
+  <polygon points="582,426 658,415 670,418 594,430" fill="#E8DEC9"/>
+  <polygon points="622,428 666,421 890,520 742,520" fill="#E3D7C3"/>
+
+  <!-- Geometric stylized cypress / urban greenery -->
+  <g fill="#161616">
+    <polygon points="154,398 186,232 218,398"/>
+    <polygon points="782,396 814,254 846,396"/>
+    <polygon points="834,408 864,306 894,408"/>
+  </g>
+  <g stroke="#B89352" stroke-width="2.5">
+    <line x1="186" y1="322" x2="186" y2="418"/>
+    <line x1="814" y1="334" x2="814" y2="414"/>
+    <line x1="864" y1="348" x2="864" y2="424"/>
+  </g>
+
+  <!-- Foreground crisp drafting horizon line -->
+  <polyline points="0,484 624,442 1040,460" fill="none" stroke="#161616" stroke-width="2"/>
+  <rect x="48" y="468" width="12" height="12" fill="#B89352"/>
+  <rect x="980" y="468" width="12" height="12" fill="#161616"/>
+</svg>

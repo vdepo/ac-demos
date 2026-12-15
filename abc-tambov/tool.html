@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <meta name="format-detection" content="telephone=no">
+  <title>План занятий · ABC School · Демо</title>
+  <meta name="description" content="Английский в Тамбове: курсы детям и взрослым, разминка и план выбора программы в двух филиалах.">
+  <meta property="og:title" content="План занятий · ABC School · Демо">
+  <meta property="og:description" content="Английский в Тамбове: курсы детям и взрослым, разминка и план выбора программы в двух филиалах.">
+  <meta property="og:image" content="https://vdepo.github.io/ac-demos/abc-tambov/cover.svg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,600;1,700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="../_shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="../_shared/core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-archetype="language-conversation-editorial">
+  <a class="skip-main" href="#main">К содержанию</a>
+
+  <header class="site-header">
+    <div class="wrap mast">
+      <a class="brand" href="index.html">
+        <img alt="Реплика диалога ABC School" width="30" height="30" src="favicon.svg">
+        <span>ABC School</span>
+        <small class="demo-tag">Демо</small>
+      </a>
+      <nav aria-label="Навигация">
+        <a href="index.html">Главная</a>
+        <a href="courses.html">Программы</a>
+        <a href="tool.html" aria-current="page">Выбор курса</a>
+      </nav>
+      <a class="header-phone" href="tel:+79065975555">+7 906 597-55-55</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <span class="eyebrow-pill"><span class="eyebrow-dot" aria-hidden="true"></span>Конструктор памятки · Демо</span>
+        <h1>Что спросить <span class="serif-accent">у школы</span></h1>
+        <p class="lede">Выберите ученика, цель и удобный филиал. Готовый текст с нужным адресом соберётся сам — его можно скопировать и отправить школе самостоятельно.</p>
+
+        <div class="presets" id="presets-bar" hidden>
+          <span class="branch-bar-label">Быстрый выбор:</span>
+          <button type="button" class="chip-btn" data-preset="school-exam" aria-pressed="false">Школьник · к экзамену</button>
+          <button type="button" class="chip-btn" data-preset="kids" aria-pressed="false">Школьник · для учёбы</button>
+          <button type="button" class="chip-btn" data-preset="work" aria-pressed="false">Взрослый · для работы</button>
+          <button type="button" class="chip-btn" data-preset="preschool" aria-pressed="false">Дошкольник · первые фразы</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="main-plan" class="sheet">
+      <div class="wrap">
+        <noscript>Пример памятки: Здравствуйте! Ищу занятия для школьника. Интересует курс подготовки к школьным экзаменам. Есть ли группа по адресу Советская, 67Б (остановка «Дом-музей Чичерина»)? К каким экзаменам сейчас готовите? Когда проходят занятия и сколько они стоят? Ничего не отправлено.</noscript>
+
+        <div id="sheet" class="worksheet" hidden>
+          <div class="fields">
+            <div class="field-group">
+              <div class="field-title"><span class="step-num" aria-hidden="true">1</span>Кто будет заниматься</div>
+              <div class="choice-grid" id="age-group" role="group" aria-label="Кто будет заниматься">
+                <button type="button" class="choice-btn" data-age="school" aria-pressed="false">Школьник</button>
+                <button type="button" class="choice-btn" data-age="adult" aria-pressed="true">Взрослый</button>
+                <button type="button" class="choice-btn" data-age="preschool" aria-pressed="false">Дошкольник</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="field-title"><span class="step-num" aria-hidden="true">2</span>Зачем нужен английский</div>
+              <div class="choice-grid" id="goal-group" role="group" aria-label="Зачем нужен английский"></div>
+            </div>
+
+            <div class="field-group">
+              <div class="field-title"><span class="step-num" aria-hidden="true">3</span>Удобный филиал в Тамбове</div>
+              <div class="branch-choices" id="branch-group" role="group" aria-label="Удобный филиал">
+                <button type="button" class="branch-choice" data-branch="sov" aria-pressed="true">
+                  <strong>Советская, 67Б</strong>
+                  <span>Ост. «Дом-музей Чичерина»</span>
+                </button>
+                <button type="button" class="branch-choice" data-branch="pion" aria-pressed="false">
+                  <strong>Пионерская, 14/3</strong>
+                  <span>Ост. «Динамо»</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <section class="memo-card" aria-label="Собранная памятка">
+            <h2>Ваша памятка для школы</h2>
+            <div class="memo-pills">
+              <span class="memo-pill" id="pill-who">Взрослый</span>
+              <span class="memo-pill" id="pill-goal">Для общения</span>
+              <span class="memo-pill is-branch" id="pill-branch">Филиал: Советская, 67Б</span>
+            </div>
+            <p class="track-hint" id="track-hint"></p>
+
+            <div class="memo-paper">
+              <p aria-live="polite" id="brief"></p>
+            </div>
+
+            <div class="memo-actions">
+              <button id="copy" type="button">Скопировать памятку</button>
+              <a class="act-secondary" href="tel:+79065975555">Позвонить</a>
+              <a class="further" href="mailto:abc_school@bk.ru">abc_school@bk.ru</a>
+            </div>
+            <small id="notice" class="stamp" role="status">Ничего не отправлено. Скопируйте текст и передайте школе сами.</small>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot">
+      <div>
+        <h2>ABC School</h2>
+        <p>Неофициальное демо AC+ Team. Сайт не принимает заявки и не бронирует места — все условия уточняйте напрямую по контактам школы.</p>
+      </div>
+      <div class="foot-col">
+        <span class="foot-col-title">Разделы</span>
+        <a href="index.html">Главная и разминка</a>
+        <a href="courses.html">Программы</a>
+        <a href="tool.html">Выбор курса и памятка</a>
+      </div>
+      <div class="foot-col">
+        <span class="foot-col-title">Контакты школы</span>
+        <a href="tel:+79065975555">+7 906 597-55-55</a>
+        <a href="tel:+74752435555">+7 (4752) 43-55-55</a>
+        <a href="mailto:abc_school@bk.ru">abc_school@bk.ru</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

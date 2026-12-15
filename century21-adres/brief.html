@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Памятка перед встречей | CENTURY 21 Адрес · Демо</title>
+  
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="Тамбовский офис CENTURY 21 «Адрес». Конструктор четырёх вопросов перед встречей с агентом по покупке или продаже недвижимости. Неофициальное демо.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Памятка перед встречей | CENTURY 21 Адрес">
+  <meta property="og:description" content="Тамбовский офис CENTURY 21 «Адрес». Конструктор четырёх вопросов перед встречей с агентом по покупке или продаже недвижимости. Неофициальное демо.">
+  <meta property="og:image" content="https://vdepo.github.io/ac-demos/century21-adres/assets/cover.svg">
+  <link rel="icon" href="assets/cover.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap">
+  <link rel="stylesheet" href="../_shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="../_shared/core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-archetype="address-constructivist">
+  <a class="skip-local" href="#content">К содержанию</a>
+
+  <header class="site-header">
+    <a class="ident" href="index.html">
+      <span class="ident-mark">CENTURY 21</span>
+      <span class="ident-sub">Адрес</span>
+      <span class="demo-pill">Демо</span>
+    </a>
+    <nav class="site-nav" aria-label="Разделы">
+      <a href="index.html">Главная</a>
+      <a href="guide.html">Маршруты</a>
+      <a href="brief.html" aria-current="page">Памятка</a>
+    </nav>
+    <a href="tel:+74752770077" class="header-phone">+7 4752 77-00-77</a>
+  </header>
+
+  <main id="content">
+    <div class="wrap">
+      <div class="meta-strip">
+        <span><strong>Конструктор памятки</strong> · 4 вопроса до первой встречи</span>
+        <span>Ничего не отправлено · локальный режим</span>
+      </div>
+
+      <section class="page-head">
+        <span class="kicker">Подготовка к разговору</span>
+        <div class="page-head-grid">
+          <h1>Соберите 4 вопроса для агента</h1>
+          <p>Выберите сценарий, тип объекта и главный приоритет — он автоматически встанет на первое место в памятке. Ниже можно сравнить ваш лист с другим сценарием.</p>
+        </div>
+      </section>
+
+      <section class="brief-layout" aria-label="Конструктор списка вопросов">
+        <div class="controls-stack">
+          <div id="brief-controls" hidden>
+            <div class="control-group">
+              <div class="control-title">
+                <strong>01 · Ваша задача</strong>
+                <span>Меняет всю логику вопросов</span>
+              </div>
+              <div class="mode-switch" role="group" aria-label="Выбор задачи: покупка или продажа">
+                <button type="button" id="buy" aria-pressed="true" data-mode="buy">Покупка</button>
+                <button type="button" id="sell" aria-pressed="false" data-mode="sell">Продажа</button>
+              </div>
+            </div>
+
+            <div class="control-group" style="margin-top:22px;">
+              <div class="control-title">
+                <strong>02 · Тип объекта</strong>
+                <span>Уточняет детали проверки</span>
+              </div>
+              <div class="tile-grid-3" role="group" aria-label="Выбор типа объекта">
+                <button type="button" class="tactile-btn" aria-pressed="true" data-kind="flat">
+                  <strong>Квартира</strong>
+                  <small>Дом, платежи, переезд</small>
+                </button>
+                <button type="button" class="tactile-btn" aria-pressed="false" data-kind="house">
+                  <strong>Дом</strong>
+                  <small>Сети, подъезд, участок</small>
+                </button>
+                <button type="button" class="tactile-btn" aria-pressed="false" data-kind="land">
+                  <strong>Участок</strong>
+                  <small>Границы, подъезд, сети</small>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-group" style="margin-top:22px;">
+              <div class="control-title">
+                <strong>03 · Поставить на 1-е место</strong>
+                <span>Приоритет №01 в листе</span>
+              </div>
+              <div class="tile-grid-2" role="group" aria-label="Главный приоритет">
+                <button type="button" class="tactile-btn" aria-pressed="true" data-priority="budget">
+                  <strong>Бюджет</strong>
+                  <small>Цена, аналоги и расходы</small>
+                </button>
+                <button type="button" class="tactile-btn" aria-pressed="false" data-priority="timeline">
+                  <strong>Срок сделки</strong>
+                  <small>Реалистичный график</small>
+                </button>
+                <button type="button" class="tactile-btn" aria-pressed="false" data-priority="viewings">
+                  <strong>Показы</strong>
+                  <small>Удобные окна и итоги</small>
+                </button>
+                <button type="button" class="tactile-btn" aria-pressed="false" data-priority="docs">
+                  <strong>Документы</strong>
+                  <small>Проверка до сделки</small>
+                </button>
+              </div>
+            </div>
+
+            <div class="controls-actions" style="margin-top:24px;">
+              <button type="button" class="btn-ink" id="copy-brief">Скопировать 4 вопроса</button>
+              <button type="button" class="btn-line" id="jump-compare">Сравнить с продажей дома ↓</button>
+              <button type="button" class="btn-line" id="reset-brief">Сбросить</button>
+            </div>
+            <p class="copy-feedback" id="copy-status" aria-live="polite"></p>
+          </div>
+
+          <noscript>
+            Скрипты отключены: справа показан готовый пример памятки для покупки квартиры.
+            <a href="guide.html">Открыть маршруты покупки и продажи ↗</a>
+          </noscript>
+        </div>
+
+        <article class="brief-sheet" aria-live="polite">
+          <div class="sheet-top">
+            <div class="sheet-tags" id="sheet-tags">
+              <span class="sheet-tag sheet-tag--gold">Покупка</span>
+              <span class="sheet-tag">Квартира</span>
+              <span class="sheet-tag">№1: Бюджет</span>
+            </div>
+            <span class="kicker">Лист встречи</span>
+          </div>
+
+          <h2 class="sheet-title" id="subject">Хочу купить квартиру</h2>
+          <p class="sheet-subtitle" id="sheet-subtitle">Четыре вопроса для первой беседы в офисе CENTURY 21 «Адрес». Главный приоритет вынесен первым пунктом.</p>
+
+          <ol class="question-list" id="question-list">
+            <li class="question-item question-item--priority">
+              <span class="q-num">01</span>
+              <div class="q-body">
+                <span class="q-badge" id="q1-badge">На первом месте · Бюджет</span>
+                <span class="q-text" id="q1">Какие сопутствующие расходы, налоги и ежемесячные платежи за квартиру учесть помимо её цены?</span>
+              </div>
+            </li>
+            <li class="question-item">
+              <span class="q-num">02</span>
+              <div class="q-body">
+                <span class="q-badge" id="q2-badge">Подбор и сравнение</span>
+                <span class="q-text" id="q2">Какие варианты в нужных районах стоит посмотреть в первую очередь и по каким критериям их сравнивать?</span>
+              </div>
+            </li>
+            <li class="question-item">
+              <span class="q-num">03</span>
+              <div class="q-body">
+                <span class="q-badge" id="q3-badge">Комплектация</span>
+                <span class="q-text" id="q3">Что входит в стоимость квартиры и что точно остаётся при переезде прежних владельцев?</span>
+              </div>
+            </li>
+            <li class="question-item">
+              <span class="q-num">04</span>
+              <div class="q-body">
+                <span class="q-badge" id="q4-badge">Дом и окружение</span>
+                <span class="q-text" id="q4">Как на месте проверить шум из спальни, состояние подъезда и реальный маршрут от остановки или парковки?</span>
+              </div>
+            </li>
+          </ol>
+
+          <p class="sheet-disclaimer">
+            <strong>Ничего не отправлено.</strong> Это личная памятка для разговора с агентом, не заявка на подбор или оценку. Для звонка используйте телефон в шапке.
+          </p>
+        </article>
+      </section>
+
+      <section class="compare-section" id="compare">
+        <div class="compare-head">
+          <div>
+            <span class="kicker">Наглядное сопоставление</span>
+            <h2>Сравнение сценариев: покупка vs продажа</h2>
+          </div>
+          <div class="route-actions">
+            <button type="button" class="btn-line" id="preset-sell-house" hidden>Пример: продажа дома (бюджет №1)</button>
+            <button type="button" class="btn-line" id="preset-buy-flat" hidden>Пример: покупка квартиры</button>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-col">
+            <div class="compare-col-head">
+              <h3 id="cmp-left-title">Ваш выбор: покупка квартиры</h3>
+              <span id="cmp-left-meta">Приоритет №1 · Бюджет</span>
+            </div>
+            <ol class="compare-list" id="cmp-left-list">
+              <li><b>01</b><span>Какие сопутствующие расходы, налоги и ежемесячные платежи за квартиру учесть помимо её цены?</span></li>
+              <li><b>02</b><span>Какие варианты в нужных районах стоит посмотреть в первую очередь и по каким критериям их сравнивать?</span></li>
+              <li><b>03</b><span>Что входит в стоимость квартиры и что точно остаётся при переезде прежних владельцев?</span></li>
+              <li><b>04</b><span>Как на месте проверить шум из спальни, состояние подъезда и реальный маршрут от остановки или парковки?</span></li>
+            </ol>
+          </div>
+
+          <div class="compare-col compare-col--ref">
+            <div class="compare-col-head">
+              <h3 id="cmp-right-title">Для сравнения: продажа дома</h3>
+              <span id="cmp-right-meta">Приоритет №1 · Бюджет</span>
+            </div>
+            <ol class="compare-list" id="cmp-right-list">
+              <li><b>01</b><span>Как обосновать стартовую цену дома по реальным аналогам и какие расходы на сделку учесть собственнику?</span></li>
+              <li><b>02</b><span>Что важно рассказать покупателям о коммуникациях дома (газ, вода, канализация) и подъезде в разное время года?</span></li>
+              <li><b>03</b><span>Какие изменения дома, пристроек и границ участка нужно сверить с документами до первой публикации?</span></li>
+              <li><b>04</b><span>Как согласовать удобный график показов и в каком формате агент сообщит об итогах каждого просмотра?</span></li>
+            </ol>
+          </div>
+        </div>
+
+        <p class="compare-diff-note" id="cmp-diff-note">
+          <strong>В чём разница:</strong> при покупке квартиры ключевой фокус — полная стоимость владения, сравнение вариантов и быт на месте; при продаже дома — обоснование цены аналогами, готовность коммуникаций и порядок показов.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <strong>CENTURY 21 «Адрес»</strong>
+      <span>Тамбов, ул. Карла Маркса, 130</span>
+    </div>
+    <div class="footer-links">
+      <a href="tel:+74752770077">+7 4752 77-00-77</a>
+      <a href="mailto:address@century21.ru">address@century21.ru</a>
+      <a href="https://www.century21.ru/agency/address">Офис на сайте сети ↗</a>
+    </div>
+    <p class="footnote">
+      <span>Неофициальный демонстрационный макет.</span>
+      <span>Ничего не отправлено — данные не собираются и не передаются.</span>
+    </p>
+  </footer>
+</body>
+</html>

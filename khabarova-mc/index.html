@@ -1,108 +1,302 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="format-detection" content="telephone=no">
-<meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Независимый демонстрационный каталог услуг МЦ М. В. Хабаровой в Тамбове. Поиск по пяти примерам из прайса без записи и отправки данных.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<link rel="icon" href="data:,">
-<title>Услуги и цены · МЦ М. В. Хабаровой · Тамбов · Демо</title>
-<link rel="stylesheet" href="styles.css">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Медицинский центр в Тамбове · МЦ Хабаровой · Демо</title>
+  <meta name="description" content="Медицинский центр М. В. Хабаровой. Адрес на улице Энгельса, часы работы регистратуры и поиск стоимости услуг.">
+  
+  <meta property="og:title" content="Медицинский центр в Тамбове · МЦ Хабаровой · Демо">
+  <meta property="og:description" content="Медицинский центр М. В. Хабаровой. Адрес на улице Энгельса, часы работы регистратуры и поиск стоимости услуг.">
+  <meta property="og:image" content="https://vdepo.github.io/ac-demos/khabarova-mc/assets/mark.svg">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="../_shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="../_shared/core.js"></script>
+  <script defer src="app.js"></script>
 </head>
-<body data-archetype="clinical-search-index">
-<header>
-<div class="brand"><svg aria-hidden="true" width="46" height="46" viewBox="0 0 46 46">
-<path fill="#4055bc" d="M22 22C7 22 2 17 2 2c15 0 20 5 20 20M24 24c15 0 20 5 20 20-15 0-20-5-20-20"/>
-<path fill="#8877db" d="M24 22C24 7 29 2 44 2c0 15-5 20-20 20M22 24c0 15-5 20-20 20 0-15 5-20 20-20"/>
-</svg><div><small>Медицинский центр</small><b>М. В. Хабаровой</b></div></div>
-<span class="badge">Демо</span>
-</header>
-<main>
-<section>
-<h1><span>Тамбов</span>Услуги и цены</h1>
-<p>Пять примеров из прайса. Откройте услугу, чтобы узнать, как связаться с центром.</p>
-<div id="tools" hidden>
-<div class="search" role="search">
-<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6" stroke-linecap="round"/></svg>
-<input type="search" id="q" aria-label="Поиск по названию услуги" placeholder="Например, УЗИ" maxlength="64" autocomplete="off" spellcheck="false" enterkeyhint="search">
-<button type="button" id="clear" aria-label="Очистить поиск" hidden>×</button>
-</div>
-<div class="filters" role="group" aria-label="Быстрый выбор">
-<button type="button" data-cat="all" aria-pressed="true">Все</button>
-<button type="button" data-cat="uzi" aria-pressed="false">УЗИ</button>
-<button type="button" data-cat="visit" aria-pressed="false">Приём</button>
-<button type="button" data-cat="test" aria-pressed="false">Анализы</button>
-</div>
-</div>
-<div class="line"><strong id="count" role="status">Услуги: 5 из 5</strong><span>Сверено 13.12.2026</span></div>
-<div class="catalog">
-<details data-k="uzi" data-alias="ультразвук ультразвуковое исследование узи омт">
-  <summary><span>УЗИ органов малого таза</span><b>800 ₽</b></summary>
-  <div class="info"><strong>Как обратиться</strong><br>Уточните цену и время приёма в регистратуре.<br>
-  <b>+7 (4752) 724-537</b><br>Центр открыт вт–пт 11:00–18:00, сб 09:00–16:00.
-  <small>Демо. Ничего не отправлено.</small></div>
-</details>
-<details data-k="uzi" data-alias="ультразвук ультразвуковое исследование узи">
-  <summary><span>УЗИ молочных желез</span><b>500 ₽</b></summary>
-  <div class="info"><strong>Как обратиться</strong><br>Уточните цену и время приёма в регистратуре.<br>
-  <b>+7 (4752) 724-537</b><br>Центр открыт вт–пт 11:00–18:00, сб 09:00–16:00.
-  <small>Демо. Ничего не отправлено.</small></div>
-</details>
-<details data-k="visit" data-alias="гинеколог консультация">
-  <summary><span>Гинекологический приём</span><b>1 300 ₽</b></summary>
-  <div class="info"><strong>Как обратиться</strong><br>Уточните цену и время приёма в регистратуре.<br>
-  <b>+7 (4752) 724-537</b><br>Центр открыт вт–пт 11:00–18:00, сб 09:00–16:00.
-  <small>Демо. Ничего не отправлено.</small></div>
-</details>
-<details data-k="test" data-alias="мазок анализы цитология">
-  <summary><span>Анализ мазка на патогенную флору и цитологию</span><b>500 ₽</b></summary>
-  <div class="info"><strong>Как обратиться</strong><br>Уточните цену и время приёма в регистратуре.<br>
-  <b>+7 (4752) 724-537</b><br>Центр открыт вт–пт 11:00–18:00, сб 09:00–16:00.
-  <small>Демо. Ничего не отправлено.</small></div>
-</details>
-<details data-k="test" data-alias="мазок анализы">
-  <summary><span>Анализ мазка из молочной железы</span><b>400 ₽</b></summary>
-  <div class="info"><strong>Как обратиться</strong><br>Уточните цену и время приёма в регистратуре.<br>
-  <b>+7 (4752) 724-537</b><br>Центр открыт вт–пт 11:00–18:00, сб 09:00–16:00.
-  <small>Демо. Ничего не отправлено.</small></div>
-</details>
-</div>
-<div id="empty" hidden><b>Такой услуги нет в подборке</b><p>Попробуйте часть названия или уточните в центре, есть ли эта услуга.</p><button id="reset" type="button">Показать все пять</button></div>
-</section>
-<aside aria-label="Контакты">
-<svg class="echo" viewBox="0 0 360 135" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<circle cx="263" cy="47" r="88" fill="#b9aaf3"/>
-<path d="M-1 35C99 35 133 127 218 123C287 120 312 77 363 74V139H-1Z" fill="#739afa"/>
-<g fill="none" stroke="#f8fbff" stroke-width="1.6">
-<path d="M-2 65C110 65 120 -8 205 -8S321 100 380 100"/>
-<path d="M-2 72C110 72 120 -1 205 -1S321 107 380 107"/>
-<path d="M-2 79C110 79 120 6 205 6S321 114 380 114"/>
-<path d="M-2 86C110 86 120 13 205 13S321 121 380 121"/>
-<path d="M-2 93C110 93 120 20 205 20S321 128 380 128"/>
-<path d="M-2 100C110 100 120 27 205 27S321 135 380 135"/>
-<path d="M-2 107C110 107 120 34 205 34S321 142 380 142"/>
-<path d="M-2 114C110 114 120 41 205 41S321 149 380 149"/>
-<path d="M-2 121C110 121 120 48 205 48S321 156 380 156"/>
-<path d="M-2 128C110 128 120 55 205 55S321 163 380 163"/>
-<path d="M-2 135C110 135 120 62 205 62S321 170 380 170"/>
-<path d="M-2 142C110 142 120 69 205 69S321 177 380 177"/></g></svg>
-<div class="pad">
-<h2>Регистратура</h2>
-<p>Тамбов, ул. Энгельса, д. 5</p>
-<span class="header-phone">+7 (4752) 724-537</span>
-<span class="header-phone">+7 (980) 675-96-07</span>
-<h3>Часы работы центра</h3>
-<dl>
-<div><dt>Вт–пт</dt><dd>11:00–18:00</dd></div>
-<div><dt>Сб</dt><dd>09:00–16:00</dd></div>
-<div><dt>Вс, пн</dt><dd>Выходные</dd></div>
-</dl>
-</div>
-</aside>
-</main>
-<footer><strong>Независимый макет.</strong> Поиск работает только на этом устройстве. Записаться через макет нельзя.<br>Источник: doktorhabarova.ru/services и doktorhabarova.ru/contacts. Перед визитом уточните цены и график в центре.</footer>
-<script src="app.js"></script>
+<body data-archetype="schedule-and-fee-lookup">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header">
+    <div class="utility-bar">
+      <div class="frame utility-inner">
+        <div class="utility-items">
+          <span class="utility-item"><span class="utility-dot" aria-hidden="true"></span>Тамбов, ул. Энгельса, д. 5</span>
+          <span class="utility-item utility-hours"><span class="utility-dot" aria-hidden="true"></span>Вт–Пт 11:00–18:00 · Сб 09:00–16:00</span>
+          <span class="utility-item utility-hours"><span class="utility-dot utility-dot--coral" aria-hidden="true"></span>Вс, Пн — выходные</span>
+        </div>
+        <span class="utility-demo">Демо-справочник</span>
+      </div>
+    </div>
+    <div class="frame bar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <rect x="9.5" y="3" width="5" height="18" rx="1.5" fill="#293B8E"/>
+            <rect x="3" y="9.5" width="18" height="5" rx="1.5" fill="#293B8E"/>
+            <circle cx="12" cy="12" r="1.6" fill="#FFFFFF"/>
+          </svg>
+        </span>
+        <span class="brand-text">МЦ Хабаровой <span class="brand-badge">Демо</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Основное меню">
+        <a href="index.html" aria-current="page">Центр</a>
+        <a href="services.html">Цены</a>
+        <a href="tool.html">Часы работы</a>
+      </nav>
+      <a class="header-phone" href="tel:+74752724537">+7 4752 724-537</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero-section">
+      <div class="frame hero-grid">
+        <div class="hero-main">
+          <p class="kicker">Медицинский справочник · Тамбов</p>
+          <h1 class="page-title">Медицинский центр М.&nbsp;В.&nbsp;Хабаровой</h1>
+          <p class="lead">Приём гинеколога, УЗИ и анализы. Быстрый поиск по базовому прайсу и точная проверка часов работы регистратуры без звонка наугад.</p>
+
+          <div class="action-row">
+            <a class="btn-cobalt" href="services.html">Найти услугу и цену <span aria-hidden="true">→</span></a>
+            <a class="btn-ghost" href="tool.html">Проверить часы регистратуры</a>
+          </div>
+
+          <div class="quick-chips" aria-label="Быстрый переход к разделам">
+            <span class="quick-chips-label">Быстрый переход</span>
+            <a class="chip-link" href="services.html?type=uzi">УЗИ <strong>2</strong></a>
+            <a class="chip-link" href="services.html?type=consult">Приём гинеколога <strong>1 300 ₽</strong></a>
+            <a class="chip-link" href="services.html?type=test">Анализы <strong>6</strong></a>
+            <a class="chip-link" href="tool.html?day=6&amp;time=24">Суббота 12:00</a>
+            <a class="chip-link" href="tool.html?day=0&amp;time=24">Воскресенье 12:00</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Паспорт медицинского центра">
+          <div class="hero-visual">
+            <img src="assets/mark.svg" alt="Геометрическая швейцарская медицинская эмблема МЦ М. В. Хабаровой в кобальтово-индиговой палитре">
+          </div>
+          <div class="hero-passport">
+            <div class="passport-cell">
+              <span class="passport-label">Адрес</span>
+              <span class="passport-value">Тамбов, ул.&nbsp;Энгельса, д.&nbsp;5</span>
+            </div>
+            <div class="passport-cell">
+              <span class="passport-label">Основной телефон</span>
+              <span class="passport-value"><a href="tel:+74752724537">+7 4752 724-537</a></span>
+            </div>
+            <div class="passport-cell">
+              <span class="passport-label">Второй номер</span>
+              <span class="passport-value"><a href="tel:+79806759607">+7 980 675-96-07</a></span>
+            </div>
+            <div class="passport-cell">
+              <span class="passport-label">Режим недели</span>
+              <span class="passport-value">Вт–Пт 11–18 · Сб 09–16</span>
+            </div>
+            <div class="passport-note">
+              <span>Указаны часы работы центра, а не свободные слоты у врача.</span>
+              <span class="status-pill status-pill--info">Демо</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="band band--tint" aria-labelledby="schedule-heading">
+      <div class="frame">
+        <div class="band-head">
+          <div>
+            <p class="kicker">01 / Регистратура</p>
+            <h2 class="section-title" id="schedule-heading">График работы центра по дням</h2>
+            <p class="lead">Обычная рабочая неделя по времени Тамбова (без учёта праздничных дней). Суббота смещена на два часа раньше будней.</p>
+          </div>
+          <a class="btn-ghost" href="tool.html">Проверить день и время →</a>
+        </div>
+
+        <div class="schedule-board">
+          <div class="schedule-board-head">
+            <span>Шкала сравнения интервалов: 09:00 – 18:00</span>
+            <div class="schedule-legend">
+              <span class="legend-item"><span class="legend-swatch" aria-hidden="true"></span>Регистратура открыта</span>
+              <span class="legend-item"><span class="legend-swatch legend-swatch--coral" aria-hidden="true"></span>Выходной день</span>
+            </div>
+          </div>
+
+          <div class="schedule-rows">
+            <div class="schedule-row">
+              <div class="schedule-day">Вторник – пятница<small>Будние дни приёма звонков</small></div>
+              <div class="schedule-track-wrap">
+                <div class="schedule-track" aria-hidden="true">
+                  <span class="schedule-bar schedule-bar--weekday"></span>
+                </div>
+                <div class="schedule-ticks" aria-hidden="true">
+                  <span>09:00</span><span>11:00</span><span>14:00</span><span>16:00</span><span>18:00</span>
+                </div>
+              </div>
+              <div class="schedule-hours">11:00–18:00</div>
+            </div>
+
+            <div class="schedule-row">
+              <div class="schedule-day">Суббота<small>Раннее открытие</small></div>
+              <div class="schedule-track-wrap">
+                <div class="schedule-track" aria-hidden="true">
+                  <span class="schedule-bar schedule-bar--saturday"></span>
+                </div>
+                <div class="schedule-ticks" aria-hidden="true">
+                  <span>09:00</span><span>11:00</span><span>14:00</span><span>16:00</span><span>18:00</span>
+                </div>
+              </div>
+              <div class="schedule-hours">09:00–16:00</div>
+            </div>
+
+            <div class="schedule-row">
+              <div class="schedule-day">Воскресенье, понедельник<small>Регистратура не работает</small></div>
+              <div class="schedule-track-wrap">
+                <div class="schedule-track schedule-track--off" aria-hidden="true"></div>
+                <div class="schedule-ticks" aria-hidden="true">
+                  <span>09:00</span><span>11:00</span><span>14:00</span><span>16:00</span><span>18:00</span>
+                </div>
+              </div>
+              <div class="schedule-hours schedule-hours--off">Выходные</div>
+            </div>
+          </div>
+
+          <div class="schedule-foot">
+            <span>Для уточнения времени приёма врача позвоните в регистратуру в рабочие часы.</span>
+            <div class="action-row">
+              <a class="text-link" href="tel:+74752724537">+7 4752 724-537</a>
+              <a class="text-link" href="tel:+79806759607">+7 980 675-96-07</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="catalog-heading">
+      <div class="frame">
+        <div class="band-head">
+          <div>
+            <p class="kicker">02 / Направления и цены</p>
+            <h2 class="section-title" id="catalog-heading">Девять позиций из официального прайса</h2>
+            <p class="lead">Выберите раздел или перейдите в интерактивный поиск по названию услуги. Перед визитом уточните актуальную стоимость в регистратуре.</p>
+          </div>
+          <a class="btn-cobalt" href="services.html">Открыть поиск по прайсу →</a>
+        </div>
+
+        <div class="dir-grid">
+          <article class="dir-card">
+            <div class="dir-card-head">
+              <span class="dir-index">01</span>
+              <span class="dir-count">1 позиция</span>
+            </div>
+            <h3>Приём гинеколога</h3>
+            <ul class="dir-preview">
+              <li><span>Гинекологический приём</span><b>1 300 ₽</b></li>
+            </ul>
+            <a class="dir-card-link" href="services.html?type=consult">Смотреть раздел <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="dir-card">
+            <div class="dir-card-head">
+              <span class="dir-index">02</span>
+              <span class="dir-count">2 позиции</span>
+            </div>
+            <h3>УЗИ-диагностика</h3>
+            <ul class="dir-preview">
+              <li><span>УЗИ органов малого таза</span><b>800 ₽</b></li>
+              <li><span>УЗИ молочных желёз</span><b>500 ₽</b></li>
+            </ul>
+            <a class="dir-card-link" href="services.html?type=uzi">Фильтр по УЗИ <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="dir-card">
+            <div class="dir-card-head">
+              <span class="dir-index">03</span>
+              <span class="dir-count">6 позиций</span>
+            </div>
+            <h3>Лабораторные анализы</h3>
+            <ul class="dir-preview">
+              <li><span>Мазок на флору и цитологию</span><b>500 ₽</b></li>
+              <li><span>Антитела к краснухе (Ig G, Ig M)</span><b>350 ₽</b></li>
+              <li><span>ТТГ, Т4, Эстрадиол</span><b>по 300 ₽</b></li>
+            </ul>
+            <a class="dir-card-link" href="services.html?type=test">Все 6 анализов <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--tint" aria-labelledby="before-visit-heading">
+      <div class="frame">
+        <div class="band-head">
+          <div>
+            <p class="kicker">03 / До визита</p>
+            <h2 class="section-title" id="before-visit-heading">Важно перед звонком и посещением</h2>
+          </div>
+        </div>
+
+        <div class="info-split">
+          <div class="faq-list">
+            <details open>
+              <summary>Как узнать время приёма врача?</summary>
+              <div class="faq-body">
+                <p>В расписании на этом сайте указаны часы работы центра и регистратуры, а не свободные окна у врача. Для записи и подбора времени приёма позвоните в регистратуру.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Отправляет ли этот сайт заявку или данные?</summary>
+              <div class="faq-body">
+                <p>Нет. Это демонстрационный справочник: поиск по прайсу и проверка часов работы выполняются локально на вашем устройстве. Ничего не отправляется.</p>
+              </div>
+            </details>
+            <details>
+              <summary>Где посмотреть документы центра?</summary>
+              <div class="faq-body">
+                <p>На официальном сайте центра опубликованы сведения о специалисте и правила оказания платных медицинских услуг.</p>
+                <a class="text-link" href="https://doktorhabarova.ru/documents">Открыть документы на doktorhabarova.ru ↗</a>
+              </div>
+            </details>
+          </div>
+
+          <aside class="docs-card">
+            <h3>Официальные страницы центра</h3>
+            <p>Полный перечень услуг, контакты и правовая информация размещены на официальном сайте МЦ М. В. Хабаровой.</p>
+            <div class="docs-links">
+              <a class="docs-link" href="https://doktorhabarova.ru/services"><span>Полный прайс центра</span><span aria-hidden="true">↗</span></a>
+              <a class="docs-link" href="https://doktorhabarova.ru/documents"><span>Документы и правила</span><span aria-hidden="true">↗</span></a>
+              <a class="docs-link" href="https://doktorhabarova.ru/contacts"><span>Контакты на официальном сайте</span><span aria-hidden="true">↗</span></a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <p class="advisory">Имеются противопоказания. Необходима консультация специалиста.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="frame footer-grid">
+      <div class="footer-col">
+        <strong class="footer-brand">МЦ М. В. Хабаровой</strong>
+        <p>Тамбов, ул. Энгельса, д. 5</p>
+        <a href="tel:+74752724537">+7 4752 724-537</a>
+      </div>
+      <div class="footer-col">
+        <p>Второй номер регистратуры</p>
+        <a href="tel:+79806759607">+7 980 675-96-07</a>
+        <p>Вт–Пт 11:00–18:00 · Сб 09:00–16:00 · Вс, Пн — вых.</p>
+      </div>
+      <div class="footer-col">
+        <p>Демонстрационная версия. Ничего не отправлено.</p>
+        <a href="https://doktorhabarova.ru/contacts">Официальный сайт ↗</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

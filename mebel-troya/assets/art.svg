@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-label="Архитектурный эскиз кухни: терракотовые фасады, дубовые панели, открытые полки, мойка и духовой шкаф">
+  <defs>
+    <pattern id="wood" width="44" height="90" patternUnits="userSpaceOnUse">
+      <rect width="44" height="90" fill="#C49567"/>
+      <path d="M5 0q-4 45 1 90M19 0q5 45-1 90M35 0q-5 45 2 90" fill="none" stroke="#96633B" stroke-width="1.4" opacity=".38"/>
+    </pattern>
+    <linearGradient id="niche" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6A452B"/>
+      <stop offset="1" stop-color="#B8885C"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EFE5D4"/>
+      <stop offset="1" stop-color="#E5D7C1"/>
+    </linearGradient>
+  </defs>
+  <!-- Wall & floor -->
+  <rect width="1200" height="450" fill="url(#wall)"/>
+  <rect y="450" width="1200" height="50" fill="#C9B79E"/>
+  <line x1="0" y1="450" x2="1200" y2="450" stroke="#4A3224" stroke-width="2"/>
+
+  <!-- Side wood columns -->
+  <rect x="0" y="0" width="242" height="450" fill="url(#wood)"/>
+  <rect x="964" y="0" width="236" height="450" fill="url(#wood)"/>
+
+  <!-- Dimension lines at top -->
+  <g stroke="#2E4234" stroke-width="1.2" opacity=".75">
+    <line x1="68" y1="22" x2="1132" y2="22"/>
+    <line x1="68" y1="14" x2="68" y2="30"/>
+    <line x1="242" y1="16" x2="242" y2="28"/>
+    <line x1="520" y1="16" x2="520" y2="28"/>
+    <line x1="806" y1="16" x2="806" y2="28"/>
+    <line x1="964" y1="16" x2="964" y2="28"/>
+    <line x1="1132" y1="14" x2="1132" y2="30"/>
+  </g>
+  <g fill="#2E4234" font-family="system-ui,sans-serif" font-size="11" text-anchor="middle" opacity=".85">
+    <text x="155" y="16">600 мм</text>
+    <text x="381" y="16">900 мм</text>
+    <text x="663" y="16">950 мм</text>
+    <text x="885" y="16">550 мм</text>
+    <text x="1048" y="16">600 мм</text>
+  </g>
+
+  <!-- Main cabinetry in cedar-terracotta -->
+  <g fill="#8C4327" stroke="#4A2416" stroke-width="2">
+    <!-- Tall cabinets -->
+    <rect x="68" y="46" width="174" height="396"/>
+    <rect x="964" y="46" width="168" height="396"/>
+    <!-- Upper cabinets -->
+    <rect x="242" y="46" width="278" height="136"/>
+    <rect x="806" y="46" width="158" height="136"/>
+    <!-- Lower modules -->
+    <rect x="242" y="298" width="120" height="144"/>
+    <rect x="362" y="298" width="120" height="144"/>
+    <rect x="482" y="298" width="120" height="144"/>
+    <rect x="602" y="298" width="120" height="144"/>
+    <rect x="722" y="298" width="122" height="144"/>
+    <rect x="844" y="298" width="120" height="144"/>
+  </g>
+
+  <!-- Open oak shelf niche -->
+  <rect x="520" y="46" width="286" height="136" fill="url(#niche)" stroke="#4A2416" stroke-width="2"/>
+  <path stroke="#4A2D19" stroke-width="6" d="M520 112h286M520 179h286"/>
+  <!-- Ceramic cups & bowls -->
+  <g fill="#FAF5EE" stroke="#6E4B32" stroke-width="1">
+    <path d="M550 80h26v23q0 6-6 6h-14q-6 0-6-6z"/>
+    <path d="M586 80h26v23q0 6-6 6h-14q-6 0-6-6z"/>
+    <path d="M622 80h26v23q0 6-6 6h-14q-6 0-6-6z"/>
+    <path d="M658 80h26v23q0 6-6 6h-14q-6 0-6-6z"/>
+    <path d="M694 80h26v23q0 6-6 6h-14q-6 0-6-6z"/>
+  </g>
+  <g fill="#E9CFA0" stroke="#5A351E" stroke-width="1">
+    <path d="M552 150h78l-11 9h-56z"/>
+    <path d="M552 158h78l-11 9h-56z"/>
+    <path d="M552 166h78l-11 9h-56z"/>
+  </g>
+  <path d="M700 175q-8-44 4-44h38q12 0 4 44z" fill="#2E4234"/>
+
+  <!-- Backsplash & under-cabinet shadow -->
+  <rect x="242" y="182" width="722" height="22" fill="#C9B396"/>
+  <rect x="242" y="204" width="722" height="82" fill="#FAF5EE"/>
+  <!-- Subtle tile lines -->
+  <g stroke="#E3D6C3" stroke-width="1">
+    <line x1="242" y1="245" x2="964" y2="245"/>
+    <line x1="362" y1="204" x2="362" y2="286"/>
+    <line x1="482" y1="204" x2="482" y2="286"/>
+    <line x1="602" y1="204" x2="602" y2="286"/>
+    <line x1="722" y1="204" x2="722" y2="286"/>
+    <line x1="844" y1="204" x2="844" y2="286"/>
+  </g>
+
+  <!-- Countertop & plinth -->
+  <rect x="242" y="286" width="722" height="12" fill="#261A13"/>
+  <rect x="68" y="442" width="1064" height="10" fill="#261A13"/>
+
+  <!-- Built-in appliances (oven, microwave, hob, sink) -->
+  <g fill="#222924">
+    <rect x="100" y="148" width="110" height="92" rx="2"/>
+    <rect x="724" y="304" width="118" height="114" rx="2"/>
+    <rect x="712" y="280" width="142" height="7" rx="2"/>
+    <rect x="406" y="278" width="114" height="8" rx="3"/>
+  </g>
+  <!-- Faucet -->
+  <path stroke="#222924" fill="none" stroke-width="5.5" stroke-linecap="round" d="M452 281v-40a16 16 0 0 1 32 0v10"/>
+
+  <!-- Brass hardware & oven controls -->
+  <g fill="#DFB67A">
+    <circle cx="744" cy="321" r="5"/>
+    <circle cx="766" cy="321" r="5"/>
+    <circle cx="820" cy="321" r="5"/>
+    <rect x="738" y="339" width="90" height="4" rx="1"/>
+    <rect x="114" y="166" width="82" height="4" rx="1"/>
+    <rect x="218" y="274" width="5" height="78" rx="2"/>
+    <rect x="984" y="274" width="5" height="78" rx="2"/>
+    <rect x="942" y="80" width="5" height="72" rx="2"/>
+  </g>
+
+  <!-- Olive plant accent -->
+  <g fill="#2E4234">
+    <path d="M636 258q-54-22-50-54 36 6 50 54"/>
+    <path d="M636 258q24-58 46-46-5 24-46 46"/>
+    <path d="M636 258q-30-60 2-68 18 24-2 68"/>
+  </g>
+  <path fill="#E7DAC7" stroke="#6B5647" stroke-width="1" d="M608 252h56l-7 34h-42z"/>
+
+  <!-- Drawer divisions & handles -->
+  <g stroke="#4A2416" stroke-width="2" fill="none">
+    <line x1="381" y1="46" x2="381" y2="182"/>
+    <line x1="244" y1="346" x2="360" y2="346"/>
+    <line x1="244" y1="394" x2="360" y2="394"/>
+    <line x1="846" y1="346" x2="962" y2="346"/>
+    <line x1="846" y1="394" x2="962" y2="394"/>
+  </g>
+  <g stroke="#DFB67A" stroke-width="3.5" stroke-linecap="round">
+    <line x1="274" y1="312" x2="330" y2="312"/>
+    <line x1="274" y1="360" x2="330" y2="360"/>
+    <line x1="274" y1="408" x2="330" y2="408"/>
+    <line x1="876" y1="312" x2="932" y2="312"/>
+    <line x1="876" y1="360" x2="932" y2="360"/>
+    <line x1="876" y1="408" x2="932" y2="408"/>
+    <line x1="370" y1="132" x2="370" y2="164"/>
+    <line x1="392" y1="132" x2="392" y2="164"/>
+    <line x1="590" y1="314" x2="590" y2="358"/>
+    <line x1="614" y1="314" x2="614" y2="358"/>
+  </g>
+
+  <!-- Floor module projection ticks -->
+  <path d="M242 452v48M602 452v48M964 452v48" stroke="#6B5647" stroke-width="1.5" stroke-dasharray="5 5"/>
+</svg>

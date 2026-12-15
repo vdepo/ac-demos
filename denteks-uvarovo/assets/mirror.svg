@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 460" role="img" aria-labelledby="mirror-title mirror-desc">
+  <title id="mirror-title">Стоматологическое зеркало с чистым контуром зуба</title>
+  <desc id="mirror-desc">Спокойная скандинавская иллюстрация стоматологического зеркала в шалфейно-фарфоровой палитре с отражением контура зуба.</desc>
+  <defs>
+    <linearGradient id="bg-wash" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EAF5F0"/>
+      <stop offset="55%" stop-color="#DDF0E8"/>
+      <stop offset="100%" stop-color="#CFE8DE"/>
+    </linearGradient>
+    <radialGradient id="glass-grad" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="52%" stop-color="#EEF7F3"/>
+      <stop offset="100%" stop-color="#CBE5DB"/>
+    </radialGradient>
+    <linearGradient id="rim-grad" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="48%" stop-color="#F2F7F4"/>
+      <stop offset="100%" stop-color="#C8DED5"/>
+    </linearGradient>
+    <linearGradient id="handle-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E7F2ED"/>
+      <stop offset="45%" stop-color="#F9FCFA"/>
+      <stop offset="100%" stop-color="#B9D6CB"/>
+    </linearGradient>
+    <linearGradient id="tooth-grad" x1="25%" y1="15%" x2="80%" y2="90%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#F7FAF8"/>
+      <stop offset="100%" stop-color="#E3F0EA"/>
+    </linearGradient>
+    <filter id="soft-shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#0F4C45" flood-opacity="0.10"/>
+    </filter>
+    <pattern id="knurl" patternUnits="userSpaceOnUse" width="10" height="10">
+      <path d="M0 5H10M5 0V10" stroke="#0F4C45" stroke-opacity="0.16" stroke-width="0.9"/>
+    </pattern>
+    <clipPath id="mirror-lens">
+      <circle cx="290" cy="196" r="126"/>
+    </clipPath>
+  </defs>
+
+  <!-- Мягкий фон-витрина -->
+  <rect width="640" height="460" rx="28" fill="url(#bg-wash)"/>
+
+  <!-- Спокойная архитектурная геометрия -->
+  <circle cx="520" cy="96" r="118" fill="#F7FAF8" fill-opacity="0.52"/>
+  <circle cx="116" cy="378" r="92" fill="#F7FAF8" fill-opacity="0.44"/>
+  <circle cx="290" cy="196" r="168" fill="none" stroke="#0F4C45" stroke-opacity="0.10" stroke-width="1.2" stroke-dasharray="4 7"/>
+  <path d="M56 88H146M494 374H584" stroke="#0F4C45" stroke-opacity="0.16" stroke-width="1.2" stroke-linecap="round"/>
+
+  <!-- Тонкий botanical акцент (лист эвкалипта) -->
+  <g fill="none" stroke="#0F4C45" stroke-opacity="0.22" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M492 146C516 118 544 102 574 96"/>
+    <path d="M518 120C510 100 520 82 536 78C542 94 536 112 518 120Z" fill="#F7FAF8" fill-opacity="0.55"/>
+    <path d="M542 106C548 86 566 78 580 84C574 100 560 110 542 106Z" fill="#F7FAF8" fill-opacity="0.55"/>
+    <path d="M534 118C552 114 568 124 574 138C556 142 540 134 534 118Z" fill="#F7FAF8" fill-opacity="0.45"/>
+  </g>
+
+  <!-- Группа зеркала с мягкой тенью -->
+  <g filter="url(#soft-shadow)">
+    <!-- Ручка стоматологического зеркала -->
+    <g transform="translate(290 196) rotate(-46)">
+      <!-- Шейка -->
+      <path d="M-7 136H7L9 194H-9Z" fill="url(#handle-grad)" stroke="#0F4C45" stroke-width="2" stroke-linejoin="round"/>
+      <!-- Кольцо-переход -->
+      <rect x="-13" y="192" width="26" height="10" rx="4" fill="#F7FAF8" stroke="#0F4C45" stroke-width="2"/>
+      <!-- Основная рукоять -->
+      <path d="M-14 202H14L17 224V430C17 440 9 448 0 448C-9 448 -17 440 -17 430V224Z" fill="url(#handle-grad)" stroke="#0F4C45" stroke-width="2" stroke-linejoin="round"/>
+      <!-- Рифление -->
+      <rect x="-13" y="232" width="26" height="174" rx="4" fill="url(#knurl)"/>
+      <line x1="-14" y1="224" x2="14" y2="224" stroke="#0F4C45" stroke-width="1.6"/>
+      <line x1="-14" y1="414" x2="14" y2="414" stroke="#0F4C45" stroke-width="1.4" stroke-opacity="0.5"/>
+    </g>
+
+    <!-- Внешняя оправа зеркала -->
+    <circle cx="290" cy="196" r="140" fill="url(#rim-grad)" stroke="#0F4C45" stroke-width="2.2"/>
+    <circle cx="290" cy="196" r="133" fill="none" stroke="#0F4C45" stroke-opacity="0.18" stroke-width="1.1"/>
+
+    <!-- Зеркальная поверхность -->
+    <g clip-path="url(#mirror-lens)">
+      <circle cx="290" cy="196" r="126" fill="url(#glass-grad)"/>
+
+      <!-- Деликатные диагональные блики на стекле -->
+      <path d="M138 268L358 48" stroke="#FFFFFF" stroke-width="26" stroke-opacity="0.58"/>
+      <path d="M214 346L436 124" stroke="#FFFFFF" stroke-width="12" stroke-opacity="0.46"/>
+      <path d="M168 294L388 74" stroke="#FFFFFF" stroke-width="4" stroke-opacity="0.72"/>
+
+      <!-- Чистый утончённый контур зуба в отражении -->
+      <g transform="translate(290 198) rotate(8)">
+        <!-- Мягкий ореол под зубом -->
+        <ellipse cx="0" cy="64" rx="46" ry="9" fill="#0F4C45" fill-opacity="0.08"/>
+        <!-- Силуэт зуба -->
+        <path d="M0 -58 C-16 -64 -38 -64 -50 -48 C-62 -32 -56 -8 -47 10 C-41 22 -38 38 -34 55 C-30 70 -20 74 -14 60 C-10 49 -7 32 0 32 C7 32 10 49 14 60 C20 74 30 70 34 55 C38 38 41 22 47 10 C56 -8 62 -32 50 -48 C38 -64 16 -64 0 -58 Z" fill="url(#tooth-grad)" stroke="#0F4C45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Тонкая линия эмали и блик -->
+        <path d="M-34 -34 C-28 -47 -12 -50 0 -45 C10 -41 21 -43 28 -36" fill="none" stroke="#0F4C45" stroke-opacity="0.34" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M-38 -16 C-40 -26 -35 -36 -26 -42" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+        <!-- Искорка чистоты -->
+        <path d="M44 -54 V-40 M37 -47 H51" stroke="#C7A97B" stroke-width="1.8" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- Внутренний кант стекла -->
+    <circle cx="290" cy="196" r="126" fill="none" stroke="#0F4C45" stroke-width="1.8"/>
+  </g>
+
+  <!-- Маленькие спокойные акценты-точки -->
+  <circle cx="114" cy="122" r="4" fill="#0F4C45" fill-opacity="0.22"/>
+  <circle cx="130" cy="122" r="2.5" fill="#C7A97B" fill-opacity="0.7"/>
+  <circle cx="468" cy="284" r="3.5" fill="#0F4C45" fill-opacity="0.2"/>
+</svg>

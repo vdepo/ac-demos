@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <meta name="format-detection" content="telephone=no">
+  <title>Памятка для звонка · КУЛКЛИМАТ · Демо</title>
+  <meta name="description" content="Кондиционеры в Тамбове и области: подбор, установка и обслуживание. Памятка для разговора с мастером.">
+  <meta property="og:title" content="Памятка для звонка · КУЛКЛИМАТ · Демо">
+  <meta property="og:description" content="Кондиционеры в Тамбове и области: подбор, установка и обслуживание. Памятка для разговора с мастером.">
+  <meta property="og:image" content="https://vdepo.github.io/ac-demos/kulclimat/cover.svg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="../_shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="../_shared/core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body id="service" data-archetype="thermal-airflow-field">
+  <a class="skip-main" href="#main">К содержанию</a>
+
+  <header class="site-header">
+    <div class="wrap mast">
+      <a class="brand" href="index.html">
+        <img src="favicon.svg" width="30" height="30" alt="Логотип демо КУЛКЛИМАТ">
+        <span>КУЛКЛИМАТ</span>
+        <span class="demo-pill">Демо</span>
+      </a>
+      <nav aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="services.html">Услуги</a>
+        <a href="tool.html" aria-current="page">Памятка для звонка</a>
+      </nav>
+      <a class="header-phone" href="tel:+79304723011">+7 930 472-30-11</a>
+      <small class="mast-note">Неофициальное демо</small>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <span class="kicker">Интерактивная памятка · Без отправки данных</span>
+        <h1>Что сказать мастеру</h1>
+        <p class="section-lead">Подбор установки и обслуживание требуют разных сведений. Выберите задачу и симптом — готовый текст и вопросы для специалиста соберутся автоматически.</p>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="wrap">
+        <noscript>
+          <div class="noscript-box">
+            <h2>Примеры памятки без JavaScript</h2>
+            <p><strong>Установка:</strong> «Хочу установить кондиционер в комнате 16–25 м², окна на юг или запад. В приоритете тишина ночью. Какие модели работают тише в ночном режиме?»</p>
+            <p><strong>Шум:</strong> «В кондиционере появился шум. Какие данные о режиме работы и скорости вентилятора нужны до визита? Включает ли проверка осмотр крыльчатки и креплений?»</p>
+            <p><strong>Протечка:</strong> «Из кондиционера течёт вода. Как подготовиться к осмотру дренажной системы и поддона? Входит ли прочистка дренажа в обслуживание?»</p>
+            <p>Ничего не отправлено. Для звонка используйте телефоны в шапке или подвале.</p>
+          </div>
+        </noscript>
+
+        <div id="builder" hidden>
+          <div class="mode-switch" role="group" aria-label="Выбор задачи">
+            <button type="button" class="mode-btn" data-mode="install" aria-pressed="true">
+              <strong>01 · Установка</strong>
+              <span>Подбор сплит-системы, расположение блока и монтаж</span>
+            </button>
+            <button type="button" class="mode-btn" data-mode="service" aria-pressed="false">
+              <strong>02 · Обслуживание</strong>
+              <span>Плановая чистка, шум, протечка или слабое охлаждение</span>
+            </button>
+          </div>
+
+          <div class="build-layout">
+            <div class="settings-panel">
+              <div id="install">
+                <div class="field-group">
+                  <label class="field-label" for="area">Площадь комнаты, м²</label>
+                  <select id="area" class="field-select">
+                    <option value="до 15">до 15 м²</option>
+                    <option value="16–25" selected>16–25 м²</option>
+                    <option value="26–35">26–35 м²</option>
+                    <option value="более 35">более 35 м²</option>
+                    <option value="unknown">пока не знаю</option>
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="sun">Куда выходят окна</label>
+                  <select id="sun" class="field-select">
+                    <option value="на юг или запад">на юг или запад (солнечная сторона)</option>
+                    <option value="на север или восток">на север или восток</option>
+                    <option value="не знаю">пока не знаю</option>
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="focus">Что в приоритете при выборе</label>
+                  <select id="focus" class="field-select">
+                    <option value="quiet">тишина ночью (спальня)</option>
+                    <option value="place">расположение блока и поток воздуха</option>
+                    <option value="cost">стоимость установки и материалов</option>
+                  </select>
+                </div>
+
+                <div class="symptom-tip">
+                  <strong>Памятка — не расчёт мощности</strong>
+                  Итоговую модель и место установки всегда подтверждает специалист с учётом планировки и фасада.
+                </div>
+              </div>
+
+              <div id="maint" hidden>
+                <div class="field-group">
+                  <span class="field-label">Что беспокоит сейчас</span>
+                  <div class="symptom-grid" role="group" aria-label="Выбор симптома">
+                    <button type="button" class="symptom-btn" data-issue="clean" aria-pressed="true">
+                      <strong>Плановая чистка</strong>
+                      <span>Профилактика перед сезоном</span>
+                    </button>
+                    <button type="button" class="symptom-btn" data-issue="weak" aria-pressed="false">
+                      <strong>Слабо охлаждает</strong>
+                      <span>Воздух прохладный лишь слегка</span>
+                    </button>
+                    <button type="button" class="symptom-btn" data-issue="noise" aria-pressed="false">
+                      <strong>Появился шум</strong>
+                      <span>Гул, треск или вибрация блока</span>
+                    </button>
+                    <button type="button" class="symptom-btn" data-issue="leak" aria-pressed="false">
+                      <strong>Течёт вода</strong>
+                      <span>Капли с корпуса или под блоком</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="last">Когда был последний сервис</label>
+                  <select id="last" class="field-select">
+                    <option value="unknown">не помню</option>
+                    <option value="less_year">меньше года назад</option>
+                    <option value="more_year">больше года назад</option>
+                  </select>
+                </div>
+
+                <div id="symptom-tip" class="symptom-tip" aria-live="polite"></div>
+              </div>
+            </div>
+
+            <section class="ticket" aria-label="Готовая памятка">
+              <div class="ticket-head">
+                <h2>Памятка для звонка</h2>
+                <span id="ticket-badge" class="ticket-badge">Установка</span>
+              </div>
+
+              <div id="brief" class="brief-box" aria-live="polite"></div>
+
+              <div class="questions-block">
+                <h3>Что спросить у мастера</h3>
+                <ul id="questions-list" class="questions-list" aria-live="polite"></ul>
+              </div>
+
+              <div class="ticket-actions">
+                <button id="copy" type="button" class="cta-primary">Скопировать памятку</button>
+                <button id="reset" type="button" class="cta-secondary">Сбросить</button>
+              </div>
+
+              <small id="notice" class="ticket-notice" role="status">Ничего не отправлено. Данные остаются только в вашем браузере.</small>
+
+              <div class="ticket-call">
+                <span>Позвонить по памятке:</span>
+                <a href="tel:+79304723011">+7 930 472-30-11</a>
+                <a href="tel:+74752422495">+7 (4752) 422-495</a>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div class="page-nav-strip">
+          <a class="inline-link" href="index.html">← На главную</a>
+          <a class="inline-link" href="services.html">Перечень работ →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot">
+      <div class="foot-brand">
+        <h2>КУЛКЛИМАТ</h2>
+        <p>Демонстрация AC+ Team · неофициальный сайт. Формы не отправляют данные, памятка работает только в вашем браузере.</p>
+      </div>
+      <div class="foot-contacts">
+        <a href="tel:+79304723011">+7 930 472-30-11</a>
+        <a href="tel:+74752422495">+7 (4752) 422-495</a>
+        <a href="mailto:isr-1@yandex.ru">isr-1@yandex.ru</a>
+        <p>Тамбов, ул. Фридриха Энгельса, 5</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

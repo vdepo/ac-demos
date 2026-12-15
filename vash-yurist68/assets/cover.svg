@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" role="img" aria-labelledby="title desc">
+  <title id="title">Условная схема расхождения границы участка</title>
+  <desc id="desc">Иллюстративный пример: пунктирная линия обозначает границу по плану, сплошная янтарная линия обозначает фактический забор, между ними заштрихована спорная полоса. Не является кадастровым документом.</desc>
+  <defs>
+    <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#F3C98B" stroke-width="2" stroke-opacity="0.72"/>
+    </pattern>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#F6F2EB" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Фон карточки-чертежа -->
+  <rect width="600" height="320" fill="#4B1520"/>
+  <rect width="600" height="320" fill="url(#grid)"/>
+
+  <!-- Тонкая внутренняя рамка кейсбука -->
+  <rect x="12" y="12" width="576" height="296" fill="none" stroke="#F6F2EB" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Условные линии квартала и смежных участков -->
+  <g fill="none" stroke="#C59BA4" stroke-width="1.5" stroke-opacity="0.55">
+    <path d="M 20 112 L 580 34"/>
+    <path d="M 20 278 L 580 198"/>
+    <path d="M 102 20 L 146 300"/>
+    <path d="M 468 20 L 512 300"/>
+  </g>
+
+  <!-- Силуэты строений (условные) -->
+  <g fill="#6E1F2A" stroke="#D9B6BE" stroke-width="1.4" stroke-opacity="0.75">
+    <polygon points="154,126 226,116 239,192 167,202"/>
+    <polygon points="392,92 448,84 458,144 402,152"/>
+  </g>
+
+  <!-- Штриховка спорной полосы между планом и забором -->
+  <polygon points="274,77 338,68 368,228 304,237" fill="url(#hatch)" stroke="#F3C98B" stroke-opacity="0.35" stroke-width="1"/>
+
+  <!-- Пунктирная линия: граница по плану -->
+  <line x1="274" y1="77" x2="304" y2="237" stroke="#F6F2EB" stroke-width="4" stroke-dasharray="10 7" stroke-linecap="round"/>
+
+  <!-- Сплошная линия: фактический забор сейчас -->
+  <line x1="338" y1="68" x2="368" y2="228" stroke="#F3C98B" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Стрелка смещения -->
+  <g stroke="#F3C98B" stroke-width="1.8" fill="none">
+    <line x1="292" y1="158" x2="346" y2="150"/>
+    <polyline points="338,145 348,150 340,157"/>
+  </g>
+
+  <!-- Точки поворота границы на плане -->
+  <g fill="#4B1520" stroke="#F6F2EB" stroke-width="3">
+    <circle cx="274" cy="77" r="6"/>
+    <circle cx="304" cy="237" r="6"/>
+  </g>
+
+  <!-- Опоры фактического забора -->
+  <g fill="#F3C98B" stroke="#4B1520" stroke-width="2">
+    <rect x="331" y="61" width="14" height="14" rx="2"/>
+    <rect x="361" y="221" width="14" height="14" rx="2"/>
+  </g>
+
+  <!-- Подписи на схеме -->
+  <g font-family="Inter, system-ui, -apple-system, sans-serif" fill="#F6F2EB">
+    <text x="164" y="226" font-size="12" letter-spacing="0.06em" opacity="0.82">УЧАСТОК А</text>
+    <text x="394" y="176" font-size="12" letter-spacing="0.06em" opacity="0.82">УЧАСТОК Б</text>
+
+    <!-- Выноска для границы по плану -->
+    <text x="166" y="70" font-size="12" font-weight="600" fill="#F6F2EB">Граница по плану</text>
+    <line x1="252" y1="67" x2="268" y2="75" stroke="#F6F2EB" stroke-width="1" stroke-opacity="0.7"/>
+
+    <!-- Выноска для фактического забора -->
+    <text x="360" y="54" font-size="12" font-weight="600" fill="#F3C98B">Забор сейчас</text>
+    <line x1="356" y1="53" x2="344" y2="63" stroke="#F3C98B" stroke-width="1" stroke-opacity="0.8"/>
+
+    <!-- Плашка-предупреждение -->
+    <rect x="26" y="268" width="278" height="24" rx="3" fill="#320C14" fill-opacity="0.88" stroke="#F6F2EB" stroke-opacity="0.22"/>
+    <text x="38" y="284" font-size="11" letter-spacing="0.05em" fill="#F6F2EB" opacity="0.9">УСЛОВНАЯ ИЛЛЮСТРАЦИЯ · НЕ ПЛАН</text>
+  </g>
+</svg>

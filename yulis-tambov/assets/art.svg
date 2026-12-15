@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-48 -32 856 624" role="img" aria-label="Полиграфическая композиция: картонная коробка, стопка листовок А5 и лист круглых наклеек в палитре CMYK">
+  <defs>
+    <pattern id="paperStack" width="4" height="5" patternUnits="userSpaceOnUse">
+      <rect width="4" height="5" fill="#F1F2F7"/>
+      <path d="M0 1.5H4" stroke="#B7BCD0" stroke-width="1"/>
+    </pattern>
+    <pattern id="halftone" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
+      <circle cx="3.5" cy="3.5" r="2.2" fill="#1B3CE3"/>
+    </pattern>
+    <pattern id="cmykStripe" width="24" height="16" patternUnits="userSpaceOnUse">
+      <path d="M-6 0L18 16M18 0L42 16" stroke="#00A8E8" stroke-width="8"/>
+    </pattern>
+    <filter id="drop" x="-30%" y="-30%" width="170%" height="170%">
+      <feDropShadow dx="-10" dy="18" stdDeviation="10" flood-opacity=".18" flood-color="#0E153A"/>
+    </filter>
+    <g id="rosette" fill="currentColor">
+      <ellipse cx="0" cy="-36" rx="13" ry="36" transform="rotate(0)"/>
+      <ellipse cx="0" cy="-36" rx="13" ry="36" transform="rotate(36)"/>
+      <ellipse cx="0" cy="-36" rx="13" ry="36" transform="rotate(72)"/>
+      <ellipse cx="0" cy="-36" rx="13" ry="36" transform="rotate(108)"/>
+      <ellipse cx="0" cy="-36" rx="13" ry="36" transform="rotate(144)"/>
+      <ellipse cx="0" cy="-36" rx="13" ry="36" transform="rotate(180)"/>
+      <ellipse cx="0" cy="-36" rx="13" ry="36" transform="rotate(216)"/>
+      <ellipse cx="0" cy="-36" rx="13" ry="36" transform="rotate(252)"/>
+      <ellipse cx="0" cy="-36" rx="13" ry="36" transform="rotate(288)"/>
+      <ellipse cx="0" cy="-36" rx="13" ry="36" transform="rotate(324)"/>
+    </g>
+    <g id="stickerDot">
+      <circle r="31" fill="#E6007E"/>
+      <path d="M-19 0H19M0 -19V19M-13.5 -13.5L13.5 13.5M13.5 -13.5L-13.5 13.5" stroke="#F8F8FA" stroke-width="6.5" stroke-linecap="round"/>
+    </g>
+    <g id="regCross" fill="none" stroke="#12141C" stroke-width="1.8">
+      <circle r="11"/>
+      <circle r="4" fill="#12141C" stroke="none"/>
+      <path d="M-21 0H21M0 -21V21"/>
+    </g>
+  </defs>
+
+  <!-- Crop marks and registration crosses -->
+  <use href="#regCross" x="-14" y="10"/>
+  <use href="#regCross" x="770" y="548"/>
+  <g fill="none" stroke="#12141C" stroke-width="1.6" opacity=".75">
+    <path d="M16 10H150M-14 38V300M638 10H752M770 38V195M-14 494V548H58M734 548H520M770 520V462"/>
+  </g>
+
+  <!-- CMYK Color Control Bar -->
+  <g transform="translate(14 44)">
+    <rect width="34" height="34" fill="#00A8E8"/>
+    <rect x="34" width="34" height="34" fill="#E6007E"/>
+    <rect x="68" width="34" height="34" fill="#FFD400"/>
+    <rect x="102" width="34" height="34" fill="#12141C"/>
+    <rect width="136" height="34" fill="none" stroke="#12141C" stroke-width="1.5"/>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700" fill="#12141C">
+      <text x="11" y="56">C</text>
+      <text x="45" y="56">M</text>
+      <text x="79" y="56">Y</text>
+      <text x="113" y="56">K</text>
+    </g>
+  </g>
+
+  <!-- Die-cut Cardboard Box -->
+  <g filter="url(#drop)">
+    <g transform="translate(214 42) matrix(1 .30 0 1 0 0)">
+      <rect width="256" height="308" fill="#FFFFFF" stroke="#12141C" stroke-width="2"/>
+      <rect width="256" height="16" fill="#00A8E8"/>
+      <g transform="translate(128 144) scale(1.42)" color="#1B3CE3">
+        <use href="#rosette"/>
+      </g>
+      <circle cx="128" cy="144" r="18" fill="#FFD400"/>
+      <text x="16" y="288" font-size="30" font-family="system-ui, -apple-system, sans-serif" font-weight="800" fill="#12141C" letter-spacing="-1">УПАКОВКА</text>
+      <text x="240" y="288" font-size="18" text-anchor="end" font-family="ui-monospace, monospace" font-weight="700" fill="#1B3CE3">01</text>
+    </g>
+    <path d="M470 119L610 48V356L470 427Z" fill="#E6007E" stroke="#12141C" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M214 42L350 8L610 48L470 119Z" fill="#EFEFF5" stroke="#12141C" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M230 46L358 14L586 50L468 110Z" stroke="#1B3CE3" fill="none" stroke-width="1.6" stroke-dasharray="6 5"/>
+    <path d="M492 120L586 73V328L492 375Z" fill="url(#halftone)" opacity=".9"/>
+  </g>
+
+  <!-- Stack of A5 Leaflets -->
+  <g filter="url(#drop)">
+    <path d="M87 328L374 407V464L86 384Z" fill="#D4D7E4"/>
+    <path d="M86 327L374 407L224 503L13 431V382Z" fill="url(#paperStack)" stroke="#12141C" stroke-width="1.5"/>
+    <path d="M222 449V504L374 464V407Z" fill="#B9BECF" stroke="#12141C" stroke-width="1.5"/>
+    <path d="M13 382L224 451L374 407L164 341Z" fill="#FFD400" stroke="#12141C" stroke-width="1.8"/>
+    <g transform="matrix(.95 .3 -.86 .247 156 335)">
+      <rect width="232" height="166" fill="#1B3CE3" stroke="#12141C" stroke-width="2"/>
+      <text font-family="system-ui, -apple-system, sans-serif" font-weight="800" fill="#F8F8FA" x="14" y="116" font-size="126" letter-spacing="-8">А5</text>
+      <path d="M16 140H216" stroke="#00A8E8" stroke-width="5"/>
+    </g>
+  </g>
+
+  <!-- Kiss-cut Sticker Sheet -->
+  <g transform="translate(500 286) rotate(16) skewX(-16)" filter="url(#drop)">
+    <rect width="268" height="186" fill="#FFFFFF" stroke="#12141C" stroke-width="2"/>
+    <rect width="268" height="22" fill="url(#cmykStripe)"/>
+    <use href="#stickerDot" x="50" y="66"/>
+    <use href="#stickerDot" x="133" y="66"/>
+    <use href="#stickerDot" x="216" y="66"/>
+    <use href="#stickerDot" x="50" y="143"/>
+    <use href="#stickerDot" x="133" y="143"/>
+    <circle cx="216" cy="143" r="31" stroke="#1B3CE3" fill="none" stroke-dasharray="4 4" stroke-width="2"/>
+  </g>
+  <use href="#stickerDot" transform="translate(674 330) rotate(30) scale(1.4)" filter="url(#drop)"/>
+  <path d="M672 374Q707 372 718 335Q689 336 672 374Z" fill="#FFD400" stroke="#12141C" stroke-width="1.8"/>
+</svg>

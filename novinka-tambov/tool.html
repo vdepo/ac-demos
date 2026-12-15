@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Памятка перед сдачей · Новинка · Демо</title>
+  <meta name="description" content="Интерактивная памятка для сдачи вещей в «Новинку» в Тамбове: выберите тип вещи, способ передачи (курьер или пункт приёма) и отметьте пункты подготовки.">
+  
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:title" content="Памятка перед сдачей · Новинка · Демо">
+  <meta property="og:description" content="Интерактивная памятка для сдачи вещей в «Новинку» в Тамбове: выберите тип вещи и способ передачи (курьер или пункт приёма).">
+  <meta property="og:image" content="https://vdepo.github.io/ac-demos/novinka-tambov/assets/art.svg">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../_shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="../_shared/core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-archetype="novinka-garment-label">
+  <a class="skip-main" href="#main">К содержанию</a>
+  <span id="suit" aria-hidden="true"></span>
+  <span id="carpet" aria-hidden="true"></span>
+  <span id="curtains" aria-hidden="true"></span>
+  <span id="leather" aria-hidden="true"></span>
+  <span id="dress" aria-hidden="true"></span>
+  <span id="linen" aria-hidden="true"></span>
+
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a class="brand-link" href="index.html">
+        <img class="brand-mark" src="assets/mark.svg" width="38" height="38" alt="Знак еврохимчистки Новинка">
+        <span class="brand-text">
+          <span class="brand-name">Новинка</span>
+          <span class="demo-pill">Демо</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="services.html">Услуги</a>
+        <a href="tool.html" aria-current="page">Перед сдачей</a>
+      </nav>
+      <a class="header-phone" href="tel:+74752442448">+7 (4752) 44-24-48</a>
+    </div>
+    <div class="demo-strip">
+      <div class="wrap demo-strip-inner">
+        <span><strong>Демо-инструмент</strong> · Локальная памятка в браузере</span>
+        <span>Ничего не отправлено · без заявок и сбора данных</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap page-hero-inner">
+        <span class="eyebrow-tag">Персональный ярлык подготовки</span>
+        <h1 class="display-h1">Памятка <em>перед сдачей</em></h1>
+        <p class="lead-copy">Выберите категорию вещи и удобный способ передачи — курьер по Тамбову или один из пунктов приёма. На ярлыке справа сразу обновятся советы, чек-лист и адрес.</p>
+      </div>
+    </section>
+
+    <section class="selector-section">
+      <div class="wrap">
+        <div class="care-workbench" data-care-tool="full">
+          <div class="care-controls">
+            <div class="control-group">
+              <span class="control-label"><span class="step-num">1</span> Тип вещи</span>
+              <div class="item-pills" role="group" aria-label="Выберите тип вещи">
+                <button type="button" class="item-pill" data-item="suit" aria-pressed="true">
+                  <strong>Костюмы и одежда</strong>
+                  <small>Пиджаки, брюки, пальто</small>
+                </button>
+                <button type="button" class="item-pill" data-item="carpet" aria-pressed="false">
+                  <strong>Ковры и паласы</strong>
+                  <small>Ковры, паласы, дорожки</small>
+                </button>
+                <button type="button" class="item-pill" data-item="curtains" aria-pressed="false">
+                  <strong>Шторы и портьеры</strong>
+                  <small>Шторы, тюль, блэкаут</small>
+                </button>
+                <button type="button" class="item-pill" data-item="leather" aria-pressed="false">
+                  <strong>Кожа и мех</strong>
+                  <small>Дублёнки, куртки, шубы</small>
+                </button>
+                <button type="button" class="item-pill" data-item="dress" aria-pressed="false">
+                  <strong>Платья</strong>
+                  <small>Свадебные и вечерние</small>
+                </button>
+                <button type="button" class="item-pill" data-item="linen" aria-pressed="false">
+                  <strong>Домашний текстиль</strong>
+                  <small>Пледы, подушки, одеяла</small>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label"><span class="step-num">2</span> Способ сдачи</span>
+              <div class="mode-switch" role="group" aria-label="Выберите способ сдачи">
+                <button type="button" class="mode-btn" data-mode="courier" aria-pressed="true">
+                  <strong>Курьер по Тамбову</strong>
+                  <small>Забор из дома и доставка</small>
+                </button>
+                <button type="button" class="mode-btn" data-mode="pickup" aria-pressed="false">
+                  <strong>Пункт приёма</strong>
+                  <small>Привезти в пункт в Тамбове</small>
+                </button>
+              </div>
+            </div>
+
+            <div class="control-group" data-point-wrap hidden>
+              <span class="control-label"><span class="step-num">3</span> Адрес пункта приёма</span>
+              <div class="point-list" role="group" aria-label="Выберите адрес пункта приёма">
+                <button type="button" class="point-btn" data-point="0" aria-pressed="true">
+                  <span>ул. Авиационная, 153</span>
+                  <small>Центральный</small>
+                </button>
+                <button type="button" class="point-btn" data-point="1" aria-pressed="false">
+                  <span>ул. Коммунальная, 21А</span>
+                  <small>Центр города</small>
+                </button>
+                <button type="button" class="point-btn" data-point="2" aria-pressed="false">
+                  <span>ул. Астраханская, 14</span>
+                  <small>Пункт приёма</small>
+                </button>
+              </div>
+            </div>
+
+            <noscript>
+              <div class="noscript-box">
+                Для интерактивного переключения включите JavaScript. Базовая памятка показана справа, а полный перечень категорий доступен на странице <a class="link-arrow" href="services.html">Услуги и материалы</a>.
+              </div>
+            </noscript>
+          </div>
+
+          <section class="garment-tag" aria-live="polite" aria-label="Сформированная памятка перед сдачей">
+            <div class="tag-top">
+              <span class="tag-grommet" data-tag-code>ЯРЛЫК · КОСТЮМ / ОДЕЖДА</span>
+              <div class="tag-symbols" data-tag-symbols>
+                <span title="Профессиональная чистка (P)">
+                  <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="16" cy="16" r="12"/><text x="16" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor" stroke="none">P</text></svg>
+                </span>
+              </div>
+            </div>
+
+            <div class="tag-body">
+              <h2 class="tag-title" data-tag-title>Костюмы и одежда</h2>
+              <p class="tag-lead" data-tag-summary>Подготовьте обе части комплекта вместе и проверьте все карманы. Если на локтях или лацканах появился блеск ткани — покажите это приёмщику.</p>
+              <ul class="tag-checklist" data-tag-checklist>
+                <li>Проверьте внутренние и внешние карманы, выньте булавки и чеки.</li>
+                <li>Если пиджак и брюки из одного комплекта — сдайте их вместе, чтобы оттенок остался единым.</li>
+                <li>Отметьте свежие пятна и вспомните, чем их уже пробовали обрабатывать.</li>
+              </ul>
+
+              <div class="tag-mode-box">
+                <span class="tag-mode-badge" data-tag-mode-badge>Курьер по Тамбову</span>
+                <strong class="tag-address" data-tag-address>Курьерский забор и доставка по Тамбову</strong>
+                <p class="tag-mode-tip" data-tag-mode-tip>Для курьера в Тамбове удобно подготовить вещи в чехле или на плечиках — условия и время забора уточните по телефону.</p>
+                <p class="tag-mode-note" data-tag-mode-note>Условия, время приезда курьера и обратной доставки уточните по телефону.</p>
+                <div class="tag-mode-links">
+                  <a class="link-arrow" href="tel:+74752442448">Позвонить +7 (4752) 44-24-48</a>
+                  <a class="link-arrow" href="https://yandex.ru/maps/?text=%D0%A2%D0%B0%D0%BC%D0%B1%D0%BE%D0%B2%2C%20%D1%83%D0%BB.%20%D0%90%D0%B2%D0%B8%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F%2C%20153" data-tag-map hidden>Открыть на Яндекс Картах ↗</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="tag-footer">
+              <span class="tag-honest" data-copy-status>Демо · Ничего не отправлено</span>
+              <button type="button" class="copy-btn" data-copy-memo>Скопировать памятку</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-note-band">
+      <div class="wrap">
+        <div class="tool-note-card">
+          <div>
+            <h2>О сроках и стоимости</h2>
+            <p>Памятка помогает подготовить вещи до визита или звонка. Точную цену, срок выполнения и технологию чистки специалист называет после осмотра изделия. У «Новинки» 14 пунктов приёма по области — полный список адресов опубликован на официальном сайте.</p>
+          </div>
+          <div class="actions-row">
+            <a class="btn-atelier" href="services.html">Справочник вещей</a>
+            <a class="btn-ghost" href="https://novinka-tambov.ru/">Сайт «Новинки» ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <strong>Еврохимчистка «Новинка»</strong>
+          <span>Тамбов, ул. Авиационная, 153</span>
+        </div>
+        <div class="footer-col">
+          <a href="index.html">Главная</a>
+          <a href="services.html">Услуги и материалы</a>
+          <a href="tool.html">Памятка перед сдачей</a>
+        </div>
+        <div class="footer-col">
+          <a href="tel:+74752442448">+7 (4752) 44-24-48</a>
+          <a href="mailto:novinkatmb@mail.ru">novinkatmb@mail.ru</a>
+        </div>
+        <div class="footer-col">
+          <a href="https://novinka-tambov.ru/">Официальный сайт ↗</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Демо-страница · Ничего не отправляется</span>
+        <span>Редакционная памятка для подготовки вещей; условия и цены уточняйте по телефону.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <meta name="format-detection" content="telephone=no">
+  <title>Лист подготовки к замеру · Сфера · Демо</title>
+  <meta name="description" content="Удобный лист подготовки к замеру окон ПВХ и балкона в Тамбове: выбор помещения, активной створки, схема и вопросы замерщику без точных размеров.">
+  <meta property="og:title" content="Лист подготовки к замеру · Сфера · Демо">
+  <meta property="og:description" content="Окна ПВХ и остекление балконов в Тамбове. Лист подготовки к замеру без точных размеров.">
+  <meta property="og:image" content="https://vdepo.github.io/ac-demos/sfera-okna/cover.svg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap">
+  <link rel="stylesheet" href="../_shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="../_shared/core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body id="balcony" data-archetype="woodland-window-sash">
+  <a class="skip-main" href="#main">К содержанию</a>
+
+  <header class="site-header">
+    <div class="wrap mast">
+      <a class="brand" href="index.html">
+        <img src="favicon.svg" alt="Знак демо-сайта Сфера" width="34" height="34">
+        <span>Сфера</span>
+      </a>
+      <span class="demo-pill">Демо · неофициальный сайт</span>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="catalog.html">Окна и двери</a>
+        <a href="tool.html" aria-current="page">План замера</a>
+      </nav>
+      <a class="header-phone" href="tel:+74752435004">+7 (4752) 43-50-04</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap page-hero" aria-labelledby="tool-title">
+      <div class="page-hero-inner">
+        <span class="kicker">Лист подготовки к замеру</span>
+        <h1 id="tool-title">Подготовьте вопросы до звонка <em>без&nbsp;точных размеров</em></h1>
+        <p class="lead">Отметьте помещение, активную створку и главную задачу. Лист сразу обновит условную схему, крупную подпись створки, вопросы замерщику и готовую памятку — её можно скопировать или распечатать. Ничего никуда не отправляется.</p>
+      </div>
+    </section>
+
+    <div class="wrap tool-layout">
+      <!-- Левая колонка: настройки листа -->
+      <div class="tool-controls" id="tool-controls">
+        <section class="tool-box" aria-labelledby="step-room-h2">
+          <h2 id="step-room-h2">1. Помещение и активная створка</h2>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Где меняем остекление</span>
+              <span class="control-hint">меняет схему и вопросы</span>
+            </div>
+            <div class="pill-group" role="group" aria-label="Выбор помещения">
+              <button type="button" class="pill-btn" data-tool-room="balcony" aria-pressed="false">Балкон</button>
+              <button type="button" class="pill-btn" data-tool-room="kitchen" aria-pressed="false">Кухня</button>
+              <button type="button" class="pill-btn" data-tool-room="room" aria-pressed="true">Комната</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span>Какие створки открывать</span>
+              <span class="control-hint">вид изнутри</span>
+            </div>
+            <div class="pill-group" role="group" aria-label="Выбор активной створки">
+              <button type="button" class="pill-btn is-sash" data-tool-side="left" aria-pressed="true">Левую</button>
+              <button type="button" class="pill-btn is-sash" data-tool-side="right" aria-pressed="false">Правую</button>
+              <button type="button" class="pill-btn is-sash" data-tool-side="both" aria-pressed="false">Обе крайние</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="tool-box" aria-labelledby="step-goal-h2">
+          <h2 id="step-goal-h2">2. Что важнее в эксплуатации</h2>
+          <div class="goal-group" role="group" aria-label="Главная задача">
+            <button type="button" class="goal-btn" data-tool-goal="noise" aria-pressed="true">
+              <span>Меньше уличного шума</span>
+              <span>Тишина</span>
+            </button>
+            <button type="button" class="goal-btn" data-tool-goal="vent" aria-pressed="false">
+              <span>Удобное проветривание без сквозняков</span>
+              <span>Воздух</span>
+            </button>
+            <button type="button" class="goal-btn" data-tool-goal="warmth" aria-pressed="false">
+              <span>Сохранение тепла и защита от продуваний</span>
+              <span>Тепло</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="tool-box" aria-labelledby="step-check-h2">
+          <h2 id="step-check-h2">3. Быстрый осмотр дома (без рулетки)</h2>
+          <div class="checklist-items" id="tool-checklist">
+            <label class="check-item">
+              <input type="checkbox" data-check="space" checked>
+              <span data-check-text="space">Проверил(а) свободное место для поворота выбранной створки внутрь рядом с мебелью и шторами.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" data-check="photo">
+              <span data-check-text="photo">Сделал(а) 1–2 обзорных фото проёма с расстояния, чтобы показать обстановку рядом.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" data-check="extra">
+              <span data-check-text="extra">Отметил(а), что беспокоит сейчас: уличный шум, сквозняк от рамы или перегрев от солнца.</span>
+            </label>
+          </div>
+        </section>
+
+        <noscript>
+          <div class="noscript-box">
+            <strong>Пример памятки (без JavaScript):</strong> Комната. Открывание левой створки (вид изнутри). Проверить, не заденет ли створка мебель и карниз. Обсудить с замерщиком шумоизоляцию стеклопакета, режимы проветривания и оформление откосов. Точные размеры для изготовления снимает замерщик. Телефон завода «Сфера»: <a href="tel:+74752435004">+7 (4752) 43-50-04</a>. Ничего не отправлено.
+          </div>
+        </noscript>
+      </div>
+
+      <!-- Правая колонка: готовый лист подготовки к замеру -->
+      <section class="sheet-preview" aria-labelledby="sheet-heading">
+        <div class="sheet-top">
+          <h2 id="sheet-heading">Лист подготовки · Комната или спальня</h2>
+          <span class="sheet-badge" id="sheet-badge">Левая створка активна</span>
+        </div>
+
+        <!-- Архитектурная схема помещения и активной створки -->
+        <div class="diagram-wrap">
+          <svg id="tool-diagram" viewBox="0 0 600 326" role="img" aria-label="Условная схема окна из комнаты. Диагонали обозначают активные створки.">
+            <rect x="1" y="1" width="598" height="324" rx="10" fill="#F8F5EE" stroke="#C5BBAE" stroke-width="1.5"/>
+
+            <!-- Верхняя подпись вида -->
+            <text x="24" y="28" fill="#58625C" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">ВИД ИЗНУТРИ ПОМЕЩЕНИЯ · УСЛОВНАЯ СХЕМА</text>
+            <text id="svg-room-tag" x="576" y="28" text-anchor="end" fill="#1E4231" font-family="Inter, sans-serif" font-size="13" font-weight="700">КОМНАТА / СПАЛЬНЯ</text>
+
+            <!-- Коробка рамы -->
+            <rect x="44" y="44" width="512" height="196" rx="4" fill="#FFFCF7" stroke="#1E4231" stroke-width="3"/>
+
+            <!-- Три секции остекления -->
+            <rect x="58" y="58" width="152" height="168" fill="#E3ECE5" stroke="#5D796C" stroke-width="2"/>
+            <rect x="224" y="58" width="152" height="168" fill="#E9F0EA" stroke="#5D796C" stroke-width="2"/>
+            <rect x="390" y="58" width="152" height="168" fill="#E3ECE5" stroke="#5D796C" stroke-width="2"/>
+
+            <!-- Пометки глухих секций -->
+            <g id="tool-fixed-left" hidden>
+              <text x="134" y="146" text-anchor="middle" fill="#5D796C" font-family="Inter, sans-serif" font-size="13" font-weight="600">Глухая</text>
+            </g>
+            <text x="300" y="146" text-anchor="middle" fill="#5D796C" font-family="Inter, sans-serif" font-size="13" font-weight="600">Глухая</text>
+            <g id="tool-fixed-right">
+              <text x="466" y="146" text-anchor="middle" fill="#5D796C" font-family="Inter, sans-serif" font-size="13" font-weight="600">Глухая</text>
+            </g>
+
+            <!-- Левая активная створка -->
+            <g id="tool-left">
+              <rect x="58" y="58" width="152" height="168" fill="rgba(194, 94, 58, 0.14)" stroke="#C25E3A" stroke-width="3.5"/>
+              <path d="M58 226L134 62L210 226" fill="none" stroke="#1E4231" stroke-width="2" stroke-dasharray="5 5" opacity="0.45"/>
+              <path d="M58 58L210 142L58 226" fill="none" stroke="#C25E3A" stroke-width="3.5" stroke-dasharray="10 6" stroke-linejoin="round"/>
+              <circle cx="58" cy="94" r="5" fill="#1E4231"/>
+              <circle cx="58" cy="190" r="5" fill="#1E4231"/>
+              <rect x="197" y="128" width="8" height="28" rx="4" fill="#C25E3A"/>
+              <text x="184" y="146" text-anchor="end" fill="#C25E3A" font-family="Inter, sans-serif" font-size="11" font-weight="700">Ручка</text>
+              <rect x="70" y="68" width="128" height="24" rx="12" fill="#1E4231"/>
+              <text x="134" y="84" text-anchor="middle" fill="#FFFCF7" font-family="Inter, sans-serif" font-size="12" font-weight="700">Левая активна</text>
+            </g>
+
+            <!-- Правая активная створка -->
+            <g id="tool-right" hidden>
+              <rect x="390" y="58" width="152" height="168" fill="rgba(194, 94, 58, 0.14)" stroke="#C25E3A" stroke-width="3.5"/>
+              <path d="M390 226L466 62L542 226" fill="none" stroke="#1E4231" stroke-width="2" stroke-dasharray="5 5" opacity="0.45"/>
+              <path d="M542 58L390 142L542 226" fill="none" stroke="#C25E3A" stroke-width="3.5" stroke-dasharray="10 6" stroke-linejoin="round"/>
+              <circle cx="542" cy="94" r="5" fill="#1E4231"/>
+              <circle cx="542" cy="190" r="5" fill="#1E4231"/>
+              <rect x="395" y="128" width="8" height="28" rx="4" fill="#C25E3A"/>
+              <text x="416" y="146" text-anchor="start" fill="#C25E3A" font-family="Inter, sans-serif" font-size="11" font-weight="700">Ручка</text>
+              <rect x="402" y="68" width="128" height="24" rx="12" fill="#1E4231"/>
+              <text x="466" y="84" text-anchor="middle" fill="#FFFCF7" font-family="Inter, sans-serif" font-size="12" font-weight="700">Правая активна</text>
+            </g>
+
+            <!-- Контекстная нижняя зона: КОМНАТА -->
+            <g id="ctx-room">
+              <rect x="32" y="242" width="536" height="14" rx="3" fill="#DDD3C1" stroke="#8C806F" stroke-width="1.5"/>
+              <rect x="218" y="264" width="164" height="30" rx="4" fill="#EFE9DC" stroke="#8C806F" stroke-width="1.5"/>
+              <path d="M238 264v30m24-30v30m24-30v30m24-30v30m24-30v30m24-30v30" stroke="#8C806F" stroke-width="1.5"/>
+              <text x="300" y="313" text-anchor="middle" fill="#58625C" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Подоконник и радиатор · проверьте вылет створки у мебели</text>
+            </g>
+
+            <!-- Контекстная нижняя зона: КУХНЯ -->
+            <g id="ctx-kitchen" hidden>
+              <rect x="32" y="242" width="536" height="16" rx="3" fill="#DDD3C1" stroke="#8C806F" stroke-width="1.5"/>
+              <!-- Контур смесителя и мойки -->
+              <rect x="348" y="258" width="128" height="26" rx="3" fill="#DCE7E0" stroke="#1E4231" stroke-width="1.5"/>
+              <path d="M412 258v-28c0-10 18-10 18 0v8" fill="none" stroke="#C25E3A" stroke-width="3.5" stroke-linecap="round"/>
+              <text x="412" y="275" text-anchor="middle" fill="#1E4231" font-family="Inter, sans-serif" font-size="11" font-weight="700">Мойка</text>
+              <text x="300" y="313" text-anchor="middle" fill="#1E4231" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Зона столешницы и смесителя · проверьте зазор под створкой</text>
+            </g>
+
+            <!-- Контекстная нижняя зона: БАЛКОН -->
+            <g id="ctx-balcony" hidden>
+              <rect x="36" y="242" width="528" height="46" rx="3" fill="#EFE9DC" stroke="#1E4231" stroke-width="2"/>
+              <path d="M36 258h528M36 274h528M124 242v46m88-46v46m88-46v46m88-46v46m88-46v46" stroke="#B7AD9B" stroke-width="1.2"/>
+              <rect x="44" y="202" width="84" height="20" rx="10" fill="#1E4231"/>
+              <text x="86" y="216" text-anchor="middle" fill="#FFFCF7" font-family="Inter, sans-serif" font-size="10.5" font-weight="600">Шкаф слева?</text>
+              <rect x="472" y="202" width="84" height="20" rx="10" fill="#1E4231"/>
+              <text x="514" y="216" text-anchor="middle" fill="#FFFCF7" font-family="Inter, sans-serif" font-size="10.5" font-weight="600">Шкаф справа?</text>
+              <text x="300" y="313" text-anchor="middle" fill="#1E4231" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Парапет балкона · оценка нагрузки, отлива и боковых шкафов</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Крупная подпись активной створки -->
+        <div class="active-sash-readout" aria-live="polite">
+          <div class="readout-top">
+            <span class="readout-eyebrow" id="tool-readout-eyebrow">Активная створка · Комната</span>
+            <span class="readout-pill" id="tool-readout-pill">Петли слева · ручка справа</span>
+          </div>
+          <p class="readout-title" id="tool-readout-title">Открывается левая створка (петли слева, ручка справа)</p>
+          <p class="readout-detail" id="tool-readout-detail">Створка поворачивается внутрь к левому откосу. Убедитесь, что рядом нет стеллажа или плотной шторы.</p>
+          <div class="readout-specs" id="tool-readout-specs">
+            <span class="spec-chip">Глухие: центр и правая</span>
+            <span class="spec-chip">Режим: поворот + откидывание</span>
+            <span class="spec-chip">Зона: мебель и радиатор</span>
+          </div>
+        </div>
+
+        <!-- Живые вопросы замерщику -->
+        <div class="questions-card" aria-live="polite">
+          <div class="questions-head">
+            <div class="questions-title-row">
+              <h3 id="tool-q-title">Вопросы замерщику: комната или спальня</h3>
+              <span class="compare-focus-chip" id="tool-focus-chip">Шум, откосы и мебель</span>
+            </div>
+            <p class="questions-sub">Переключите помещение или створку слева, чтобы сравнить набор вопросов</p>
+          </div>
+          <ol class="question-list" id="tool-q-list">
+            <li>Какой стеклопакет лучше сдерживает уличный шум с учётом стороны выхода окна?</li>
+            <li>Поместится ли поворот левой створки без удара о ближайший шкаф, стол или карниз со шторами?</li>
+            <li>Нужен ли режим микропроветривания и на какой высоте удобнее расположить ручку?</li>
+            <li>Какой глубины сделать подоконник, чтобы не перекрывать тёплый воздух от радиатора?</li>
+          </ol>
+        </div>
+
+        <!-- Готовая памятка для копирования -->
+        <div class="brief-box">
+          <h3>Готовая памятка для звонка в «Сферу»</h3>
+          <p id="brief" aria-live="polite">Объект: Комната или спальня (завод «Сфера», Тамбов).
+Открывание (вид изнутри): хочу открывать левую створку (петли слева, ручка справа).
+Приоритет: Меньше уличного шума. Обсудить формулу стеклопакета и плотность прижима для снижения уличного шума.
+До замера без рулетки: Прикинуть общую ширину и высоту проёма и расстояние до ближайшей мебели.
+Вопросы замерщику:
+1) Какой стеклопакет лучше сдерживает уличный шум с учётом стороны выхода окна?
+2) Поместится ли поворот левой створки без удара о ближайший шкаф, стол или карниз со шторами?
+3) Нужен ли режим микропроветривания и на какой высоте удобнее расположить ручку?
+Точные размеры и итоговую комплектацию уточнить на замере.</p>
+          <div class="sheet-actions">
+            <button id="copy" type="button" class="btn btn-primary">Скопировать лист</button>
+            <button id="print-sheet" type="button" class="btn btn-outline">Распечатать / PDF</button>
+            <a class="btn btn-forest" href="tel:+74752435004">+7 (4752) 43-50-04</a>
+          </div>
+          <small id="notice" role="status">Ничего не отправлено. Данные остаются только в вашем браузере.</small>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <h2>Сфера</h2>
+          <p>Демонстрация AC+ Team для завода «Сфера» в Тамбове. Неофициальный демонстрационный сайт без онлайн-заявок и вымышленных цен.</p>
+        </div>
+        <div>
+          <h3>Разделы</h3>
+          <div class="foot-links">
+            <a href="index.html">Главная и эскиз окна</a>
+            <a href="catalog.html">Честный разбор конструкций</a>
+            <a href="tool.html">Лист подготовки к замеру</a>
+          </div>
+        </div>
+        <div>
+          <h3>Контакты завода</h3>
+          <div class="foot-links">
+            <a href="tel:+74752435004">+7 (4752) 43-50-04</a>
+            <a href="mailto:gksferaoffice@yandex.ru">gksferaoffice@yandex.ru</a>
+          </div>
+          <p>Тамбов, бульвар Строителей, 4</p>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>Демо · неофициальный сайт</span>
+        <span>Ничего не отправлено · точные размеры снимает замерщик</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

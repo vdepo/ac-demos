@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Бриф для типографии · Юлис · Демо</title>
+  <meta name="description" content="Соберите бриф для типографии «Юлис» в Тамбове: выберите изделие, формат и тираж и скопируйте готовый текст для письма.">
+  
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:title" content="Бриф для типографии · Юлис · Демо">
+  <meta property="og:description" content="Печатная продукция «Юлис» в Тамбове: подготовьте задание для типографии по виду изделия, размеру и тиражу.">
+  <meta property="og:image" content="https://vdepo.github.io/ac-demos/yulis-tambov/assets/art.svg">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../_shared/base.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="../_shared/core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-archetype="yulis-press-foldout">
+  <div class="cmyk-ribbon" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <a class="skip-main" href="#main">К содержанию</a>
+  <span id="box" class="anchor-hook" aria-hidden="true"></span>
+  <span id="leaflet" class="anchor-hook" aria-hidden="true"></span>
+  <span id="sticker" class="anchor-hook" aria-hidden="true"></span>
+  <span id="calendar" class="anchor-hook" aria-hidden="true"></span>
+
+  <header class="site-header">
+    <div class="bound mast">
+      <a class="word" href="index.html">
+        <img src="assets/mark.svg" width="36" height="36" alt="Знак типографии Юлис">
+        <span>ЮЛИС</span>
+      </a>
+      <nav aria-label="Меню">
+        <a href="index.html">Главная</a>
+        <a href="catalog.html">Продукция</a>
+        <a href="tool.html" aria-current="page">Бриф</a>
+      </nav>
+      <a class="header-phone" href="tel:+78007772598">8 800 777-25-98</a>
+    </div>
+    <div class="bound caveat-bar">
+      <span class="caveat-pill">Демо</span>
+      <span class="caveat">Неофициальное демо · без отправки заявок</span>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="bound pad">
+      <div class="page-head compact-head">
+        <div>
+          <span class="mono-kicker">КОНСТРУКТОР ЗАПРОСА · CMYK</span>
+          <h1>Бриф на печать</h1>
+          <p class="intro">Выберите изделие, формат и тираж — готовый текст запроса можно скопировать в письмо. Цену и дату готовности назовёт типография.</p>
+        </div>
+      </div>
+
+      <div class="work">
+        <div class="builder-panel sheet-frame">
+          <div id="settings" hidden>
+            <div class="field-group">
+              <span class="field-label">Быстрый выбор изделия</span>
+              <div class="product-pills" id="productPills" role="group" aria-label="Вид изделия">
+                <button type="button" class="pill-btn" data-product-index="0" aria-pressed="true">01 Коробка</button>
+                <button type="button" class="pill-btn" data-product-index="1" aria-pressed="false">02 Листовка</button>
+                <button type="button" class="pill-btn" data-product-index="2" aria-pressed="false">03 Наклейка</button>
+                <button type="button" class="pill-btn" data-product-index="3" aria-pressed="false">04 Календарь</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="product">Что печатаем?</label>
+              <select id="product">
+                <option value="Картонная коробка">Картонная коробка</option>
+                <option value="Листовка">Листовка</option>
+                <option value="Наклейка">Наклейка</option>
+                <option value="Календарь">Календарь</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="format">Размер или формат</label>
+              <select id="format"></select>
+              <div class="quick-chips" id="formatChips" role="group" aria-label="Быстрый выбор формата"></div>
+            </div>
+
+            <div class="field-group">
+              <label for="count">Тираж, шт.</label>
+              <input type="number" inputmode="numeric" id="count" aria-describedby="qtyError" min="1" max="1000000" step="1" value="100" required>
+              <p id="qtyError" class="field-error" role="alert" hidden>Укажите тираж целым числом от 1 до 1 000 000 (например, 500). Нулевой тираж не печатается.</p>
+              <div class="quick-chips" id="qtyChips" role="group" aria-label="Популярные тиражи">
+                <button type="button" class="chip-btn" data-qty="100" aria-pressed="true">100 шт.</button>
+                <button type="button" class="chip-btn" data-qty="250" aria-pressed="false">250 шт.</button>
+                <button type="button" class="chip-btn" data-qty="500" aria-pressed="false">500 шт.</button>
+                <button type="button" class="chip-btn" data-qty="1000" aria-pressed="false">1 000 шт.</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="artwork">Макет</label>
+              <select id="artwork">
+                <option value="Нужна подготовка">Нужна подготовка</option>
+                <option value="Есть готовый файл">Есть готовый файл</option>
+                <option value="Нужна проверка файла">Нужна проверка файла</option>
+              </select>
+            </div>
+
+            <div class="tech-note">
+              <span class="mono-kicker">ПОДСКАЗКА ПЕЧАТНИКА</span>
+              <p id="help">Попросите развёртку под размер изделия, до того как разместите текст. Размеры приведены для примера.</p>
+            </div>
+          </div>
+
+          <noscript>
+            <div class="noscript-box">
+              <strong>Работа без JavaScript</strong>
+              <p>Справа показан пример брифа для тиража коробок. Вы можете скопировать его вручную, подставить нужное изделие (коробка, листовка А5/А6, наклейка, календарь), тираж и отправить на <a href="mailto:sales@yulis.ru">sales@yulis.ru</a> или позвонить по телефону <a href="tel:+78007772598">8 800 777-25-98</a>.</p>
+            </div>
+          </noscript>
+        </div>
+
+        <section class="proof sheet-frame" aria-labelledby="proof-heading">
+          <span class="crop-mark tl" aria-hidden="true"></span>
+          <span class="crop-mark tr" aria-hidden="true"></span>
+          <span class="crop-mark bl" aria-hidden="true"></span>
+          <span class="crop-mark br" aria-hidden="true"></span>
+
+          <div class="proof-top">
+            <div>
+              <span class="mono-kicker">ТЕХНИЧЕСКАЯ КАРТА ЗАПРОСА</span>
+              <h2 id="proof-heading">Текст для письма</h2>
+            </div>
+            <span class="cmyk-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </div>
+
+          <div class="spec-summary" id="specSummary" aria-label="Сводка параметров">
+            <div class="spec-cell">
+              <span>Изделие</span>
+              <strong id="sumProduct">Картонная коробка</strong>
+            </div>
+            <div class="spec-cell">
+              <span>Формат</span>
+              <strong id="sumFormat">Нужен совет</strong>
+            </div>
+            <div class="spec-cell">
+              <span>Тираж</span>
+              <strong id="sumQty">100 шт.</strong>
+            </div>
+          </div>
+
+          <div class="proof-paper">
+            <p id="result" aria-live="polite">Добрый день! Хочу уточнить стоимость печати.
+Изделие: картонная коробка.
+Размер или формат: Нужен совет.
+Тираж: 100 шт.
+Макет: нужна подготовка.
+Есть ли развёртка под этот размер? Когда можно получить тираж?</p>
+          </div>
+
+          <div class="proof-actions">
+            <button class="primary" id="copy" type="button" hidden>
+              <span>Скопировать бриф</span>
+              <b aria-hidden="true">⧉</b>
+            </button>
+            <button class="ghost-btn" id="reset" type="button" hidden>Сбросить</button>
+          </div>
+
+          <p id="status" class="proof-status" role="status">Ничего не отправлено · демо-режим</p>
+
+          <div class="proof-contacts">
+            <span>Куда отправить скопированный текст:</span>
+            <div>
+              <a href="mailto:sales@yulis.ru">sales@yulis.ru</a>
+              <a href="tel:+78007772598">8 800 777-25-98</a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="tool-footer-nav">
+        <a class="back" href="catalog.html">← В каталог продукции</a>
+        <a class="text-arrow" href="https://yulis.ru/trebovaniya-k-maketam/">Требования к макетам ↗</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="bound contacts">
+      <div class="foot-brand">
+        <strong>Типография «Юлис»</strong>
+        <span>Тамбов, ул. Монтажников, 9</span>
+      </div>
+      <div class="foot-links">
+        <a href="https://yulis.ru/">Сайт типографии ↗</a>
+        <a href="mailto:sales@yulis.ru">sales@yulis.ru</a>
+        <a href="tel:+78007772598">8 800 777-25-98</a>
+      </div>
+    </div>
+    <div class="bound foot-note">
+      <span>Демо-страница · формы не отправляются · цены и сроки уточняйте в типографии</span>
+    </div>
+  </footer>
+</body>
+</html>

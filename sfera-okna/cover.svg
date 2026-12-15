@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 600" fill="none">
+  <defs>
+    <!-- Небо и тёплый утренний свет -->
+    <linearGradient id="garden-sky" x1="0" y1="0" x2="0.15" y2="1">
+      <stop offset="0%" stop-color="#D7E6DC"/>
+      <stop offset="46%" stop-color="#ECEFE2"/>
+      <stop offset="100%" stop-color="#F7EAD4"/>
+    </linearGradient>
+    <radialGradient id="sun-glow" cx="62%" cy="22%" r="38%">
+      <stop offset="0%" stop-color="#FFFDF5" stop-opacity="0.96"/>
+      <stop offset="45%" stop-color="#FAE7C1" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#FAE7C1" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Жилая стена и откосы (берёзовый крем) -->
+    <linearGradient id="wall-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F1ECE0"/>
+      <stop offset="100%" stop-color="#DFD6C4"/>
+    </linearGradient>
+    <linearGradient id="reveal-top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF7F0"/>
+      <stop offset="100%" stop-color="#EFE9DA"/>
+    </linearGradient>
+    <linearGradient id="reveal-left" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E6DEC9"/>
+      <stop offset="100%" stop-color="#EDE6D6"/>
+    </linearGradient>
+    <linearGradient id="reveal-right" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#DDD4C1"/>
+      <stop offset="100%" stop-color="#CFC4AF"/>
+    </linearGradient>
+
+    <!-- Подоконник и блики стекла -->
+    <linearGradient id="sill-top" x1="0" y1="0" x2="1" y2="0.12">
+      <stop offset="0%" stop-color="#F8F3E8"/>
+      <stop offset="48%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#EAE0CE"/>
+    </linearGradient>
+    <linearGradient id="sill-sun" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0%" stop-color="#FFF9EC" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFF9EC" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="glass-sheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.26"/>
+      <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#1E4231" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="pvc-frame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#F3EDE0"/>
+    </linearGradient>
+    <linearGradient id="pvc-sash" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7F2E7"/>
+      <stop offset="100%" stop-color="#E7DFCE"/>
+    </linearGradient>
+
+    <clipPath id="window-opening">
+      <rect x="44" y="34" width="772" height="486" rx="3"/>
+    </clipPath>
+  </defs>
+
+  <!-- Стена вокруг оконного проёма -->
+  <rect width="860" height="600" fill="url(#wall-bg)"/>
+  <!-- Лёгкая архитектурная линия штукатурки -->
+  <rect x="14" y="14" width="832" height="572" rx="4" stroke="#E5DDD0" stroke-width="1"/>
+
+  <!-- Откосы проёма -->
+  <path d="M0 0H860L820 32H40L0 0Z" fill="url(#reveal-top)"/>
+  <path d="M0 0L40 32V528L0 582V0Z" fill="url(#reveal-left)"/>
+  <path d="M860 0L820 32V528L860 582V0Z" fill="url(#reveal-right)"/>
+  <!-- Глубокая тень в примыкании откосов к раме -->
+  <rect x="38" y="30" width="784" height="496" rx="3" stroke="#BEB29E" stroke-width="2" opacity="0.65"/>
+
+  <!-- Пейзаж сада за окном -->
+  <g clip-path="url(#window-opening)">
+    <rect x="44" y="34" width="772" height="486" fill="url(#garden-sky)"/>
+    <rect x="44" y="34" width="772" height="486" fill="url(#sun-glow)"/>
+
+    <!-- Облака -->
+    <g fill="#FFFFFF" opacity="0.76">
+      <path d="M96 148c18-16 46-18 68-8 16-24 58-24 76-4 24-6 48 4 62 18H96Z"/>
+      <path d="M468 122c16-14 42-15 62-6 18-20 54-18 70 2 18-4 38 4 48 16H468Z"/>
+    </g>
+
+    <!-- Дальний холм и кроны хвойного леса -->
+    <path d="M44 334c52-24 104-18 148 0 46-32 106-30 152-2 48-22 98-18 144 8 54-34 124-28 178 4 46-24 102-20 150-4v182H44V334Z" fill="#9BB39E"/>
+
+    <!-- Лужайка и светлая садовая тропинка -->
+    <path d="M44 396c132-24 278-16 420 6 126 18 242 8 352-14v132H44V396Z" fill="#C4CFA7"/>
+    <path d="M352 520c38-46 92-84 156-106 28-10 56-16 88-18-40 16-76 42-104 76-18 22-30 36-38 48H352Z" fill="#E8DCC3" opacity="0.82"/>
+
+    <!-- Жилой домик в саду -->
+    <g opacity="0.92">
+      <path d="M342 308h104v76H342Z" fill="#F2E9D8"/>
+      <path d="M446 308l38 14v62h-38Z" fill="#D4C5AE"/>
+      <path d="M330 310l64-42 64 42Z" fill="#C25E3A"/>
+      <path d="M394 268l64 42 34 12-56-38Z" fill="#8F4328"/>
+      <rect x="366" y="328" width="22" height="28" rx="1" fill="#466553"/>
+      <rect x="404" y="328" width="22" height="28" rx="1" fill="#FBE5B7"/>
+      <path d="M377 328v28m-11-14h22m27-14v28m-11-14h22" stroke="#F2E9D8" stroke-width="2"/>
+    </g>
+
+    <!-- Хвойные силуэты (средний план) -->
+    <g fill="#456953">
+      <path d="M138 220l-42 96h22l-30 80h100l-30-80h22l-42-96Z"/>
+      <path d="M674 202l-48 114h24l-34 86h116l-34-86h24l-48-114Z"/>
+    </g>
+
+    <!-- Стройные берёзы -->
+    <g>
+      <!-- Левая берёза -->
+      <path d="M214 522L224 236h10l8 286h-28Z" fill="#F6F1E5"/>
+      <path d="M222 276h10m-11 36h12m-13 42h14m-15 48h15m-16 44h16" stroke="#4D544E" stroke-width="2.5" stroke-linecap="round"/>
+      <g fill="#6B8E64" opacity="0.94">
+        <circle cx="192" cy="224" r="56"/>
+        <circle cx="242" cy="194" r="64"/>
+        <circle cx="276" cy="240" r="48"/>
+      </g>
+      <g fill="#9BB577" opacity="0.72">
+        <circle cx="222" cy="180" r="42"/>
+        <circle cx="268" cy="224" r="36"/>
+      </g>
+
+      <!-- Правая берёза -->
+      <path d="M746 522l-8-262h-10l-8 262h26Z" fill="#F6F1E5"/>
+      <path d="M726 300h10m-11 38h12m-12 42h13m-14 48h14" stroke="#4D544E" stroke-width="2.5" stroke-linecap="round"/>
+      <g fill="#3E644D" opacity="0.94">
+        <circle cx="752" cy="222" r="66"/>
+        <circle cx="702" cy="246" r="52"/>
+        <circle cx="792" cy="282" r="54"/>
+      </g>
+      <g fill="#7BA06E" opacity="0.68">
+        <circle cx="722" cy="210" r="42"/>
+      </g>
+    </g>
+
+    <!-- Передний план кустарника и хвойной зелени -->
+    <path d="M44 468c54-44 132-42 196-14 56-28 130-24 184 8 66-40 152-38 218-4 54-36 122-34 174-6v68H44v-52Z" fill="#355943"/>
+    <path d="M44 494c76-28 162-22 236 8 68-26 156-22 224 4 86-32 198-28 312 2v12H44v-26Z" fill="#1E4231"/>
+
+    <!-- Деликатные терракотовые акценты сада -->
+    <g fill="#D5724E" opacity="0.88">
+      <circle cx="118" cy="462" r="4.5"/>
+      <circle cx="136" cy="454" r="3.8"/>
+      <circle cx="586" cy="458" r="4.5"/>
+      <circle cx="604" cy="450" r="3.8"/>
+    </g>
+
+    <!-- Солнечные лучи на стекле -->
+    <polygon points="44,34 316,34 114,520 44,520" fill="url(#glass-sheen)"/>
+    <polygon points="472,34 654,34 452,520 278,520" fill="url(#glass-sheen)"/>
+    <polygon points="694,34 752,34 558,520 502,520" fill="url(#glass-sheen)" opacity="0.65"/>
+  </g>
+
+  <!-- Архитектурная рама трёхстворчатого окна ПВХ -->
+  <g>
+    <!-- Внешняя коробка рамы (двойной контур для глубины профиля) -->
+    <rect x="40" y="30" width="780" height="494" rx="2" stroke="url(#pvc-frame)" stroke-width="22"/>
+    <rect x="30" y="20" width="800" height="514" rx="3" stroke="#CFC6B7" stroke-width="1.5"/>
+    <rect x="51" y="41" width="758" height="472" stroke="#C5BBAE" stroke-width="2"/>
+
+    <!-- Вертикальные импосты (x=296 и x=564) -->
+    <rect x="284" y="34" width="24" height="486" fill="url(#pvc-frame)" stroke="#C8BFB1" stroke-width="1.5"/>
+    <line x1="296" y1="36" x2="296" y2="518" stroke="#E4DDD0" stroke-width="1"/>
+    <rect x="552" y="34" width="24" height="486" fill="url(#pvc-frame)" stroke="#C8BFB1" stroke-width="1.5"/>
+    <line x1="564" y1="36" x2="564" y2="518" stroke="#E4DDD0" stroke-width="1"/>
+
+    <!-- Профиль левой створки + штапик -->
+    <rect x="62" y="52" width="212" height="450" stroke="url(#pvc-sash)" stroke-width="12"/>
+    <rect x="56" y="46" width="224" height="462" stroke="#CFC6B8" stroke-width="1.4"/>
+    <rect x="68" y="58" width="200" height="438" stroke="#BFB5A6" stroke-width="1.5"/>
+    <!-- Угловые стыки профиля под 45° -->
+    <path d="M56 46l12 12M280 46l-12 12M56 508l12-12M280 508l-12-12" stroke="#D5CCBE" stroke-width="1.2"/>
+
+    <!-- Центральная глухая секция (штапик без профиля створки) -->
+    <rect x="314" y="48" width="232" height="458" stroke="#D5CDC0" stroke-width="2"/>
+    <rect x="318" y="52" width="224" height="450" stroke="#EAE3D6" stroke-width="1"/>
+
+    <!-- Профиль правой створки + штапик -->
+    <rect x="586" y="52" width="212" height="450" stroke="url(#pvc-sash)" stroke-width="12"/>
+    <rect x="580" y="46" width="224" height="462" stroke="#CFC6B8" stroke-width="1.4"/>
+    <rect x="592" y="58" width="200" height="438" stroke="#BFB5A6" stroke-width="1.5"/>
+    <path d="M580 46l12 12M804 46l-12 12M580 508l12-12M804 508l-12-12" stroke="#D5CCBE" stroke-width="1.2"/>
+
+    <!-- Оконные ручки с розеткой (левая и правая створки) -->
+    <g>
+      <!-- Ручка левой створки -->
+      <rect x="266" y="256" width="12" height="36" rx="4" fill="#DCD4C6" stroke="#9E9486" stroke-width="1.2"/>
+      <rect x="268" y="271" width="8" height="46" rx="4" fill="#FFFDF8" stroke="#8E8374" stroke-width="1.2"/>
+      <circle cx="272" cy="274" r="2.2" fill="#B5AB9D"/>
+      <!-- Ручка правой створки -->
+      <rect x="582" y="256" width="12" height="36" rx="4" fill="#DCD4C6" stroke="#9E9486" stroke-width="1.2"/>
+      <rect x="584" y="271" width="8" height="46" rx="4" fill="#FFFDF8" stroke="#8E8374" stroke-width="1.2"/>
+      <circle cx="588" cy="274" r="2.2" fill="#B5AB9D"/>
+    </g>
+  </g>
+
+  <!-- Тёплый широкий подоконник (свободный от нагромождений для чистой читаемости схемы) -->
+  <path d="M22 528H838L860 584H0L22 528Z" fill="url(#sill-top)"/>
+  <path d="M120 528H720L630 584H60L120 528Z" fill="url(#sill-sun)"/>
+  <path d="M22 528H838" stroke="#D4CBB9" stroke-width="2"/>
+  <!-- Тень от импостов и рамы на подоконнике -->
+  <path d="M284 528h24l-24 56h-28l28-56Zm268 0h24l26 56h-28l-22-56Z" fill="#C7BBA7" opacity="0.28"/>
+  <!-- Торцевая кромка подоконника -->
+  <rect x="0" y="582" width="860" height="18" fill="#C3B7A4"/>
+  <line x1="0" y1="582" x2="860" y2="582" stroke="#A69985" stroke-width="1.5"/>
+</svg>
