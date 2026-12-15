@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
   <title>Интерактивный калькулятор стоимости — демо для бизнеса в Тамбове</title>
   <style>
     :root {
@@ -11,10 +12,56 @@
       --text: #14171f;
       --muted: #5d6678;
       --border: #e3e7ef;
-      --accent: #1d4ed8;
+      --accent: #2563eb;
       --accent-soft: #eff4ff;
       --ok: #15803d;
       --radius: 16px;
+      --pill-bg: #ffffff;
+      --input-bg: #ffffff;
+      --result-bg: #0f172a;
+      --result-border: #1e293b;
+      --preview-bg: #f8fafc;
+      --preview-border: #cbd5e1;
+      --preview-text: #1e293b;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b0f17;
+        --surface: #131a26;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #243044;
+        --accent: #3b82f6;
+        --accent-soft: rgba(59, 130, 246, 0.16);
+        --ok: #4ade80;
+        --pill-bg: #182131;
+        --input-bg: #0f1623;
+        --result-bg: #0a101d;
+        --result-border: #243044;
+        --preview-bg: #0f1623;
+        --preview-border: #334155;
+        --preview-text: #e2e8f0;
+        --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b0f17;
+      --surface: #131a26;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #243044;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --ok: #4ade80;
+      --pill-bg: #182131;
+      --input-bg: #0f1623;
+      --result-bg: #0a101d;
+      --result-border: #243044;
+      --preview-bg: #0f1623;
+      --preview-border: #334155;
+      --preview-text: #e2e8f0;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
     }
     * { box-sizing: border-box; }
     body {
@@ -30,6 +77,13 @@
       margin: 0 auto;
       padding: 20px 16px 48px;
     }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
     .badge {
       display: inline-block;
       font-size: 12px;
@@ -38,8 +92,20 @@
       background: var(--accent-soft);
       padding: 5px 10px;
       border-radius: 999px;
-      margin-bottom: 10px;
     }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: .15s ease;
+    }
+    .theme-btn:hover { border-color: var(--accent); }
     h1 {
       margin: 0 0 6px;
       font-size: clamp(22px, 4vw, 30px);
@@ -78,7 +144,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 20px;
-      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+      box-shadow: var(--shadow);
     }
     .field {
       margin-bottom: 18px;
@@ -108,7 +174,7 @@
     }
     .pill {
       border: 1px solid var(--border);
-      background: #fff;
+      background: var(--pill-bg);
       color: var(--text);
       padding: 8px 13px;
       border-radius: 10px;
@@ -143,7 +209,8 @@
       margin-top: 20px;
       padding: 18px;
       border-radius: 14px;
-      background: #0f172a;
+      background: var(--result-bg);
+      border: 1px solid var(--result-border);
       color: #fff;
       display: flex;
       flex-wrap: wrap;
@@ -177,6 +244,8 @@
       padding: 12px 13px;
       border: 1px solid var(--border);
       border-radius: 10px;
+      background: var(--input-bg);
+      color: var(--text);
       font-size: 15px;
       outline: none;
     }
@@ -197,8 +266,8 @@
       margin-top: 16px;
       padding: 14px;
       border-radius: 12px;
-      background: #f8fafc;
-      border: 1px dashed #cbd5e1;
+      background: var(--preview-bg);
+      border: 1px dashed var(--preview-border);
       font-size: 13px;
       display: none;
     }
@@ -208,7 +277,7 @@
       white-space: pre-wrap;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 12.5px;
-      color: #1e293b;
+      color: var(--preview-text);
     }
     .ok-tag {
       color: var(--ok);
@@ -228,7 +297,10 @@
 </head>
 <body>
   <div class="wrap">
-    <span class="badge">Демо · встраивается на сайт или работает по прямой ссылке</span>
+    <div class="top-bar">
+      <span class="badge">Демо · сайт или прямая ссылка</span>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Переключить тему">Тема</button>
+    </div>
     <h1>Калькулятор стоимости с заявкой в Telegram</h1>
     <p class="sub">Клиент сам выбирает параметры, сразу видит ориентировочную цену и оставляет номер — заявка с расчётом мгновенно прилетает вам в Telegram.</p>
 
@@ -441,7 +513,32 @@
       document.querySelectorAll("[data-pill]").forEach((btn) => {
         btn.addEventListener("click", () => {
           m.state[btn.dataset.pill] = btn.dataset.val;
-          render();
+          const themeBtn = document.getElementById("themeToggle");
+    const mql = window.matchMedia("(prefers-color-scheme: dark)");
+    function getActiveTheme() {
+      const saved = localStorage.getItem("calc-demo-theme");
+      if (saved === "dark" || saved === "light") return saved;
+      return mql.matches ? "dark" : "light";
+    }
+    function applyTheme(t, persist) {
+      if (persist) {
+        localStorage.setItem("calc-demo-theme", t);
+        document.documentElement.setAttribute("data-theme", t);
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+      }
+      themeBtn.textContent = t === "dark" ? "☀️ Светлая" : "🌙 Тёмная";
+    }
+    const savedTheme = localStorage.getItem("calc-demo-theme");
+    applyTheme(getActiveTheme(), Boolean(savedTheme));
+    mql.addEventListener("change", () => {
+      if (!localStorage.getItem("calc-demo-theme")) applyTheme(getActiveTheme(), false);
+    });
+    themeBtn.addEventListener("click", () => {
+      applyTheme(getActiveTheme() === "dark" ? "light" : "dark", true);
+    });
+
+    render();
         });
       });
       document.querySelectorAll("[data-extra]").forEach((cb) => {
@@ -460,7 +557,32 @@
       current = btn.dataset.mode;
       document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t === btn));
       document.getElementById("tgPreview").classList.remove("show");
-      render();
+      const themeBtn = document.getElementById("themeToggle");
+    const mql = window.matchMedia("(prefers-color-scheme: dark)");
+    function getActiveTheme() {
+      const saved = localStorage.getItem("calc-demo-theme");
+      if (saved === "dark" || saved === "light") return saved;
+      return mql.matches ? "dark" : "light";
+    }
+    function applyTheme(t, persist) {
+      if (persist) {
+        localStorage.setItem("calc-demo-theme", t);
+        document.documentElement.setAttribute("data-theme", t);
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+      }
+      themeBtn.textContent = t === "dark" ? "☀️ Светлая" : "🌙 Тёмная";
+    }
+    const savedTheme = localStorage.getItem("calc-demo-theme");
+    applyTheme(getActiveTheme(), Boolean(savedTheme));
+    mql.addEventListener("change", () => {
+      if (!localStorage.getItem("calc-demo-theme")) applyTheme(getActiveTheme(), false);
+    });
+    themeBtn.addEventListener("click", () => {
+      applyTheme(getActiveTheme() === "dark" ? "light" : "dark", true);
+    });
+
+    render();
     });
 
     document.getElementById("leadForm").addEventListener("submit", (e) => {
@@ -479,6 +601,31 @@
       ].join("\n");
       document.getElementById("tgText").textContent = msg;
       document.getElementById("tgPreview").classList.add("show");
+    });
+
+    const themeBtn = document.getElementById("themeToggle");
+    const mql = window.matchMedia("(prefers-color-scheme: dark)");
+    function getActiveTheme() {
+      const saved = localStorage.getItem("calc-demo-theme");
+      if (saved === "dark" || saved === "light") return saved;
+      return mql.matches ? "dark" : "light";
+    }
+    function applyTheme(t, persist) {
+      if (persist) {
+        localStorage.setItem("calc-demo-theme", t);
+        document.documentElement.setAttribute("data-theme", t);
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+      }
+      themeBtn.textContent = t === "dark" ? "☀️ Светлая" : "🌙 Тёмная";
+    }
+    const savedTheme = localStorage.getItem("calc-demo-theme");
+    applyTheme(getActiveTheme(), Boolean(savedTheme));
+    mql.addEventListener("change", () => {
+      if (!localStorage.getItem("calc-demo-theme")) applyTheme(getActiveTheme(), false);
+    });
+    themeBtn.addEventListener("click", () => {
+      applyTheme(getActiveTheme() === "dark" ? "light" : "dark", true);
     });
 
     render();
