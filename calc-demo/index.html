@@ -440,48 +440,154 @@
       border: 0;
       background: var(--accent);
       color: var(--accent-ink);
-      padding: 12px 16px;
+      padding: 11px 16px;
       border-radius: var(--radius);
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      transition: opacity .15s;
+      transition: opacity .15s, background .15s;
     }
     .cta-btn:hover { opacity: 0.9; }
+    .cta-btn.copied {
+      background: var(--ok);
+      color: #ffffff;
+    }
+
+    /* Превью карточки заявки «как прилетает в TG» */
+    .tg-card {
+      margin-top: 14px;
+      border-radius: var(--radius);
+      background: var(--surface-alt);
+      border: 1px solid var(--line-strong);
+      overflow: hidden;
+    }
+
+    .tg-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .tg-card-sender {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .tg-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+      flex-shrink: 0;
+    }
+
+    .tg-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tg-card-body {
+      padding: 11px 12px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .tg-card-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .tg-card-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 3px;
+    }
+
+    .tg-card-list li {
+      color: var(--ink);
+    }
+
+    .tg-card-list span {
+      color: var(--muted);
+    }
+
+    .tg-mock-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 0 12px 10px;
+    }
+
+    .tg-mock-btn {
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--muted);
+      user-select: none;
+    }
 
     .demo-hint {
-      margin: 9px 0 0;
-      font-size: 12px;
+      margin: 8px 0 0;
+      font-size: 11.5px;
       color: var(--muted);
       text-align: center;
     }
 
-    /* Превью уведомления Telegram */
-    .tg-preview {
-      display: none;
+    /* Компактный CTA под свой прайс */
+    .sell-cta {
       margin-top: 14px;
-      padding: 13px;
+      padding: 12px 13px;
       border-radius: var(--radius);
-      background: var(--surface-alt);
-      border: 1px solid var(--line-strong);
+      border: 1px dashed var(--line-strong);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
-    .tg-preview.show { display: block; }
-
-    .tg-status {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ok);
-      margin-bottom: 8px;
+    .sell-cta-text {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.4;
     }
 
-    .tg-preview pre {
-      margin: 0;
-      white-space: pre-wrap;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 12px;
-      line-height: 1.5;
+    .sell-cta-text strong {
       color: var(--ink);
+    }
+
+    .sell-cta-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 12px;
+      border-radius: var(--radius);
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      transition: opacity .15s;
+    }
+
+    .sell-cta-link:hover {
+      opacity: 0.88;
     }
 
     /* Подвал */
@@ -537,14 +643,15 @@
     </section>
 
     <nav class="tabs" id="tabs" aria-label="Примеры направлений">
-      <button class="tab active" type="button" data-mode="kitchen">Мебель и кухни</button>
+      <button class="tab active" type="button" data-mode="mebel">Мебель и кухни</button>
+      <button class="tab" type="button" data-mode="okna">Окна ПВХ</button>
+      <button class="tab" type="button" data-mode="cleaning">Клининг</button>
       <button class="tab" type="button" data-mode="cargo">Грузоперевозки</button>
-      <button class="tab" type="button" data-mode="clean">Клининг</button>
     </nav>
 
     <noscript>
       <div class="noscript-box">
-        <strong>Демо-режим без JavaScript:</strong> для интерактивного пересчёта включите JavaScript. Ориентиры: кухни от 22 000 ₽/м, грузоперевозки от 950 ₽/ч, клининг от 65 ₽/м². Никакие данные с этой страницы не отправляются.
+        <strong>Демо-режим без JavaScript:</strong> для интерактивного пересчёта включите JavaScript. Ориентиры: кухни от 22 000 ₽/м, окна ПВХ от 11 500 ₽/шт, клининг от 65 ₽/м², грузоперевозки от 950 ₽/ч. Никакие данные с этой страницы не отправляются.
       </div>
     </noscript>
 
@@ -565,12 +672,24 @@
           <div class="total-note" id="priceNote"></div>
         </div>
 
-        <button class="cta-btn" id="previewBtn" type="button">Показать заявку для Telegram</button>
+        <button class="cta-btn" id="copyBtn" type="button">Скопировать смету</button>
+
+        <div class="tg-card" id="tgCard" aria-live="polite">
+          <div class="tg-card-head">
+            <span class="tg-card-sender"><span class="tg-dot" aria-hidden="true"></span>Как прилетает заявка в Telegram</span>
+            <span class="tg-time" id="tgTime">12:00</span>
+          </div>
+          <div class="tg-card-body" id="tgBody"></div>
+          <div class="tg-mock-btns" aria-hidden="true">
+            <span class="tg-mock-btn">Перезвонить</span>
+            <span class="tg-mock-btn">Взять в работу</span>
+          </div>
+        </div>
         <p class="demo-hint">Демо-режим: данные не собираются и никуда не отправляются.</p>
 
-        <div class="tg-preview" id="tgPreview" aria-live="polite">
-          <div class="tg-status">Ничего не отправлено — пример уведомления в ваш Telegram:</div>
-          <pre id="tgText"></pre>
+        <div class="sell-cta">
+          <div class="sell-cta-text"><strong>Нужен такой же под ваш прайс?</strong> Сделаем под ваши услуги и подключим заявки в Telegram за 1 день.</div>
+          <a class="sell-cta-link" href="https://t.me/acplus_team_bot?start=calc_demo" target="_blank" rel="noopener noreferrer">Хочу такой же под свой прайс →</a>
         </div>
       </aside>
     </main>
@@ -585,16 +704,27 @@
     const fmt = (n) => new Intl.NumberFormat("ru-RU").format(Math.round(n)) + " ₽";
 
     const DEFAULTS = {
-      kitchen: { length: 3.0, facade: "mdf", extras: ["delivery", "install"] },
+      mebel: { length: 3.0, facade: "mdf", extras: ["delivery", "install"] },
+      okna: { count: 3, profile: "warm", extras: ["sills", "install"] },
+      cleaning: { area: 55, type: "general", extras: ["windows"] },
       cargo: { hours: 2, car: "gazelle", loaders: 2, extras: [] },
-      clean: { area: 55, type: "general", extras: ["windows"] },
+    };
+
+    const NICHE_ALIASES = {
+      mebel: "mebel",
+      kitchen: "mebel",
+      okna: "okna",
+      windows: "okna",
+      cleaning: "cleaning",
+      clean: "cleaning",
+      cargo: "cargo",
     };
 
     const MODES = {
-      kitchen: {
+      mebel: {
         title: "Мебель / Кухня на заказ",
         note: "Точная сумма фиксируется после замера. Разброс ±8% на фурнитуру.",
-        state: structuredClone(DEFAULTS.kitchen),
+        state: structuredClone(DEFAULTS.mebel),
         facades: {
           ldsp: { label: "ЛДСП базовый", rate: 22000 },
           mdf: { label: "МДФ плёнка", rate: 31000 },
@@ -669,6 +799,85 @@
               `Длина: ${s.length.toFixed(1)} м`,
               `Фасады: ${f.label}`,
               `Допы: ${extrasNames.length ? extrasNames.join(", ") : "без допов"}`,
+            ],
+          };
+        },
+      },
+
+      okna: {
+        title: "Окна ПВХ под ключ",
+        note: "Замер по Тамбову бесплатно. Точный расчёт после замера проёмов.",
+        state: structuredClone(DEFAULTS.okna),
+        profiles: {
+          eco: { label: "Стандарт 60 мм", rate: 11500 },
+          warm: { label: "Тёплый 70 мм", rate: 14800 },
+          premium: { label: "Премиум 76 мм", rate: 18500 },
+        },
+        extraDefs: {
+          sills: { label: "Подоконники и отливы", priceLabel: "+2 200 ₽/шт", perUnit: 2200 },
+          install: { label: "Монтаж по ГОСТ", priceLabel: "+3 500 ₽/шт", perUnit: 3500 },
+          net: { label: "Москитные сетки", priceLabel: "+900 ₽/шт", perUnit: 900 },
+          demount: { label: "Демонтаж и вывоз рам", priceLabel: "+1 800 ₽", add: 1800 },
+        },
+        render(s) {
+          return `
+            <div class="field">
+              <div class="field-head">
+                <span class="field-label">Количество окон</span>
+                <span class="field-val">${s.count} шт.</span>
+              </div>
+              <input type="range" min="1" max="8" step="1" value="${s.count}" data-bind="count" />
+              <div class="range-scale"><span>1 окно</span><span>4 окна</span><span>8 окон</span></div>
+            </div>
+            <div class="field">
+              <div class="field-head"><span class="field-label">Профиль и стеклопакет</span></div>
+              <div class="options-grid">
+                ${Object.entries(this.profiles).map(([k, v]) => `
+                  <button type="button" class="opt-btn ${s.profile === k ? "active" : ""}" data-pill="profile" data-val="${k}">
+                    <span class="opt-name">${v.label}</span>
+                    <span class="opt-sub">${fmt(v.rate)} / шт</span>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-head"><span class="field-label">Комплектация и работы</span></div>
+              <div class="extras-list">
+                ${Object.entries(this.extraDefs).map(([k, v]) => {
+                  const on = s.extras.includes(k);
+                  return `
+                    <label class="extra-row ${on ? "checked" : ""}">
+                      <span class="extra-left"><input type="checkbox" data-extra="${k}" ${on ? "checked" : ""}/>${v.label}</span>
+                      <span class="extra-price">${v.priceLabel}</span>
+                    </label>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          `;
+        },
+        calc(s) {
+          const p = this.profiles[s.profile];
+          const base = s.count * p.rate;
+          const lines = [[`${s.count} шт. · ${p.label}`, base]];
+          let sum = base;
+          for (const k of Object.keys(this.extraDefs)) {
+            if (s.extras.includes(k)) {
+              const d = this.extraDefs[k];
+              const cost = d.perUnit ? d.perUnit * s.count : d.add;
+              lines.push([d.perUnit ? `${d.label} (${s.count} шт.)` : d.label, cost]);
+              sum += cost;
+            }
+          }
+          const extrasNames = s.extras.map((k) => this.extraDefs[k].label);
+          return {
+            lines,
+            min: Math.round((sum * 0.94) / 500) * 500,
+            max: Math.round((sum * 1.06) / 500) * 500,
+            params: [
+              `Окон: ${s.count} шт.`,
+              `Профиль: ${p.label}`,
+              `Работы: ${extrasNames.length ? extrasNames.join(", ") : "только конструкции"}`,
             ],
           };
         },
@@ -761,10 +970,10 @@
         },
       },
 
-      clean: {
+      cleaning: {
         title: "Клининг квартир и домов",
         note: "Своя химия и инвентарь. Оплата после приёмки работы.",
-        state: structuredClone(DEFAULTS.clean),
+        state: structuredClone(DEFAULTS.cleaning),
         types: {
           support: { label: "Поддерживающая", rate: 65 },
           general: { label: "Генеральная", rate: 115 },
@@ -839,7 +1048,73 @@
       },
     };
 
-    let current = "kitchen";
+    function resolveInitialMode() {
+      try {
+        const raw = new URLSearchParams(window.location.search).get("niche");
+        if (raw) {
+          const key = NICHE_ALIASES[raw.trim().toLowerCase()];
+          if (key && MODES[key]) return key;
+        }
+      } catch (_) {}
+      return "mebel";
+    }
+
+    let current = resolveInitialMode();
+    let copyTimer = null;
+
+    function syncTabsAndUrl(updateUrl) {
+      document.querySelectorAll(".tab").forEach((t) => {
+        t.classList.toggle("active", t.dataset.mode === current);
+      });
+      if (updateUrl) {
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.set("niche", current);
+          window.history.replaceState(null, "", url.toString());
+        } catch (_) {}
+      }
+    }
+
+    function formatNowTime() {
+      const d = new Date();
+      return d.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderTgCard(m, res) {
+      const items = [
+        ["Направление", m.title],
+        ...res.params.map((p) => {
+          const idx = p.indexOf(":");
+          return idx > 0 ? [p.slice(0, idx), p.slice(idx + 1).trim()] : ["Параметр", p];
+        }),
+        ["Смета", `${fmt(res.min)} — ${fmt(res.max)}`],
+        ["Клиент", "+7 (9XX) XXX-XX-XX (пример)"],
+      ];
+      document.getElementById("tgTime").textContent = formatNowTime();
+      document.getElementById("tgBody").innerHTML =
+        `<div class="tg-card-title">Новая заявка с калькулятора</div>` +
+        `<ul class="tg-card-list">` +
+        items.map(([k, v]) => `<li><span>${escapeHtml(k)}:</span> ${escapeHtml(v)}</li>`).join("") +
+        `</ul>`;
+    }
+
+    function buildEstimateText(m, res) {
+      const linesText = res.lines.map(([k, v]) => `• ${k}: ${fmt(v)}`).join("\n");
+      return [
+        `Предварительная смета — ${m.title}`,
+        linesText,
+        `Итого ориентир: ${fmt(res.min)} — ${fmt(res.max)}`,
+        m.note,
+      ].join("\n");
+    }
 
     function updateSummary() {
       const m = MODES[current];
@@ -849,23 +1124,8 @@
         .join("");
       document.getElementById("priceOut").textContent = `${fmt(res.min)} — ${fmt(res.max)}`;
       document.getElementById("priceNote").textContent = m.note;
-
-      const preview = document.getElementById("tgPreview");
-      if (preview.classList.contains("show")) {
-        renderPreviewText(m, res);
-      }
+      renderTgCard(m, res);
       return res;
-    }
-
-    function renderPreviewText(m, res) {
-      const msg = [
-        `Заявка с калькулятора`,
-        `Направление: ${m.title}`,
-        ...res.params,
-        `Смета: ${fmt(res.min)} — ${fmt(res.max)}`,
-        `Контакт клиента: +7 (9XX) XXX-XX-XX (пример)`,
-      ].join("\n");
-      document.getElementById("tgText").textContent = msg;
     }
 
     function render() {
@@ -878,6 +1138,7 @@
           m.state[el.dataset.bind] = Number(el.value);
           const headVal = el.closest(".field").querySelector(".field-val");
           if (el.dataset.bind === "length") headVal.textContent = m.state.length.toFixed(1) + " м";
+          if (el.dataset.bind === "count") headVal.textContent = m.state.count + " шт.";
           if (el.dataset.bind === "hours") headVal.textContent = m.state.hours + " ч";
           if (el.dataset.bind === "loaders") headVal.textContent = m.state.loaders + " чел.";
           if (el.dataset.bind === "area") headVal.textContent = m.state.area + " м²";
@@ -909,23 +1170,48 @@
       const btn = e.target.closest(".tab");
       if (!btn) return;
       current = btn.dataset.mode;
-      document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t === btn));
-      document.getElementById("tgPreview").classList.remove("show");
+      syncTabsAndUrl(true);
       render();
     });
 
     document.getElementById("resetBtn").addEventListener("click", () => {
       MODES[current].state = structuredClone(DEFAULTS[current]);
-      document.getElementById("tgPreview").classList.remove("show");
       render();
     });
 
-    document.getElementById("previewBtn").addEventListener("click", () => {
+    async function copyEstimate() {
       const m = MODES[current];
-      const res = updateSummary();
-      renderPreviewText(m, res);
-      document.getElementById("tgPreview").classList.add("show");
-    });
+      const res = m.calc(m.state);
+      const text = buildEstimateText(m, res);
+      let ok = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          ok = true;
+        }
+      } catch (_) {}
+      if (!ok) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { ok = document.execCommand("copy"); } catch (_) {}
+        document.body.removeChild(ta);
+      }
+      const btn = document.getElementById("copyBtn");
+      btn.textContent = ok ? "Смета скопирована ✓" : "Не удалось скопировать";
+      btn.classList.toggle("copied", ok);
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => {
+        btn.textContent = "Скопировать смету";
+        btn.classList.remove("copied");
+      }, 2000);
+    }
+
+    document.getElementById("copyBtn").addEventListener("click", copyEstimate);
 
     // Адаптивная тема (система + ручной переключатель)
     const themeBtn = document.getElementById("themeToggle");
@@ -955,6 +1241,7 @@
       applyTheme(getActiveTheme() === "dark" ? "light" : "dark", true);
     });
 
+    syncTabsAndUrl(false);
     render();
   </script>
 </body>
