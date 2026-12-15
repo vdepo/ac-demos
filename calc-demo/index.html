@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Интерактивный калькулятор стоимости — демо для бизнеса в Тамбове</title>
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --surface: #ffffff;
+      --text: #14171f;
+      --muted: #5d6678;
+      --border: #e3e7ef;
+      --accent: #1d4ed8;
+      --accent-soft: #eff4ff;
+      --ok: #15803d;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(22px, 4vw, 30px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 11px 10px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .15s ease;
+    }
+    .tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+    }
+    .field {
+      margin-bottom: 18px;
+    }
+    .field-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .field-val {
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: .12s ease;
+    }
+    .pill.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+    }
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .check input { width: 17px; height: 17px; accent-color: var(--accent); }
+    .result {
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 14px;
+      background: #0f172a;
+      color: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .price-label {
+      font-size: 13px;
+      color: #94a3b8;
+    }
+    .price-num {
+      font-size: clamp(24px, 5vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .price-note {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+    .lead-form {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 10px;
+    }
+    .lead-form input {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+    }
+    .lead-form input:focus { border-color: var(--accent); }
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn:hover { filter: brightness(1.06); }
+    .preview {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      font-size: 13px;
+      display: none;
+    }
+    .preview.show { display: block; }
+    .preview pre {
+      margin: 8px 0 0;
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      color: #1e293b;
+    }
+    .ok-tag {
+      color: var(--ok);
+      font-weight: 700;
+    }
+    .foot {
+      margin-top: 18px;
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+    }
+    @media (max-width: 620px) {
+      .tabs { grid-template-columns: 1fr; }
+      .lead-form { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">Демо · встраивается на сайт или работает по прямой ссылке</span>
+    <h1>Калькулятор стоимости с заявкой в Telegram</h1>
+    <p class="sub">Клиент сам выбирает параметры, сразу видит ориентировочную цену и оставляет номер — заявка с расчётом мгновенно прилетает вам в Telegram.</p>
+
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-mode="kitchen">Мебель / Кухня</button>
+      <button class="tab" data-mode="cargo">Грузоперевозки</button>
+      <button class="tab" data-mode="clean">Клининг</button>
+    </div>
+
+    <div class="card">
+      <div id="controls"></div>
+
+      <div class="result">
+        <div>
+          <div class="price-label">Ориентировочная стоимость</div>
+          <div class="price-num" id="priceOut">0 ₽</div>
+          <div class="price-note" id="priceNote"></div>
+        </div>
+      </div>
+
+      <form class="lead-form" id="leadForm">
+        <input type="text" id="clientName" placeholder="Ваше имя" required />
+        <input type="tel" id="clientPhone" placeholder="+7 (9__) ___-__-__" required />
+        <button class="btn" type="submit">Получить точный расчёт</button>
+      </form>
+
+      <div class="preview" id="tgPreview">
+        <span class="ok-tag">✓ Так заявка придёт вам в Telegram (демо-режим):</span>
+        <pre id="tgText"></pre>
+      </div>
+    </div>
+
+    <p class="foot">Адаптация под ваш прайс, цвета и Telegram-чат занимает 1 день.</p>
+  </div>
+
+  <script>
+    const MODES = {
+      kitchen: {
+        title: "Мебель / Кухня на заказ",
+        note: "Точная смета после бесплатного замера в Тамбове",
+        state: { length: 3.0, facade: "mdf", extras: ["delivery", "install"] },
+        render(s) {
+          return `
+            <div class="field">
+              <div class="field-head"><span>Длина гарнитура</span><span class="field-val">${s.length.toFixed(1)} м</span></div>
+              <input type="range" min="1.5" max="7.0" step="0.5" value="${s.length}" data-bind="length" />
+            </div>
+            <div class="field">
+              <div class="field-head"><span>Материал фасадов</span></div>
+              <div class="pills">
+                ${[
+                  ["ldsp", "ЛДСП (базовый)"],
+                  ["mdf", "МДФ плёнка"],
+                  ["enamel", "Эмаль / пластик"],
+                ].map(([k, l]) => `<button type="button" class="pill ${s.facade === k ? "active" : ""}" data-pill="facade" data-val="${k}">${l}</button>`).join("")}
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-head"><span>Дополнительно</span></div>
+              <div class="checks">
+                ${[
+                  ["stone", "Каменная столешница (+18 000 ₽)"],
+                  ["closers", "Доводчики Blum (+12 000 ₽)"],
+                  ["delivery", "Доставка по Тамбову (+3 000 ₽)"],
+                  ["install", "Сборка и монтаж (+10%)"],
+                ].map(([k, l]) => `<label class="check"><input type="checkbox" data-extra="${k}" ${s.extras.includes(k) ? "checked" : ""}/>${l}</label>`).join("")}
+              </div>
+            </div>
+          `;
+        },
+        calc(s) {
+          const perM = { ldsp: 22000, mdf: 31000, enamel: 42000 }[s.facade];
+          let sum = s.length * perM;
+          if (s.extras.includes("stone")) sum += 18000;
+          if (s.extras.includes("closers")) sum += 12000;
+          if (s.extras.includes("delivery")) sum += 3000;
+          if (s.extras.includes("install")) sum *= 1.1;
+          return {
+            min: Math.round(sum * 0.92 / 500) * 500,
+            max: Math.round(sum * 1.08 / 500) * 500,
+            summary: `Кухня ${s.length.toFixed(1)} м, фасады: ${s.facade}, допы: ${s.extras.join(", ") || "нет"}`
+          };
+        }
+      },
+      cargo: {
+        title: "Грузоперевозки по Тамбову и области",
+        note: "Подача машины от 30 минут, фиксируем цену до выезда",
+        state: { hours: 2, car: "gazelle", loaders: 2, extras: [] },
+        render(s) {
+          return `
+            <div class="field">
+              <div class="field-head"><span>Время работы</span><span class="field-val">${s.hours} ч</span></div>
+              <input type="range" min="1" max="10" step="1" value="${s.hours}" data-bind="hours" />
+            </div>
+            <div class="field">
+              <div class="field-head"><span>Тип машины</span></div>
+              <div class="pills">
+                ${[
+                  ["gazelle", "Газель 1.5 т (950 ₽/ч)"],
+                  ["long", "Газель 4 м (1 150 ₽/ч)"],
+                  ["truck5", "5-тонник (1 700 ₽/ч)"],
+                ].map(([k, l]) => `<button type="button" class="pill ${s.car === k ? "active" : ""}" data-pill="car" data-val="${k}">${l}</button>`).join("")}
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-head"><span>Грузчики</span><span class="field-val">${s.loaders} чел.</span></div>
+              <input type="range" min="0" max="4" step="1" value="${s.loaders}" data-bind="loaders" />
+            </div>
+            <div class="field">
+              <div class="field-head"><span>Условия</span></div>
+              <div class="checks">
+                ${[
+                  ["no_lift", "Подъём без лифта (+500 ₽)"],
+                  ["outcity", "Выезд за город (+1 200 ₽)"],
+                ].map(([k, l]) => `<label class="check"><input type="checkbox" data-extra="${k}" ${s.extras.includes(k) ? "checked" : ""}/>${l}</label>`).join("")}
+              </div>
+            </div>
+          `;
+        },
+        calc(s) {
+          const carRate = { gazelle: 950, long: 1150, truck5: 1700 }[s.car];
+          let sum = s.hours * (carRate + s.loaders * 500);
+          if (s.extras.includes("no_lift")) sum += 500;
+          if (s.extras.includes("outcity")) sum += 1200;
+          return {
+            min: Math.round(sum / 100) * 100,
+            max: Math.round(sum * 1.1 / 100) * 100,
+            summary: `Машина: ${s.car}, ${s.hours} ч, грузчиков: ${s.loaders}, допы: ${s.extras.join(", ") || "нет"}`
+          };
+        }
+      },
+      clean: {
+        title: "Клининг квартир и домов",
+        note: "Своя химия и инвентарь, оплата после приёмки",
+        state: { area: 55, type: "general", extras: ["windows"] },
+        render(s) {
+          return `
+            <div class="field">
+              <div class="field-head"><span>Площадь помещения</span><span class="field-val">${s.area} м²</span></div>
+              <input type="range" min="25" max="180" step="5" value="${s.area}" data-bind="area" />
+            </div>
+            <div class="field">
+              <div class="field-head"><span>Вид уборки</span></div>
+              <div class="pills">
+                ${[
+                  ["support", "Поддерживающая"],
+                  ["general", "Генеральная"],
+                  ["after_repair", "После ремонта"],
+                ].map(([k, l]) => `<button type="button" class="pill ${s.type === k ? "active" : ""}" data-pill="type" data-val="${k}">${l}</button>`).join("")}
+              </div>
+            </div>
+            <div class="field">
+              <div class="field-head"><span>Дополнительные опции</span></div>
+              <div class="checks">
+                ${[
+                  ["windows", "Мытьё окон (+1 500 ₽)"],
+                  ["oven", "Духовка и вытяжка (+900 ₽)"],
+                  ["sofa", "Химчистка дивана (+2 400 ₽)"],
+                ].map(([k, l]) => `<label class="check"><input type="checkbox" data-extra="${k}" ${s.extras.includes(k) ? "checked" : ""}/>${l}</label>`).join("")}
+              </div>
+            </div>
+          `;
+        },
+        calc(s) {
+          const rate = { support: 65, general: 110, after_repair: 150 }[s.type];
+          let sum = s.area * rate;
+          if (s.extras.includes("windows")) sum += 1500;
+          if (s.extras.includes("oven")) sum += 900;
+          if (s.extras.includes("sofa")) sum += 2400;
+          return {
+            min: Math.round(sum / 100) * 100,
+            max: Math.round(sum * 1.1 / 100) * 100,
+            summary: `Уборка (${s.type}), ${s.area} м², допы: ${s.extras.join(", ") || "нет"}`
+          };
+        }
+      }
+    };
+
+    let current = "kitchen";
+    const fmt = (n) => n.toLocaleString("ru-RU") + " ₽";
+
+    function render() {
+      const m = MODES[current];
+      document.getElementById("controls").innerHTML = m.render(m.state);
+      updatePrice();
+      bindControls();
+    }
+
+    function updatePrice() {
+      const m = MODES[current];
+      const res = m.calc(m.state);
+      document.getElementById("priceOut").textContent = `${fmt(res.min)} – ${fmt(res.max)}`;
+      document.getElementById("priceNote").textContent = m.note;
+      return res;
+    }
+
+    function bindControls() {
+      const m = MODES[current];
+      document.querySelectorAll("[data-bind]").forEach((el) => {
+        el.addEventListener("input", () => {
+          m.state[el.dataset.bind] = parseFloat(el.value);
+          el.closest(".field").querySelector(".field-val").textContent =
+            el.dataset.bind === "length" ? `${m.state.length.toFixed(1)} м` :
+            el.dataset.bind === "hours" ? `${m.state.hours} ч` :
+            el.dataset.bind === "loaders" ? `${m.state.loaders} чел.` :
+            `${m.state.area} м²`;
+          updatePrice();
+        });
+      });
+      document.querySelectorAll("[data-pill]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          m.state[btn.dataset.pill] = btn.dataset.val;
+          render();
+        });
+      });
+      document.querySelectorAll("[data-extra]").forEach((cb) => {
+        cb.addEventListener("change", () => {
+          const k = cb.dataset.extra;
+          if (cb.checked && !m.state.extras.includes(k)) m.state.extras.push(k);
+          if (!cb.checked) m.state.extras = m.state.extras.filter((x) => x !== k);
+          updatePrice();
+        });
+      });
+    }
+
+    document.getElementById("tabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab");
+      if (!btn) return;
+      current = btn.dataset.mode;
+      document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t === btn));
+      document.getElementById("tgPreview").classList.remove("show");
+      render();
+    });
+
+    document.getElementById("leadForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("clientName").value.trim();
+      const phone = document.getElementById("clientPhone").value.trim();
+      const m = MODES[current];
+      const res = updatePrice();
+      const msg = [
+        `🔥 Новая заявка с калькулятора`,
+        `Направление: ${m.title}`,
+        `Параметры: ${res.summary}`,
+        `Расчёт: ${fmt(res.min)} – ${fmt(res.max)}`,
+        `Клиент: ${name}`,
+        `Телефон: ${phone}`,
+      ].join("\n");
+      document.getElementById("tgText").textContent = msg;
+      document.getElementById("tgPreview").classList.add("show");
+    });
+
+    render();
+  </script>
+</body>
+</html>
