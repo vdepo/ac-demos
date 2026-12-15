@@ -4,551 +4,905 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="light dark" />
-  <title>Интерактивный калькулятор стоимости — демо для бизнеса в Тамбове</title>
+  <title>Калькулятор стоимости — демо для бизнеса в Тамбове</title>
   <style>
     :root {
-      --bg: #f5f6f8;
-      --surface: #ffffff;
-      --text: #14171f;
-      --muted: #5d6678;
-      --border: #e3e7ef;
-      --accent: #2563eb;
-      --accent-soft: #eff4ff;
-      --ok: #15803d;
-      --radius: 16px;
-      --pill-bg: #ffffff;
-      --input-bg: #ffffff;
-      --result-bg: #0f172a;
-      --result-border: #1e293b;
-      --preview-bg: #f8fafc;
-      --preview-border: #cbd5e1;
-      --preview-text: #1e293b;
-      --shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+      --bg: #f3f0e8;
+      --surface: #faf8f3;
+      --surface-alt: #ece7dc;
+      --ink: #191714;
+      --muted: #666057;
+      --line: #d9d2c4;
+      --line-strong: #bfb6a4;
+      --accent: #b44322;
+      --accent-ink: #ffffff;
+      --ok: #25643c;
+      --radius: 6px;
     }
+
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
-        --bg: #0b0f17;
-        --surface: #131a26;
-        --text: #f1f5f9;
-        --muted: #94a3b8;
-        --border: #243044;
-        --accent: #3b82f6;
-        --accent-soft: rgba(59, 130, 246, 0.16);
-        --ok: #4ade80;
-        --pill-bg: #182131;
-        --input-bg: #0f1623;
-        --result-bg: #0a101d;
-        --result-border: #243044;
-        --preview-bg: #0f1623;
-        --preview-border: #334155;
-        --preview-text: #e2e8f0;
-        --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+        --bg: #11100e;
+        --surface: #1a1815;
+        --surface-alt: #23201c;
+        --ink: #f2efe9;
+        --muted: #9e978b;
+        --line: #2e2a24;
+        --line-strong: #453f37;
+        --accent: #dc6a44;
+        --accent-ink: #14110f;
+        --ok: #68b885;
       }
     }
+
     :root[data-theme="dark"] {
-      --bg: #0b0f17;
-      --surface: #131a26;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --border: #243044;
-      --accent: #3b82f6;
-      --accent-soft: rgba(59, 130, 246, 0.16);
-      --ok: #4ade80;
-      --pill-bg: #182131;
-      --input-bg: #0f1623;
-      --result-bg: #0a101d;
-      --result-border: #243044;
-      --preview-bg: #0f1623;
-      --preview-border: #334155;
-      --preview-text: #e2e8f0;
-      --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+      --bg: #11100e;
+      --surface: #1a1815;
+      --surface-alt: #23201c;
+      --ink: #f2efe9;
+      --muted: #9e978b;
+      --line: #2e2a24;
+      --line-strong: #453f37;
+      --accent: #dc6a44;
+      --accent-ink: #14110f;
+      --ok: #68b885;
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background: var(--bg);
-      color: var(--text);
+      color: var(--ink);
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
     }
-    .wrap {
-      max-width: 760px;
+
+    .page {
+      max-width: 1020px;
       margin: 0 auto;
-      padding: 20px 16px 48px;
+      padding: 20px 18px 56px;
     }
-    .top-bar {
+
+    /* Верхняя техническая строка */
+    .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
     }
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 5px 10px;
-      border-radius: 999px;
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
     }
+
     .theme-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      border-radius: 999px;
-      padding: 5px 11px;
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--ink);
+      padding: 6px 11px;
+      border-radius: var(--radius);
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-      transition: .15s ease;
+      transition: border-color .15s, background .15s;
     }
-    .theme-btn:hover { border-color: var(--accent); }
+    .theme-btn:hover {
+      border-color: var(--ink);
+      background: var(--surface);
+    }
+
+    /* Заголовок */
+    .intro {
+      margin-bottom: 22px;
+      max-width: 680px;
+    }
+
     h1 {
-      margin: 0 0 6px;
-      font-size: clamp(22px, 4vw, 30px);
-      line-height: 1.2;
-      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+      font-size: clamp(24px, 3.6vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
     }
-    .sub {
-      margin: 0 0 20px;
+
+    .lead {
+      margin: 0;
       color: var(--muted);
       font-size: 15px;
     }
+
+    /* Вкладки направлений */
     .tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 22px;
     }
+
     .tab {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 11px 10px;
-      border-radius: 12px;
+      appearance: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 16px 11px;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
-      transition: .15s ease;
+      margin-bottom: -1px;
+      transition: color .15s, border-color .15s;
     }
+
+    .tab:hover {
+      color: var(--ink);
+    }
+
     .tab.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
+      color: var(--ink);
+      border-bottom-color: var(--accent);
     }
-    .card {
+
+    /* Основная 2-колоночная сетка */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.95fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
+      padding: 22px;
     }
+
+    /* Поля параметров */
     .field {
-      margin-bottom: 18px;
+      padding-bottom: 20px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--line);
     }
+
+    .field:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: 0;
+    }
+
     .field-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       gap: 12px;
-      margin-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    .field-label {
       font-size: 14px;
       font-weight: 600;
+      color: var(--ink);
     }
+
     .field-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 15px;
+      font-weight: 700;
       color: var(--accent);
       font-variant-numeric: tabular-nums;
     }
+
+    /* Ползунок */
     input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
       width: 100%;
-      accent-color: var(--accent);
+      height: 4px;
+      background: var(--line-strong);
+      border-radius: 2px;
+      outline: none;
       cursor: pointer;
     }
-    .pills {
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 2px solid var(--surface);
+      box-shadow: 0 0 0 1px var(--ink);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--ink);
+      border: 2px solid var(--surface);
+      box-shadow: 0 0 0 1px var(--ink);
+      cursor: pointer;
+    }
+
+    .range-scale {
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+      justify-content: space-between;
+      margin-top: 7px;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
     }
-    .pill {
-      border: 1px solid var(--border);
-      background: var(--pill-bg);
-      color: var(--text);
-      padding: 8px 13px;
-      border-radius: 10px;
-      font-size: 14px;
-      cursor: pointer;
-      transition: .12s ease;
-    }
-    .pill.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 600;
-    }
-    .checks {
+
+    /* Сегментные кнопки выбора */
+    .options-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
     }
-    .check {
+
+    .opt-btn {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--ink);
+      padding: 10px 11px;
+      border-radius: var(--radius);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color .12s, background .12s, color .12s;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--ink);
+    }
+
+    .opt-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+
+    .opt-name {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .opt-sub {
+      display: block;
+      font-size: 11.5px;
+      margin-top: 3px;
+      opacity: 0.72;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Чекбоксы-строки */
+    .extras-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .extra-row {
       display: flex;
       align-items: center;
-      gap: 9px;
-      border: 1px solid var(--border);
+      justify-content: space-between;
+      gap: 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
       padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 14px;
       cursor: pointer;
       user-select: none;
+      transition: border-color .12s, background .12s;
     }
-    .check input { width: 17px; height: 17px; accent-color: var(--accent); }
-    .result {
-      margin-top: 20px;
-      padding: 18px;
-      border-radius: 14px;
-      background: var(--result-bg);
-      border: 1px solid var(--result-border);
-      color: #fff;
+
+    .extra-row:hover {
+      border-color: var(--line-strong);
+    }
+
+    .extra-row.checked {
+      border-color: var(--ink);
+      background: var(--surface-alt);
+    }
+
+    .extra-left {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
+      font-size: 13.5px;
     }
-    .price-label {
-      font-size: 13px;
-      color: #94a3b8;
+
+    .extra-left input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      margin: 0;
+      cursor: pointer;
     }
-    .price-num {
-      font-size: clamp(24px, 5vw, 32px);
-      font-weight: 800;
-      letter-spacing: -0.02em;
+
+    .extra-price {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      color: var(--muted);
+      white-space: nowrap;
       font-variant-numeric: tabular-nums;
     }
-    .price-note {
-      font-size: 12px;
-      color: #cbd5e1;
-      margin-top: 2px;
+
+    /* Правая колонка: смета */
+    .summary {
+      position: sticky;
+      top: 18px;
     }
-    .lead-form {
-      margin-top: 16px;
-      display: grid;
-      grid-template-columns: 1fr 1fr auto;
+
+    .summary-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 14px;
     }
-    .lead-form input {
-      width: 100%;
-      padding: 12px 13px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--input-bg);
-      color: var(--text);
-      font-size: 15px;
-      outline: none;
-    }
-    .lead-form input:focus { border-color: var(--accent); }
-    .btn {
-      background: var(--accent);
-      color: #fff;
-      border: 0;
-      padding: 12px 18px;
-      border-radius: 10px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .btn:hover { filter: brightness(1.06); }
-    .preview {
-      margin-top: 16px;
-      padding: 14px;
-      border-radius: 12px;
-      background: var(--preview-bg);
-      border: 1px dashed var(--preview-border);
-      font-size: 13px;
-      display: none;
-    }
-    .preview.show { display: block; }
-    .preview pre {
-      margin: 8px 0 0;
-      white-space: pre-wrap;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12.5px;
-      color: var(--preview-text);
-    }
-    .ok-tag {
-      color: var(--ok);
+
+    .summary-title {
+      font-size: 12px;
       font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
     }
-    .foot {
-      margin-top: 18px;
-      font-size: 13px;
+
+    .reset-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 0;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .reset-btn:hover { color: var(--ink); }
+
+    .lines {
+      list-style: none;
+      margin: 0 0 16px;
+      padding: 0;
+      display: grid;
+      gap: 9px;
+      font-size: 13.5px;
+    }
+
+    .lines li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .line-k {
+      color: var(--muted);
+    }
+
+    .line-v {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 600;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .total-box {
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+
+    .total-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .total-price {
+      font-size: clamp(22px, 3vw, 28px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    .total-note {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .cta-btn {
+      width: 100%;
+      appearance: none;
+      border: 0;
+      background: var(--accent);
+      color: var(--accent-ink);
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity .15s;
+    }
+    .cta-btn:hover { opacity: 0.9; }
+
+    .demo-hint {
+      margin: 9px 0 0;
+      font-size: 12px;
       color: var(--muted);
       text-align: center;
     }
-    @media (max-width: 620px) {
-      .tabs { grid-template-columns: 1fr; }
-      .lead-form { grid-template-columns: 1fr; }
+
+    /* Превью уведомления Telegram */
+    .tg-preview {
+      display: none;
+      margin-top: 14px;
+      padding: 13px;
+      border-radius: var(--radius);
+      background: var(--surface-alt);
+      border: 1px solid var(--line-strong);
+    }
+
+    .tg-preview.show { display: block; }
+
+    .tg-status {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ok);
+      margin-bottom: 8px;
+    }
+
+    .tg-preview pre {
+      margin: 0;
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    /* Подвал */
+    .foot {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Без JS */
+    .noscript-box {
+      margin-top: 18px;
+      padding: 16px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      background: var(--surface);
+      font-size: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .summary {
+        position: static;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .page { padding: 14px 14px 40px; }
+      .panel { padding: 16px; }
+      .options-grid { grid-template-columns: 1fr; }
+      .tab { padding: 9px 11px 10px; font-size: 13.5px; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="top-bar">
-      <span class="badge">Демо · сайт или прямая ссылка</span>
-      <button class="theme-btn" id="themeToggle" type="button" aria-label="Переключить тему">Тема</button>
-    </div>
-    <h1>Калькулятор стоимости с заявкой в Telegram</h1>
-    <p class="sub">Клиент сам выбирает параметры, сразу видит ориентировочную цену и оставляет номер — заявка с расчётом мгновенно прилетает вам в Telegram.</p>
+  <div class="page">
+    <header class="topbar">
+      <div class="eyebrow">Демо · калькулятор стоимости для бизнеса</div>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Переключить тему">Тёмная тема</button>
+    </header>
 
-    <div class="tabs" id="tabs">
-      <button class="tab active" data-mode="kitchen">Мебель / Кухня</button>
-      <button class="tab" data-mode="cargo">Грузоперевозки</button>
-      <button class="tab" data-mode="clean">Клининг</button>
-    </div>
+    <section class="intro">
+      <h1>Расчёт цены без звонков и переписок</h1>
+      <p class="lead">Клиент сам двигает параметры и видит смету по пунктам. В боевой версии расчёт с контактом клиента сразу уходит в ваш Telegram — настройка под ваш прайс занимает 1 день.</p>
+    </section>
 
-    <div class="card">
-      <div id="controls"></div>
+    <nav class="tabs" id="tabs" aria-label="Примеры направлений">
+      <button class="tab active" type="button" data-mode="kitchen">Мебель и кухни</button>
+      <button class="tab" type="button" data-mode="cargo">Грузоперевозки</button>
+      <button class="tab" type="button" data-mode="clean">Клининг</button>
+    </nav>
 
-      <div class="result">
-        <div>
-          <div class="price-label">Ориентировочная стоимость</div>
-          <div class="price-num" id="priceOut">0 ₽</div>
-          <div class="price-note" id="priceNote"></div>
+    <noscript>
+      <div class="noscript-box">
+        <strong>Демо-режим без JavaScript:</strong> для интерактивного пересчёта включите JavaScript. Ориентиры: кухни от 22 000 ₽/м, грузоперевозки от 950 ₽/ч, клининг от 65 ₽/м². Никакие данные с этой страницы не отправляются.
+      </div>
+    </noscript>
+
+    <main class="workspace">
+      <section class="panel" id="controls" aria-label="Параметры расчёта"></section>
+
+      <aside class="panel summary" aria-label="Смета и итог">
+        <div class="summary-head">
+          <span class="summary-title">Предварительная смета</span>
+          <button class="reset-btn" id="resetBtn" type="button">Сбросить</button>
         </div>
-      </div>
 
-      <form class="lead-form" id="leadForm">
-        <input type="text" id="clientName" placeholder="Ваше имя" required />
-        <input type="tel" id="clientPhone" placeholder="+7 (9__) ___-__-__" required />
-        <button class="btn" type="submit">Получить точный расчёт</button>
-      </form>
+        <ul class="lines" id="breakdown"></ul>
 
-      <div class="preview" id="tgPreview">
-        <span class="ok-tag">✓ Так заявка придёт вам в Telegram (демо-режим):</span>
-        <pre id="tgText"></pre>
-      </div>
-    </div>
+        <div class="total-box">
+          <div class="total-label">Ориентировочная стоимость</div>
+          <div class="total-price" id="priceOut">0 ₽</div>
+          <div class="total-note" id="priceNote"></div>
+        </div>
 
-    <p class="foot">Адаптация под ваш прайс, цвета и Telegram-чат занимает 1 день.</p>
+        <button class="cta-btn" id="previewBtn" type="button">Показать заявку для Telegram</button>
+        <p class="demo-hint">Демо-режим: данные не собираются и никуда не отправляются.</p>
+
+        <div class="tg-preview" id="tgPreview" aria-live="polite">
+          <div class="tg-status">Ничего не отправлено — пример уведомления в ваш Telegram:</div>
+          <pre id="tgText"></pre>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="foot">
+      <span>Встраивается на существующий сайт или открывается по прямой ссылке из ВК / Авито / Telegram.</span>
+      <span>Тамбов · демо-стенд</span>
+    </footer>
   </div>
 
   <script>
+    const fmt = (n) => new Intl.NumberFormat("ru-RU").format(Math.round(n)) + " ₽";
+
+    const DEFAULTS = {
+      kitchen: { length: 3.0, facade: "mdf", extras: ["delivery", "install"] },
+      cargo: { hours: 2, car: "gazelle", loaders: 2, extras: [] },
+      clean: { area: 55, type: "general", extras: ["windows"] },
+    };
+
     const MODES = {
       kitchen: {
         title: "Мебель / Кухня на заказ",
-        note: "Точная смета после бесплатного замера в Тамбове",
-        state: { length: 3.0, facade: "mdf", extras: ["delivery", "install"] },
+        note: "Точная сумма фиксируется после замера. Разброс ±8% на фурнитуру.",
+        state: structuredClone(DEFAULTS.kitchen),
+        facades: {
+          ldsp: { label: "ЛДСП базовый", rate: 22000 },
+          mdf: { label: "МДФ плёнка", rate: 31000 },
+          enamel: { label: "Эмаль / пластик", rate: 42000 },
+        },
+        extraDefs: {
+          stone: { label: "Каменная столешница", priceLabel: "+18 000 ₽", add: 18000 },
+          closers: { label: "Доводчики Blum", priceLabel: "+12 000 ₽", add: 12000 },
+          delivery: { label: "Доставка по Тамбову", priceLabel: "+3 000 ₽", add: 3000 },
+          install: { label: "Сборка и монтаж", priceLabel: "+10%", pct: 0.1 },
+        },
         render(s) {
           return `
             <div class="field">
-              <div class="field-head"><span>Длина гарнитура</span><span class="field-val">${s.length.toFixed(1)} м</span></div>
+              <div class="field-head">
+                <span class="field-label">Длина гарнитура</span>
+                <span class="field-val">${s.length.toFixed(1)} м</span>
+              </div>
               <input type="range" min="1.5" max="7.0" step="0.5" value="${s.length}" data-bind="length" />
+              <div class="range-scale"><span>1.5 м</span><span>4.0 м</span><span>7.0 м</span></div>
             </div>
             <div class="field">
-              <div class="field-head"><span>Материал фасадов</span></div>
-              <div class="pills">
-                ${[
-                  ["ldsp", "ЛДСП (базовый)"],
-                  ["mdf", "МДФ плёнка"],
-                  ["enamel", "Эмаль / пластик"],
-                ].map(([k, l]) => `<button type="button" class="pill ${s.facade === k ? "active" : ""}" data-pill="facade" data-val="${k}">${l}</button>`).join("")}
+              <div class="field-head"><span class="field-label">Материал фасадов</span></div>
+              <div class="options-grid">
+                ${Object.entries(this.facades).map(([k, v]) => `
+                  <button type="button" class="opt-btn ${s.facade === k ? "active" : ""}" data-pill="facade" data-val="${k}">
+                    <span class="opt-name">${v.label}</span>
+                    <span class="opt-sub">${fmt(v.rate)} / м</span>
+                  </button>
+                `).join("")}
               </div>
             </div>
             <div class="field">
-              <div class="field-head"><span>Дополнительно</span></div>
-              <div class="checks">
-                ${[
-                  ["stone", "Каменная столешница (+18 000 ₽)"],
-                  ["closers", "Доводчики Blum (+12 000 ₽)"],
-                  ["delivery", "Доставка по Тамбову (+3 000 ₽)"],
-                  ["install", "Сборка и монтаж (+10%)"],
-                ].map(([k, l]) => `<label class="check"><input type="checkbox" data-extra="${k}" ${s.extras.includes(k) ? "checked" : ""}/>${l}</label>`).join("")}
+              <div class="field-head"><span class="field-label">Дополнительные работы</span></div>
+              <div class="extras-list">
+                ${Object.entries(this.extraDefs).map(([k, v]) => {
+                  const on = s.extras.includes(k);
+                  return `
+                    <label class="extra-row ${on ? "checked" : ""}">
+                      <span class="extra-left"><input type="checkbox" data-extra="${k}" ${on ? "checked" : ""}/>${v.label}</span>
+                      <span class="extra-price">${v.priceLabel}</span>
+                    </label>
+                  `;
+                }).join("")}
               </div>
             </div>
           `;
         },
         calc(s) {
-          const perM = { ldsp: 22000, mdf: 31000, enamel: 42000 }[s.facade];
-          let sum = s.length * perM;
-          if (s.extras.includes("stone")) sum += 18000;
-          if (s.extras.includes("closers")) sum += 12000;
-          if (s.extras.includes("delivery")) sum += 3000;
-          if (s.extras.includes("install")) sum *= 1.1;
+          const f = this.facades[s.facade];
+          const base = s.length * f.rate;
+          const lines = [[`${s.length.toFixed(1)} м · ${f.label}`, base]];
+          let sum = base;
+          for (const k of ["stone", "closers", "delivery"]) {
+            if (s.extras.includes(k)) {
+              const d = this.extraDefs[k];
+              lines.push([d.label, d.add]);
+              sum += d.add;
+            }
+          }
+          if (s.extras.includes("install")) {
+            const inst = Math.round(sum * 0.1);
+            lines.push(["Сборка и монтаж (10%)", inst]);
+            sum += inst;
+          }
+          const extrasNames = s.extras.map((k) => this.extraDefs[k].label);
           return {
-            min: Math.round(sum * 0.92 / 500) * 500,
-            max: Math.round(sum * 1.08 / 500) * 500,
-            summary: `Кухня ${s.length.toFixed(1)} м, фасады: ${s.facade}, допы: ${s.extras.join(", ") || "нет"}`
+            lines,
+            min: Math.round((sum * 0.92) / 500) * 500,
+            max: Math.round((sum * 1.08) / 500) * 500,
+            params: [
+              `Длина: ${s.length.toFixed(1)} м`,
+              `Фасады: ${f.label}`,
+              `Допы: ${extrasNames.length ? extrasNames.join(", ") : "без допов"}`,
+            ],
           };
-        }
+        },
       },
+
       cargo: {
         title: "Грузоперевозки по Тамбову и области",
-        note: "Подача машины от 30 минут, фиксируем цену до выезда",
-        state: { hours: 2, car: "gazelle", loaders: 2, extras: [] },
+        note: "Подача машины от 30 минут. Цена фиксируется до выезда.",
+        state: structuredClone(DEFAULTS.cargo),
+        cars: {
+          gazelle: { label: "Газель 1.5 т", rate: 950 },
+          long: { label: "Газель 4 м", rate: 1150 },
+          truck5: { label: "5-тонник", rate: 1700 },
+        },
+        extraDefs: {
+          no_lift: { label: "Подъём без лифта", priceLabel: "+500 ₽", add: 500 },
+          outcity: { label: "Выезд за город", priceLabel: "+1 200 ₽", add: 1200 },
+        },
         render(s) {
           return `
             <div class="field">
-              <div class="field-head"><span>Время работы</span><span class="field-val">${s.hours} ч</span></div>
+              <div class="field-head">
+                <span class="field-label">Время работы</span>
+                <span class="field-val">${s.hours} ч</span>
+              </div>
               <input type="range" min="1" max="10" step="1" value="${s.hours}" data-bind="hours" />
+              <div class="range-scale"><span>1 ч</span><span>5 ч</span><span>10 ч</span></div>
             </div>
             <div class="field">
-              <div class="field-head"><span>Тип машины</span></div>
-              <div class="pills">
-                ${[
-                  ["gazelle", "Газель 1.5 т (950 ₽/ч)"],
-                  ["long", "Газель 4 м (1 150 ₽/ч)"],
-                  ["truck5", "5-тонник (1 700 ₽/ч)"],
-                ].map(([k, l]) => `<button type="button" class="pill ${s.car === k ? "active" : ""}" data-pill="car" data-val="${k}">${l}</button>`).join("")}
+              <div class="field-head"><span class="field-label">Тип машины</span></div>
+              <div class="options-grid">
+                ${Object.entries(this.cars).map(([k, v]) => `
+                  <button type="button" class="opt-btn ${s.car === k ? "active" : ""}" data-pill="car" data-val="${k}">
+                    <span class="opt-name">${v.label}</span>
+                    <span class="opt-sub">${fmt(v.rate)} / ч</span>
+                  </button>
+                `).join("")}
               </div>
             </div>
             <div class="field">
-              <div class="field-head"><span>Грузчики</span><span class="field-val">${s.loaders} чел.</span></div>
+              <div class="field-head">
+                <span class="field-label">Грузчики (500 ₽/ч за чел.)</span>
+                <span class="field-val">${s.loaders} чел.</span>
+              </div>
               <input type="range" min="0" max="4" step="1" value="${s.loaders}" data-bind="loaders" />
+              <div class="range-scale"><span>Без грузчиков</span><span>2 чел.</span><span>4 чел.</span></div>
             </div>
             <div class="field">
-              <div class="field-head"><span>Условия</span></div>
-              <div class="checks">
-                ${[
-                  ["no_lift", "Подъём без лифта (+500 ₽)"],
-                  ["outcity", "Выезд за город (+1 200 ₽)"],
-                ].map(([k, l]) => `<label class="check"><input type="checkbox" data-extra="${k}" ${s.extras.includes(k) ? "checked" : ""}/>${l}</label>`).join("")}
+              <div class="field-head"><span class="field-label">Условия</span></div>
+              <div class="extras-list">
+                ${Object.entries(this.extraDefs).map(([k, v]) => {
+                  const on = s.extras.includes(k);
+                  return `
+                    <label class="extra-row ${on ? "checked" : ""}">
+                      <span class="extra-left"><input type="checkbox" data-extra="${k}" ${on ? "checked" : ""}/>${v.label}</span>
+                      <span class="extra-price">${v.priceLabel}</span>
+                    </label>
+                  `;
+                }).join("")}
               </div>
             </div>
           `;
         },
         calc(s) {
-          const carRate = { gazelle: 950, long: 1150, truck5: 1700 }[s.car];
-          let sum = s.hours * (carRate + s.loaders * 500);
-          if (s.extras.includes("no_lift")) sum += 500;
-          if (s.extras.includes("outcity")) sum += 1200;
+          const c = this.cars[s.car];
+          const carCost = s.hours * c.rate;
+          const loadersCost = s.hours * s.loaders * 500;
+          const lines = [[`${c.label} × ${s.hours} ч`, carCost]];
+          if (s.loaders > 0) lines.push([`Грузчики (${s.loaders} чел. × ${s.hours} ч)`, loadersCost]);
+          let sum = carCost + loadersCost;
+          for (const k of Object.keys(this.extraDefs)) {
+            if (s.extras.includes(k)) {
+              const d = this.extraDefs[k];
+              lines.push([d.label, d.add]);
+              sum += d.add;
+            }
+          }
+          const extrasNames = s.extras.map((k) => this.extraDefs[k].label);
           return {
+            lines,
             min: Math.round(sum / 100) * 100,
-            max: Math.round(sum * 1.1 / 100) * 100,
-            summary: `Машина: ${s.car}, ${s.hours} ч, грузчиков: ${s.loaders}, допы: ${s.extras.join(", ") || "нет"}`
+            max: Math.round((sum * 1.1) / 100) * 100,
+            params: [
+              `Машина: ${c.label}`,
+              `Время: ${s.hours} ч`,
+              `Грузчики: ${s.loaders} чел.`,
+              `Условия: ${extrasNames.length ? extrasNames.join(", ") : "стандарт"}`,
+            ],
           };
-        }
+        },
       },
+
       clean: {
         title: "Клининг квартир и домов",
-        note: "Своя химия и инвентарь, оплата после приёмки",
-        state: { area: 55, type: "general", extras: ["windows"] },
+        note: "Своя химия и инвентарь. Оплата после приёмки работы.",
+        state: structuredClone(DEFAULTS.clean),
+        types: {
+          support: { label: "Поддерживающая", rate: 65 },
+          general: { label: "Генеральная", rate: 115 },
+          after_repair: { label: "После ремонта", rate: 155 },
+        },
+        extraDefs: {
+          windows: { label: "Мытьё окон", priceLabel: "+1 500 ₽", add: 1500 },
+          oven: { label: "Духовка и вытяжка", priceLabel: "+900 ₽", add: 900 },
+          sofa: { label: "Химчистка дивана", priceLabel: "+2 400 ₽", add: 2400 },
+        },
         render(s) {
           return `
             <div class="field">
-              <div class="field-head"><span>Площадь помещения</span><span class="field-val">${s.area} м²</span></div>
+              <div class="field-head">
+                <span class="field-label">Площадь помещения</span>
+                <span class="field-val">${s.area} м²</span>
+              </div>
               <input type="range" min="25" max="180" step="5" value="${s.area}" data-bind="area" />
+              <div class="range-scale"><span>25 м²</span><span>100 м²</span><span>180 м²</span></div>
             </div>
             <div class="field">
-              <div class="field-head"><span>Вид уборки</span></div>
-              <div class="pills">
-                ${[
-                  ["support", "Поддерживающая"],
-                  ["general", "Генеральная"],
-                  ["after_repair", "После ремонта"],
-                ].map(([k, l]) => `<button type="button" class="pill ${s.type === k ? "active" : ""}" data-pill="type" data-val="${k}">${l}</button>`).join("")}
+              <div class="field-head"><span class="field-label">Вид уборки</span></div>
+              <div class="options-grid">
+                ${Object.entries(this.types).map(([k, v]) => `
+                  <button type="button" class="opt-btn ${s.type === k ? "active" : ""}" data-pill="type" data-val="${k}">
+                    <span class="opt-name">${v.label}</span>
+                    <span class="opt-sub">${fmt(v.rate)} / м²</span>
+                  </button>
+                `).join("")}
               </div>
             </div>
             <div class="field">
-              <div class="field-head"><span>Дополнительные опции</span></div>
-              <div class="checks">
-                ${[
-                  ["windows", "Мытьё окон (+1 500 ₽)"],
-                  ["oven", "Духовка и вытяжка (+900 ₽)"],
-                  ["sofa", "Химчистка дивана (+2 400 ₽)"],
-                ].map(([k, l]) => `<label class="check"><input type="checkbox" data-extra="${k}" ${s.extras.includes(k) ? "checked" : ""}/>${l}</label>`).join("")}
+              <div class="field-head"><span class="field-label">Дополнительные опции</span></div>
+              <div class="extras-list">
+                ${Object.entries(this.extraDefs).map(([k, v]) => {
+                  const on = s.extras.includes(k);
+                  return `
+                    <label class="extra-row ${on ? "checked" : ""}">
+                      <span class="extra-left"><input type="checkbox" data-extra="${k}" ${on ? "checked" : ""}/>${v.label}</span>
+                      <span class="extra-price">${v.priceLabel}</span>
+                    </label>
+                  `;
+                }).join("")}
               </div>
             </div>
           `;
         },
         calc(s) {
-          const rate = { support: 65, general: 110, after_repair: 150 }[s.type];
-          let sum = s.area * rate;
-          if (s.extras.includes("windows")) sum += 1500;
-          if (s.extras.includes("oven")) sum += 900;
-          if (s.extras.includes("sofa")) sum += 2400;
+          const t = this.types[s.type];
+          const base = s.area * t.rate;
+          const lines = [[`${t.label} (${s.area} м²)`, base]];
+          let sum = base;
+          for (const k of Object.keys(this.extraDefs)) {
+            if (s.extras.includes(k)) {
+              const d = this.extraDefs[k];
+              lines.push([d.label, d.add]);
+              sum += d.add;
+            }
+          }
+          const extrasNames = s.extras.map((k) => this.extraDefs[k].label);
           return {
-            min: Math.round(sum / 100) * 100,
-            max: Math.round(sum * 1.1 / 100) * 100,
-            summary: `Уборка (${s.type}), ${s.area} м², допы: ${s.extras.join(", ") || "нет"}`
+            lines,
+            min: Math.round((sum * 0.95) / 100) * 100,
+            max: Math.round((sum * 1.05) / 100) * 100,
+            params: [
+              `Площадь: ${s.area} м²`,
+              `Уборка: ${t.label}`,
+              `Допы: ${extrasNames.length ? extrasNames.join(", ") : "без допов"}`,
+            ],
           };
-        }
-      }
+        },
+      },
     };
 
     let current = "kitchen";
-    const fmt = (n) => n.toLocaleString("ru-RU") + " ₽";
 
-    function render() {
-      const m = MODES[current];
-      document.getElementById("controls").innerHTML = m.render(m.state);
-      updatePrice();
-      bindControls();
-    }
-
-    function updatePrice() {
+    function updateSummary() {
       const m = MODES[current];
       const res = m.calc(m.state);
-      document.getElementById("priceOut").textContent = `${fmt(res.min)} – ${fmt(res.max)}`;
+      document.getElementById("breakdown").innerHTML = res.lines
+        .map(([k, v]) => `<li><span class="line-k">${k}</span><span class="line-v">${fmt(v)}</span></li>`)
+        .join("");
+      document.getElementById("priceOut").textContent = `${fmt(res.min)} — ${fmt(res.max)}`;
       document.getElementById("priceNote").textContent = m.note;
+
+      const preview = document.getElementById("tgPreview");
+      if (preview.classList.contains("show")) {
+        renderPreviewText(m, res);
+      }
       return res;
     }
 
-    function bindControls() {
+    function renderPreviewText(m, res) {
+      const msg = [
+        `Заявка с калькулятора`,
+        `Направление: ${m.title}`,
+        ...res.params,
+        `Смета: ${fmt(res.min)} — ${fmt(res.max)}`,
+        `Контакт клиента: +7 (9XX) XXX-XX-XX (пример)`,
+      ].join("\n");
+      document.getElementById("tgText").textContent = msg;
+    }
+
+    function render() {
       const m = MODES[current];
-      document.querySelectorAll("[data-bind]").forEach((el) => {
+      const box = document.getElementById("controls");
+      box.innerHTML = m.render(m.state);
+
+      box.querySelectorAll("input[data-bind]").forEach((el) => {
         el.addEventListener("input", () => {
-          m.state[el.dataset.bind] = parseFloat(el.value);
-          el.closest(".field").querySelector(".field-val").textContent =
-            el.dataset.bind === "length" ? `${m.state.length.toFixed(1)} м` :
-            el.dataset.bind === "hours" ? `${m.state.hours} ч` :
-            el.dataset.bind === "loaders" ? `${m.state.loaders} чел.` :
-            `${m.state.area} м²`;
-          updatePrice();
+          m.state[el.dataset.bind] = Number(el.value);
+          const headVal = el.closest(".field").querySelector(".field-val");
+          if (el.dataset.bind === "length") headVal.textContent = m.state.length.toFixed(1) + " м";
+          if (el.dataset.bind === "hours") headVal.textContent = m.state.hours + " ч";
+          if (el.dataset.bind === "loaders") headVal.textContent = m.state.loaders + " чел.";
+          if (el.dataset.bind === "area") headVal.textContent = m.state.area + " м²";
+          updateSummary();
         });
       });
-      document.querySelectorAll("[data-pill]").forEach((btn) => {
+
+      box.querySelectorAll("button[data-pill]").forEach((btn) => {
         btn.addEventListener("click", () => {
           m.state[btn.dataset.pill] = btn.dataset.val;
-          const themeBtn = document.getElementById("themeToggle");
-    const mql = window.matchMedia("(prefers-color-scheme: dark)");
-    function getActiveTheme() {
-      const saved = localStorage.getItem("calc-demo-theme");
-      if (saved === "dark" || saved === "light") return saved;
-      return mql.matches ? "dark" : "light";
-    }
-    function applyTheme(t, persist) {
-      if (persist) {
-        localStorage.setItem("calc-demo-theme", t);
-        document.documentElement.setAttribute("data-theme", t);
-      } else {
-        document.documentElement.removeAttribute("data-theme");
-      }
-      themeBtn.textContent = t === "dark" ? "☀️ Светлая" : "🌙 Тёмная";
-    }
-    const savedTheme = localStorage.getItem("calc-demo-theme");
-    applyTheme(getActiveTheme(), Boolean(savedTheme));
-    mql.addEventListener("change", () => {
-      if (!localStorage.getItem("calc-demo-theme")) applyTheme(getActiveTheme(), false);
-    });
-    themeBtn.addEventListener("click", () => {
-      applyTheme(getActiveTheme() === "dark" ? "light" : "dark", true);
-    });
+          render();
+        });
+      });
 
-    render();
+      box.querySelectorAll("input[data-extra]").forEach((chk) => {
+        chk.addEventListener("change", () => {
+          const k = chk.dataset.extra;
+          if (chk.checked && !m.state.extras.includes(k)) m.state.extras.push(k);
+          if (!chk.checked) m.state.extras = m.state.extras.filter((x) => x !== k);
+          chk.closest(".extra-row").classList.toggle("checked", chk.checked);
+          updateSummary();
         });
       });
-      document.querySelectorAll("[data-extra]").forEach((cb) => {
-        cb.addEventListener("change", () => {
-          const k = cb.dataset.extra;
-          if (cb.checked && !m.state.extras.includes(k)) m.state.extras.push(k);
-          if (!cb.checked) m.state.extras = m.state.extras.filter((x) => x !== k);
-          updatePrice();
-        });
-      });
+
+      updateSummary();
     }
 
     document.getElementById("tabs").addEventListener("click", (e) => {
@@ -557,59 +911,32 @@
       current = btn.dataset.mode;
       document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t === btn));
       document.getElementById("tgPreview").classList.remove("show");
-      const themeBtn = document.getElementById("themeToggle");
-    const mql = window.matchMedia("(prefers-color-scheme: dark)");
-    function getActiveTheme() {
-      const saved = localStorage.getItem("calc-demo-theme");
-      if (saved === "dark" || saved === "light") return saved;
-      return mql.matches ? "dark" : "light";
-    }
-    function applyTheme(t, persist) {
-      if (persist) {
-        localStorage.setItem("calc-demo-theme", t);
-        document.documentElement.setAttribute("data-theme", t);
-      } else {
-        document.documentElement.removeAttribute("data-theme");
-      }
-      themeBtn.textContent = t === "dark" ? "☀️ Светлая" : "🌙 Тёмная";
-    }
-    const savedTheme = localStorage.getItem("calc-demo-theme");
-    applyTheme(getActiveTheme(), Boolean(savedTheme));
-    mql.addEventListener("change", () => {
-      if (!localStorage.getItem("calc-demo-theme")) applyTheme(getActiveTheme(), false);
-    });
-    themeBtn.addEventListener("click", () => {
-      applyTheme(getActiveTheme() === "dark" ? "light" : "dark", true);
+      render();
     });
 
-    render();
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      MODES[current].state = structuredClone(DEFAULTS[current]);
+      document.getElementById("tgPreview").classList.remove("show");
+      render();
     });
 
-    document.getElementById("leadForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = document.getElementById("clientName").value.trim();
-      const phone = document.getElementById("clientPhone").value.trim();
+    document.getElementById("previewBtn").addEventListener("click", () => {
       const m = MODES[current];
-      const res = updatePrice();
-      const msg = [
-        `🔥 Новая заявка с калькулятора`,
-        `Направление: ${m.title}`,
-        `Параметры: ${res.summary}`,
-        `Расчёт: ${fmt(res.min)} – ${fmt(res.max)}`,
-        `Клиент: ${name}`,
-        `Телефон: ${phone}`,
-      ].join("\n");
-      document.getElementById("tgText").textContent = msg;
+      const res = updateSummary();
+      renderPreviewText(m, res);
       document.getElementById("tgPreview").classList.add("show");
     });
 
+    // Адаптивная тема (система + ручной переключатель)
     const themeBtn = document.getElementById("themeToggle");
     const mql = window.matchMedia("(prefers-color-scheme: dark)");
+
     function getActiveTheme() {
       const saved = localStorage.getItem("calc-demo-theme");
       if (saved === "dark" || saved === "light") return saved;
       return mql.matches ? "dark" : "light";
     }
+
     function applyTheme(t, persist) {
       if (persist) {
         localStorage.setItem("calc-demo-theme", t);
@@ -617,10 +944,10 @@
       } else {
         document.documentElement.removeAttribute("data-theme");
       }
-      themeBtn.textContent = t === "dark" ? "☀️ Светлая" : "🌙 Тёмная";
+      themeBtn.textContent = t === "dark" ? "Светлая тема" : "Тёмная тема";
     }
-    const savedTheme = localStorage.getItem("calc-demo-theme");
-    applyTheme(getActiveTheme(), Boolean(savedTheme));
+
+    applyTheme(getActiveTheme(), Boolean(localStorage.getItem("calc-demo-theme")));
     mql.addEventListener("change", () => {
       if (!localStorage.getItem("calc-demo-theme")) applyTheme(getActiveTheme(), false);
     });
